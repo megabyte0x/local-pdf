@@ -1,0 +1,393 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0564F7EB644DFA02E2A92346 /* ImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F099EFB2B4F15250D7006D7 /* ImageStore.swift */; };
+		1E9B35459A0D47B0DA93D8B9 /* ScannerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0860A6A489FA3A95CC8A84C6 /* ScannerController.swift */; };
+		3907145B00BC871BB4120BBC /* OfflineServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C101EAFDBDB1E1634C06D429 /* OfflineServer.swift */; };
+		3E121EB2F6902FFCF6BA7D22 /* FlyingSocks in Frameworks */ = {isa = PBXBuildFile; productRef = 5766DCB80ECCEA655838FC82 /* FlyingSocks */; };
+		54CA9CA053CFEC8A82629D9B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A331D2CE15797D1CEAEDD365 /* Assets.xcassets */; };
+		64EC79396E0405EFEC9714F3 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EFEE94FF854C8AD6F2AD064 /* App.swift */; };
+		75D13D6F9AE594F40D1DA712 /* WebToolController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB1F5FAAED73419C910CA15A /* WebToolController.swift */; };
+		B16F745E333FC77BDF2756AC /* FlyingFox-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 6E58F146164E7B686D5F4C05 /* FlyingFox-LICENSE.txt */; };
+		C3543CB5953EC0323388925A /* OfflineVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD946FCEB91B627F2D0A0E6 /* OfflineVoice.swift */; };
+		D2C565E78BCE131921D3391B /* tools in Resources */ = {isa = PBXBuildFile; fileRef = DC842C5797E362563FEFC657 /* tools */; };
+		D899786BE341CFBC1A76CBD8 /* PageEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CF77A9342D661C12C29216E /* PageEditor.swift */; };
+		ECEA0AD6EC6D394D9CF23DD8 /* FlyingFox in Frameworks */ = {isa = PBXBuildFile; productRef = DCAFFD81716156D536FA24B3 /* FlyingFox */; };
+		F1A1AB926DA52441974205CD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A8A4BB732DBA31409D456AB3 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0860A6A489FA3A95CC8A84C6 /* ScannerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerController.swift; sourceTree = "<group>"; };
+		1F099EFB2B4F15250D7006D7 /* ImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStore.swift; sourceTree = "<group>"; };
+		4EFEE94FF854C8AD6F2AD064 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		4FD946FCEB91B627F2D0A0E6 /* OfflineVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineVoice.swift; sourceTree = "<group>"; };
+		5CF77A9342D661C12C29216E /* PageEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageEditor.swift; sourceTree = "<group>"; };
+		6E58F146164E7B686D5F4C05 /* FlyingFox-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "FlyingFox-LICENSE.txt"; sourceTree = "<group>"; };
+		7CA39961CCFCB39FE9A54C15 /* LocalPDF.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LocalPDF.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A331D2CE15797D1CEAEDD365 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A8A4BB732DBA31409D456AB3 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AB1F5FAAED73419C910CA15A /* WebToolController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebToolController.swift; sourceTree = "<group>"; };
+		C101EAFDBDB1E1634C06D429 /* OfflineServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineServer.swift; sourceTree = "<group>"; };
+		DC842C5797E362563FEFC657 /* tools */ = {isa = PBXFileReference; lastKnownFileType = folder; name = tools; path = "../build/ios-assets/tools"; sourceTree = SOURCE_ROOT; };
+		EE6B21189819D0F6AFF229B3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		83C8C75C67A3B061A81F4893 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ECEA0AD6EC6D394D9CF23DD8 /* FlyingFox in Frameworks */,
+				3E121EB2F6902FFCF6BA7D22 /* FlyingSocks in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5A543EC8629CBA10E0EC7200 /* ThirdParty */ = {
+			isa = PBXGroup;
+			children = (
+				6E58F146164E7B686D5F4C05 /* FlyingFox-LICENSE.txt */,
+			);
+			path = ThirdParty;
+			sourceTree = "<group>";
+		};
+		5E597BFC19CAFA9663001D5A = {
+			isa = PBXGroup;
+			children = (
+				DC842C5797E362563FEFC657 /* tools */,
+				83EAEEECBBB234E636A9EDB1 /* LocalPDF */,
+				E4DBBE81E01C02C3FF733D1F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		83EAEEECBBB234E636A9EDB1 /* LocalPDF */ = {
+			isa = PBXGroup;
+			children = (
+				4EFEE94FF854C8AD6F2AD064 /* App.swift */,
+				A331D2CE15797D1CEAEDD365 /* Assets.xcassets */,
+				1F099EFB2B4F15250D7006D7 /* ImageStore.swift */,
+				EE6B21189819D0F6AFF229B3 /* Info.plist */,
+				C101EAFDBDB1E1634C06D429 /* OfflineServer.swift */,
+				4FD946FCEB91B627F2D0A0E6 /* OfflineVoice.swift */,
+				5CF77A9342D661C12C29216E /* PageEditor.swift */,
+				A8A4BB732DBA31409D456AB3 /* PrivacyInfo.xcprivacy */,
+				0860A6A489FA3A95CC8A84C6 /* ScannerController.swift */,
+				AB1F5FAAED73419C910CA15A /* WebToolController.swift */,
+				5A543EC8629CBA10E0EC7200 /* ThirdParty */,
+			);
+			path = LocalPDF;
+			sourceTree = "<group>";
+		};
+		E4DBBE81E01C02C3FF733D1F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7CA39961CCFCB39FE9A54C15 /* LocalPDF.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5ACD908C121108B1335E7813 /* LocalPDF */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4999C2A51F1C85A8D4452D71 /* Build configuration list for PBXNativeTarget "LocalPDF" */;
+			buildPhases = (
+				3987F23AE55A703BB6CD58EE /* Sources */,
+				1C94277D2850C708A49FA58E /* Resources */,
+				83C8C75C67A3B061A81F4893 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LocalPDF;
+			packageProductDependencies = (
+				DCAFFD81716156D536FA24B3 /* FlyingFox */,
+				5766DCB80ECCEA655838FC82 /* FlyingSocks */,
+			);
+			productName = LocalPDF;
+			productReference = 7CA39961CCFCB39FE9A54C15 /* LocalPDF.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		02B9DAE57E6BA2298F2B22C6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 2A1DAA2DA162F76843D55C8C /* Build configuration list for PBXProject "LocalPDF" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5E597BFC19CAFA9663001D5A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A3B90E39AB6CDA503BE55CE0 /* XCRemoteSwiftPackageReference "FlyingFox" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E4DBBE81E01C02C3FF733D1F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5ACD908C121108B1335E7813 /* LocalPDF */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1C94277D2850C708A49FA58E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54CA9CA053CFEC8A82629D9B /* Assets.xcassets in Resources */,
+				B16F745E333FC77BDF2756AC /* FlyingFox-LICENSE.txt in Resources */,
+				F1A1AB926DA52441974205CD /* PrivacyInfo.xcprivacy in Resources */,
+				D2C565E78BCE131921D3391B /* tools in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3987F23AE55A703BB6CD58EE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64EC79396E0405EFEC9714F3 /* App.swift in Sources */,
+				0564F7EB644DFA02E2A92346 /* ImageStore.swift in Sources */,
+				3907145B00BC871BB4120BBC /* OfflineServer.swift in Sources */,
+				C3543CB5953EC0323388925A /* OfflineVoice.swift in Sources */,
+				D899786BE341CFBC1A76CBD8 /* PageEditor.swift in Sources */,
+				1E9B35459A0D47B0DA93D8B9 /* ScannerController.swift in Sources */,
+				75D13D6F9AE594F40D1DA712 /* WebToolController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4B36B006CC34DA4164A55323 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5224A2A2D38922F529BC5270 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LocalPDF/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.megabyte0x.localpdf;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E673906F2BA57283F19143E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LocalPDF/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.megabyte0x.localpdf;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F1BCBBB468D4C51F66D5D8C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2A1DAA2DA162F76843D55C8C /* Build configuration list for PBXProject "LocalPDF" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B36B006CC34DA4164A55323 /* Debug */,
+				F1BCBBB468D4C51F66D5D8C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4999C2A51F1C85A8D4452D71 /* Build configuration list for PBXNativeTarget "LocalPDF" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5224A2A2D38922F529BC5270 /* Debug */,
+				E673906F2BA57283F19143E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A3B90E39AB6CDA503BE55CE0 /* XCRemoteSwiftPackageReference "FlyingFox" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swhitty/FlyingFox.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.23.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5766DCB80ECCEA655838FC82 /* FlyingSocks */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A3B90E39AB6CDA503BE55CE0 /* XCRemoteSwiftPackageReference "FlyingFox" */;
+			productName = FlyingSocks;
+		};
+		DCAFFD81716156D536FA24B3 /* FlyingFox */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A3B90E39AB6CDA503BE55CE0 /* XCRemoteSwiftPackageReference "FlyingFox" */;
+			productName = FlyingFox;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 02B9DAE57E6BA2298F2B22C6 /* Project object */;
+}

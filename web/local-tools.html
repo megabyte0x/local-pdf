@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Local PDF tool</title>
+    <link rel="stylesheet" href="./local-tools.css">
+    <script type="module" src="./local-tools.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1 id="title"></h1>
+      <p id="description"></p>
+      <form id="settings">
+        <div id="fields"></div>
+        <button id="run" type="submit">Run tool</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section id="result" hidden></section>
+    </main>
+  </body>
+</html>

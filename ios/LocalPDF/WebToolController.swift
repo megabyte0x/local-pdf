@@ -1,0 +1,262 @@
+import UIKit
+import WebKit
+
+final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+    private let page: String
+    private let source: LocalFile?
+    private let images = ImageStore()
+    private let voice = OfflineVoice()
+    private var web: WKWebView?
+    private var transfer: FileTransfer?
+    private var performingImageAction = false
+
+    init(title: String, page: String, source: LocalFile? = nil) {
+        self.page = page
+        self.source = source
+        super.init(nibName: nil, bundle: nil)
+        self.title = title
+        navigationItem.largeTitleDisplayMode = .never
+    }
+    required init?(coder: NSCoder) { return nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        Task { await loadTool() }
+    }
+
+    private func loadTool() async {
+        do {
+            guard let rules = try await WKContentRuleListStore.default().compileContentRuleList(
+                forIdentifier: "LocalPDFOffline", encodedContentRuleList: #"""
+                [
+                  {"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}},
+                  {"trigger":{"url-filter":"^http://127[.]0[.]0[.]1:48765/"},"action":{"type":"ignore-previous-rules"}}
+                ]
+                """#) else {
+                throw AppError("Could not prepare the offline tools' network rules.")
+            }
+            try await OfflineServer.shared.start()
+            let configuration = WKWebViewConfiguration()
+            let controller = configuration.userContentController
+            controller.add(rules)
+            controller.addScriptMessageHandler(ExportProxy(self), contentWorld: .page, name: "LocalPDF")
+            controller.addUserScript(WKUserScript(source: Self.adapter, injectionTime: .atDocumentStart,
+                                                   forMainFrameOnly: true))
+            if let cookie = OfflineServer.shared.cookie {
+                await configuration.websiteDataStore.httpCookieStore.setCookie(cookie)
+            }
+            guard let url = URL(string: "/" + page, relativeTo: OfflineServer.origin)?.absoluteURL else {
+                throw AppError("Could not open this tool.")
+            }
+            let web = WKWebView(frame: .zero, configuration: configuration)
+            web.navigationDelegate = self
+            web.uiDelegate = self
+            web.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(web)
+            let safe = view.safeAreaLayoutGuide
+            NSLayoutConstraint.activate([
+                web.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
+                web.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
+                web.topAnchor.constraint(equalTo: safe.topAnchor),
+                web.bottomAnchor.constraint(equalTo: safe.bottomAnchor)
+            ])
+            self.web = web
+            web.load(URLRequest(url: url))
+        } catch { report(error) }
+    }
+
+    func resumeServer() {
+        Task {
+            do { try await OfflineServer.shared.start() }
+            catch { report(error) }
+        }
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        if isMovingFromParent {
+            voice.stop()
+            transfer = nil
+            web?.stopLoading()
+        }
+    }
+
+    private static func isLocal(_ url: URL) -> Bool {
+        url.scheme == "http" && url.host == OfflineServer.host && url.port == Int(OfflineServer.port)
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = action.request.url, let frame = action.targetFrame else {
+            return decisionHandler(.cancel)
+        }
+        let internalFrame = !frame.isMainFrame && (url.absoluteString == "about:blank" ||
+            url.scheme == "blob" || url.scheme == "data")
+        decisionHandler(Self.isLocal(url) || internalFrame ? .allow : .cancel)
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        if (error as NSError).code != NSURLErrorCancelled { report(error) }
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        let alert = UIAlertController(title: "Local PDF", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
+        guard presentedViewController == nil, view.window != nil else { return completionHandler() }
+        present(alert, animated: true)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let alert = UIAlertController(title: "Local PDF", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) })
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
+        guard presentedViewController == nil, view.window != nil else { return completionHandler(false) }
+        present(alert, animated: true)
+    }
+
+    fileprivate func receive(_ message: WKScriptMessage, reply: @escaping (Any?, String?) -> Void) {
+        let origin = message.frameInfo.securityOrigin
+        guard message.frameInfo.isMainFrame, origin.protocol == "http",
+              origin.host == OfflineServer.host, origin.port == Int(OfflineServer.port),
+              let body = message.body as? [String: Any],
+              let method = body["method"] as? String, let arguments = body["args"] as? [Any] else {
+            return reply(nil, "Invalid export request.")
+        }
+        do { reply(try bridge(method, arguments), nil) }
+        catch { reply(nil, error.localizedDescription) }
+    }
+
+    private func bridge(_ method: String, _ args: [Any]) throws -> Any {
+        switch method {
+        case "begin":
+            guard transfer == nil, presentedViewController == nil, args.count == 3,
+                  let name = args[0] as? String, let size = args[2] as? Int,
+                  (0...ImageStore.limit).contains(size),
+                  let root = ImageStore.directory(kind: "converted") else { return false }
+            let file = try LocalFile(name: name, in: root)
+            transfer = try FileTransfer(file: file, size: size)
+            return true
+        case "append":
+            guard let transfer, let encoded = args.first as? String else { return false }
+            return try transfer.append(encoded)
+        case "finish", "finishImage":
+            guard let transfer, try transfer.finish() else { return false }
+            self.transfer = nil
+            if method == "finishImage" {
+                guard ["png", "jpg", "jpeg", "webp"].contains(transfer.file.url.pathExtension.lowercased()),
+                      let id = images.admit(transfer.file, bytes: transfer.size) else { return false }
+                return id
+            }
+            guard presentedViewController == nil else { return false }
+            saveToFiles(transfer.file)
+            return true
+        case "abort":
+            transfer = nil
+            return true
+        case "clearImages":
+            if !performingImageAction { images.clear() }
+            return true
+        case "savedImages":
+            return try images.savedJSON()
+        case "imageAction":
+            guard args.count == 2, let action = args[0] as? String, let json = args[1] as? String,
+                  let ids = try? JSONDecoder().decode([UUID].self, from: Data(json.utf8)) else { return false }
+            return imageAction(action, ids: ids)
+        case "voice":
+            guard args.count == 3, let text = args[0] as? String,
+                  let language = args[1] as? String, let export = args[2] as? Bool else { return false }
+            try voice.start(text: text, language: language, export: export,
+                            status: { [weak self] text in self?.notify("onLocalSpeechStatus", args: [text]) },
+                            save: { [weak self] file in self?.saveToFiles(file) })
+            return true
+        case "stopVoice":
+            voice.stop()
+            return true
+        default:
+            return false
+        }
+    }
+
+    private func imageAction(_ action: String, ids: [UUID]) -> Bool {
+        guard !performingImageAction, presentedViewController == nil, !ids.isEmpty else { return false }
+        if action == "gallery" {
+            performingImageAction = true
+            Task {
+                let result = await images.saveToPhotos(ids)
+                performingImageAction = false
+                notify("onImageAction", args: [result.status, result.saved, result.failed])
+            }
+            return true
+        }
+        guard ["share", "share-saved"].contains(action), ids.count <= 100 else { return false }
+        let urls = images.urls(ids, saved: action == "share-saved")
+        guard urls.count == ids.count else { return false }
+        performingImageAction = true
+        share(urls) { [weak self] in
+            self?.performingImageAction = false
+            self?.notify("onImageAction", args: ["done", 0, 0])
+        }
+        return true
+    }
+
+    private func notify(_ callback: String, args: [Any]) {
+        guard let data = try? JSONSerialization.data(withJSONObject: args) else { return }
+        web?.evaluateJavaScript("window.\(callback)?.(...\(String(decoding: data, as: UTF8.self)))", completionHandler: nil)
+    }
+
+    private static let adapter = """
+        (() => {
+          const send = (method, ...args) => window.webkit.messageHandlers.LocalPDF.postMessage({ method, args });
+          const methods = ['begin', 'append', 'finish', 'finishImage', 'abort', 'clearImages',
+                           'savedImages', 'imageAction', 'voice', 'stopVoice'];
+          window.LocalPdfExport = Object.freeze(Object.fromEntries(
+            methods.map(method => [method, (...args) => send(method, ...args)])));
+        })();
+        """
+}
+
+private final class ExportProxy: NSObject, WKScriptMessageHandlerWithReply {
+    private weak var owner: WebToolController?
+    init(_ owner: WebToolController) { self.owner = owner }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        if let owner { owner.receive(message, reply: replyHandler) }
+        else { replyHandler(nil, "This tool is closed.") }
+    }
+}
+
+private final class FileTransfer {
+    let file: LocalFile
+    let size: Int
+    private let output: FileHandle
+    private var written = 0
+
+    init(file: LocalFile, size: Int) throws {
+        self.file = file
+        self.size = size
+        guard FileManager.default.createFile(atPath: file.url.path, contents: nil) else {
+            throw AppError("The export file could not be created.")
+        }
+        output = try FileHandle(forWritingTo: file.url)
+    }
+
+    func append(_ encoded: String) throws -> Bool {
+        guard encoded.utf8.count <= 262_144, let bytes = Data(base64Encoded: encoded),
+              bytes.count <= size - written else { return false }
+        try output.write(contentsOf: bytes)
+        written += bytes.count
+        return true
+    }
+
+    func finish() throws -> Bool {
+        guard written == size else { return false }
+        try output.close()
+        return true
+    }
+
+    deinit { try? output.close() }
+}

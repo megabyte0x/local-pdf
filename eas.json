@@ -1,0 +1,28 @@
+{
+  "cli": {
+    "version": ">=23.2.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "simulator": {
+      "node": "24.22.3",
+      "ios": {
+        "scheme": "LocalPDF",
+        "simulator": true,
+        "buildConfiguration": "Debug"
+      }
+    },
+    "testflight": {
+      "node": "24.22.3",
+      "distribution": "store",
+      "autoIncrement": true,
+      "ios": {
+        "scheme": "LocalPDF",
+        "buildConfiguration": "Release"
+      }
+    }
+  },
+  "submit": {
+    "testflight": {}
+  }
+}

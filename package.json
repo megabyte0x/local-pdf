@@ -1,0 +1,8 @@
+{
+  "name": "local-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "eas-build-post-install": "bash build-web.sh ios"
+  }
+}
