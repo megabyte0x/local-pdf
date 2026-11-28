@@ -31,7 +31,7 @@ Both platforms fetch pinned dependencies at build time. See [THIRD_PARTY.md](THI
 
 ## Release from GitHub
 
-Use one tag per platform so Android and iOS can ship on their own schedules. The [Mobile releases workflow](.github/workflows/release.yml) publishes Android APKs and records iOS submissions under GitHub Releases. Each entry points to the source commit.
+The [Mobile releases workflow](.github/workflows/release.yml) submits iOS builds to TestFlight on pushes to `main`. Android releases use `android-vX.Y.Z` tags. An `ios-vX.Y.Z` tag also submits a build and creates a GitHub prerelease for that version.
 
 ### Set up release credentials
 
@@ -47,17 +47,15 @@ Use one tag per platform so Android and iOS can ship on their own schedules. The
 ### Cut a release
 
 - Android. Set `versionName` and increase `versionCode` in the Android manifest. Commit it and push a matching tag such as `android-v1.0.3`. GitHub publishes the verified, signed APK and its SHA-256 checksum for sideloading.
-- iOS. Set `MARKETING_VERSION` in the XcodeGen specification, regenerate and commit the Xcode project, and push a matching tag such as `ios-v1.0.0`. EAS increments the iOS build number. GitHub records the Expo build and build number after EAS Submit finishes. In App Store Connect, confirm Apple processing, any export compliance requirements, and tester access before sharing the TestFlight install link.
+- iOS. Push to `main` to upload the current version. When changing `MARKETING_VERSION`, update the XcodeGen specification and regenerate and commit the Xcode project. EAS increments the iOS build number. The GitHub Actions summary records the Expo build ID, version, and source commit. In App Store Connect, confirm Apple processing, any export compliance requirements, and tester access before sharing the TestFlight install link.
 
 ```sh
-# Push the relevant platform tag after committing the matching version.
+# Publish an Android release after committing the matching version.
 git tag android-v1.0.3
 git push origin android-v1.0.3
-git tag ios-v1.0.0
-git push origin ios-v1.0.0
 ```
 
-For an iOS submission failure after a successful build, find its EAS build ID in the workflow summary and dispatch the same tag with that ID to reuse the binary. If Apple already received the upload, check its status in App Store Connect before retrying.
+For an iOS submission failure after a successful build, check App Store Connect for the upload before retrying. To reuse the binary, find its EAS build ID in the workflow summary and dispatch the workflow with that ID on the same tag or on `main` while it still points to the same commit.
 
 ```sh
 gh workflow run release.yml --ref ios-v1.0.0 -f ios_build_id=BUILD_ID

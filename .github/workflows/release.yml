@@ -2,13 +2,15 @@ name: Mobile releases
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'android-v*'
       - 'ios-v*'
   workflow_dispatch:
     inputs:
       ios_build_id:
-        description: Existing EAS build ID for this iOS tag, when retrying submission
+        description: Existing EAS build ID for the selected iOS commit, when retrying submission
         type: string
 
 permissions:
@@ -29,13 +31,17 @@ jobs:
       platform: ${{ steps.tag.outputs.platform }}
       version: ${{ steps.tag.outputs.version }}
     steps:
-      - name: Validate the release tag
+      - name: Select the release platform and version
         id: tag
         env:
           IOS_BUILD_ID: ${{ inputs.ios_build_id }}
         run: |
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            printf 'platform=ios\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [[ "$GITHUB_REF_TYPE" != tag || ! "$GITHUB_REF_NAME" =~ ^(android|ios)-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
-            echo 'Select a tag named android-vX.Y.Z or ios-vX.Y.Z.' >&2
+            echo 'Select main or a tag named android-vX.Y.Z or ios-vX.Y.Z.' >&2
             exit 1
           fi
           platform="${BASH_REMATCH[1]}"
@@ -46,6 +52,7 @@ jobs:
           fi
           printf 'platform=%s\nversion=%s\n' "$platform" "$version" >> "$GITHUB_OUTPUT"
       - name: Check for an existing GitHub release
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -118,7 +125,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24.22.3'
-      - name: Build or recover the tagged iOS binary
+      - name: Build or recover the iOS binary
         id: build
         env:
           EXPO_TOKEN: ${{ secrets.LOCALPDF_EXPO_TOKEN }}
@@ -127,29 +134,35 @@ jobs:
         run: |
           : "${EXPO_TOKEN:?Configure LOCALPDF_EXPO_TOKEN}"
           [[ "$ASC_APP_ID" =~ ^[0-9]+$ ]] || { echo 'Set LOCALPDF_ASC_APP_ID to the numeric Apple app ID.' >&2; exit 1; }
-          python3 scripts/check-ios-version.py "$RELEASE_VERSION"
+          if [[ -n "$RELEASE_VERSION" ]]; then
+            python3 scripts/check-ios-version.py "$RELEASE_VERSION"
+            version="$RELEASE_VERSION"
+          else
+            version="$(python3 scripts/check-ios-version.py)"
+          fi
           commit="$(git rev-parse HEAD)"
           if [[ -n "$EXISTING_BUILD_ID" ]]; then
             npx --yes eas-cli@23.2.0 build:view "$EXISTING_BUILD_ID" --json > "$RUNNER_TEMP/localpdf-build.json"
           else
             npx --yes eas-cli@23.2.0 build --platform ios --profile testflight \
-              --message "$GITHUB_REF_NAME" --wait --json --non-interactive |
+              --message "$GITHUB_REF_NAME @ $commit" --wait --json --non-interactive |
               jq -e '.[0]' > "$RUNNER_TEMP/localpdf-build.json"
           fi
           project_id="$(jq -er '.expo.extra.eas.projectId' app.json)"
           build_file="$RUNNER_TEMP/localpdf-build.json"
-          jq -e --arg project "$project_id" --arg commit "$commit" --arg version "$RELEASE_VERSION" '
+          jq -e --arg project "$project_id" --arg commit "$commit" --arg version "$version" '
             select(.app.id == $project and .gitCommitHash == $commit and .appVersion == $version
               and .platform == "IOS" and .distribution == "STORE"
               and .buildProfile == "testflight" and .status == "FINISHED")
             | .id' "$build_file" >/dev/null || {
-              echo 'Expected a finished store build for this project, tag, and commit.' >&2
+              echo 'Expected a finished store build for this project, version, and commit.' >&2
               exit 1
             }
           build_id="$(jq -er '.id' "$build_file")"
           build_number="$(jq -er '.appBuildVersion' "$build_file")"
           printf 'id=%s\nnumber=%s\n' "$build_id" "$build_number" >> "$GITHUB_OUTPUT"
-          printf 'EAS build ID: `%s`\n\nSource: `%s`\n' "$build_id" "$commit" >> "$GITHUB_STEP_SUMMARY"
+          printf 'EAS build ID: `%s`\n\nVersion: `%s (%s)`\n\nSource: `%s`\n' \
+            "$build_id" "$version" "$build_number" "$commit" >> "$GITHUB_STEP_SUMMARY"
       - name: Submit the exact build to Apple
         env:
           EXPO_TOKEN: ${{ secrets.LOCALPDF_EXPO_TOKEN }}
@@ -160,7 +173,10 @@ jobs:
           mv "$RUNNER_TEMP/localpdf-eas.json" eas.json
           npx --yes eas-cli@23.2.0 submit --platform ios --profile testflight \
             --id "$BUILD_ID" --wait --non-interactive
+          printf '\nUploaded to [App Store Connect](https://appstoreconnect.apple.com/apps/%s/testflight/ios).\n' \
+            "$ASC_APP_ID" >> "$GITHUB_STEP_SUMMARY"
       - name: Record the iOS submission in GitHub Releases
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_ID: ${{ steps.build.outputs.id }}
