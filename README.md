@@ -27,7 +27,7 @@ To build from the shell:
 bash build-ios.sh -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-The TestFlight profile uses Expo EAS to archive the native target. It requires EAS project access and signing credentials for the Apple Developer team that owns the bundle ID. Release commands:
+The TestFlight profile uses Expo EAS to archive the native target with Xcode 26.6. For the first release, an Apple Developer team member with signing access can run `npx eas-cli@23.2.0 credentials --platform ios` and configure the distribution certificate, provisioning profile, and App Store Connect API key for the `testflight` profile. The App Store Connect record must use the same bundle ID as the native target. Set `submit.testflight.ios.ascAppId` in `eas.json` to the record's numeric Apple ID for non-interactive submission.
 
 ```sh
 npx eas-cli@23.2.0 build --platform ios --profile testflight
