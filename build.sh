@@ -7,7 +7,11 @@ out="$root/out"
 sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/android-sdk}}"
 tools="$sdk/build-tools/35.0.0"
 sdk_jar="$sdk/platforms/android-35/android.jar"
-app_version=1.0.3
+app_version="$(python3 -c 'import xml.etree.ElementTree as XML; print(XML.parse("android/src/main/AndroidManifest.xml").getroot().attrib["{http://schemas.android.com/apk/res/android}versionName"])')"
+if [[ -n "${LOCALPDF_EXPECTED_VERSION:-}" && "$app_version" != "$LOCALPDF_EXPECTED_VERSION" ]]; then
+  echo "The Android manifest version $app_version does not match the release tag version $LOCALPDF_EXPECTED_VERSION." >&2
+  exit 1
+fi
 
 bash "$root/build-web.sh"
 mkdir -p "$out" "$build/classes" "$build/dex"

@@ -27,11 +27,38 @@ To build from the shell:
 bash build-ios.sh -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-The TestFlight profile uses Expo EAS to archive the native target with Xcode 26.6. For the first release, an Apple Developer team member with signing access can run `npx eas-cli@23.2.0 credentials --platform ios` and configure the distribution certificate, provisioning profile, and App Store Connect API key for the `testflight` profile. The App Store Connect record must use the same bundle ID as the native target. Set `submit.testflight.ios.ascAppId` in `eas.json` to the record's numeric Apple ID for non-interactive submission.
+Both platforms fetch pinned dependencies at build time. See [THIRD_PARTY.md](THIRD_PARTY.md) for upstream sources and license notices.
+
+## Release from GitHub
+
+Use one tag per platform so Android and iOS can ship on their own schedules. The [Mobile releases workflow](.github/workflows/release.yml) publishes Android APKs and records iOS submissions under GitHub Releases. Each entry points to the source commit.
+
+### Set up release credentials
+
+- Android uses the existing sideload signing key so installed copies can upgrade. Add the base64-encoded keystore as the GitHub Actions secret `LOCALPDF_ANDROID_KEYSTORE_BASE64` and its password as `LOCALPDF_ANDROID_KEY_PASSWORD`. The keystore must contain the `localpdf` alias with the same key and store password. From a trusted machine where the original build created the keys, run the following in a clone of the GitHub repository to upload both secrets without printing them.
+
+  ```sh
+  base64 < ~/.config/local-pdf/signing.jks | gh secret set LOCALPDF_ANDROID_KEYSTORE_BASE64
+  gh secret set LOCALPDF_ANDROID_KEY_PASSWORD < ~/.config/local-pdf/signing.jks.password
+  ```
+
+- iOS uses Expo EAS with Xcode 26.6. Add an Expo access token with build and submit access to this project as the GitHub Actions secret `LOCALPDF_EXPO_TOKEN`. Set the GitHub Actions variable `LOCALPDF_ASC_APP_ID` to the numeric Apple ID of the App Store Connect record for `com.megabyte0x.localpdf`. Run `npx eas-cli@23.2.0 credentials --platform ios` and select `testflight` to configure the Apple distribution certificate, provisioning profile, and App Store Connect API key on EAS.
+
+### Cut a release
+
+- Android. Set `versionName` and increase `versionCode` in the Android manifest. Commit it and push a matching tag such as `android-v1.0.3`. GitHub publishes the verified, signed APK and its SHA-256 checksum for sideloading.
+- iOS. Set `MARKETING_VERSION` in the XcodeGen specification, regenerate and commit the Xcode project, and push a matching tag such as `ios-v1.0.0`. EAS increments the iOS build number. GitHub records the Expo build and build number after EAS Submit finishes. In App Store Connect, confirm Apple processing, any export compliance requirements, and tester access before sharing the TestFlight install link.
 
 ```sh
-npx eas-cli@23.2.0 build --platform ios --profile testflight
-npx eas-cli@23.2.0 submit --platform ios --profile testflight --id BUILD_ID
+# Push the relevant platform tag after committing the matching version.
+git tag android-v1.0.3
+git push origin android-v1.0.3
+git tag ios-v1.0.0
+git push origin ios-v1.0.0
 ```
 
-Both platforms fetch pinned dependencies at build time. See [THIRD_PARTY.md](THIRD_PARTY.md) for upstream sources and license notices.
+For an iOS submission failure after a successful build, find its EAS build ID in the workflow summary and dispatch the same tag with that ID to reuse the binary. If Apple already received the upload, check its status in App Store Connect before retrying.
+
+```sh
+gh workflow run release.yml --ref ios-v1.0.0 -f ios_build_id=BUILD_ID
+```
