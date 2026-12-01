@@ -88,8 +88,7 @@ public class MainActivity extends Activity {
         boolean convertImages = Tool.PDF_IMAGES.equals(toolPath);
         Uri url = Uri.parse(LocalWeb.ORIGIN + "/" + tool.url());
         if (convertImages) {
-            File activeSave = pendingSave;
-            FILES.execute(() -> ImageExports.expire(getApplicationContext(), activeSave));
+            FILES.execute(() -> ImageExports.expire(getApplicationContext()));
             if (readerPdf != null) url = url.buildUpon().appendQueryParameter("reader", "1").build();
         }
         web = new LocalWeb(this, convertImages, readerPdf);

@@ -64,36 +64,13 @@ final class ImageExports {
         directory = ImageShareProvider.directory(context);
     }
 
-    static void expire(Context context, File activeExport) {
-        expireFiles(ImageShareProvider.directory(context), context.getCacheDir(), activeExport,
-                System.currentTimeMillis());
-    }
-
-    static void expireFiles(File imageDirectory, File cacheDirectory, File activeExport, long now) {
-        long cutoff = now - CACHE_TTL;
-        File[] files = listFiles(imageDirectory);
-        if (files != null) {
-            for (File file : files) {
-                if (ImageShareProvider.validId(file.getName()) && file.lastModified() < cutoff) file.delete();
-            }
+    static void expire(Context context) {
+        File[] files = ImageShareProvider.directory(context).listFiles();
+        if (files == null) return;
+        long cutoff = System.currentTimeMillis() - CACHE_TTL;
+        for (File file : files) {
+            if (ImageShareProvider.validId(file.getName()) && file.lastModified() < cutoff) file.delete();
         }
-
-        String activePath = activeExport == null ? null : activeExport.getAbsolutePath();
-        File[] exports = listFiles(cacheDirectory);
-        if (exports == null) return;
-        for (File file : exports) {
-            long modified = file.lastModified();
-            if (file.isFile() && file.getName().startsWith("web-export-") && file.getName().endsWith(".tmp")
-                    && modified > 0 && modified < cutoff && !file.getAbsolutePath().equals(activePath)) {
-                file.delete();
-            }
-        }
-    }
-
-    private static File[] listFiles(File directory) {
-        if (directory == null) return null;
-        try { return directory.listFiles(); }
-        catch (SecurityException ignored) { return null; }
     }
 
     synchronized String stage(File file, String name, String mime) {
