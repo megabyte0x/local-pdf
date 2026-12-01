@@ -139,6 +139,44 @@ struct Tool: Decodable {
 final class HomeController: UITableViewController, UISearchResultsUpdating, UIDocumentPickerDelegate {
     private let open = Tool(group: "Quick tools", path: "read", title: "Open PDF", description: "Read a document from Files")
     private let search = UISearchController(searchResultsController: nil)
+    private let noResultsView: UIView = {
+        let icon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
+        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 30, weight: .regular)
+        icon.tintColor = .tertiaryLabel
+        icon.isAccessibilityElement = false
+
+        let title = UILabel()
+        title.text = "No matching tools"
+        title.font = .preferredFont(forTextStyle: .headline)
+        title.adjustsFontForContentSizeCategory = true
+        title.textColor = .label
+        title.textAlignment = .center
+        title.numberOfLines = 0
+
+        let detail = UILabel()
+        detail.text = "Try a different search term."
+        detail.font = .preferredFont(forTextStyle: .subheadline)
+        detail.adjustsFontForContentSizeCategory = true
+        detail.textColor = .secondaryLabel
+        detail.textAlignment = .center
+        detail.numberOfLines = 0
+
+        let stack = UIStackView(arrangedSubviews: [icon, title, detail])
+        stack.axis = .vertical
+        stack.alignment = .center
+        stack.spacing = 8
+        stack.translatesAutoresizingMaskIntoConstraints = false
+
+        let view = UIView()
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            stack.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            stack.leadingAnchor.constraint(greaterThanOrEqualTo: view.layoutMarginsGuide.leadingAnchor),
+            stack.trailingAnchor.constraint(lessThanOrEqualTo: view.layoutMarginsGuide.trailingAnchor)
+        ])
+        return view
+    }()
     private var catalog = [Tool]()
     private var sections = [(title: String, tools: [Tool])]()
     private var shareSelectedFile = false
@@ -184,6 +222,7 @@ final class HomeController: UITableViewController, UISearchResultsUpdating, UIDo
             }
             sections = [("Search results", matches)]
         }
+        tableView.backgroundView = sections.contains { !$0.tools.isEmpty } ? nil : noResultsView
         tableView.reloadData()
     }
 
