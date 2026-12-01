@@ -29,6 +29,8 @@ bash build-ios.sh -sdk iphonesimulator -destination 'generic/platform=iOS Simula
 
 Both platforms fetch pinned dependencies at build time. See [THIRD_PARTY.md](THIRD_PARTY.md) for upstream sources and license notices.
 
+The Rust/WASM PDF size analyzer remains an opt-in candidate; shipped tools continue to use the JavaScript implementation. See [Rust/WASM processing](rust/README.md) for its scope, tests, measurements, and extension path.
+
 ## Release from GitHub
 
 The [Mobile releases workflow](.github/workflows/release.yml) runs automatically for `android-vX.Y.Z` and `ios-vX.Y.Z` tags. An `android-vX.Y.Z` tag publishes the signed APK, while an `ios-vX.Y.Z` tag submits a build to TestFlight and creates a GitHub prerelease. Pushes to `main`, including merged pull requests, do not start a release. To submit the current iOS version from `main`, run the workflow manually on `main`.
