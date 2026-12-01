@@ -46,8 +46,16 @@ function pageSize(page, settings) {
   return { width: width * factor, height: height * factor, factor };
 }
 
-async function drawPage(page, size, output, style, top = 0) {
+async function drawPage(page, size, output, style, top = 0, direct = false) {
   const viewport = page.getViewport({ scale: size.factor });
+  if (direct) {
+    try {
+      await page.render({ canvas: output.canvas, canvasContext: output.context, viewport, background: '#fff' }).promise;
+    } finally {
+      page.cleanup();
+    }
+    return;
+  }
   const { canvas, context } = makeCanvas(size.width, size.height);
   try {
     await page.render({ canvas, canvasContext: context, viewport, background: '#fff' }).promise;
@@ -135,7 +143,7 @@ export async function convertPdfImages(pdf, pages, options, progress, output) {
     size.height = Math.max(1, Math.ceil(size.height));
     const image = makeCanvas(size.width, size.height);
     try {
-      await drawPage(page, size, image, options.style);
+      await drawPage(page, size, image, options.style, 0, options.style === 'original');
       await output(await encode(image.canvas, options.format, settings.encoding), pageNumber, false);
     } finally {
       image.canvas.width = 0;
