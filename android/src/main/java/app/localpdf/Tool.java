@@ -6,10 +6,13 @@ import java.util.Locale;
 
 final class Tool {
     static final String PDF_IMAGES = "pdf-images";
-    static final String[] GROUPS = {"All", "Organize", "Edit", "Convert", "Protect", "Analyze", "Create", "More"};
+    static final String[] GROUPS = {"All", "Open", "Organize", "Edit", "Convert", "Protect", "Analyze", "Create", "More"};
     static final List<Tool> ALL = new ArrayList<>();
 
     static {
+        group("Open", """
+            open-pdf|Open a PDF|Read a PDF from your device
+            """);
         group("Organize", """
             merge-pdf|Merge PDFs|Combine files into one PDF
             split-pdf|Split PDF|Separate a PDF into multiple files
