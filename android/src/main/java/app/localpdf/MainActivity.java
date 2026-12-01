@@ -25,6 +25,7 @@ public class MainActivity extends Activity {
     static final int PICK_WEB = 10;
     private static final int SAVE_WEB = 11;
     private static final int SHARE = 12;
+    private static final int OPEN_PDF = 13;
     private static final int PHOTO_PERMISSION = 20;
     private static final Executor FILES = Executors.newSingleThreadExecutor();
     private HomeView home;
@@ -61,6 +62,14 @@ public class MainActivity extends Activity {
     private void open(Tool tool) {
         if (tool.path.equals("scan")) {
             startActivity(new Intent(this, ScanActivity.class));
+            return;
+        }
+        if (tool.path.equals("open-pdf")) {
+            Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            pick.setType("application/pdf");
+            pick.addCategory(Intent.CATEGORY_OPENABLE);
+            pick.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+            startActivityForResult(pick, OPEN_PDF);
             return;
         }
         if (tool.path.equals("from-device")) {
@@ -219,6 +228,12 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request == PICK_WEB && web != null) web.finishPicker(result, data);
+        if (request == OPEN_PDF && result == RESULT_OK && data != null && data.getData() != null) {
+            Intent read = new Intent(Intent.ACTION_VIEW).setClass(this, PdfReaderActivity.class)
+                    .setDataAndType(data.getData(), "application/pdf")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(read);
+        }
         if (request == SAVE_WEB) {
             File file = pendingSave;
             pendingSave = null;
