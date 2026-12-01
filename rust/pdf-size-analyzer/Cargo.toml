@@ -9,3 +9,4 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 lopdf = { version = "=0.47.0", default-features = false, features = ["wasm_js"] }
+regex = "=1.12.2"

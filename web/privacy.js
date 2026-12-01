@@ -1,13 +1,6 @@
 import { PDFDocument } from 'pdf-lib';
 import { openPdf, pdfBlob, renderPage } from './pdf-operations.js';
-
-const patterns = [
-  /[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi,
-  /\b[A-Z]{5}[0-9]{4}[A-Z]\b/g,
-  /\b[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}\b/g,
-  /(?<!\d)(?:\+91[ .-]?)?[6-9]\d{4}[ .-]?\d{5}(?!\d)/g,
-  /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g,
-];
+import { findRedactionCandidates } from './redaction-analysis-js.js';
 
 function runs(items) {
   let line = [];
@@ -44,21 +37,10 @@ export async function autoRedact(file, update) {
       const { canvas, context, viewport } = await renderPage(page, 2200);
       const { items } = await page.getTextContent();
       for (const line of runs(items)) {
-        let text = '';
-        const offsets = [];
-        for (const item of line) {
-          offsets.push(text.length);
-          text += item.str + ' ';
-        }
-        const mask = new Set();
-        for (const pattern of patterns) for (const match of text.matchAll(pattern)) {
-          matches++;
-          line.forEach((item, index) => {
-            const start = offsets[index], end = start + item.str.length;
-            if (match.index < end && match.index + match[0].length > start) mask.add(item);
-          });
-        }
-        for (const item of mask) {
+        const analysis = findRedactionCandidates(line.map(item => item.str));
+        matches += analysis.matchCount;
+        for (const index of analysis.itemIndices) {
+          const item = line[index];
           const rect = box(item, viewport);
           context.save();
           context.translate(rect.x, rect.y);

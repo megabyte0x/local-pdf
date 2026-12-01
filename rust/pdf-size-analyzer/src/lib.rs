@@ -1,3 +1,5 @@
+pub mod redaction;
+
 use std::collections::HashSet;
 use std::ptr;
 
@@ -147,6 +149,58 @@ pub unsafe extern "C" fn size_analyzer_run(
         ],
     };
     unsafe { ptr::write_unaligned(result_pointer.cast::<WasmResult>(), result) };
+    0
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn redaction_analyzer_alloc(length: usize) -> *mut u8 {
+    Box::into_raw(vec![0_u8; length].into_boxed_slice()) as *mut u8
+}
+
+/// # Safety
+/// pointer must be a live allocation returned by redaction_analyzer_alloc
+/// for exactly length bytes.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn redaction_analyzer_dealloc(pointer: *mut u8, length: usize) {
+    if !pointer.is_null() {
+        let slice = ptr::slice_from_raw_parts_mut(pointer, length);
+        drop(unsafe { Box::from_raw(slice) });
+    }
+}
+
+/// # Safety
+/// input_pointer must reference input_length readable bytes. result_pointer
+/// must be writable for 12 + 4 * item_count bytes, where item_count is the
+/// little-endian item count in the input header.
+/// The output is a little-endian u64 match count, a u32 item-index count, and
+/// that many little-endian u32 item indexes.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn redaction_analyzer_run(
+    input_pointer: *const u8,
+    input_length: usize,
+    result_pointer: *mut u8,
+) -> i32 {
+    if input_pointer.is_null() || result_pointer.is_null() {
+        return 1;
+    }
+    let input = unsafe { std::slice::from_raw_parts(input_pointer, input_length) };
+    let Some(items) = redaction::decode_items(input) else {
+        return 1;
+    };
+    let analysis = redaction::analyze_text_items(&items);
+    let Ok(item_count) = u32::try_from(analysis.item_indices.len()) else {
+        return 1;
+    };
+    unsafe {
+        ptr::write_unaligned(result_pointer.cast::<u64>(), analysis.match_count);
+        ptr::write_unaligned(result_pointer.add(8).cast::<u32>(), item_count);
+        for (index, item_index) in analysis.item_indices.iter().enumerate() {
+            ptr::write_unaligned(
+                result_pointer.add(12 + index * 4).cast::<u32>(),
+                *item_index,
+            );
+        }
+    }
     0
 }
 
