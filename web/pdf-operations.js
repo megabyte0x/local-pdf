@@ -1,5 +1,6 @@
-import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream } from 'pdf-lib';
+import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
+import { analyzeSizeJavaScript } from './pdf-size-js.js';
 
 const PDF_MIME = 'application/pdf';
 export const pdfBlob = (data) => new Blob([data], { type: PDF_MIME });
@@ -147,34 +148,7 @@ export async function archiveSections(file, mode, option, update) {
 }
 
 export async function analyzeSize(file) {
-  const pdf = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false });
-  const totals = { Images: 0, Fonts: 0, 'Page content': 0, Metadata: 0, 'Other streams': 0 };
-  const pageStreams = new Set(), fonts = new Set();
-  for (const page of pdf.getPages()) {
-    const content = page.node.get(PDFName.of('Contents'));
-    for (const entry of content instanceof PDFArray ? content.asArray() : [content]) {
-      if (entry) pageStreams.add(entry.toString());
-    }
-  }
-  const all = pdf.context.enumerateIndirectObjects();
-  for (const [, object] of all) {
-    if (object instanceof PDFDict) for (const key of ['FontFile', 'FontFile2', 'FontFile3']) {
-      const ref = object.get(PDFName.of(key));
-      if (ref) fonts.add(ref.toString());
-    }
-  }
-  for (const [ref, object] of all) {
-    if (!(object instanceof PDFRawStream)) continue;
-    const type = object.dict.get(PDFName.of('Type'))?.toString();
-    const subtype = object.dict.get(PDFName.of('Subtype'))?.toString();
-    const group = subtype === '/Image' ? 'Images' : type === '/Metadata' ? 'Metadata'
-      : fonts.has(ref.toString()) ? 'Fonts' : pageStreams.has(ref.toString()) ? 'Page content' : 'Other streams';
-    totals[group] += object.getContentsSize();
-  }
-  const counted = Object.values(totals).reduce((sum, value) => sum + value, 0);
-  return `${pdf.getPageCount()} page(s) · ${size(file.size)} total\n\n` +
-    Object.entries(totals).map(([name, bytes]) => `${name}: ${size(bytes)}`).join('\n') +
-    `\nContainer and other data: about ${size(Math.max(0, file.size - counted))}\n\nValues are estimates based on stored PDF streams.`;
+  return analyzeSizeJavaScript(file);
 }
 
 export function pieces(text) {
