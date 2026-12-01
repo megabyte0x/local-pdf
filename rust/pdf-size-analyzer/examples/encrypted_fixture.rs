@@ -1,9 +1,9 @@
 use std::{collections::BTreeMap, env, fs, sync::Arc};
 
+use lopdf::encryption::crypt_filters::{Aes128CryptFilter, CryptFilter};
 use lopdf::{
     Dictionary, Document, EncryptionState, EncryptionVersion, Object, Permissions, Stream,
 };
-use lopdf::encryption::crypt_filters::{Aes128CryptFilter, CryptFilter};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let output = env::args().nth(1).ok_or("expected output PDF path")?;

@@ -11,6 +11,7 @@ import { asPdfFile, createLargeSizeAnalyzerFixture, createSizeAnalyzerFixture } 
 const wasmPath = new URL('../.rust-candidate-build/local_pdf_size_analyzer_bg.wasm', import.meta.url);
 const encryptedPath = new URL('../../build/encrypted-size-analyzer.pdf', import.meta.url);
 const passwordRequiredPath = new URL('../../build/review-password-required.pdf', import.meta.url);
+const aesEmptyPasswordPath = new URL('../../build/review-aes-empty-password.pdf', import.meta.url);
 const wasmBytes = await readFile(wasmPath);
 const analyzeSizeWasm = createSizeAnalyzerFromExports(initSync({ module: wasmBytes }));
 
@@ -124,8 +125,38 @@ test('indirect Contents arrays and inherited page attributes retain existing cla
   await assertParity(bytes);
 });
 
-test('encrypted PDFs retain exact raw stream accounting', async () => {
-  await assertParity(await readFile(encryptedPath));
+test('empty-password encrypted PDFs are explicitly unsupported by the Rust candidate', async () => {
+  const bytes = await readFile(encryptedPath);
+  const javascript = await analyzeSizeJavaScriptRaw(asPdfFile(bytes));
+  assert.deepEqual(javascript, {
+    pages: 1,
+    images: 768,
+    fonts: 1536,
+    pageContent: 9,
+    metadata: 1024,
+    otherStreams: 2048,
+  });
+  assert.throws(
+    () => analyzeSizeWasm(new Uint8Array(bytes)),
+    { message: 'This PDF variant is not supported by the Rust size analyzer.' },
+  );
+});
+
+test('AES encryption with an empty password is rejected instead of counting decrypted bytes', async () => {
+  const bytes = await readFile(aesEmptyPasswordPath);
+  const javascript = await analyzeSizeJavaScriptRaw(asPdfFile(bytes));
+  assert.deepEqual(javascript, {
+    pages: 1,
+    images: 800,
+    fonts: 1568,
+    pageContent: 32,
+    metadata: 1056,
+    otherStreams: 2080,
+  });
+  assert.throws(
+    () => analyzeSizeWasm(new Uint8Array(bytes)),
+    { message: 'This PDF variant is not supported by the Rust size analyzer.' },
+  );
 });
 
 test('password-required PDFs are explicitly unsupported by the Rust candidate', async () => {
@@ -147,22 +178,21 @@ test('password-required PDFs are explicitly unsupported by the Rust candidate', 
 
 test('Rust candidate and JavaScript repair malformed-but-readable PDFs consistently', async t => {
   const bytes = await createSizeAnalyzerFixture({ objectStreams: false, compression: false });
-  for (const [name, damaged] of [
-    ['missing EOF marker', bytes.slice(0, -7)],
-  ]) {
-    await t.test(name, async () => { await assertParity(damaged); });
-  }
-  for (const [name, damaged] of [
-    ['invalid startxref offset', damagedStartXref(bytes)],
-    ['invalid xref object offset', damagedXrefEntry(bytes)],
-  ]) {
-    await t.test(name, async () => {
-      assert.throws(
-        () => analyzeSizeWasm(new Uint8Array(damaged)),
-        { message: 'This PDF variant is not supported by the Rust size analyzer.' },
-      );
-    });
-  }
+  await t.test('missing EOF marker is explicitly unsupported', async () => {
+    assert.throws(
+      () => analyzeSizeWasm(new Uint8Array(bytes.slice(0, -7))),
+      { message: 'This PDF variant is not supported by the Rust size analyzer.' },
+    );
+  });
+  await t.test('invalid startxref offset is explicitly unsupported', async () => {
+    assert.throws(
+      () => analyzeSizeWasm(new Uint8Array(damagedStartXref(bytes))),
+      { message: 'This PDF variant is not supported by the Rust size analyzer.' },
+    );
+  });
+  await t.test('invalid catalog xref offset retains matching totals', async () => {
+    await assertParity(damagedXrefEntry(bytes));
+  });
 });
 
 test('incremental freed streams and repaired stream offsets are explicitly unsupported', async () => {

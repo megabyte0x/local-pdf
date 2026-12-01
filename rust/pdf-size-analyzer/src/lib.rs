@@ -15,9 +15,9 @@ pub struct SizeAnalysis {
 
 pub fn analyze_pdf(bytes: &[u8]) -> Result<SizeAnalysis, lopdf::Error> {
     let document = Document::load_mem(bytes)?;
-    if document.is_encrypted() {
+    if document.is_encrypted() || document.was_encrypted() {
         return Err(lopdf::Error::Unimplemented(
-            "encrypted PDFs that require a password are not supported by the Rust size analyzer",
+            "encrypted PDFs are not supported because stored stream lengths may differ from decrypted lengths",
         ));
     }
     if document.xref_section_count > 1 || document.xref_recovery.is_some() {
