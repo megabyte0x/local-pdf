@@ -1,10 +1,16 @@
-# Local PDF Rust/WASM analyzer candidate
+# Local PDF Rust/WASM candidates
 
 ## Shipping boundary
 
 The size analyzer remains a testable Rust/WASM candidate, not a production path. `web/pdf-operations.js::analyzeSize` delegates to the existing JavaScript implementation. The Android and iOS native stacks are unchanged, and the production web and mobile builds do not compile, stage, load, or package this candidate. PDF bytes and existing UI output therefore continue through the current offline JavaScript path.
 
 The candidate does not rewrite PDFs. It reports raw stream-byte totals in the existing precedence: Images, Metadata, Fonts, Page content, then Other streams. Structural `/ObjStm` and `/XRef` streams are excluded to match the JavaScript analyzer's object enumeration. The adapter preserves its direct-array behavior for page `/Contents` references. All encrypted PDFs, incremental updates, and PDFs for which `lopdf` reports cross-reference recovery are explicitly rejected rather than reported with partial or decrypted-byte totals. It also rejects documents when active normal/compressed xref entries do not match the loaded object IDs, excluding free entries. This detects objects omitted or misidentified despite an active xref entry; it cannot prove completeness when the xref metadata itself omits an object or guarantee semantic parity with other parsers. The production JavaScript analyzer remains unchanged.
+
+## Split and rotation candidate
+
+`local_pdf_page_operations` adds ordered page extraction and page-level rotation to the opt-in Rust workspace. Splitting keeps the source PDF's page objects, contents, inherited page attributes, and outline tree; selecting pages in a different order flattens the page tree while copying inherited attributes onto the pages. It prunes unused XObject names only in page-local direct resource dictionaries when page content decodes within the 256 MiB limit. Inherited or indirect resource dictionaries, malformed/oversized content, and referenced Forms without their own resources retain their XObject entries to avoid mutating dictionaries shared outside the selected page; other resource categories are preserved. The writer losslessly Flate-compresses eligible unfiltered streams, matching QPDF's output behavior. Rotation deltas are integer degrees: multiples of 90 update the page rotation, while other angles wrap the original page content in a transformed Form XObject and resize the page boxes. Arbitrary-angle rotation rejects pages with annotations rather than dropping them; decompressed content is limited to 256 MiB per page. Both operations reject encrypted PDFs (including empty-password encryption), incremental updates, and repaired cross-reference data; callers must provide decrypted, non-recovered input bytes. Inputs use zero-based page indices.
+
+This module is not called by the shipping UI and its WASM/glue is not staged by `build-web.sh`. The app continues using BentoPDF's QPDF-based split and pdf-lib rotation paths while the candidate is checked for output fidelity, speed, and package/output size. Run `npm test --prefix web` for actual WASM output checks, `npm run bench:pdf-operations --prefix web` for Node host comparisons, and `npm run render:pdf-operations --prefix web` for shell-rendered comparisons of QPDF split plus pdf-lib right/arbitrary rotation against the Rust candidate. The benchmark and render comparison need the BentoPDF build dependencies under `build/bentopdf-2.8.12`; rendering also uses its PDF.js and `@napi-rs/canvas` packages plus ImageMagick `compare`/`identify`. These are host checks, not on-device evidence.
 
 ## Toolchain and candidate checks
 
@@ -16,9 +22,9 @@ cargo test --manifest-path rust/Cargo.toml --locked
 npm test --prefix web
 ```
 
-The web test script selects only `local_pdf_size_analyzer` by package name, transforms that exact workspace artifact with the pinned wasm-bindgen CLI, generates an encrypted fixture, and compares raw category numbers and formatted results to the current JavaScript implementation. The build and generated glue live under ignored candidate-only directories. The `build-web.sh` production path does not discover or glob Rust artifacts, so stale outputs from removed workspace members cannot enter app packages.
+The web test script explicitly selects `local_pdf_size_analyzer` and `local_pdf_page_operations` by package name, transforms those workspace artifacts with the pinned wasm-bindgen CLI, generates the analyzer's encrypted fixture, and runs the analyzer parity and page-operation output tests. The build and generated glue live under ignored candidate-only directories. The `build-web.sh` production path does not discover or glob Rust artifacts, so stale outputs from removed workspace members cannot enter app packages.
 
-Run `npm run bench --prefix web` for the fixed Node benchmark. It uses a separate Node process for each cold workload and seven warm measurements, verifies exact formatted-output parity, and reports the wasm file read/initialization and parser stages. Cold timing includes the local WASM file read, wasm-bindgen initialization, PDF `arrayBuffer()`, analysis, and formatting; warm timing includes PDF `arrayBuffer()`, analysis, and formatting. Fixture generation, Node process startup, and JavaScript module imports occur outside the timer. This is host Node evidence only, not Android WebView or iOS WebKit performance.
+Run `npm run bench --prefix web` for the size-analyzer benchmark and `npm run bench:pdf-operations --prefix web` for split/rotation comparisons. The page-operation benchmark compares output dimensions and rotations, reports output sizes and candidate artifact sizes, and measures a cold call plus seven warm runs against pinned QPDF WASM and the current pdf-lib rotation algorithm. These are host Node results only, not Android WebView or iOS WebKit performance.
 
 ## Measurements
 
