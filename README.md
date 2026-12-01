@@ -31,7 +31,7 @@ Both platforms fetch pinned dependencies at build time. See [THIRD_PARTY.md](THI
 
 ## Release from GitHub
 
-The [Mobile releases workflow](.github/workflows/release.yml) submits iOS builds to TestFlight on pushes to `main`. Android releases use `android-vX.Y.Z` tags. An `ios-vX.Y.Z` tag also submits a build and creates a GitHub prerelease for that version.
+The [Mobile releases workflow](.github/workflows/release.yml) runs automatically for `android-vX.Y.Z` and `ios-vX.Y.Z` tags. An `android-vX.Y.Z` tag publishes the signed APK, while an `ios-vX.Y.Z` tag submits a build to TestFlight and creates a GitHub prerelease. Pushes to `main`, including merged pull requests, do not start a release. To submit the current iOS version from `main`, run the workflow manually on `main`.
 
 ### Set up release credentials
 
@@ -47,7 +47,7 @@ The [Mobile releases workflow](.github/workflows/release.yml) submits iOS builds
 ### Cut a release
 
 - Android. Set `versionName` and increase `versionCode` in the Android manifest. Commit it and push a matching tag such as `android-v1.0.3`. GitHub publishes the verified, signed APK and its SHA-256 checksum for sideloading.
-- iOS. Push to `main` to upload the current version. When changing `MARKETING_VERSION`, update the XcodeGen specification and regenerate and commit the Xcode project. EAS increments the iOS build number. The GitHub Actions summary records the Expo build ID, version, and source commit. In App Store Connect, confirm Apple processing, any export compliance requirements, and tester access before sharing the TestFlight install link.
+- iOS. Run the Mobile releases workflow manually on `main` to upload the current version. When changing `MARKETING_VERSION`, update the XcodeGen specification and regenerate and commit the Xcode project. EAS increments the iOS build number. The GitHub Actions summary records the Expo build ID, version, and source commit. In App Store Connect, confirm Apple processing, any export compliance requirements, and tester access before sharing the TestFlight install link.
 
 ```sh
 # Publish an Android release after committing the matching version.
