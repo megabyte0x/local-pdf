@@ -2,8 +2,6 @@ name: Mobile releases
 
 on:
   push:
-    branches:
-      - main
     tags:
       - 'android-v*'
       - 'ios-v*'
