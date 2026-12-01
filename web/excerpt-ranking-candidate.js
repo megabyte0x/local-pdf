@@ -71,6 +71,6 @@ export function createExcerptRankerFromExports(exports) {
 }
 
 export async function createExcerptRanker(wasmBytes) {
-  const { instance } = await WebAssembly.instantiate(wasmBytes);
+  const { instance } = await WebAssembly.instantiate(wasmBytes, { env: { math_log: Math.log } });
   return createExcerptRankerFromExports(instance.exports);
 }

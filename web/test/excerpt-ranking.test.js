@@ -9,7 +9,7 @@ let wasmExports;
 
 before(async () => {
   const wasm = await readFile(new URL('../../build/excerpt-ranker-candidate/wasm32-unknown-unknown/release/local_pdf_excerpt_ranker.wasm', import.meta.url));
-  const { instance } = await WebAssembly.instantiate(wasm);
+  const { instance } = await WebAssembly.instantiate(wasm, { env: { math_log: Math.log } });
   wasmExports = instance.exports;
   rank = createExcerptRankerFromExports(wasmExports);
 });
@@ -147,6 +147,18 @@ test('deterministic varied corpus matches across frequencies, near ties, Unicode
   const nearTieQuery = `${Array(101).fill('alpha').join(' ')} ${Array(100).fill('beta').join(' ')}`;
   assert.equal(rank(nearTiePages, nearTieQuery), excerpts(nearTiePages, nearTieQuery));
   assert.match(rank(nearTiePages, nearTieQuery), /^Page 1 · Alpha/);
+});
+
+test('summary cutoff ties preserve JavaScript Math.log ordering', () => {
+  const repeat = (word, count) => Array(count).fill(word).join(' ');
+  const pages = Array.from({ length: 6 }, (_, index) => `${repeat(`higha${index}`, 20)} ${repeat(`highb${index}`, 20)}`);
+  pages.push(`${repeat('lefttoken0', 112)} lefttoken1`);
+  pages.push(`${repeat('righttoken0', 8)} ${repeat('righttoken1', 14)}`);
+
+  const javascript = excerpts(pages);
+  assert.equal(rank(pages), javascript);
+  assert.match(javascript, /Page 7 ·/);
+  assert.doesNotMatch(javascript, /Page 8 ·/);
 });
 
 test('WASM ABI rejects malformed requests and undersized output buffers', () => {

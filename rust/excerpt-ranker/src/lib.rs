@@ -4,6 +4,23 @@ use std::ptr;
 use std::slice;
 use std::str;
 
+#[cfg(target_arch = "wasm32")]
+#[link(wasm_import_module = "env")]
+unsafe extern "C" {
+    #[link_name = "math_log"]
+    fn imported_math_log(value: f64) -> f64;
+}
+
+#[cfg(target_arch = "wasm32")]
+fn javascript_log(value: f64) -> f64 {
+    unsafe { imported_math_log(value) }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn javascript_log(value: f64) -> f64 {
+    value.ln()
+}
+
 pub fn rank_indices(lines: &[Vec<&str>], query_terms: &[&str], query_mode: bool) -> Vec<usize> {
     let mut terms = HashMap::<&str, usize>::new();
     if query_mode {
@@ -17,6 +34,14 @@ pub fn rank_indices(lines: &[Vec<&str>], query_terms: &[&str], query_mode: bool)
             }
         }
     }
+    let mut log_frequencies = HashMap::<usize, f64>::new();
+    if !query_mode {
+        for &frequency in terms.values() {
+            log_frequencies
+                .entry(frequency)
+                .or_insert_with(|| javascript_log(frequency as f64));
+        }
+    }
 
     let mut ranked: Vec<_> = lines
         .iter()
@@ -27,15 +52,15 @@ pub fn rank_indices(lines: &[Vec<&str>], query_terms: &[&str], query_mode: bool)
             for &word in line {
                 if unique.insert(word) {
                     let frequency = if query_mode {
-                        terms.get(word).copied().unwrap_or(0) as f64
+                        terms.get(word).copied().unwrap_or(0)
                     } else {
-                        terms.get(word).copied().unwrap_or(1) as f64
+                        terms.get(word).copied().unwrap_or(1)
                     };
-                    score += if query_mode {
-                        frequency
+                    if query_mode {
+                        score += frequency as f64;
                     } else {
-                        frequency.ln()
-                    };
+                        score += log_frequencies[&frequency];
+                    }
                 }
             }
             let score = if query_mode {
