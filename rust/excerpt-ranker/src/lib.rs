@@ -141,9 +141,11 @@ pub unsafe extern "C" fn excerpt_ranker_dealloc(pointer: *mut u8, length: usize)
 /// Parses and ranks one serialized excerpt-ranking request.
 ///
 /// # Safety
-/// If non-null, `input_pointer` must reference `input_length` readable bytes
-/// and `output_pointer` must reference `output_length` writable bytes. Both
-/// regions must remain valid for this call and must not overlap.
+/// If non-null, `input_pointer` must reference `input_length` initialized,
+/// readable bytes and `output_pointer` must reference `output_length` writable
+/// bytes. The output buffer need not be initialized. Both regions must remain
+/// valid for this call and must not overlap. On success, the first `count * 4`
+/// output bytes are initialized; an error return leaves the output unchanged.
 #[no_mangle]
 pub unsafe extern "C" fn excerpt_ranker_run(
     input_pointer: *const u8,
@@ -163,17 +165,19 @@ pub unsafe extern "C" fn excerpt_ranker_run(
     if required_length > output_length {
         return -2;
     }
-    let output = unsafe { slice::from_raw_parts_mut(output_pointer, output_length) };
     for (slot, index) in chosen.iter().enumerate() {
         let value = (*index as u32).to_le_bytes();
-        output[slot * 4..slot * 4 + 4].copy_from_slice(&value);
+        unsafe {
+            ptr::copy_nonoverlapping(value.as_ptr(), output_pointer.add(slot * 4), value.len());
+        }
     }
     chosen.len() as i32
 }
 
 #[cfg(test)]
 mod tests {
-    use super::rank_indices;
+    use super::{excerpt_ranker_run, rank_indices};
+    use std::mem::MaybeUninit;
 
     fn words<'a>(lines: &[&[&'a str]]) -> Vec<Vec<&'a str>> {
         lines.iter().map(|line| line.to_vec()).collect()
@@ -239,5 +243,28 @@ mod tests {
             &["shared"],
         ]);
         assert_eq!(rank_indices(&lines, &[], false), vec![1, 2, 3, 4, 5, 6, 7]);
+    }
+
+    #[test]
+    fn abi_writes_results_into_uninitialized_output_storage() {
+        let mut request = Vec::new();
+        for value in [1u32, 1, 1, 1] {
+            request.extend_from_slice(&value.to_le_bytes());
+        }
+        request.extend_from_slice(b"alpha\0alpha\0");
+        let mut output = [MaybeUninit::<u8>::uninit(); 4];
+        let count = unsafe {
+            excerpt_ranker_run(
+                request.as_ptr(),
+                request.len(),
+                output.as_mut_ptr().cast(),
+                output.len(),
+            )
+        };
+        assert_eq!(count, 1);
+        assert_eq!(
+            output.map(|byte| unsafe { byte.assume_init() }),
+            [0, 0, 0, 0]
+        );
     }
 }
