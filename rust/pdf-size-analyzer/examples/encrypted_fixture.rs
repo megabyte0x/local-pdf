@@ -1,12 +1,14 @@
-use std::{env, fs};
+use std::{collections::BTreeMap, env, fs, sync::Arc};
 
 use lopdf::{
     Dictionary, Document, EncryptionState, EncryptionVersion, Object, Permissions, Stream,
 };
+use lopdf::encryption::crypt_filters::{Aes128CryptFilter, CryptFilter};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let output = env::args().nth(1).ok_or("expected output PDF path")?;
-    let mut document = Document::with_version("1.4");
+    let mode = env::args().nth(2).unwrap_or_default();
+    let mut document = Document::with_version(if mode == "aes-empty" { "1.5" } else { "1.4" });
     let catalog_id = document.new_object_id();
     let pages_id = document.new_object_id();
     let page_id = document.new_object_id();
@@ -78,13 +80,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .insert(catalog_id, Object::Dictionary(catalog));
     document.trailer.set("Root", catalog_id);
 
-    let encryption = EncryptionState::try_from(EncryptionVersion::V2 {
-        document: &document,
-        owner_password: "fixture-owner",
-        user_password: "",
-        key_length: 128,
-        permissions: Permissions::all(),
-    })?;
+    let encryption_version = match mode.as_str() {
+        "password-required" => EncryptionVersion::V2 {
+            document: &document,
+            owner_password: "fixture-owner",
+            user_password: "fixture-user",
+            key_length: 128,
+            permissions: Permissions::all(),
+        },
+        "aes-empty" => EncryptionVersion::V4 {
+            document: &document,
+            encrypt_metadata: true,
+            crypt_filters: BTreeMap::from([(
+                b"StdCF".to_vec(),
+                Arc::new(Aes128CryptFilter) as Arc<dyn CryptFilter>,
+            )]),
+            stream_filter: b"StdCF".to_vec(),
+            string_filter: b"StdCF".to_vec(),
+            owner_password: "fixture-owner",
+            user_password: "",
+            permissions: Permissions::all(),
+        },
+        _ => EncryptionVersion::V2 {
+            document: &document,
+            owner_password: "fixture-owner",
+            user_password: "",
+            key_length: 128,
+            permissions: Permissions::all(),
+        },
+    };
+    let encryption = EncryptionState::try_from(encryption_version)?;
     document.encrypt(&encryption)?;
 
     let mut bytes = Vec::new();

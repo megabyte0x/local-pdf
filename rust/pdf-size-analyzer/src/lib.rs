@@ -15,6 +15,11 @@ pub struct SizeAnalysis {
 
 pub fn analyze_pdf(bytes: &[u8]) -> Result<SizeAnalysis, lopdf::Error> {
     let document = Document::load_mem(bytes)?;
+    if document.is_encrypted() {
+        return Err(lopdf::Error::Unimplemented(
+            "encrypted PDFs that require a password are not supported by the Rust size analyzer",
+        ));
+    }
     let pages = document.get_pages();
     let mut page_streams = HashSet::new();
     let mut fonts = HashSet::new();
@@ -121,8 +126,10 @@ pub unsafe extern "C" fn size_analyzer_run(
         return 1;
     }
     let input = unsafe { std::slice::from_raw_parts(input_pointer, input_length) };
-    let Ok(analysis) = analyze_pdf(input) else {
-        return 1;
+    let analysis = match analyze_pdf(input) {
+        Ok(analysis) => analysis,
+        Err(lopdf::Error::Unimplemented(_)) => return 2,
+        Err(_) => return 1,
     };
     let result = WasmResult {
         values: [

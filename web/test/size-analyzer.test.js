@@ -9,6 +9,7 @@ import { asPdfFile, createLargeSizeAnalyzerFixture, createSizeAnalyzerFixture } 
 
 const wasmPath = new URL('../.rust-candidate-build/local_pdf_size_analyzer_bg.wasm', import.meta.url);
 const encryptedPath = new URL('../../build/encrypted-size-analyzer.pdf', import.meta.url);
+const passwordRequiredPath = new URL('../../build/review-password-required.pdf', import.meta.url);
 const wasmBytes = await readFile(wasmPath);
 const analyzeSizeWasm = createSizeAnalyzerFromExports(initSync({ module: wasmBytes }));
 
@@ -74,6 +75,23 @@ test('indirect Contents arrays and inherited page attributes retain existing cla
 
 test('encrypted PDFs retain exact raw stream accounting', async () => {
   await assertParity(await readFile(encryptedPath));
+});
+
+test('password-required PDFs are explicitly unsupported by the Rust candidate', async () => {
+  const bytes = await readFile(passwordRequiredPath);
+  const javascript = await analyzeSizeJavaScriptRaw(asPdfFile(bytes));
+  assert.deepEqual(javascript, {
+    pages: 1,
+    images: 768,
+    fonts: 1536,
+    pageContent: 9,
+    metadata: 1024,
+    otherStreams: 2048,
+  });
+  assert.throws(
+    () => analyzeSizeWasm(new Uint8Array(bytes)),
+    { message: 'This PDF variant is not supported by the Rust size analyzer.' },
+  );
 });
 
 test('Rust candidate and JavaScript repair malformed-but-readable PDFs consistently', async t => {

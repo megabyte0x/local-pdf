@@ -15,7 +15,9 @@ export function createSizeAnalyzerFromExports(exports) {
       result = allocate(RESULT_LENGTH);
       if (!result) throw new Error('WASM memory allocation failed.');
       new Uint8Array(memory.buffer).set(bytes, input);
-      if (run(input, bytes.length, result) !== 0) throw new Error('PDF parsing failed.');
+      const status = run(input, bytes.length, result);
+      if (status === 2) throw new Error('This PDF variant is not supported by the Rust size analyzer.');
+      if (status !== 0) throw new Error('PDF parsing failed.');
       const values = new DataView(memory.buffer, result, RESULT_LENGTH);
       return {
         pages: Number(values.getBigUint64(0, true)),

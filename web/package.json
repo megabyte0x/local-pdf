@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build:rust-candidate": "test \"$(wasm-bindgen --version)\" = \"wasm-bindgen 0.2.130\" && cargo build --locked --release --target wasm32-unknown-unknown --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_size_analyzer && wasm-bindgen --target web --out-dir .rust-candidate-build --out-name local_pdf_size_analyzer ../build/rust-candidate-target/wasm32-unknown-unknown/release/local_pdf_size_analyzer.wasm",
-    "test": "npm run build:rust-candidate && cargo run --locked --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_size_analyzer --example encrypted_fixture -- ../build/encrypted-size-analyzer.pdf && node --test test/*.test.js",
+    "test": "npm run build:rust-candidate && cargo run --locked --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_size_analyzer --example encrypted_fixture -- ../build/encrypted-size-analyzer.pdf && cargo run --locked --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_size_analyzer --example encrypted_fixture -- ../build/review-password-required.pdf password-required && node --test test/*.test.js",
     "bench": "npm run build:rust-candidate && node test/size-analyzer-bench.js"
   },
   "dependencies": {
