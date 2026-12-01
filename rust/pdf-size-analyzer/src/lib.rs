@@ -20,6 +20,11 @@ pub fn analyze_pdf(bytes: &[u8]) -> Result<SizeAnalysis, lopdf::Error> {
             "encrypted PDFs that require a password are not supported by the Rust size analyzer",
         ));
     }
+    if document.xref_section_count > 1 || document.xref_recovery.is_some() {
+        return Err(lopdf::Error::Unimplemented(
+            "incremental updates and repaired cross-reference data are not supported by the Rust size analyzer",
+        ));
+    }
     let pages = document.get_pages();
     let mut page_streams = HashSet::new();
     let mut fonts = HashSet::new();

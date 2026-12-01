@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { PDFDocument, PDFName, PDFRawStream } from 'pdf-lib';
 import { analyzeSize } from '../pdf-operations.js';
 import { analyzeSizeJavaScript, analyzeSizeJavaScriptRaw, formatSizeAnalysis } from '../pdf-size-js.js';
 import { initSync } from '../.rust-candidate-build/local_pdf_size_analyzer.js';
@@ -46,6 +47,56 @@ function damagedXrefEntry(bytes) {
   const entryStart = freeEntryEnd + 1;
   assert.match(text.slice(entryStart, entryStart + 10), /^\d{10}$/);
   return Buffer.from(`${text.slice(0, entryStart)}0000000000${text.slice(entryStart + 10)}`, 'latin1');
+}
+
+async function createCrossReferenceReviewFixtures(bytes) {
+  const pdf = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+  const target = pdf.context.enumerateIndirectObjects().find(([, object]) =>
+    object instanceof PDFRawStream && object.dict.get(PDFName.of('Type'))?.toString() === '/EmbeddedFile');
+  assert.ok(target, 'fixture has an embedded-file stream');
+  const [reference] = target;
+  const text = Buffer.from(bytes).toString('latin1');
+  const startxref = [...text.matchAll(/startxref\s+(\d+)/g)].at(-1);
+  assert.ok(startxref, 'fixture has a startxref offset');
+
+  const xrefOffset = Number(startxref[1]);
+  const trailerOffset = text.indexOf('trailer', xrefOffset);
+  const xrefLines = text.slice(xrefOffset, trailerOffset).split('\n');
+  let position = 1;
+  let targetRow = -1;
+  while (position < xrefLines.length) {
+    const section = xrefLines[position].match(/^(\d+)\s+(\d+)$/);
+    if (!section) break;
+    const firstObject = Number(section[1]);
+    const count = Number(section[2]);
+    if (reference.objectNumber >= firstObject && reference.objectNumber < firstObject + count) {
+      targetRow = position + 1 + reference.objectNumber - firstObject;
+      break;
+    }
+    position += count + 1;
+  }
+  const entry = xrefLines[targetRow]?.trimEnd();
+  assert.match(entry, /^\d{10}\s+\d{5}\s+n$/);
+  const generation = entry.match(/^\d{10}\s+(\d{5})\s+n$/)[1];
+  xrefLines[targetRow] = `9999999999 ${generation} n `;
+  const badStreamOffset = Buffer.from(
+    `${text.slice(0, xrefOffset)}${xrefLines.join('\n')}${text.slice(trailerOffset)}`,
+    'latin1',
+  );
+
+  const previousXref = Number(startxref[1]);
+  const prefix = Buffer.concat([Buffer.from(bytes), Buffer.from('\n')]);
+  const appendedXref = prefix.length;
+  const size = Math.max(...pdf.context.enumerateIndirectObjects().map(([ref]) => ref.objectNumber)) + 1;
+  const incrementalFreedStream = Buffer.concat([
+    prefix,
+    Buffer.from(
+      `xref\n${reference.objectNumber} 1\n0000000000 00001 f \ntrailer\n<< /Size ${size} /Root ${pdf.context.trailerInfo.Root} /Prev ${previousXref} >>\nstartxref\n${appendedXref}\n%%EOF\n`,
+      'latin1',
+    ),
+  ]);
+
+  return { incrementalFreedStream, badStreamOffset };
 }
 
 test('Rust candidate matches the current JavaScript analyzer across object-stream forms', async t => {
@@ -97,11 +148,40 @@ test('password-required PDFs are explicitly unsupported by the Rust candidate', 
 test('Rust candidate and JavaScript repair malformed-but-readable PDFs consistently', async t => {
   const bytes = await createSizeAnalyzerFixture({ objectStreams: false, compression: false });
   for (const [name, damaged] of [
-    ['invalid startxref offset', damagedStartXref(bytes)],
-    ['invalid xref object offset', damagedXrefEntry(bytes)],
     ['missing EOF marker', bytes.slice(0, -7)],
   ]) {
     await t.test(name, async () => { await assertParity(damaged); });
+  }
+  for (const [name, damaged] of [
+    ['invalid startxref offset', damagedStartXref(bytes)],
+    ['invalid xref object offset', damagedXrefEntry(bytes)],
+  ]) {
+    await t.test(name, async () => {
+      assert.throws(
+        () => analyzeSizeWasm(new Uint8Array(damaged)),
+        { message: 'This PDF variant is not supported by the Rust size analyzer.' },
+      );
+    });
+  }
+});
+
+test('incremental freed streams and repaired stream offsets are explicitly unsupported', async () => {
+  const base = await createSizeAnalyzerFixture({ objectStreams: false, compression: false });
+  const { incrementalFreedStream, badStreamOffset } = await createCrossReferenceReviewFixtures(base);
+  for (const bytes of [incrementalFreedStream, badStreamOffset]) {
+    const javascript = await analyzeSizeJavaScriptRaw(asPdfFile(bytes));
+    assert.deepEqual(javascript, {
+      pages: 2,
+      images: 768,
+      fonts: 1536,
+      pageContent: 128,
+      metadata: 1024,
+      otherStreams: 2175,
+    });
+    assert.throws(
+      () => analyzeSizeWasm(new Uint8Array(bytes)),
+      { message: 'This PDF variant is not supported by the Rust size analyzer.' },
+    );
   }
 });
 
