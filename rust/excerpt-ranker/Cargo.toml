@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "local_pdf_excerpt_ranker"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
