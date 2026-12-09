@@ -17,9 +17,7 @@ npm --prefix "$REPO_ROOT/web" run build:rust-candidate
 node "$SCRIPT_DIR/pdf-page-operations-render-fixtures.js" "$OUTPUT_DIR"
 
 for name in \
-  split-qpdf split-rust \
-  rotation-right-pdflib rotation-right-rust \
-  rotation-arbitrary-pdflib rotation-arbitrary-rust; do
+  rotation-right-pdflib rotation-right-rust; do
   test -s "$OUTPUT_DIR/$name.png"
   colors="$("$IDENTIFY" -format '%k' "$OUTPUT_DIR/$name.png")"
   if (( colors <= 1 )); then
@@ -29,9 +27,7 @@ for name in \
 done
 
 for pair in \
-  'split-qpdf split-rust' \
-  'rotation-right-pdflib rotation-right-rust' \
-  'rotation-arbitrary-pdflib rotation-arbitrary-rust'; do
+  'rotation-right-pdflib rotation-right-rust'; do
   read -r expected actual <<<"$pair"
   expected_png="$OUTPUT_DIR/$expected.png"
   actual_png="$OUTPUT_DIR/$actual.png"

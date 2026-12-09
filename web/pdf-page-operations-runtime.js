@@ -1,20 +1,22 @@
 const RESULT_LENGTH = 8;
-const U32_MAX = 0xffffffff;
 const I32_MIN = -0x80000000;
 const I32_MAX = 0x7fffffff;
 
-function validateValues(values, minimum, maximum, name) {
+function validateRotations(values) {
   if (
     values == null ||
     !Number.isSafeInteger(values.length) ||
     values.length < 0 ||
     typeof values.forEach !== 'function'
   ) {
-    throw new TypeError(`${name} must be an array of integers.`);
+    throw new TypeError('Page rotations must be an array of integers.');
   }
   for (const value of values) {
-    if (!Number.isInteger(value) || value < minimum || value > maximum) {
-      throw new RangeError(`${name} values must be integers in range.`);
+    if (!Number.isInteger(value) || value < I32_MIN || value > I32_MAX) {
+      throw new RangeError('Page rotations must be integers in range.');
+    }
+    if (value % 90 !== 0) {
+      throw new RangeError('Only rotations in multiples of 90 degrees are supported.');
     }
   }
 }
@@ -24,33 +26,26 @@ export function createPdfPageOperationsFromExports(exports) {
     memory,
     page_ops_alloc: allocate,
     page_ops_dealloc: deallocate,
-    page_ops_split_run: split,
     page_ops_rotate_run: rotate,
   } = exports;
   if (
     !(memory instanceof WebAssembly.Memory) ||
     !allocate ||
     !deallocate ||
-    !split ||
     !rotate
   ) {
     throw new Error('The local PDF page operations are unavailable.');
   }
 
-  function run(operation, bytes, values, signed) {
-    validateValues(
-      values,
-      signed ? I32_MIN : 0,
-      signed ? I32_MAX : U32_MAX,
-      signed ? 'Page rotations' : 'Page indices'
-    );
+  function rotatePages(bytes, rotations) {
+    validateRotations(rotations);
 
     let inputPointer = 0;
     let valuesPointer = 0;
     let resultPointer = 0;
     let outputPointer = 0;
     let outputLength = 0;
-    const valueLength = values.length * 4;
+    const valueLength = rotations.length * 4;
 
     try {
       inputPointer = allocate(bytes.length);
@@ -65,17 +60,16 @@ export function createPdfPageOperationsFromExports(exports) {
       new Uint8Array(memory.buffer).set(bytes, inputPointer);
       if (valueLength > 0) {
         const view = new DataView(memory.buffer);
-        values.forEach((value, index) => {
-          if (signed) view.setInt32(valuesPointer + index * 4, value, true);
-          else view.setUint32(valuesPointer + index * 4, value, true);
+        rotations.forEach((value, index) => {
+          view.setInt32(valuesPointer + index * 4, value, true);
         });
       }
 
-      const status = operation(
+      const status = rotate(
         inputPointer,
         bytes.length,
         valuesPointer,
-        values.length,
+        rotations.length,
         resultPointer
       );
       if (status !== 0) throw new Error(`PDF operation failed (status ${status}).`);
@@ -104,8 +98,5 @@ export function createPdfPageOperationsFromExports(exports) {
     }
   }
 
-  return {
-    splitPages: (bytes, pageIndices) => run(split, bytes, pageIndices, false),
-    rotatePages: (bytes, rotations) => run(rotate, bytes, rotations, true),
-  };
+  return { rotatePages };
 }
