@@ -13,7 +13,7 @@ command -v "$IDENTIFY" >/dev/null
 mkdir -p "$OUTPUT_DIR"
 OUTPUT_DIR="$(cd -- "$OUTPUT_DIR" && pwd)"
 
-npm --prefix "$REPO_ROOT/web" run build:rust-candidate
+npm --prefix "$REPO_ROOT/web" run build:rust-page-operations-candidate
 node "$SCRIPT_DIR/pdf-page-operations-render-fixtures.js" "$OUTPUT_DIR"
 
 for name in \

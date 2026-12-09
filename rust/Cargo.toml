@@ -1,5 +1,5 @@
 [workspace]
-members = ["pdf-size-analyzer", "pdf-page-operations"]
+members = ["pdf-size-analyzer", "pdf-merge", "pdf-wasm", "pdf-page-operations"]
 resolver = "3"
 
 [profile.release]

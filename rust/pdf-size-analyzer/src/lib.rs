@@ -1,6 +1,7 @@
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::ptr;
 
+use lopdf::xref::XrefEntry;
 use lopdf::{Document, Object, ObjectId};
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -23,6 +24,11 @@ pub fn analyze_pdf(bytes: &[u8]) -> Result<SizeAnalysis, lopdf::Error> {
     if document.xref_section_count > 1 || document.xref_recovery.is_some() {
         return Err(lopdf::Error::Unimplemented(
             "incremental updates and repaired cross-reference data are not supported by the Rust size analyzer",
+        ));
+    }
+    if !object_accounting_is_complete(&document.reference_table, &document.objects) {
+        return Err(lopdf::Error::Unimplemented(
+            "cross-reference entries do not match the loaded objects",
         ));
     }
     let pages = document.get_pages();
@@ -77,6 +83,29 @@ pub fn analyze_pdf(bytes: &[u8]) -> Result<SizeAnalysis, lopdf::Error> {
     }
 
     Ok(analysis)
+}
+
+fn object_accounting_is_complete(
+    xref: &lopdf::xref::Xref,
+    objects: &BTreeMap<ObjectId, Object>,
+) -> bool {
+    let entries = &xref.entries;
+    let live_entry_count = entries
+        .values()
+        .filter(|entry| {
+            matches!(
+                entry,
+                XrefEntry::Normal { .. } | XrefEntry::Compressed { .. }
+            )
+        })
+        .count();
+
+    live_entry_count == objects.len()
+        && entries.iter().all(|(&number, entry)| match entry {
+            XrefEntry::Normal { generation, .. } => objects.contains_key(&(number, *generation)),
+            XrefEntry::Compressed { .. } => objects.contains_key(&(number, 0)),
+            XrefEntry::Free | XrefEntry::UnusableFree => true,
+        })
 }
 
 fn name_value<'a>(dictionary: &'a lopdf::Dictionary, key: &[u8]) -> Option<&'a [u8]> {
@@ -152,9 +181,12 @@ pub unsafe extern "C" fn size_analyzer_run(
 
 #[cfg(test)]
 mod tests {
+    use std::collections::BTreeMap;
+
+    use lopdf::xref::{Xref, XrefEntry, XrefType};
     use lopdf::{Dictionary, Document, Object, Stream};
 
-    use super::{SizeAnalysis, analyze_pdf};
+    use super::{SizeAnalysis, analyze_pdf, object_accounting_is_complete};
 
     fn fixture() -> Vec<u8> {
         let mut document = Document::with_version("1.5");
@@ -260,5 +292,79 @@ mod tests {
     #[test]
     fn rejects_non_pdf_bytes() {
         assert!(analyze_pdf(b"not a PDF").is_err());
+    }
+
+    #[test]
+    fn object_accounting_accepts_normal_compressed_and_free_entries() {
+        let mut xref = Xref::new(5, XrefType::CrossReferenceTable);
+        xref.insert(
+            1,
+            XrefEntry::Normal {
+                offset: 15,
+                generation: 0,
+            },
+        );
+        xref.insert(
+            2,
+            XrefEntry::Compressed {
+                container: 1,
+                index: 0,
+            },
+        );
+        xref.insert(3, XrefEntry::Free);
+        xref.insert(4, XrefEntry::UnusableFree);
+        let objects = BTreeMap::from([((1, 0), Object::Null), ((2, 0), Object::Null)]);
+
+        assert!(object_accounting_is_complete(&xref, &objects));
+    }
+
+    #[test]
+    fn object_accounting_rejects_missing_or_mismatched_normal_entries() {
+        let mut xref = Xref::new(2, XrefType::CrossReferenceTable);
+        xref.insert(
+            1,
+            XrefEntry::Normal {
+                offset: 15,
+                generation: 0,
+            },
+        );
+
+        assert!(!object_accounting_is_complete(&xref, &BTreeMap::new()));
+        assert!(!object_accounting_is_complete(
+            &xref,
+            &BTreeMap::from([((1, 1), Object::Null)]),
+        ));
+    }
+
+    #[test]
+    fn object_accounting_rejects_missing_compressed_entries_and_extra_objects() {
+        let mut xref = Xref::new(3, XrefType::CrossReferenceTable);
+        xref.insert(
+            1,
+            XrefEntry::Normal {
+                offset: 15,
+                generation: 0,
+            },
+        );
+        xref.insert(
+            2,
+            XrefEntry::Compressed {
+                container: 1,
+                index: 0,
+            },
+        );
+
+        assert!(!object_accounting_is_complete(
+            &xref,
+            &BTreeMap::from([((1, 0), Object::Null)]),
+        ));
+        assert!(!object_accounting_is_complete(
+            &xref,
+            &BTreeMap::from([
+                ((1, 0), Object::Null),
+                ((2, 0), Object::Null),
+                ((3, 0), Object::Null),
+            ]),
+        ));
     }
 }
