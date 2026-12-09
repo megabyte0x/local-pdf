@@ -273,7 +273,13 @@ fn materialize_inherited_attributes(
         let missing: Vec<&[u8]> = INHERITABLE_PAGE_KEYS
             .iter()
             .copied()
-            .filter(|key| !page_dict.has(key))
+            .filter(|key| {
+                page_dict
+                    .get(key)
+                    .ok()
+                    .map(|value| matches!(resolve_object(document, value), Object::Null))
+                    .unwrap_or(true)
+            })
             .collect();
 
         if !missing.is_empty() {
@@ -290,7 +296,9 @@ fn materialize_inherited_attributes(
                     break;
                 };
                 remaining.retain(|&key| {
-                    if let Ok(value) = parent_dict.get(key) {
+                    if let Ok(value) = parent_dict.get(key)
+                        && !matches!(resolve_object(document, value), Object::Null)
+                    {
                         inherited.push((key, value.clone()));
                         false
                     } else {
@@ -869,5 +877,43 @@ mod tests {
             merge_pdfs(&[&named_goto_bytes]),
             Err(MergeError::Unsupported(_))
         ));
+    }
+
+    #[test]
+    fn null_page_resources_inherits_from_ancestor_pages_node() {
+        let mut doc =
+            Document::load_mem(&make_single_page_pdf(300, 400, "NullResources", false)).unwrap();
+        let page_id = *doc.get_pages().get(&1).unwrap();
+        let pages_id = doc
+            .get_dictionary(page_id)
+            .unwrap()
+            .get(b"Parent")
+            .unwrap()
+            .as_reference()
+            .unwrap();
+        let resources = doc
+            .get_dictionary(page_id)
+            .unwrap()
+            .get(b"Resources")
+            .unwrap()
+            .clone();
+        doc.get_dictionary_mut(pages_id)
+            .unwrap()
+            .set("Resources", resources);
+        doc.get_dictionary_mut(page_id)
+            .unwrap()
+            .set("Resources", Object::Null);
+        let mut bytes = Vec::new();
+        doc.save_to(&mut bytes).unwrap();
+
+        let merged_bytes = merge_pdfs(&[&bytes]).unwrap();
+        let merged = Document::load_mem(&merged_bytes).unwrap();
+        let merged_page_id = *merged.get_pages().get(&1).unwrap();
+        let merged_resources = merged
+            .get_dictionary(merged_page_id)
+            .unwrap()
+            .get(b"Resources")
+            .unwrap();
+        assert!(!matches!(merged_resources, Object::Null));
     }
 }
