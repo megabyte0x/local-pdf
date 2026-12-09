@@ -44,7 +44,12 @@ export function createPdfMergerFromExports(exports) {
       if (!descriptorPtr) throw new Error('WASM memory allocation failed.');
       new Uint8Array(memory.buffer).set(packed, inputPtr);
       const status = run(inputPtr, packed.length, descriptorPtr);
-      if (status === 2) throw new Error('This PDF variant is not supported by the Rust PDF merger.');
+      if (status === 2) {
+        const error = new Error('This PDF variant is not supported by the Rust PDF merger.');
+        error.code = 'UNSUPPORTED_PDF';
+        error.status = 2;
+        throw error;
+      }
       if (status !== 0) throw new Error('PDF merge failed.');
       const descriptor = new DataView(memory.buffer, descriptorPtr, DESCRIPTOR_LENGTH);
       outputPtr = descriptor.getUint32(0, true);
