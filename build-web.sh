@@ -88,7 +88,11 @@ tar -xOzf "$build/engines/coherentpdf-2.5.5.tgz" package/LICENSE.md > "$bento/pu
 ) > "$build/bento-build.log" 2>&1 || { tail -60 "$build/bento-build.log"; exit 1; }
 (
   cd "$root/web"
-  npm exec -- vite build
+  if [[ "${1:-android}" == android ]]; then
+    LOCALPDF_ANDROID_BUILD=1 npm exec -- vite build
+  else
+    npm exec -- vite build
+  fi
   npm exec -- vite build --config vite.compat.config.js
 ) > "$build/local-tools-build.log" 2>&1 || { tail -50 "$build/local-tools-build.log"; exit 1; }
 
@@ -99,6 +103,10 @@ cp -R "$root/web/dist/." "$dist/"
 cp "$root/web/dist-compat/android-webview-compat.js" "$dist/"
 mkdir -p "$dist/models/whisper-tiny" "$dist/ort" "$dist/local-fonts" "$dist/licenses"
 cp -R "$build/model/." "$dist/models/whisper-tiny/"
+if [[ "${1:-android}" == android ]]; then
+  cmp "$dist/ort/ort-wasm-simd-threaded.jsep.wasm" \
+    "$root/web/node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm"
+fi
 cp "$root/web/node_modules/onnxruntime-web/dist/"ort-wasm-simd-threaded{,.jsep}.{wasm,mjs} "$dist/ort/"
 cp "$build/local-fonts/"* "$dist/local-fonts/"
 cp "$bento/LICENSE" "$dist/licenses/BentoPDF-AGPL-3.0.txt"
