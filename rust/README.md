@@ -74,6 +74,16 @@ Isolated Node processes per engine; cold is the first merge including module loa
 
 Candidate artifact size (unshipped): `local_pdf_merge_bg.wasm` is 1,144,219 bytes raw (387,208 bytes gzip) plus 5,082 bytes of generated JS glue (1,536 bytes gzip).
 
+### Offline Android WebView Benchmark & Parity
+
+Measured on Android 16 (SDK 36, `sdk_gphone64_x86_64`), `com.google.android.webview` 133.0.6943.137, in a temporary offline harness (`setBlockNetworkLoads(true)`, Wi-Fi/data off, assets served locally over `https://appassets.androidplatform.net/`). Each cold sample ran in a fresh isolated iframe realm (39 realms total); `rust-wasm` recorded 98 direct `pdf_merge_run` calls with zero JS fallback. All 48 merged pages pulled from WebView across all three workloads matched `pdf-lib` and `coherentpdf` bit-for-bit on `gs.wasm` (`png16m`, 72 DPI) and page dimensions/rotations.
+
+| Workload (rounds × warm) | `pdf-lib` cold / warm / out | `coherentpdf` cold / warm / out | `rust-wasm` cold / warm / out |
+| --- | ---: | ---: | ---: |
+| Annotated mixed-dim, 3 docs / 6 pages (5×7) | 47.8 ms / 7.3 ms / 3,531 B | 82.9 ms / 9.0 ms / 6,720 B | **16.5 ms / 1.1 ms / 3,335 B** |
+| Multi-page text, 2 docs / 40 pages (5×7) | 60.8 ms / 12.5 ms / 27,283 B | 127.2 ms / 25.3 ms / 51,406 B | **22.4 ms / 3.5 ms / 27,209 B** |
+| Image-heavy 6 MiB RGB, 2 docs / 2 pages (3×5) | 87.3 ms / 28.6 ms / 6,292,582 B | 2,862.6 ms / 2,609.5 ms / 6,292,649 B | **55.8 ms / 15.7 ms / 6,292,369 B** |
+
 ### Recommendation
 
-Keep `local_pdf_merge` as an opt-in candidate for now rather than shipping it immediately. Host results are strongly positive — exact rendered-pixel and annotation parity, smallest output byte size on all three workloads, and 4×–179× faster warm merges than BentoPDF's shipping `coherentpdf` path — but shipping should wait for: (1) Android WebView timing and memory verification, (2) fallback routing for unsupported PDF variants and advanced merge options (page ranges, page labels, bookmarks/AcroForms), and (3) consolidating `lopdf`-based Rust candidates into a single WASM binary so package size does not grow by an additional ~387 KB gzip per module.
+Keep `local_pdf_merge` as an opt-in candidate for now rather than shipping it as a standalone binary. Both host Node and offline Android WebView results are strongly positive — 100% rendered-pixel, dimension, and annotation parity, smallest output bytes on all three workloads, and **5.0×–51.3× faster cold / 7.2×–166.2× faster warm** merges in Android WebView than BentoPDF's shipping `coherentpdf` path (and 1.6×–2.9× faster cold / 1.8×–6.6× faster warm than `pdf-lib`). Before shipping in production: (1) add fallback routing to the shipping path for unsupported PDF variants (including `/OCProperties` and named destinations) and advanced merge options (page ranges, page labels, bookmarks/AcroForms), and (2) consolidate `lopdf`-based Rust candidates into a single WASM binary so APK/web assets do not pay ~387 KB gzip per module.
