@@ -292,6 +292,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "local_pdf_wasm"
+version = "0.1.0"
+dependencies = [
+ "local_pdf_merge",
+ "local_pdf_size_analyzer",
+ "lopdf",
+]
+
+[[package]]
 name = "log"
 version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"

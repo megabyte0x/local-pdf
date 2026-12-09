@@ -1,0 +1,258 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import zlib from 'node:zlib';
+
+import { PDFDocument, degrees } from 'pdf-lib';
+
+import { analyzeSizeJavaScriptRaw } from '../pdf-size-js.js';
+import { createPdfToolsFromExports } from '../pdf-wasm-runtime.js';
+import { canUseRustMerge, createMergeRouter } from '../pdf-merge-router.js';
+import {
+  createAnnotatedOrdinaryPdf,
+  createMultiPageTextPdf,
+  mergeWithPdfLib,
+} from './pdf-merge-fixtures.js';
+import { createSizeAnalyzerFixture } from './size-analyzer-fixtures.js';
+
+const wasmJsUrl = new URL('../.rust-candidate-build/local_pdf_wasm.js', import.meta.url);
+const wasmBgUrl = new URL('../.rust-candidate-build/local_pdf_wasm_bg.wasm', import.meta.url);
+const standaloneSizeUrl = new URL('../.rust-candidate-build/local_pdf_size_analyzer_bg.wasm', import.meta.url);
+const standaloneMergeUrl = new URL('../.rust-candidate-build/local_pdf_merge_bg.wasm', import.meta.url);
+const gsJsUrl = new URL('../../build/bentopdf-2.8.12/public/engines/ghostscript/assets/gs.js', import.meta.url);
+const gsAssetsDir = fileURLToPath(new URL('../../build/bentopdf-2.8.12/public/engines/ghostscript/assets/', import.meta.url));
+const encryptedRc4Path = fileURLToPath(new URL('../../build/encrypted-size-analyzer.pdf', import.meta.url));
+const encryptedAesPath = fileURLToPath(new URL('../../build/review-aes-empty-password.pdf', import.meta.url));
+
+let cachedExports = null;
+async function loadConsolidatedExports() {
+  if (cachedExports) return cachedExports;
+  const { default: init } = await import(wasmJsUrl.href);
+  cachedExports = await init({ module_or_path: readFileSync(wasmBgUrl) });
+  return cachedExports;
+}
+
+function appendIncrementalUpdate(pdfBytes) {
+  const text = Buffer.from(pdfBytes).toString('latin1');
+  const match = text.match(/startxref\s+(\d+)\s+%%EOF/);
+  assert.ok(match, 'fixture should contain startxref');
+  const prevOffset = match[1];
+  const rootMatch = text.match(/\/Root\s+(\d+\s+\d+\s+R)/);
+  assert.ok(rootMatch, 'fixture should contain /Root');
+  const newXrefOffset = pdfBytes.length + 1;
+  const suffix = `\nxref\n0 1\n0000000000 65535 f \ntrailer\n<< /Size 10 /Root ${rootMatch[1]} /Prev ${prevOffset} >>\nstartxref\n${newXrefOffset}\n%%EOF\n`;
+  return new Uint8Array(Buffer.concat([Buffer.from(pdfBytes), Buffer.from(suffix, 'latin1')]));
+}
+
+async function createIncrementalOrdinaryPdf() {
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([300, 400]);
+  page.drawText('Incremental');
+  const base = new Uint8Array(await doc.save({ useObjectStreams: false }));
+  return appendIncrementalUpdate(base);
+}
+
+async function renderPngs(pdfBytes) {
+  const gsMod = (await import(gsJsUrl.href)).default;
+  const gs = await gsMod({
+    locateFile: file => `${gsAssetsDir}${file}`,
+    print() {},
+    printErr() {},
+  });
+  gs.FS.writeFile('/in.pdf', pdfBytes);
+  const exitCode = gs.callMain([
+    '-dBATCH', '-dNOPAUSE', '-dQUIET',
+    '-sDEVICE=png16m', '-r72',
+    '-sOutputFile=/page-%d.png',
+    '/in.pdf',
+  ]);
+  assert.equal(exitCode, 0);
+  const pngs = [];
+  for (let i = 1; ; i++) {
+    try { pngs.push(Buffer.from(gs.FS.readFile(`/page-${i}.png`))); }
+    catch { break; }
+  }
+  return pngs;
+}
+
+test('consolidated local_pdf_wasm binary saves raw and gzip bytes vs standalone modules', () => {
+  const sizeRaw = readFileSync(standaloneSizeUrl);
+  const mergeRaw = readFileSync(standaloneMergeUrl);
+  const consolidatedRaw = readFileSync(wasmBgUrl);
+
+  const combinedStandaloneRaw = sizeRaw.length + mergeRaw.length;
+  const combinedStandaloneGz = zlib.gzipSync(sizeRaw, { level: 9 }).length
+    + zlib.gzipSync(mergeRaw, { level: 9 }).length;
+  const consolidatedGz = zlib.gzipSync(consolidatedRaw, { level: 9 }).length;
+
+  assert.ok(
+    consolidatedRaw.length < combinedStandaloneRaw,
+    `expected consolidated raw (${consolidatedRaw.length}) < standalone sum (${combinedStandaloneRaw})`,
+  );
+  assert.ok(
+    consolidatedGz < combinedStandaloneGz,
+    `expected consolidated gzip (${consolidatedGz}) < standalone sum (${combinedStandaloneGz})`,
+  );
+});
+
+test('consolidated WASM binary runs size analysis, merge, and right-angle rotation from one instance', async () => {
+  const exports = await loadConsolidatedExports();
+  const { analyzeSize, mergePdfs, rotatePdf } = createPdfToolsFromExports(exports);
+
+  const synthetic = await createSizeAnalyzerFixture({ useObjectStreams: true, compressStreams: true });
+  const jsSize = await analyzeSizeJavaScriptRaw(new Blob([synthetic]));
+  const rustSize = analyzeSize(synthetic);
+  assert.deepEqual(rustSize, jsSize);
+
+  const docA = await createAnnotatedOrdinaryPdf({ label: 'A' });
+  const docB = await createMultiPageTextPdf({ label: 'B', pageCount: 3 });
+  const merged = mergePdfs([docA, docB]);
+  const mergedDoc = await PDFDocument.load(merged);
+  assert.equal(mergedDoc.getPageCount(), 5);
+
+  const rotatedRust = rotatePdf(docA, 90);
+  const pdfLibDoc = await PDFDocument.load(docA);
+  for (const page of pdfLibDoc.getPages()) {
+    page.setRotation(degrees((page.getRotation().angle + 90) % 360));
+  }
+  const rotatedPdfLib = new Uint8Array(await pdfLibDoc.save({ useObjectStreams: true }));
+
+  const rustRotDoc = await PDFDocument.load(rotatedRust);
+  assert.deepEqual(
+    rustRotDoc.getPages().map(p => p.getRotation().angle),
+    pdfLibDoc.getPages().map(p => p.getRotation().angle),
+  );
+
+  if (existsSync(fileURLToPath(gsJsUrl))) {
+    const rustPngs = await renderPngs(rotatedRust);
+    const pdfLibPngs = await renderPngs(rotatedPdfLib);
+    assert.equal(rustPngs.length, pdfLibPngs.length);
+    for (let i = 0; i < rustPngs.length; i++) {
+      assert.ok(rustPngs[i].equals(pdfLibPngs[i]), `rotated page ${i + 1} matches pdf-lib pixels`);
+    }
+  }
+
+  assert.throws(
+    () => rotatePdf(docA, 45),
+    err => err.code === 'UNSUPPORTED_PDF' && err.status === 2,
+  );
+});
+
+test('merge router respects opt-in flag and routes advanced options directly to fallback', async () => {
+  const exports = await loadConsolidatedExports();
+  let rustCalls = 0;
+  let fallbackCalls = 0;
+  const rawMerge = createPdfToolsFromExports(exports).mergePdfs;
+  const router = createMergeRouter({
+    optIn: false,
+    rustMerge: inputs => {
+      rustCalls++;
+      return rawMerge(inputs);
+    },
+    fallbackMerge: async inputs => {
+      fallbackCalls++;
+      return mergeWithPdfLib(inputs);
+    },
+  });
+
+  const docA = await createMultiPageTextPdf({ label: 'OptA', pageCount: 2 });
+  const docB = await createMultiPageTextPdf({ label: 'OptB', pageCount: 2 });
+
+  // 1. Default opt-in disabled -> fallback directly
+  const rDisabled = await router([docA, docB]);
+  assert.equal(rDisabled.engine, 'fallback');
+  assert.equal(rDisabled.reason, 'opt-in-disabled');
+  assert.equal(rustCalls, 0);
+  assert.equal(fallbackCalls, 1);
+
+  // 2. Opt-in enabled on ordinary PDFs -> Rust WASM directly
+  const rRust = await router([docA, docB], { optIn: true });
+  assert.equal(rRust.engine, 'rust-wasm');
+  assert.equal(rRust.reason, null);
+  assert.equal(rustCalls, 1);
+  assert.equal(fallbackCalls, 1);
+
+  // 3. Advanced merge options -> bypass Rust and use fallback
+  for (const [label, opts] of [
+    ['retainPageLabels', { optIn: true, retainPageLabels: true }],
+    ['removeDuplicateFonts', { optIn: true, removeDuplicateFonts: true }],
+    ['preserveBookmarks', { optIn: true, preserveBookmarks: true }],
+    ['specific job range', { optIn: true, jobs: [{ rangeType: 'specific', rangeString: '1-2' }, { rangeType: 'all' }] }],
+  ]) {
+    const beforeRust = rustCalls;
+    const beforeFallback = fallbackCalls;
+    const res = await router([docA, docB], opts);
+    assert.equal(res.engine, 'fallback', `${label} must route to fallback`);
+    assert.ok(res.reason.startsWith('advanced-option:'), `${label} reason=${res.reason}`);
+    assert.equal(rustCalls, beforeRust, `${label} must not invoke Rust`);
+    assert.equal(fallbackCalls, beforeFallback + 1);
+  }
+
+  // 4. All-pages jobs in file order remain eligible for Rust
+  assert.deepEqual(
+    canUseRustMerge({ jobs: [{ rangeType: 'all' }, { rangeType: 'all' }] }, 2),
+    { eligible: true, reason: null },
+  );
+});
+
+test('merge router cleanly falls back on unsupported PDFs (status 2) without losing pages', async () => {
+  const exports = await loadConsolidatedExports();
+  let directWasmCalls = 0;
+  let fallbackCalls = 0;
+
+  const instrumentedExports = {
+    ...exports,
+    pdf_merge_run(inputPtr, inputLen, descriptorPtr) {
+      directWasmCalls++;
+      return exports.pdf_merge_run(inputPtr, inputLen, descriptorPtr);
+    },
+  };
+  const { mergePdfs } = createPdfToolsFromExports(instrumentedExports);
+  const router = createMergeRouter({
+    optIn: true,
+    rustMerge: mergePdfs,
+    fallbackMerge: async inputs => {
+      fallbackCalls++;
+      const out = await PDFDocument.create();
+      for (const bytes of inputs) {
+        const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+        const pages = await out.copyPages(src, src.getPageIndices());
+        for (const page of pages) out.addPage(page);
+      }
+      return new Uint8Array(await out.save({ useObjectStreams: true }));
+    },
+  });
+
+  const ordinary = await createMultiPageTextPdf({ label: 'Ordinary', pageCount: 2 });
+  const incremental = await createIncrementalOrdinaryPdf();
+  const encryptedRc4 = new Uint8Array(readFileSync(encryptedRc4Path));
+  const encryptedAes = new Uint8Array(readFileSync(encryptedAesPath));
+
+  // Supported path: hits direct pdf_merge_run, zero fallback
+  const ok = await router([ordinary, ordinary]);
+  assert.equal(ok.engine, 'rust-wasm');
+  assert.equal(directWasmCalls, 1);
+  assert.equal(fallbackCalls, 0);
+  assert.equal((await PDFDocument.load(ok.bytes)).getPageCount(), 4);
+
+  // Unsupported paths: hits pdf_merge_run -> status 2 -> falls back cleanly
+  for (const [name, badPdf] of [
+    ['incremental', incremental],
+    ['encrypted-rc4', encryptedRc4],
+    ['encrypted-aes', encryptedAes],
+  ]) {
+    const beforeWasm = directWasmCalls;
+    const beforeFallback = fallbackCalls;
+    const res = await router([ordinary, badPdf]);
+    assert.equal(res.engine, 'fallback', `${name} must fall back`);
+    assert.equal(res.reason, 'unsupported-pdf', `${name} reason`);
+    assert.equal(directWasmCalls, beforeWasm + 1, `${name} must attempt Rust first`);
+    assert.equal(fallbackCalls, beforeFallback + 1, `${name} must invoke fallback`);
+    const mergedDoc = await PDFDocument.load(res.bytes);
+    assert.ok(mergedDoc.getPageCount() >= 3, `${name} preserved pages via fallback`);
+  }
+
+  // Truly invalid bytes: fallback also throws cleanly
+  await assert.rejects(() => router([new Uint8Array([1, 2, 3, 4])]));
+});

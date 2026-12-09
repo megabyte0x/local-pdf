@@ -87,3 +87,28 @@ Measured on Android 16 (SDK 36, `sdk_gphone64_x86_64`), `com.google.android.webv
 ### Recommendation
 
 Keep `local_pdf_merge` as an opt-in candidate for now rather than shipping it as a standalone binary. Both host Node and offline Android WebView results are strongly positive — 100% rendered-pixel, dimension, and annotation parity, smallest output bytes on all three workloads, and **5.0×–51.3× faster cold / 7.2×–166.2× faster warm** merges in Android WebView than BentoPDF's shipping `coherentpdf` path (and 1.6×–2.9× faster cold / 1.8×–6.6× faster warm than `pdf-lib`). Before shipping in production: (1) add fallback routing to the shipping path for unsupported PDF variants (including `/OCProperties` and named destinations) and advanced merge options (page ranges, page labels, bookmarks/AcroForms), and (2) consolidate `lopdf`-based Rust candidates into a single WASM binary so APK/web assets do not pay ~387 KB gzip per module.
+
+## Consolidated Shared WASM Candidate (`local_pdf_wasm`) & Merge Fallback Router
+
+`rust/pdf-wasm` (`local_pdf_wasm`) links `local_pdf_size_analyzer`, `local_pdf_merge`, and right-angle page rotation (`pdf_rotate_run`, multiples of 90°) into a single `lopdf`-backed WASM binary (`web/.rust-candidate-build/local_pdf_wasm_bg.wasm`) exposed via `web/pdf-wasm-runtime.js` (`createPdfToolsFromExports`).
+
+### Exact WASM Binary Size Savings
+
+| Module | Raw bytes | Gzip (level 9) |
+| --- | ---: | ---: |
+| `local_pdf_size_analyzer_bg.wasm` (standalone) | 995,241 B | 341,684 B |
+| `local_pdf_merge_bg.wasm` (standalone) | 1,131,735 B | 388,223 B |
+| Combined 2 standalone modules | 2,126,976 B | 729,907 B |
+| **`local_pdf_wasm_bg.wasm` (consolidated: size + merge + rotate)** | **1,162,232 B** | **394,872 B** |
+| **Net savings vs 2 standalone modules** | **-964,744 B (-45.4%)** | **-335,035 B (-45.9%)** |
+
+### Safe Opt-in / Fallback Merge Routing (`web/pdf-merge-router.js`)
+
+`createMergeRouter({ rustMerge, fallbackMerge, optIn })` defaults to `optIn: false`, bypasses Rust before WASM invocation when advanced options are set (`retainPageLabels`, `removeDuplicateFonts`, `preserveBookmarks`/`addBookmarks`, `preserveAcroForm`, `pageRanges`, or non-`all` `jobs`), and falls back cleanly to `fallbackMerge` whenever Rust returns status `2` (`UNSUPPORTED_PDF`) or errors — preserving shipping behavior for unsupported PDFs and invalid inputs.
+
+### Offline Android WebView Verification
+
+Verified on Android 16 (SDK 36, `sdk_gphone64_x86_64`), `com.google.android.webview` 133.0.6943.137 (`setBlockNetworkLoads(true)`, Wi-Fi/data off, single consolidated `local_pdf_wasm_bg.wasm` init in 39.3 ms):
+- Direct WASM calls confirmed: `size_analyzer_run` (1), `pdf_rotate_run` (1), `pdf_merge_run` (5: 2 supported ordinary merges succeeding via `rust-wasm` with zero fallback, plus 3 unsupported PDFs — incremental, RC4 encrypted, AES-128 encrypted — returning status `2` and cleanly falling back to `coherentpdf`).
+- Advanced options (`retainPageLabels`, specific `jobs` range) and `optIn: false` bypassed WASM (`advancedBypassedWasm: true`) and routed straight to `coherentpdf`.
+- All 48 merged pages (6 annotated + 40 text) and 2 rotated pages matched `coherentpdf`/`pdf-lib` bit-for-bit on `gs.wasm` (`png16m`, 72 DPI), and all 3 fallback-merged PDFs rendered 3/3 expected pages.
