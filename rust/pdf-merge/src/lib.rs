@@ -88,6 +88,7 @@ pub fn merge_pdfs(inputs: &[&[u8]]) -> Result<Vec<u8>, MergeError> {
             let Some(object) = document.objects.get(&old_id) else {
                 continue;
             };
+            validate_supported_object(&document, object)?;
             let is_page = page_id_set.contains(&old_id);
             let mut referenced = Vec::new();
             collect_object_references(object, is_page, &mut referenced);
@@ -169,7 +170,66 @@ fn load_supported_document(bytes: &[u8]) -> Result<Document, MergeError> {
             "cross-reference entries do not match the loaded objects",
         ));
     }
+    if let Ok(catalog) = document.catalog() {
+        if catalog.has(b"OCProperties") {
+            return Err(MergeError::Unsupported(
+                "optional-content configurations (/OCProperties) are not supported by the Rust PDF merger",
+            ));
+        }
+    }
     Ok(document)
+}
+
+fn validate_supported_object(document: &Document, object: &Object) -> Result<(), MergeError> {
+    match object {
+        Object::Array(items) => {
+            for item in items {
+                validate_supported_object(document, item)?;
+            }
+        }
+        Object::Dictionary(dict) => {
+            if let Ok(dest) = dict.get(b"Dest") {
+                let resolved = resolve_object(document, dest);
+                if matches!(resolved, Object::Name(_) | Object::String(_, _)) {
+                    return Err(MergeError::Unsupported(
+                        "named annotation destinations are not supported by the Rust PDF merger",
+                    ));
+                }
+            }
+            let is_goto = dict
+                .get(b"S")
+                .ok()
+                .and_then(|o| resolve_object(document, o).as_name().ok())
+                == Some(b"GoTo".as_slice());
+            if is_goto {
+                if let Ok(dest) = dict.get(b"D") {
+                    let resolved = resolve_object(document, dest);
+                    if matches!(resolved, Object::Name(_) | Object::String(_, _)) {
+                        return Err(MergeError::Unsupported(
+                            "named GoTo destinations are not supported by the Rust PDF merger",
+                        ));
+                    }
+                }
+            }
+            for (_, value) in dict.iter() {
+                validate_supported_object(document, value)?;
+            }
+        }
+        Object::Stream(stream) => {
+            for (_, value) in stream.dict.iter() {
+                validate_supported_object(document, value)?;
+            }
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
+fn resolve_object<'a>(document: &'a Document, object: &'a Object) -> &'a Object {
+    match object {
+        Object::Reference(id) => document.objects.get(id).unwrap_or(object),
+        _ => object,
+    }
 }
 
 fn object_accounting_is_complete(
@@ -739,6 +799,74 @@ mod tests {
         );
         assert!(matches!(
             merge_pdfs(&[&valid, &incremental]),
+            Err(MergeError::Unsupported(_))
+        ));
+    }
+
+    #[test]
+    fn rejects_oc_properties_and_named_destinations() {
+        // 1. Catalog with /OCProperties
+        let mut oc_doc = Document::load_mem(&make_single_page_pdf(300, 400, "Layers", false)).unwrap();
+        let catalog_id = oc_doc.trailer.get(b"Root").unwrap().as_reference().unwrap();
+        oc_doc
+            .get_dictionary_mut(catalog_id)
+            .unwrap()
+            .set("OCProperties", Object::Dictionary(Dictionary::new()));
+        let mut oc_bytes = Vec::new();
+        oc_doc.save_to(&mut oc_bytes).unwrap();
+        assert!(matches!(
+            merge_pdfs(&[&oc_bytes]),
+            Err(MergeError::Unsupported(_))
+        ));
+
+        // 2. Link annotation with named /Dest
+        let mut named_dest_doc =
+            Document::load_mem(&make_single_page_pdf(300, 400, "NamedDest", false)).unwrap();
+        let page_id = *named_dest_doc.get_pages().get(&1).unwrap();
+        let annot_id = named_dest_doc.new_object_id();
+        let mut annot = Dictionary::new();
+        annot.set("Type", Object::Name(b"Annot".to_vec()));
+        annot.set("Subtype", Object::Name(b"Link".to_vec()));
+        annot.set("Rect", vec![0.into(), 0.into(), 50.into(), 20.into()]);
+        annot.set("Dest", Object::Name(b"Chapter1".to_vec()));
+        named_dest_doc
+            .objects
+            .insert(annot_id, Object::Dictionary(annot));
+        named_dest_doc
+            .get_dictionary_mut(page_id)
+            .unwrap()
+            .set("Annots", Object::Array(vec![Object::Reference(annot_id)]));
+        let mut named_dest_bytes = Vec::new();
+        named_dest_doc.save_to(&mut named_dest_bytes).unwrap();
+        assert!(matches!(
+            merge_pdfs(&[&named_dest_bytes]),
+            Err(MergeError::Unsupported(_))
+        ));
+
+        // 3. Link annotation with /GoTo action using string /D
+        let mut named_goto_doc =
+            Document::load_mem(&make_single_page_pdf(300, 400, "NamedGoTo", false)).unwrap();
+        let page_id = *named_goto_doc.get_pages().get(&1).unwrap();
+        let annot_id = named_goto_doc.new_object_id();
+        let mut action = Dictionary::new();
+        action.set("S", Object::Name(b"GoTo".to_vec()));
+        action.set("D", Object::string_literal("Section2"));
+        let mut annot = Dictionary::new();
+        annot.set("Type", Object::Name(b"Annot".to_vec()));
+        annot.set("Subtype", Object::Name(b"Link".to_vec()));
+        annot.set("Rect", vec![0.into(), 0.into(), 50.into(), 20.into()]);
+        annot.set("A", Object::Dictionary(action));
+        named_goto_doc
+            .objects
+            .insert(annot_id, Object::Dictionary(annot));
+        named_goto_doc
+            .get_dictionary_mut(page_id)
+            .unwrap()
+            .set("Annots", Object::Array(vec![Object::Reference(annot_id)]));
+        let mut named_goto_bytes = Vec::new();
+        named_goto_doc.save_to(&mut named_goto_bytes).unwrap();
+        assert!(matches!(
+            merge_pdfs(&[&named_goto_bytes]),
             Err(MergeError::Unsupported(_))
         ));
     }
