@@ -59,14 +59,7 @@ pub fn merge_pdfs(inputs: &[&[u8]]) -> Result<Vec<u8>, MergeError> {
     let mut merged_page_ids: Vec<ObjectId> = Vec::new();
 
     for mut document in documents {
-        let pages = document.get_pages();
-        if pages.is_empty() {
-            return Err(MergeError::Invalid(
-                "input PDF contains no pages".to_string(),
-            ));
-        }
-
-        let ordered_page_ids: Vec<ObjectId> = pages.into_values().collect();
+        let ordered_page_ids = collect_ordered_pages(&document)?;
         for &page_id in &ordered_page_ids {
             materialize_inherited_attributes(&mut document, page_id)?;
         }
@@ -230,6 +223,83 @@ fn resolve_object<'a>(document: &'a Document, object: &'a Object) -> &'a Object 
         Object::Reference(id) => document.objects.get(id).unwrap_or(object),
         _ => object,
     }
+}
+
+fn collect_ordered_pages(document: &Document) -> Result<Vec<ObjectId>, MergeError> {
+    let catalog = document
+        .catalog()
+        .map_err(|_| MergeError::Invalid("input PDF is missing a valid catalog".to_string()))?;
+    let root_pages_id = catalog
+        .get(b"Pages")
+        .and_then(|o| o.as_reference())
+        .map_err(|_| MergeError::Invalid("input PDF catalog is missing /Pages".to_string()))?;
+
+    let root_pages_dict = document
+        .objects
+        .get(&root_pages_id)
+        .and_then(|o| o.as_dict().ok())
+        .ok_or_else(|| MergeError::Invalid("input PDF /Pages root is invalid".to_string()))?;
+    let declared_count = root_pages_dict
+        .get(b"Count")
+        .ok()
+        .and_then(|o| resolve_object(document, o).as_i64().ok())
+        .filter(|&count| count > 0)
+        .ok_or_else(|| {
+            MergeError::Invalid("input PDF /Pages root has missing or zero /Count".to_string())
+        })? as usize;
+
+    let mut ordered_pages = Vec::with_capacity(declared_count);
+    let mut visited = HashSet::new();
+    let mut stack = vec![root_pages_id];
+
+    while let Some(node_id) = stack.pop() {
+        if !visited.insert(node_id) {
+            return Err(MergeError::Invalid(
+                "input PDF page tree contains a cycle".to_string(),
+            ));
+        }
+        let dict = document
+            .objects
+            .get(&node_id)
+            .and_then(|o| o.as_dict().ok())
+            .ok_or_else(|| {
+                MergeError::Invalid("page tree node is missing or not a dictionary".to_string())
+            })?;
+        let node_type = dict
+            .get(b"Type")
+            .ok()
+            .and_then(|o| resolve_object(document, o).as_name().ok());
+        match node_type {
+            Some(b"Page") => ordered_pages.push(node_id),
+            Some(b"Pages") => {
+                let kids = dict
+                    .get(b"Kids")
+                    .ok()
+                    .and_then(|o| resolve_object(document, o).as_array().ok())
+                    .ok_or_else(|| {
+                        MergeError::Invalid("Pages node is missing /Kids array".to_string())
+                    })?;
+                for kid in kids.iter().rev() {
+                    let kid_id = kid.as_reference().map_err(|_| {
+                        MergeError::Invalid("Pages /Kids entry is not a reference".to_string())
+                    })?;
+                    stack.push(kid_id);
+                }
+            }
+            _ => {
+                return Err(MergeError::Invalid(
+                    "page tree node has unexpected /Type".to_string(),
+                ));
+            }
+        }
+    }
+
+    if ordered_pages.is_empty() || ordered_pages.len() != declared_count {
+        return Err(MergeError::Unsupported(
+            "input PDF page tree count does not match traversed pages",
+        ));
+    }
+    Ok(ordered_pages)
 }
 
 fn object_accounting_is_complete(
@@ -915,5 +985,77 @@ mod tests {
             .get(b"Resources")
             .unwrap();
         assert!(!matches!(merged_resources, Object::Null));
+    }
+
+    #[test]
+    fn preserves_all_pages_in_deeply_nested_page_tree() {
+        let mut doc = Document::with_version("1.5");
+        let catalog_id = doc.new_object_id();
+        let root_pages_id = doc.new_object_id();
+        let shallow_page_id = doc.new_object_id();
+        let deep_page_id = doc.new_object_id();
+
+        let mut shallow_page = Dictionary::new();
+        shallow_page.set("Type", Object::Name(b"Page".to_vec()));
+        shallow_page.set("Parent", Object::Reference(root_pages_id));
+        shallow_page.set("MediaBox", vec![0.into(), 0.into(), 200.into(), 200.into()]);
+        doc.objects
+            .insert(shallow_page_id, Object::Dictionary(shallow_page));
+
+        // Build a 150-level nested /Pages chain leading to deep_page_id
+        let mut current_parent = root_pages_id;
+        let mut first_chain_id = None;
+        let depth = 150;
+        let chain_ids: Vec<_> = (0..depth).map(|_| doc.new_object_id()).collect();
+        for (idx, &node_id) in chain_ids.iter().enumerate() {
+            if idx == 0 {
+                first_chain_id = Some(node_id);
+            }
+            let kid = if idx + 1 < depth {
+                chain_ids[idx + 1]
+            } else {
+                deep_page_id
+            };
+            let mut node = Dictionary::new();
+            node.set("Type", Object::Name(b"Pages".to_vec()));
+            node.set("Parent", Object::Reference(current_parent));
+            node.set("Kids", vec![Object::Reference(kid)]);
+            node.set("Count", 1);
+            doc.objects.insert(node_id, Object::Dictionary(node));
+            current_parent = node_id;
+        }
+
+        let mut deep_page = Dictionary::new();
+        deep_page.set("Type", Object::Name(b"Page".to_vec()));
+        deep_page.set("Parent", Object::Reference(current_parent));
+        deep_page.set("MediaBox", vec![0.into(), 0.into(), 300.into(), 400.into()]);
+        doc.objects
+            .insert(deep_page_id, Object::Dictionary(deep_page));
+
+        let mut root_pages = Dictionary::new();
+        root_pages.set("Type", Object::Name(b"Pages".to_vec()));
+        root_pages.set(
+            "Kids",
+            vec![
+                Object::Reference(shallow_page_id),
+                Object::Reference(first_chain_id.unwrap()),
+            ],
+        );
+        root_pages.set("Count", 2);
+        doc.objects
+            .insert(root_pages_id, Object::Dictionary(root_pages));
+
+        let mut catalog = Dictionary::new();
+        catalog.set("Type", Object::Name(b"Catalog".to_vec()));
+        catalog.set("Pages", Object::Reference(root_pages_id));
+        doc.objects.insert(catalog_id, Object::Dictionary(catalog));
+        doc.trailer.set("Root", Object::Reference(catalog_id));
+
+        let mut bytes = Vec::new();
+        doc.save_to(&mut bytes).unwrap();
+
+        let merged_bytes = merge_pdfs(&[&bytes]).unwrap();
+        let merged = Document::load_mem(&merged_bytes).unwrap();
+        assert_eq!(merged.get_pages().len(), 2);
     }
 }
