@@ -4,9 +4,18 @@ import DOMPurify from 'dompurify';
 import { jsPDF } from 'jspdf';
 import JSZip from 'jszip';
 import PptxGenJS from 'pptxgenjs';
+import { encodeJpeg } from './jpeg-encoding.js';
 import { escapeXml, openPdf, pdfBlob, pdfText, renderPage } from './pdf-operations.js';
 
-const CANVAS_MIME = 'image/jpeg';
+const jpegDataUrl = async canvas => {
+  const jpeg = await encodeJpeg(canvas);
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(jpeg);
+  });
+};
 const pixels = (canvas, type) => new Promise((resolve, reject) =>
   canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Couldn’t render this page.')), type, .9));
 
@@ -117,7 +126,7 @@ export async function pdfHtml(file, update) {
       update(`Rendering page ${i} of ${pdf.numPages}…`);
       const page = await pdf.getPage(i);
       const { canvas, viewport } = await renderPage(page, 1500);
-      chunks.push('<section><img alt="', `Page ${i}`, '" src="', canvas.toDataURL(CANVAS_MIME, .9), '">');
+      chunks.push('<section><img alt="', `Page ${i}`, '" src="', await jpegDataUrl(canvas), '">');
       const { items } = await page.getTextContent();
       for (const item of items) {
         if (!item.str) continue;
@@ -168,7 +177,7 @@ export async function pdfPptx(file, mode, update) {
         const { canvas } = await renderPage(page, 1600);
         const scale = Math.min(width / canvas.width, height / canvas.height);
         const w = canvas.width * scale, h = canvas.height * scale;
-        slide.addImage({ data: canvas.toDataURL(CANVAS_MIME, .9), x: (width - w) / 2, y: (height - h) / 2, w, h });
+        slide.addImage({ data: await jpegDataUrl(canvas), x: (width - w) / 2, y: (height - h) / 2, w, h });
         canvas.width = 0;
       }
       page.cleanup();

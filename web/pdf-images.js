@@ -85,6 +85,11 @@ function imageCard(image, saved) {
   if (!saved) actions.append(button('save', () => imageAction('gallery', [image])));
   actions.append(button('share', () => imageAction(saved ? 'share-saved' : 'share', [image])));
   box.append(enlarge, caption, actions);
+  if (image.effectiveDpi !== null && image.effectiveDpi !== undefined) {
+    const detail = document.createElement('p');
+    detail.textContent = label('effectiveDpi', { dpi: Math.max(1, Math.round(image.effectiveDpi)) });
+    box.insertBefore(detail, actions);
+  }
   return box;
 }
 preview.addEventListener('close', () => preview.querySelector('img').removeAttribute('src'));
@@ -167,13 +172,13 @@ async function convert(file, options) {
     if (pages === null) return addIssue(file.name, label('invalidPages', { total: pdf.numPages }));
     await convertPdfImages(pdf, pages, options, page => {
       byId('progress').textContent = label('rendering', { name: file.name, page, total: pages.length });
-    }, async (blob, page, scaled) => {
+    }, async (blob, page, effectiveDpi) => {
       const name = `${filename(file).slice(0, 145) || 'document'}-${page ?? 'long'}.${options.format}`;
       let id;
       try { id = await window.stageLocalPdfImage(blob, name); }
       catch { throw new Error('storage'); }
-      converted.push({ id, name });
-      if (scaled) byId('scaled').hidden = false;
+      converted.push({ id, name, effectiveDpi });
+      if (effectiveDpi !== null) byId('scaled').hidden = false;
     });
   } catch (error) {
     if (error.message === 'storage') throw error;

@@ -1,4 +1,5 @@
 import { PDFDocument } from 'pdf-lib';
+import { encodeJpeg } from './jpeg-encoding.js';
 import { openPdf, pdfBlob, renderPage } from './pdf-operations.js';
 
 const patterns = [
@@ -68,8 +69,7 @@ export async function autoRedact(file, update) {
           context.restore();
         }
       }
-      const jpeg = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .93));
-      if (!jpeg) throw new Error('Could not rasterize a page.');
+      const jpeg = await encodeJpeg(canvas);
       const embed = await output.embedJpg(await jpeg.arrayBuffer());
       const view = page.getViewport({ scale: 1 });
       output.addPage([view.width, view.height]).drawImage(embed, { x: 0, y: 0, width: view.width, height: view.height });
