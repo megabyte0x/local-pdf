@@ -4,11 +4,12 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import zlib from 'node:zlib';
 
-import { PDFDocument, degrees } from 'pdf-lib';
+import { PDFDocument, PDFName, degrees } from 'pdf-lib';
 
 import { analyzeSizeJavaScriptRaw } from '../pdf-size-js.js';
 import { createPdfToolsFromExports } from '../pdf-wasm-runtime.js';
 import { canUseRustMerge, createMergeRouter } from '../pdf-merge-router.js';
+import { createMergeWorkerRouter } from '../pdf-merge-worker-router.js';
 import {
   createAnnotatedOrdinaryPdf,
   createMultiPageTextPdf,
@@ -52,6 +53,71 @@ async function createIncrementalOrdinaryPdf() {
   const base = new Uint8Array(await doc.save({ useObjectStreams: false }));
   return appendIncrementalUpdate(base);
 }
+
+test('shipping merge worker routes ordered whole-file jobs through WASM and delegates advanced and unsupported jobs', async () => {
+  const a = await createAnnotatedOrdinaryPdf({ label: 'A' });
+  const b = await createMultiPageTextPdf({ label: 'B', pageCount: 3 });
+  const toBuffer = bytes => Uint8Array.from(bytes).buffer;
+  const files = [{ name: 'A', data: toBuffer(a) }, { name: 'B', data: toBuffer(b) }];
+  const jobs = ['B', 'A'].map(fileName => ({ fileName, rangeType: 'all' }));
+  let loads = 0;
+  let runs = 0;
+  const route = createMergeWorkerRouter({
+    loadExports: async () => {
+      loads++;
+      const exports = await loadConsolidatedExports();
+      return {
+        ...exports,
+        pdf_merge_run(...args) {
+          runs++;
+          return exports.pdf_merge_run(...args);
+        },
+      };
+    },
+  });
+  const message = { command: 'merge', files, jobs };
+
+  for (const advanced of [
+    { retainPageLabels: true },
+    { removeDuplicateFonts: true },
+    { jobs: [{ ...jobs[0], rangeType: 'specific', rangeString: '1' }, jobs[1]] },
+    { jobs: [{ ...jobs[0], rangeType: 'range', startPage: 1, endPage: 2 }, jobs[1]] },
+  ]) {
+    const result = await route({ ...message, ...advanced });
+    assert.equal(result.engine, 'fallback');
+    assert.match(result.reason, /^advanced-option:/);
+  }
+  assert.equal(loads, 0);
+
+  for (let i = 0; i < 2; i++) {
+    const result = await route(message);
+    assert.equal(result.engine, 'rust-wasm');
+    const pdf = await PDFDocument.load(result.bytes);
+    assert.equal(pdf.getPageCount(), 5);
+    assert.deepEqual(pdf.getPages().map(page => page.getSize()), [
+      ...(await PDFDocument.load(b)).getPages().map(page => page.getSize()),
+      ...(await PDFDocument.load(a)).getPages().map(page => page.getSize()),
+    ]);
+  }
+  assert.equal(loads, 1);
+
+  const incremental = await createIncrementalOrdinaryPdf();
+  const result = await route({
+    ...message,
+    files: [{ name: 'A', data: toBuffer(incremental) }, files[1]],
+  });
+  assert.equal(result.engine, 'fallback');
+  assert.equal(result.reason, 'unsupported-pdf');
+  assert.equal(runs, 3);
+
+  for (const key of ['Outlines', 'AcroForm', 'Names', 'Dests', 'AF', 'OutputIntents']) {
+    const doc = await PDFDocument.load(a);
+    doc.catalog.set(PDFName.of(key), doc.context.obj({}));
+    const data = toBuffer(await doc.save());
+    const result = await route({ ...message, files: [{ name: 'A', data }, files[1]] });
+    assert.equal(result.reason, 'unsupported-pdf', key);
+  }
+});
 
 async function renderPngs(pdfBytes) {
   const gsMod = (await import(gsJsUrl.href)).default;

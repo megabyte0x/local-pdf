@@ -169,6 +169,35 @@ fn load_supported_document(bytes: &[u8]) -> Result<Document, MergeError> {
                 "optional-content configurations (/OCProperties) are not supported by the Rust PDF merger",
             ));
         }
+        let marked = catalog
+            .get_deref(b"MarkInfo", &document)
+            .and_then(Object::as_dict)
+            .and_then(|info| info.get_deref(b"Marked", &document));
+        if catalog.has(b"StructTreeRoot") || matches!(marked, Ok(Object::Boolean(true))) {
+            return Err(MergeError::Unsupported(
+                "tagged PDFs are not supported by the Rust PDF merger",
+            ));
+        }
+        if catalog.has(b"URI") {
+            return Err(MergeError::Unsupported(
+                "catalog URI settings are not supported by the Rust PDF merger",
+            ));
+        }
+        if [
+            b"Outlines".as_slice(),
+            b"AcroForm",
+            b"Names",
+            b"Dests",
+            b"AF",
+            b"OutputIntents",
+        ]
+        .iter()
+        .any(|key| catalog.has(key))
+        {
+            return Err(MergeError::Unsupported(
+                "document-level bookmarks, forms, named resources, attachments, and output intents are not supported by the Rust PDF merger",
+            ));
+        }
     }
     Ok(document)
 }
@@ -945,6 +974,52 @@ mod tests {
         named_goto_doc.save_to(&mut named_goto_bytes).unwrap();
         assert!(matches!(
             merge_pdfs(&[&named_goto_bytes]),
+            Err(MergeError::Unsupported(_))
+        ));
+    }
+
+    fn pdf_with_catalog_dictionary(key: &str, dictionary: Dictionary) -> Vec<u8> {
+        let mut doc = Document::load_mem(&make_single_page_pdf(300, 400, "Catalog", true)).unwrap();
+        let catalog_id = doc.trailer.get(b"Root").unwrap().as_reference().unwrap();
+        let dictionary_id = doc.add_object(dictionary);
+        doc.get_dictionary_mut(catalog_id)
+            .unwrap()
+            .set(key, Object::Reference(dictionary_id));
+        let mut bytes = Vec::new();
+        doc.save_to(&mut bytes).unwrap();
+        bytes
+    }
+
+    #[test]
+    fn rejects_structure_tree() {
+        let mut structure = Dictionary::new();
+        structure.set("Type", Object::Name(b"StructTreeRoot".to_vec()));
+        structure.set("K", Object::Array(Vec::new()));
+        let bytes = pdf_with_catalog_dictionary("StructTreeRoot", structure);
+        assert!(matches!(
+            merge_pdfs(&[&bytes]),
+            Err(MergeError::Unsupported(_))
+        ));
+    }
+
+    #[test]
+    fn rejects_marked_pdf_without_structure_tree() {
+        let mut info = Dictionary::new();
+        info.set("Marked", Object::Boolean(true));
+        let bytes = pdf_with_catalog_dictionary("MarkInfo", info);
+        assert!(matches!(
+            merge_pdfs(&[&bytes]),
+            Err(MergeError::Unsupported(_))
+        ));
+    }
+
+    #[test]
+    fn rejects_catalog_uri_base() {
+        let mut uri = Dictionary::new();
+        uri.set("Base", Object::string_literal("https://example.com/docs/"));
+        let bytes = pdf_with_catalog_dictionary("URI", uri);
+        assert!(matches!(
+            merge_pdfs(&[&bytes]),
             Err(MergeError::Unsupported(_))
         ));
     }
