@@ -169,6 +169,21 @@ fn load_supported_document(bytes: &[u8]) -> Result<Document, MergeError> {
                 "optional-content configurations (/OCProperties) are not supported by the Rust PDF merger",
             ));
         }
+        if [
+            b"Outlines".as_slice(),
+            b"AcroForm",
+            b"Names",
+            b"Dests",
+            b"AF",
+            b"OutputIntents",
+        ]
+        .iter()
+        .any(|key| catalog.has(key))
+        {
+            return Err(MergeError::Unsupported(
+                "document-level bookmarks, forms, named resources, attachments, and output intents are not supported by the Rust PDF merger",
+            ));
+        }
     }
     Ok(document)
 }

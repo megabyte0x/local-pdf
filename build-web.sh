@@ -77,6 +77,11 @@ tar -xOzf "$build/engines/coherentpdf-2.5.5.tgz" package/LICENSE.md > "$bento/pu
 
 (
   cd "$bento"
+  if [[ "${1:-android}" == android ]]; then
+    merge_patch="$root/web/bento-merge-worker.patch"
+    patch --batch --forward -p1 < "$merge_patch"
+    trap 'patch --batch -R -p1 < "$merge_patch"' EXIT
+  fi
   node scripts/generate-blog.mjs
   node scripts/generate-static-tool-links.mjs
   SIMPLE_MODE=true DISABLE_GITHUB_STARS=true VITE_BRAND_NAME='Local PDF' VITE_USE_CDN=false \
@@ -101,6 +106,13 @@ mkdir -p "$dist"
 rsync -a --delete --exclude=/ocr/lang/*.map "$bento/dist/" "$dist/"
 cp -R "$root/web/dist/." "$dist/"
 cp "$root/web/dist-compat/android-webview-compat.js" "$dist/"
+if [[ "${1:-android}" == android ]]; then
+  npm run --prefix "$root/web" build:rust-wasm-candidate
+  cp "$root/web/local-pdf-merge.worker.js" "$dist/workers/"
+  mkdir -p "$dist/rust"
+  cp "$root/web/"pdf-{merge-worker-router,merge-router,merge-wasm-runtime,size-wasm-runtime,wasm-runtime}.js "$dist/rust/"
+  cp "$root/web/.rust-candidate-build/"local_pdf_wasm{.js,_bg.wasm} "$dist/rust/"
+fi
 mkdir -p "$dist/models/whisper-tiny" "$dist/ort" "$dist/local-fonts" "$dist/licenses"
 cp -R "$build/model/." "$dist/models/whisper-tiny/"
 if [[ "${1:-android}" == android ]]; then
