@@ -101,10 +101,10 @@ async function renderPdfPagesPng(pdfBytes) {
     '-q', '-dNOPAUSE', '-dBATCH', '-sDEVICE=png16m', '-r72', '-sOutputFile=/page-%d.png', '/input.pdf',
   ]);
   assert.equal(exitCode, 0, 'Ghostscript rendered merged PDF cleanly');
+  const pageCount = gs.FS.readdir('/').filter(name => /^page-\d+\.png$/.test(name)).length;
   const pages = [];
-  for (let i = 1; ; i++) {
-    try { pages.push(Buffer.from(gs.FS.readFile(`/page-${i}.png`))); }
-    catch { break; }
+  for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
+    pages.push(Buffer.from(gs.FS.readFile(`/page-${pageNumber}.png`)));
   }
   return pages;
 }
@@ -161,11 +161,12 @@ function appendIncrementalUpdate(bytes) {
 function damageStartXref(bytes) {
   const text = Buffer.from(bytes).toString('latin1');
   const marker = text.lastIndexOf('startxref');
+  assert.ok(marker >= 0, 'fixture contains a startxref marker');
   const start = marker + 'startxref'.length;
   let digits = start;
-  while (/\s/.test(text[digits] ?? '')) digits++;
+  for (; digits < text.length && /\s/.test(text[digits]); digits++) {}
   let end = digits;
-  while (/\d/.test(text[end] ?? '')) end++;
+  for (; end < text.length && /\d/.test(text[end]); end++) {}
   assert.ok(end > digits, 'fixture has a startxref offset');
   return Buffer.from(`${text.slice(0, digits)}0${text.slice(end)}`, 'latin1');
 }

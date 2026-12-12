@@ -61,6 +61,7 @@ test('repeated parser failures release both allocations each time', () => {
 test('successful results release both allocations', () => {
   const mock = mockExports({
     run(_input, _length, output) {
+      mock.exports.memory.grow(1);
       const view = new DataView(mock.exports.memory.buffer);
       [2, 768, 1536, 9, 1024, 2048].forEach((value, index) => view.setBigUint64(output + index * 8, BigInt(value), true));
       return 0;
