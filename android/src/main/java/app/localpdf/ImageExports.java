@@ -31,13 +31,13 @@ import org.json.JSONObject;
 
 final class ImageExports {
     private static final String IMAGE_PATH = "/android-images/";
-    private static final long CACHE_LIMIT = 512L * 1024 * 1024;
-    private static final long CACHE_TTL = 24L * 60 * 60 * 1000;
+    private static final long MAX_STAGED_BYTES = 512L * 1024 * 1024;
+    private static final long CACHE_TTL_MS = 24L * 60 * 60 * 1000;
     private final ContentResolver resolver;
     private final SharedPreferences saved;
     private final File directory;
     private final Map<String, Image> staged = new HashMap<>();
-    private long bytes;
+    private long stagedBytes;
     private boolean closed;
 
     static final class Image {
@@ -67,27 +67,35 @@ final class ImageExports {
     static void expire(Context context) {
         File[] files = ImageShareProvider.directory(context).listFiles();
         if (files == null) return;
-        long cutoff = System.currentTimeMillis() - CACHE_TTL;
+        long cutoff = System.currentTimeMillis() - CACHE_TTL_MS;
         for (File file : files) {
-            if (ImageShareProvider.validId(file.getName()) && file.lastModified() < cutoff) file.delete();
+            if (ImageShareProvider.validId(file.getName())
+                    && file.lastModified() < cutoff) file.delete();
         }
     }
 
     synchronized String stage(File file, String name, String mime) {
-        long length = file.length();
-        if (closed || length == 0 || bytes + length > CACHE_LIMIT || !isImageMime(mime)) return null;
+        assert stagedBytes >= 0 && stagedBytes <= MAX_STAGED_BYTES;
+        long fileBytes = file.length();
+        if (closed || fileBytes == 0 || fileBytes > MAX_STAGED_BYTES - stagedBytes
+                || !isImageMime(mime)) {
+            return null;
+        }
         String id = UUID.randomUUID().toString();
-        if (!directory.isDirectory() && !directory.mkdirs() && !directory.isDirectory()) return null;
+        assert !staged.containsKey(id);
+        if (!directory.isDirectory()
+                && !directory.mkdirs() && !directory.isDirectory()) return null;
         if (!file.renameTo(new File(directory, id))) return null;
         staged.put(id, new Image(id, name, mime, null, System.currentTimeMillis()));
-        bytes += length;
+        stagedBytes += fileBytes;
+        assert stagedBytes <= MAX_STAGED_BYTES;
         return id;
     }
 
     synchronized void clear() {
         for (Image image : staged.values()) deleteUnused(image);
         staged.clear();
-        bytes = 0;
+        stagedBytes = 0;
     }
 
     synchronized void close() {
@@ -110,13 +118,15 @@ final class ImageExports {
 
     synchronized void releaseAfterSave(List<Image> images) {
         for (Image image : images) {
+            assert image.saves > 0;
             image.saves--;
             if (!staged.containsKey(image.id)) deleteUnused(image);
         }
     }
 
     private void deleteUnused(Image image) {
-        if (image.media == null && !image.retained && image.saves == 0) new File(directory, image.id).delete();
+        if (image.media == null
+                && !image.retained && image.saves == 0) new File(directory, image.id).delete();
     }
 
     List<Image> select(String keys, boolean fromGallery) {
@@ -152,7 +162,8 @@ final class ImageExports {
         };
         if (image != null) {
             try {
-                InputStream stream = image.media == null ? new FileInputStream(new File(directory, image.id))
+                InputStream stream = image.media == null
+                        ? new FileInputStream(new File(directory, image.id))
                         : resolver.openInputStream(image.media);
                 if (stream != null) {
                     Map<String, String> headers = new HashMap<>();
@@ -170,7 +181,8 @@ final class ImageExports {
         for (String id : saved.getAll().keySet()) {
             Image image = savedImage(id);
             if (image == null) continue;
-            try (Cursor cursor = resolver.query(image.media, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            try (Cursor cursor = resolver.query(image.media,
+                    new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
                 if (cursor != null && cursor.moveToFirst()) {
                     String displayName = cursor.getString(0);
                     images.add(new Image(image.id, displayName == null ? image.name : displayName,
@@ -207,7 +219,8 @@ final class ImageExports {
         values.put(MediaStore.Images.Media.DISPLAY_NAME, image.name);
         values.put(MediaStore.Images.Media.MIME_TYPE, image.mime);
         if (scoped) {
-            values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Local PDF");
+            values.put(MediaStore.Images.Media.RELATIVE_PATH,
+                    Environment.DIRECTORY_PICTURES + "/Local PDF");
             values.put(MediaStore.Images.Media.IS_PENDING, 1);
         }
         Uri target = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
@@ -220,7 +233,9 @@ final class ImageExports {
             if (scoped) {
                 ContentValues published = new ContentValues();
                 published.put(MediaStore.Images.Media.IS_PENDING, 0);
-                if (resolver.update(target, published, null, null) != 1) throw new IOException("Gallery unavailable");
+                if (resolver.update(target, published, null, null) != 1) {
+                    throw new IOException("Gallery unavailable");
+                }
             }
             String record = new JSONObject().put("uri", target.toString()).put("name", image.name)
                     .put("mime", image.mime).put("date", System.currentTimeMillis()).toString();
@@ -232,8 +247,11 @@ final class ImageExports {
     }
 
     Intent share(List<Image> images) {
+        assert !images.isEmpty();
         ArrayList<Uri> uris = new ArrayList<>();
-        for (Image image : images) uris.add(image.media == null ? ImageShareProvider.uri(image) : image.media);
+        for (Image image : images) {
+            uris.add(image.media == null ? ImageShareProvider.uri(image) : image.media);
+        }
         boolean single = uris.size() == 1;
         String type = images.get(0).mime;
         for (Image image : images) {
@@ -244,11 +262,13 @@ final class ImageExports {
         }
         ClipData clip = ClipData.newRawUri("Images", uris.get(0));
         for (int i = 1; i < uris.size(); i++) clip.addItem(new ClipData.Item(uris.get(i)));
-        Intent share = new Intent(single ? Intent.ACTION_SEND : Intent.ACTION_SEND_MULTIPLE).setType(type);
+        Intent share = new Intent(single ? Intent.ACTION_SEND
+                : Intent.ACTION_SEND_MULTIPLE).setType(type);
         if (single) share.putExtra(Intent.EXTRA_STREAM, uris.get(0));
         else share.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
         share.setClipData(clip);
         share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        assert clip.getItemCount() == images.size();
         return Intent.createChooser(share, null);
     }
 }

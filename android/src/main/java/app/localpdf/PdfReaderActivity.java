@@ -30,8 +30,21 @@ public class PdfReaderActivity extends Activity {
             return;
         }
 
+        assert reader == null;
         LinearLayout frame = Ui.column(this);
         frame.setBackgroundColor(Ui.BG);
+        frame.addView(createHeader(source), new LinearLayout.LayoutParams(-1, -2));
+        reader = createReader(source);
+        frame.addView(reader, new LinearLayout.LayoutParams(-1, 0, 1));
+        setContentView(frame);
+        Uri viewerUrl = new Uri.Builder().scheme("https").authority(READER_HOST).path(VIEWER_PATH)
+                .appendQueryParameter("file", "https://" + READER_HOST + DOCUMENT_PATH).build();
+        assert reader.getParent() == frame && LocalWeb.isOrigin(viewerUrl, READER_HOST);
+        reader.loadUrl(viewerUrl.toString());
+    }
+
+    private LinearLayout createHeader(Uri source) {
+        assert PdfContent.isContentUri(source);
         LinearLayout header = new LinearLayout(this);
         header.setGravity(android.view.Gravity.CENTER_VERTICAL);
         header.setPadding(Ui.dp(this, 12), Ui.dp(this, 5), Ui.dp(this, 12), Ui.dp(this, 7));
@@ -53,9 +66,13 @@ public class PdfReaderActivity extends Activity {
             startActivity(target);
         });
         header.addView(convert);
-        frame.addView(header, new LinearLayout.LayoutParams(-1, -2));
+        assert back.hasOnClickListeners() && convert.hasOnClickListeners();
+        return header;
+    }
 
-        reader = new WebView(this);
+    private WebView createReader(Uri source) {
+        assert PdfContent.isContentUri(source);
+        WebView reader = new WebView(this);
         reader.setBackgroundColor(Ui.BG);
         WebSettings settings = reader.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -65,37 +82,43 @@ public class PdfReaderActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setBlockNetworkLoads(true);
         reader.setWebViewClient(new WebViewClient() {
-            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view,
+                    WebResourceRequest request) {
                 Uri url = request.getUrl();
                 if (!LocalWeb.isOrigin(url, READER_HOST) || !"GET".equals(request.getMethod())) {
                     return LocalWeb.empty(403, "Blocked");
                 }
                 String path = url.getPath();
-                if (DOCUMENT_PATH.equals(path)) return PdfContent.open(getContentResolver(), source);
-                if (path != null && !path.contains("..") && !path.contains("\\") && path.indexOf('\0') < 0
-                        && (path.startsWith("/pdfjs-viewer/") || "/android-webview-compat.js".equals(path))) {
+                if (DOCUMENT_PATH.equals(path)) {
+                    return PdfContent.open(getContentResolver(), source);
+                }
+                if (path != null
+                        && !path.contains("..") && !path.contains("\\") && path.indexOf('\0') < 0
+                        && (path.startsWith("/pdfjs-viewer/")
+                                || "/android-webview-compat.js".equals(path))) {
                     return LocalWeb.assetResponse(getAssets(), path.substring(1));
                 }
                 return LocalWeb.empty(404, "Not found");
             }
 
-            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
                 return !LocalWeb.isOrigin(url, READER_HOST) || !VIEWER_PATH.equals(url.getPath());
             }
 
-            @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
                 closeReader();
-                Toast.makeText(PdfReaderActivity.this, "Couldn’t display the PDF.", Toast.LENGTH_LONG).show();
+                Toast.makeText(PdfReaderActivity.this, "Couldn’t display the PDF.",
+                        Toast.LENGTH_LONG).show();
                 finish();
                 return true;
             }
         });
-        frame.addView(reader, new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(frame);
-        Uri viewerUrl = new Uri.Builder().scheme("https").authority(READER_HOST).path(VIEWER_PATH)
-                .appendQueryParameter("file", "https://" + READER_HOST + DOCUMENT_PATH).build();
-        reader.loadUrl(viewerUrl.toString());
+        assert settings.getBlockNetworkLoads() && !settings.getAllowContentAccess();
+        return reader;
     }
 
     private void closeReader() {

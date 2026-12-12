@@ -98,7 +98,9 @@ public class MainActivity extends Activity {
         Uri url = Uri.parse(LocalWeb.ORIGIN + "/" + tool.url());
         if (convertImages) {
             FILES.execute(() -> ImageExports.expire(getApplicationContext()));
-            if (readerPdf != null) url = url.buildUpon().appendQueryParameter("reader", "1").build();
+            if (readerPdf != null) {
+                url = url.buildUpon().appendQueryParameter("reader", "1").build();
+            }
         }
         web = new LocalWeb(this, convertImages, readerPdf);
         frame.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -141,7 +143,8 @@ public class MainActivity extends Activity {
 
     boolean savePending() { return pendingSave != null; }
 
-    void imageAction(LocalWeb sender, ImageExports store, List<ImageExports.Image> images, boolean gallery) {
+    void imageAction(LocalWeb sender, ImageExports store, List<ImageExports.Image> images,
+            boolean gallery) {
         if (sender != web || isFinishing()) return;
         if (!gallery) {
             try {
@@ -155,14 +158,17 @@ public class MainActivity extends Activity {
         }
         Runnable save = () -> saveImages(sender, store, images);
         if (Build.VERSION.SDK_INT == 28
-                && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                        != PackageManager.PERMISSION_GRANTED) {
             permissionSender = sender;
             afterPhotoPermission = save;
-            requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, PHOTO_PERMISSION);
+            requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                    PHOTO_PERMISSION);
         } else save.run();
     }
 
-    @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request != PHOTO_PERMISSION) return;
         Runnable save = afterPhotoPermission;
@@ -195,14 +201,16 @@ public class MainActivity extends Activity {
 
     private void imageStatus(LocalWeb sender, String status, int saved, int failed) {
         if (sender == web && !isFinishing()) sender.evaluateJavascript(
-                "window.onImageAction?.(" + JSONObject.quote(status) + "," + saved + "," + failed + ")", null);
+                "window.onImageAction?.(" + JSONObject.quote(status) + "," + saved
+                        + "," + failed + ")", null);
     }
 
     void voice(LocalWeb sender, String text, String language, boolean export) {
         if (sender != web || isFinishing()) return;
         speech.request(sender, text, language, export, message -> {
             if (sender == web) sender.evaluateJavascript(
-                    "window.onLocalSpeechStatus?.(" + org.json.JSONObject.quote(message) + ")", null);
+                    "window.onLocalSpeechStatus?.("
+                            + org.json.JSONObject.quote(message) + ")", null);
         });
     }
 
@@ -255,8 +263,10 @@ public class MainActivity extends Activity {
 
     private void about() {
         new AlertDialog.Builder(this).setTitle("About Local PDF")
-                .setMessage("PDF tools and camera scanning run on this device. Files are saved to the location you select.\n\n"
-                        + "PDF tools are built on BentoPDF 2.8.12 (AGPL-3.0). OCR is powered by Tesseract. "
+                .setMessage("PDF tools and camera scanning run on this device. "
+                        + "Files are saved to the location you select.\n\n"
+                        + "PDF tools are built on BentoPDF 2.8.12 (AGPL-3.0). "
+                        + "OCR is powered by Tesseract. "
                         + "License and corresponding source are included with the distribution.")
                 .setPositiveButton("Done", null).show();
     }
