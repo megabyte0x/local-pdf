@@ -1,0 +1,7 @@
+--- a/src/js/logic/merge-pdf-page.ts
++++ b/src/js/logic/merge-pdf-page.ts
+@@ -52,3 +52,3 @@
+ const mergeWorker = new Worker(
+-  import.meta.env.BASE_URL + 'workers/merge.worker.js'
++  import.meta.env.BASE_URL + 'workers/local-pdf-merge.worker.js'
+ );

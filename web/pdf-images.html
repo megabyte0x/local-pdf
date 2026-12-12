@@ -28,8 +28,13 @@
             </select></label>
             <label><span data-label="quality"></span><select name="quality">
               <option value="low" data-label="low"></option>
-              <option value="normal" selected data-label="normal"></option>
-              <option value="high" data-label="high"></option>
+              <option value="normal" data-label="normal"></option>
+              <option value="high" selected data-label="high"></option>
+            </select></label>
+            <label><span data-label="resolution"></span><select name="dpi">
+              <option value="150">150 DPI</option>
+              <option value="200">200 DPI</option>
+              <option value="300" selected>300 DPI</option>
             </select></label>
             <label><span data-label="layout"></span><select name="layout">
               <option value="separate" data-label="separate"></option><option value="long" data-label="long"></option>
@@ -47,7 +52,7 @@
         <ul id="issues" class="issues"></ul>
         <section id="results" hidden>
           <h2 data-label="results"></h2>
-          <p id="scaled" hidden data-label="scaled"></p>
+          <p id="scaled" hidden role="status" data-label="scaled"></p>
           <div class="toolbar">
             <button id="save-all" type="button" data-label="saveAll"></button>
             <button id="share-all" type="button" data-label="shareAll"></button>

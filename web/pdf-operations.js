@@ -1,6 +1,6 @@
 import { PDFDocument } from 'pdf-lib';
-import JSZip from 'jszip';
-import { analyzeSizeJavaScript } from './pdf-size-js.js';
+import { analyzeSizeJavaScript, formatSizeAnalysis } from './pdf-size-js.js';
+import { loadPdfWasmTools } from './pdf-wasm-loader.js';
 
 const PDF_MIME = 'application/pdf';
 export const pdfBlob = (data) => new Blob([data], { type: PDF_MIME });
@@ -93,7 +93,7 @@ async function section(source, start, end) {
 
 export async function archiveSections(file, mode, option, update) {
   const source = await PDFDocument.load(await file.arrayBuffer());
-  const zip = new JSZip();
+  const entries = [];
   const pages = source.getPageCount();
   if (mode === 'size') {
     const limit = Number(option) * 1024;
@@ -114,10 +114,10 @@ export async function archiveSections(file, mode, option, update) {
           else high = next - 1;
         }
       }
-      zip.file(`pages-${first + 1}-${end}.pdf`, payload);
+      entries.push({ name: `pages-${first + 1}-${end}.pdf`, data: payload });
       first = end;
     }
-    if (warnings.length) zip.file('oversize-pages.txt', warnings.join('\n'));
+    if (warnings.length) entries.push({ name: 'oversize-pages.txt', data: warnings.join('\n') });
   } else {
     const pdf = await openPdf(file);
     let boundaries;
@@ -141,14 +141,21 @@ export async function archiveSections(file, mode, option, update) {
     boundaries = Array.from(new Set([0, ...boundaries, pages])).filter(i => i >= 0 && i <= pages).sort((a, b) => a - b);
     for (let i = 1; i < boundaries.length; i++) {
       const start = boundaries[i - 1], end = boundaries[i];
-      zip.file(`pages-${start + 1}-${end}.pdf`, await section(source, start, end));
+      entries.push({ name: `pages-${start + 1}-${end}.pdf`, data: await section(source, start, end) });
     }
   }
-  return zip.generateAsync({ type: 'blob', mimeType: 'application/zip' });
+  const { buildZip } = await loadPdfWasmTools();
+  return new Blob([buildZip(entries)], { type: 'application/zip' });
 }
 
 export async function analyzeSize(file) {
-  return analyzeSizeJavaScript(file);
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const { analyzeSize: analyzeWasm } = await loadPdfWasmTools();
+    return formatSizeAnalysis(file, analyzeWasm(bytes));
+  } catch {
+    return analyzeSizeJavaScript(file);
+  }
 }
 
 export function pieces(text) {

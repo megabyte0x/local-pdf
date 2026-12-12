@@ -4,11 +4,12 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import zlib from 'node:zlib';
 
-import { PDFDocument, degrees } from 'pdf-lib';
+import { PDFDocument, PDFName, degrees } from 'pdf-lib';
 
 import { analyzeSizeJavaScriptRaw } from '../pdf-size-js.js';
 import { createPdfToolsFromExports } from '../pdf-wasm-runtime.js';
 import { canUseRustMerge, createMergeRouter } from '../pdf-merge-router.js';
+import { createMergeWorkerRouter } from '../pdf-merge-worker-router.js';
 import {
   createAnnotatedOrdinaryPdf,
   createMultiPageTextPdf,
@@ -16,10 +17,9 @@ import {
 } from './pdf-merge-fixtures.js';
 import { createSizeAnalyzerFixture } from './size-analyzer-fixtures.js';
 
-const wasmJsUrl = new URL('../.rust-candidate-build/local_pdf_wasm.js', import.meta.url);
-const wasmBgUrl = new URL('../.rust-candidate-build/local_pdf_wasm_bg.wasm', import.meta.url);
-const standaloneSizeUrl = new URL('../.rust-candidate-build/local_pdf_size_analyzer_bg.wasm', import.meta.url);
-const standaloneMergeUrl = new URL('../.rust-candidate-build/local_pdf_merge_bg.wasm', import.meta.url);
+const wasmBgUrl = new URL('../.rust-candidate-build/local_pdf_wasm.wasm', import.meta.url);
+const standaloneSizeUrl = new URL('../.rust-candidate-build/local_pdf_size_analyzer.wasm', import.meta.url);
+const standaloneMergeUrl = new URL('../.rust-candidate-build/local_pdf_merge.wasm', import.meta.url);
 const gsJsUrl = new URL('../../build/bentopdf-2.8.12/public/engines/ghostscript/assets/gs.js', import.meta.url);
 const gsAssetsDir = fileURLToPath(new URL('../../build/bentopdf-2.8.12/public/engines/ghostscript/assets/', import.meta.url));
 const encryptedRc4Path = fileURLToPath(new URL('../../build/encrypted-size-analyzer.pdf', import.meta.url));
@@ -28,8 +28,8 @@ const encryptedAesPath = fileURLToPath(new URL('../../build/review-aes-empty-pas
 let cachedExports = null;
 async function loadConsolidatedExports() {
   if (cachedExports) return cachedExports;
-  const { default: init } = await import(wasmJsUrl.href);
-  cachedExports = await init({ module_or_path: readFileSync(wasmBgUrl) });
+  const { instance } = await WebAssembly.instantiate(readFileSync(wasmBgUrl), {});
+  cachedExports = instance.exports;
   return cachedExports;
 }
 
@@ -52,6 +52,71 @@ async function createIncrementalOrdinaryPdf() {
   const base = new Uint8Array(await doc.save({ useObjectStreams: false }));
   return appendIncrementalUpdate(base);
 }
+
+test('shipping merge worker routes ordered whole-file jobs through WASM and delegates advanced and unsupported jobs', async () => {
+  const a = await createAnnotatedOrdinaryPdf({ label: 'A' });
+  const b = await createMultiPageTextPdf({ label: 'B', pageCount: 3 });
+  const toBuffer = bytes => Uint8Array.from(bytes).buffer;
+  const files = [{ name: 'A', data: toBuffer(a) }, { name: 'B', data: toBuffer(b) }];
+  const jobs = ['B', 'A'].map(fileName => ({ fileName, rangeType: 'all' }));
+  let loads = 0;
+  let runs = 0;
+  const route = createMergeWorkerRouter({
+    loadExports: async () => {
+      loads++;
+      const exports = await loadConsolidatedExports();
+      return {
+        ...exports,
+        pdf_merge_run(...args) {
+          runs++;
+          return exports.pdf_merge_run(...args);
+        },
+      };
+    },
+  });
+  const message = { command: 'merge', files, jobs };
+
+  for (const advanced of [
+    { retainPageLabels: true },
+    { removeDuplicateFonts: true },
+    { jobs: [{ ...jobs[0], rangeType: 'specific', rangeString: '1' }, jobs[1]] },
+    { jobs: [{ ...jobs[0], rangeType: 'range', startPage: 1, endPage: 2 }, jobs[1]] },
+  ]) {
+    const result = await route({ ...message, ...advanced });
+    assert.equal(result.engine, 'fallback');
+    assert.match(result.reason, /^advanced-option:/);
+  }
+  assert.equal(loads, 0);
+
+  for (let i = 0; i < 2; i++) {
+    const result = await route(message);
+    assert.equal(result.engine, 'rust-wasm');
+    const pdf = await PDFDocument.load(result.bytes);
+    assert.equal(pdf.getPageCount(), 5);
+    assert.deepEqual(pdf.getPages().map(page => page.getSize()), [
+      ...(await PDFDocument.load(b)).getPages().map(page => page.getSize()),
+      ...(await PDFDocument.load(a)).getPages().map(page => page.getSize()),
+    ]);
+  }
+  assert.equal(loads, 1);
+
+  const incremental = await createIncrementalOrdinaryPdf();
+  const result = await route({
+    ...message,
+    files: [{ name: 'A', data: toBuffer(incremental) }, files[1]],
+  });
+  assert.equal(result.engine, 'fallback');
+  assert.equal(result.reason, 'unsupported-pdf');
+  assert.equal(runs, 3);
+
+  for (const key of ['Outlines', 'AcroForm', 'Names', 'Dests', 'AF', 'OutputIntents']) {
+    const doc = await PDFDocument.load(a);
+    doc.catalog.set(PDFName.of(key), doc.context.obj({}));
+    const data = toBuffer(await doc.save());
+    const result = await route({ ...message, files: [{ name: 'A', data }, files[1]] });
+    assert.equal(result.reason, 'unsupported-pdf', key);
+  }
+});
 
 async function renderPngs(pdfBytes) {
   const gsMod = (await import(gsJsUrl.href)).default;
@@ -255,4 +320,38 @@ test('merge router cleanly falls back on unsupported PDFs (status 2) without los
 
   // Truly invalid bytes: fallback also throws cleanly
   await assert.rejects(() => router([new Uint8Array([1, 2, 3, 4])]));
+});
+
+test('consolidated WASM binary encodes JPEG, builds ZIP archives, and hashes MD5 via pdf-common', async () => {
+  const exports = await loadConsolidatedExports();
+  const { encodeJpeg, buildZip, md5Hex } = createPdfToolsFromExports(exports);
+
+  // MD5 known RFC 1321 test vectors
+  assert.equal(md5Hex(new Uint8Array()), 'd41d8cd98f00b204e9800998ecf8427e');
+  assert.equal(md5Hex(new TextEncoder().encode('abc')), '900150983cd24fb0d6963f7d28e17f72');
+
+  // JPEG 4:4:4 baseline encoding with JFIF DPI
+  const rgba = new Uint8Array(16 * 16 * 4);
+  for (let i = 0; i < rgba.length; i += 4) {
+    rgba[i] = 180;
+    rgba[i + 1] = 100;
+    rgba[i + 2] = 60;
+    rgba[i + 3] = 255;
+  }
+  const jpg = encodeJpeg(rgba, 16, 16, { quality: 92, dpi: 300 });
+  assert.equal(jpg[0], 0xff);
+  assert.equal(jpg[1], 0xd8);
+  assert.equal(jpg[jpg.length - 2], 0xff);
+  assert.equal(jpg[jpg.length - 1], 0xd9);
+
+  // ZIP creation with stored mimetype (EPUB pattern) + deflated entry
+  const zip = buildZip([
+    { name: 'mimetype', data: 'application/epub+zip', compression: 0 },
+    { name: 'hello.txt', data: 'hello local-pdf '.repeat(64), compression: 1 },
+  ]);
+  assert.equal(zip[0], 0x50); // 'P'
+  assert.equal(zip[1], 0x4b); // 'K'
+  assert.equal(zip[2], 0x03);
+  assert.equal(zip[3], 0x04);
+  assert.ok(Buffer.from(zip).includes('application/epub+zip'));
 });
