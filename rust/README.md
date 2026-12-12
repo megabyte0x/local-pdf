@@ -1,10 +1,16 @@
-# Local PDF Rust/WASM analyzer candidate
+# Local PDF Rust/WASM candidates
 
 ## Shipping boundary
 
 The size analyzer remains a testable Rust/WASM candidate, not a production path. `web/pdf-operations.js::analyzeSize` delegates to the existing JavaScript implementation. The Android and iOS native stacks are unchanged, and the production web and mobile builds do not compile, stage, load, or package this candidate. PDF bytes and existing UI output therefore continue through the current offline JavaScript path.
 
 The candidate does not rewrite PDFs. It reports raw stream-byte totals in the existing precedence: Images, Metadata, Fonts, Page content, then Other streams. Structural `/ObjStm` and `/XRef` streams are excluded to match the JavaScript analyzer's object enumeration. The adapter preserves its direct-array behavior for page `/Contents` references. All encrypted PDFs, incremental updates, and PDFs for which `lopdf` reports cross-reference recovery are explicitly rejected rather than reported with partial or decrypted-byte totals. It also rejects documents when active normal/compressed xref entries do not match the loaded object IDs, excluding free entries. This detects objects omitted or misidentified despite an active xref entry; it cannot prove completeness when the xref metadata itself omits an object or guarantee semantic parity with other parsers. The production JavaScript analyzer remains unchanged.
+
+## Right-angle rotation candidate
+
+`local_pdf_page_operations` contains only page-level rotations in multiples of 90 degrees. Non-right-angle deltas are rejected by both the Rust API and its JavaScript adapter. The implementation updates page rotation metadata and preserves existing page objects and annotations. Encrypted PDFs, incremental updates, repaired cross-reference data, and linearized PDFs with multiple cross-reference sections are unsupported. Callers must provide decrypted, non-recovered input bytes.
+
+This candidate is not enabled by default or included in shipping assets. The app's normal path remains BentoPDF's existing pdf-lib rotation. `npm test --prefix web` runs the candidate WASM checks and `npm run render:pdf-operations --prefix web` performs the host right-angle rendering comparison. These are host checks, not Android WebView evidence.
 
 ## Toolchain and candidate checks
 
@@ -16,9 +22,9 @@ cargo test --manifest-path rust/Cargo.toml --locked
 npm test --prefix web
 ```
 
-The web test script selects only `local_pdf_size_analyzer` by package name, transforms that exact workspace artifact with the pinned wasm-bindgen CLI, generates an encrypted fixture, and compares raw category numbers and formatted results to the current JavaScript implementation. The build and generated glue live under ignored candidate-only directories. The `build-web.sh` production path does not discover or glob Rust artifacts, so stale outputs from removed workspace members cannot enter app packages.
+The web test script builds the Rust candidates and generates the analyzer's encrypted fixtures before running the tests. To build only the standalone right-angle rotation candidate, run `npm run build:rust-page-operations-candidate --prefix web`. The build and generated glue live under ignored candidate-only directories. The `build-web.sh` production path does not discover or glob Rust artifacts, so candidate outputs cannot enter app packages by default.
 
-Run `npm run bench --prefix web` for the fixed Node benchmark. It uses a separate Node process for each cold workload and seven warm measurements, verifies exact formatted-output parity, and reports the wasm file read/initialization and parser stages. Cold timing includes the local WASM file read, wasm-bindgen initialization, PDF `arrayBuffer()`, analysis, and formatting; warm timing includes PDF `arrayBuffer()`, analysis, and formatting. Fixture generation, Node process startup, and JavaScript module imports occur outside the timer. This is host Node evidence only, not Android WebView or iOS WebKit performance.
+Run `npm run bench --prefix web` for the size-analyzer benchmark. Right-angle rotation output fidelity is checked against pdf-lib by the host rendering test; device performance and package cost must be measured on Android before adoption.
 
 ## Measurements
 

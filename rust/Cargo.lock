@@ -286,6 +286,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "local_pdf_page_operations"
+version = "0.1.0"
+dependencies = [
+ "lopdf",
+]
+
+[[package]]
 name = "local_pdf_size_analyzer"
 version = "0.1.0"
 dependencies = [
