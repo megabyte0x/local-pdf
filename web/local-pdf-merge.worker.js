@@ -18,7 +18,7 @@ async function handleMerge(event) {
       import('../rust/pdf-wasm-loader.js'),
     ]).then(
       ([{ createMergeWorkerRouter }, { loadPdfWasmExports }]) => createMergeWorkerRouter({
-        loadExports: () => loadPdfWasmExports(new URL('../rust/local_pdf_wasm.wasm', import.meta.url)),
+        loadExports: () => loadPdfWasmExports(new URL('../rust/local_pdf_wasm.wasm', self.location.href)),
       }),
     );
     const route = await routeMerge;
