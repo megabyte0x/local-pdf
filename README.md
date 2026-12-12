@@ -13,13 +13,13 @@ Android loads the bundle through a restricted WebView and has no internet permis
 
 ## Build for Android
 
-Use Linux, JDK 17+, Node.js 24, Python 3, Android SDK platform 35, Android build tools 35.0.0, OpenSSL, curl, patch, tar, rsync, and zip. Install Rust with rustup (the repository pins the toolchain and WASM target) and run `cargo install --locked wasm-bindgen-cli --version 0.2.130`. Set `ANDROID_SDK_ROOT` if the SDK is elsewhere. Run `bash build.sh` to generate the signed APK under `out/`.
+Use Linux, JDK 17+, Node.js 24, Python 3, Android SDK platform 35, Android build tools 35.0.0, OpenSSL, curl, patch, tar, rsync, and zip. Install Rust with rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Set `ANDROID_SDK_ROOT` if the SDK is elsewhere. Run `bash build.sh` to generate the signed APK under `out/`.
 
 The build creates a local sideload signing key under `~/.config/local-pdf` if none exists. Preserve it to sign installable updates. You can supply `LOCALPDF_KEYSTORE` and `LOCALPDF_KEY_PASSWORD` for an existing key with alias `localpdf`.
 
 ## Build for iOS
 
-Use macOS with Xcode 26, Node.js 24, Python 3, OpenSSL, curl, tar, rsync, and XcodeGen. Run `bash build-ios.sh`, then open `ios/LocalPDF.xcodeproj` using the LocalPDF scheme. The app targets iOS and iPadOS 17 or later. The camera scanner requires a supported device. Simulator users can import photos.
+Use macOS with Xcode 26, Node.js 24, Python 3, OpenSSL, curl, tar, rsync, XcodeGen, and Rust via rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Run `bash build-ios.sh`, then open `ios/LocalPDF.xcodeproj` using the LocalPDF scheme. The app targets iOS and iPadOS 17 or later. The camera scanner requires a supported device. Simulator users can import photos.
 
 To build from the shell:
 
@@ -29,7 +29,7 @@ bash build-ios.sh -sdk iphonesimulator -destination 'generic/platform=iOS Simula
 
 Both platforms fetch pinned dependencies at build time. See [THIRD_PARTY.md](THIRD_PARTY.md) for upstream sources and license notices.
 
-On Android, Merge PDFs uses the bundled Rust/WASM engine for ordinary whole-file merges and falls back to CoherentPDF for unsupported PDFs and advanced options. The PDF size analyzer still uses JavaScript. See [Rust/WASM processing](rust/README.md) for scope, tests, and measurements.
+Both Android and iOS bundle the `pdf-common` Rust/WASM engine (`local_pdf_wasm.wasm`) for Merge PDFs (falling back to CoherentPDF for unsupported PDFs and advanced options), PDF size analysis (falling back to JavaScript), JPEG encoding, ZIP/EPUB archive creation, and MD5 fingerprinting. See [Rust/WASM processing](rust/README.md) for scope, tests, and measurements.
 
 ## Release from GitHub
 
