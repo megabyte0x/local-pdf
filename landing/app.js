@@ -108,8 +108,8 @@ for (const link of document.querySelectorAll('[data-store]')) {
     link.addEventListener('click', event => {
       event.preventDefault();
       document.getElementById('download-message').textContent = platform === 'ios'
-        ? 'The App Store release is coming soon. In the meantime, explore the source or try Local PDF on Android.'
-        : 'The Google Play release is coming soon. You can download the Android APK from our GitHub releases now.';
+        ? 'The App Store release is coming soon. In the meantime, explore the free, open-source project on GitHub.'
+        : 'The Google Play release is coming soon. In the meantime, explore the free, open-source project on GitHub.';
       downloadDialog.showModal();
     });
   }
