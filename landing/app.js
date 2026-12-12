@@ -103,7 +103,10 @@ function assert(condition, message) {
 }
 
 function renderCharts(category) {
-    assert(Object.hasOwn(BENCHMARKS, category), `Unknown benchmark category: ${category}`);
+    assert(
+        Object.prototype.hasOwnProperty.call(BENCHMARKS, category),
+        `Unknown benchmark category: ${category}`,
+    );
     const panel = document.getElementById('chart-results');
     assert(panel?.getAttribute('role') === 'tabpanel', 'Missing benchmark panel');
     const items = BENCHMARKS[category];
@@ -217,7 +220,10 @@ assert(closeDownload instanceof HTMLButtonElement, 'Missing download dialog clos
 
 for (const link of document.querySelectorAll('[data-store]')) {
     const platform = link.dataset.store;
-    assert(Object.hasOwn(STORE_URLS, platform), `Unknown download platform: ${platform}`);
+    assert(
+        Object.prototype.hasOwnProperty.call(STORE_URLS, platform),
+        `Unknown download platform: ${platform}`,
+    );
     if (STORE_URLS[platform]) {
         link.href = STORE_URLS[platform];
         link.target = '_blank';
