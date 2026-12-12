@@ -1,84 +1,99 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PDF to images</title>
-    <link rel="stylesheet" href="./pdf-images.css">
-    <script type="module" src="./pdf-images.js"></script>
-  </head>
-  <body>
-    <main>
-      <div class="toolbar">
-        <button id="show-converter" type="button" data-label="convertTab"></button>
-        <button id="show-saved" type="button" data-label="savedTab"></button>
-        <select id="theme" class="theme">
-          <option value="dark" data-label="dark"></option>
-          <option value="light" data-label="light"></option>
-          <option value="system" data-label="system"></option>
-        </select>
-      </div>
-      <section id="converter">
-        <form id="settings">
-          <label><span data-label="files"></span><input id="files" type="file" accept="application/pdf" multiple></label>
-          <p id="source" hidden data-label="readerInput"></p>
-          <div class="settings-grid">
-            <label><span data-label="format"></span><select name="format">
-              <option value="jpg">JPG / JPEG</option><option value="png">PNG</option><option value="webp">WebP</option>
-            </select></label>
-            <label><span data-label="quality"></span><select name="quality">
-              <option value="low" data-label="low"></option>
-              <option value="normal" data-label="normal"></option>
-              <option value="high" selected data-label="high"></option>
-            </select></label>
-            <label><span data-label="resolution"></span><select name="dpi">
-              <option value="150">150 DPI</option>
-              <option value="200">200 DPI</option>
-              <option value="300" selected>300 DPI</option>
-            </select></label>
-            <label><span data-label="layout"></span><select name="layout">
-              <option value="separate" data-label="separate"></option><option value="long" data-label="long"></option>
-            </select></label>
-            <label><span data-label="style"></span><select name="style">
-              <option value="original" data-label="original"></option><option value="mono" data-label="mono"></option>
-              <option value="sepia" data-label="sepia"></option><option value="contrast" data-label="contrast"></option>
-            </select></label>
-          </div>
-          <label><span data-label="pages"></span><input name="pages" type="text" placeholder="1, 3–5" aria-describedby="page-hint">
-            <small id="page-hint" data-label="pageHint"></small></label>
-          <button id="convert" type="submit" data-label="convert"></button>
-        </form>
-        <p id="progress" role="status"></p>
-        <ul id="issues" class="issues"></ul>
-        <section id="results" hidden>
-          <h2 data-label="results"></h2>
-          <p id="scaled" hidden role="status" data-label="scaled"></p>
-          <div class="toolbar">
-            <button id="save-all" type="button" data-label="saveAll"></button>
-            <button id="share-all" type="button" data-label="shareAll"></button>
-          </div>
-          <div id="images" class="images"></div>
-        </section>
-      </section>
-      <section id="saved" hidden>
-        <h2 data-label="savedTab"></h2>
-        <p id="empty" data-label="empty"></p>
-        <div id="saved-images" class="images"></div>
-      </section>
-      <p id="action-status" role="status"></p>
-    </main>
-    <dialog id="password">
-      <form method="dialog">
-        <label><span id="password-label"></span><input name="password" type="password" autocomplete="off"></label>
-        <div class="toolbar">
-          <button value="cancel" data-label="skip"></button>
-          <button value="open" data-label="open"></button>
-        </div>
-      </form>
-    </dialog>
-    <dialog id="preview">
-      <form method="dialog"><button data-label="close"></button></form>
-      <img alt="">
-    </dialog>
-  </body>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>PDF to images</title>
+        <link rel="stylesheet" href="./pdf-images.css">
+        <script type="module" src="./pdf-images.js"></script>
+    </head>
+    <body>
+        <main>
+            <div class="toolbar">
+                <button id="show-converter" type="button" data-label="convertTab"></button>
+                <button id="show-saved" type="button" data-label="savedTab"></button>
+                <select id="theme" class="theme">
+                    <option value="dark" data-label="dark"></option>
+                    <option value="light" data-label="light"></option>
+                    <option value="system" data-label="system"></option>
+                </select>
+            </div>
+            <section id="converter">
+                <form id="settings">
+                    <label>
+                        <span data-label="files"></span>
+                        <input id="files" type="file" accept="application/pdf" multiple>
+                    </label>
+                    <p id="source" hidden data-label="readerInput"></p>
+                    <div class="settings-grid">
+                        <label><span data-label="format"></span><select name="format">
+                            <option value="jpg">JPG / JPEG</option>
+                            <option value="png">PNG</option>
+                            <option value="webp">WebP</option>
+                        </select></label>
+                        <label><span data-label="quality"></span><select name="quality">
+                            <option value="low" data-label="low"></option>
+                            <option value="normal" data-label="normal"></option>
+                            <option value="high" selected data-label="high"></option>
+                        </select></label>
+                        <label><span data-label="resolution"></span><select name="dpi">
+                            <option value="150">150 DPI</option>
+                            <option value="200">200 DPI</option>
+                            <option value="300" selected>300 DPI</option>
+                        </select></label>
+                        <label><span data-label="layout"></span><select name="layout">
+                            <option value="separate" data-label="separate"></option>
+                            <option value="long" data-label="long"></option>
+                        </select></label>
+                        <label><span data-label="style"></span><select name="style">
+                            <option value="original" data-label="original"></option>
+                            <option value="mono" data-label="mono"></option>
+                            <option value="sepia" data-label="sepia"></option>
+                            <option value="contrast" data-label="contrast"></option>
+                        </select></label>
+                    </div>
+                    <label>
+                        <span data-label="pages"></span>
+                        <input name="pages" type="text" placeholder="1, 3–5"
+                            aria-describedby="page-hint">
+                        <small id="page-hint" data-label="pageHint"></small>
+                    </label>
+                    <button id="convert" type="submit" data-label="convert"></button>
+                </form>
+                <p id="progress" role="status"></p>
+                <ul id="issues" class="issues"></ul>
+                <section id="results" hidden>
+                    <h2 data-label="results"></h2>
+                    <p id="scaled" hidden role="status" data-label="scaled"></p>
+                    <div class="toolbar">
+                        <button id="save-all" type="button" data-label="saveAll"></button>
+                        <button id="share-all" type="button" data-label="shareAll"></button>
+                    </div>
+                    <div id="images" class="images"></div>
+                </section>
+            </section>
+            <section id="saved" hidden>
+                <h2 data-label="savedTab"></h2>
+                <p id="empty" data-label="empty"></p>
+                <div id="saved-images" class="images"></div>
+            </section>
+            <p id="action-status" role="status"></p>
+        </main>
+        <dialog id="password">
+            <form method="dialog">
+                <label>
+                    <span id="password-label"></span>
+                    <input name="password" type="password" autocomplete="off">
+                </label>
+                <div class="toolbar">
+                    <button value="cancel" data-label="skip"></button>
+                    <button value="open" data-label="open"></button>
+                </div>
+            </form>
+        </dialog>
+        <dialog id="preview">
+            <form method="dialog"><button data-label="close"></button></form>
+            <img alt="">
+        </dialog>
+    </body>
 </html>

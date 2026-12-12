@@ -89,3 +89,26 @@ test('successful merge copies output bytes and releases input, descriptor, and o
   assert.equal(mock.live.size, 0);
   assert.equal(mock.deallocations, 3);
 });
+
+test('packed PDF lengths beyond wasm32 are rejected before allocating in WASM', () => {
+    const mock = mockExports();
+    const merge = createPdfMergerFromExports(mock.exports);
+    const input = new Uint8Array(16 * 1024 * 1024);
+    assert.throws(() => merge(Array(256).fill(input)), /WASM memory allocation failed/);
+    assert.equal(mock.live.size, 0);
+    assert.equal(mock.deallocations, 0);
+});
+
+test('a null output pointer with nonempty output releases only input and descriptor', () => {
+    const mock = mockExports({
+        run(_inputPtr, _inputLengthBytes, descriptorPtr) {
+            const descriptor = new DataView(mock.exports.memory.buffer, descriptorPtr, 8);
+            descriptor.setUint32(4, 1, true);
+            return 0;
+        },
+    });
+    const merge = createPdfMergerFromExports(mock.exports);
+    assert.throws(() => merge([new Uint8Array([1])]), /WASM output buffer pointer was null/);
+    assert.equal(mock.live.size, 0);
+    assert.equal(mock.deallocations, 2);
+});
