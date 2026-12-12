@@ -265,5 +265,94 @@ export function createPdfToolsFromExports(exports) {
     if (exports.md5_run) {
         tools.md5Hex = createMd5HasherFromExports(exports);
     }
+    if (exports.pptx_build_run) {
+        tools.createPresentation = count => createPresentation(exports, count);
+    }
     return tools;
+}
+
+function buildPptx(exports, input) {
+    const { memory, zip_build_alloc: allocate, zip_build_dealloc: deallocate } = exports;
+    return withWasmBuffers({ memory, allocate, deallocate }, input, OUTPUT_DESCRIPTOR_SIZE_BYTES,
+        (pointer, length, descriptor) => {
+            const status = exports.pptx_build_run(pointer, length, descriptor);
+            if (status !== STATUS_OK) throw new Error('Unsupported or oversized presentation.');
+            return copyOwnedOutput(memory, descriptor, deallocate);
+        });
+}
+
+const deckBytesMax = 64 << 20;
+const objectHeaderBytes = 5 * Float64Array.BYTES_PER_ELEMENT + U32_SIZE_BYTES;
+
+// Each slide starts with its object count. The five little-endian doubles
+// are inches (x, y, width, height) and font points (zero for JPEG).
+function createPresentation(exports, pageCount) {
+    if (!Number.isInteger(pageCount) || pageCount < 1 || pageCount > 512) {
+        throw new RangeError('Expected 1–512 slides.');
+    }
+    const slides = new Array(pageCount);
+    let slideCount = 0;
+    let bytes = (pageCount + 1) * U32_SIZE_BYTES;
+    let objectsLeft = 32768;
+    let textLeft = 2 << 20;
+    function append(rect, font, data) {
+        if (slideCount === 0 || ![rect.x, rect.y, rect.w, rect.h].every(v => Number.isFinite(v) && Math.abs(v) <= 100) ||
+            rect.w < 0.00001 || rect.h < 0.00001 || !data.length ||
+            objectsLeft < 1 || bytes + objectHeaderBytes + data.length > deckBytesMax) {
+            throw new RangeError('Invalid placement or presentation too large.');
+        }
+        bytes += objectHeaderBytes + data.length;
+        objectsLeft--;
+        slides[slideCount - 1].push({ fields: [rect.x, rect.y, rect.w, rect.h, font], data });
+    }
+    return {
+        addSlide() {
+            if (slideCount >= pageCount) throw new RangeError('Too many slides.');
+            slides[slideCount++] = [];
+        },
+        addText(text, rect, font) {
+            if (!Number.isFinite(font) || font < 4 || font > 4000 ||
+                typeof text !== 'string' || text.length > Math.min(32767, textLeft) ||
+                /[\uD800-\uDFFF]/u.test(text)) throw new RangeError('Invalid slide text.');
+            const data = utf8Encoder.encode(text);
+            if (data.length > Math.min(32767, textLeft)) throw new RangeError('Too much slide text.');
+            append(rect, font, data);
+            textLeft -= data.length;
+        },
+        addImage(jpeg, rect) {
+            if (!(jpeg instanceof Uint8Array) || jpeg.length > 12 << 20) {
+                throw new RangeError('Invalid slide image.');
+            }
+            append(rect, 0, jpeg);
+        },
+        write() {
+            if (slideCount !== pageCount) throw new Error('Incomplete presentation.');
+            return buildPptx(exports, packPresentation(slides, bytes));
+        },
+    };
+}
+
+function packPresentation(slides, bytes) {
+    const packed = new Uint8Array(bytes);
+    const view = new DataView(packed.buffer);
+    let offset = 0;
+    function writeCount(count) {
+        view.setUint32(offset, count, true);
+        offset += U32_SIZE_BYTES;
+    }
+    writeCount(slides.length);
+    for (const slide of slides) {
+        writeCount(slide.length);
+        for (const { fields, data } of slide) {
+            for (const value of fields) {
+                view.setFloat64(offset, value, true);
+                offset += Float64Array.BYTES_PER_ELEMENT;
+            }
+            writeCount(data.length);
+            packed.set(data, offset);
+            offset += data.length;
+        }
+    }
+    if (offset !== bytes) throw new Error('Presentation size mismatch.');
+    return packed;
 }
