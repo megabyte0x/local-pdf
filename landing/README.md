@@ -1,0 +1,25 @@
+# Local PDF landing page
+
+Standalone static website, separate from the bundled mobile app. No npm packages, CDN, analytics, remote fonts, or build dependencies. Serve this folder from any static host, or open `index.html` directly.
+
+To create a **single HTML file** with styles, JavaScript, and screenshots embedded:
+
+```sh
+python3 landing/build.py
+```
+
+Open `landing/local-pdf.html` anywhere. Links to GitHub need a connection; the page itself works offline. To serve locally:
+
+```sh
+python3 -m http.server 4173 --directory landing --bind 0.0.0.0
+```
+
+## Content updates
+
+- **Stores:** Set `STORE_URLS.android` / `STORE_URLS.ios` in `app.js` when actual listings are public. Badges automatically become download links. Until then they say “Coming soon” and open an explanation, with GitHub Android releases as a working alternative. No store IDs are guessed.
+- **Android screenshots:** `assets/android-{home,reader,merge}.png` are unmodified, real Android emulator captures supplied by the project owner, Local PDF 1.0.3. Their original names were `localpdf-home.png`, `candidate-ordinary-reopen.png`, and `candidate-advanced-reopen.png`. They show the app home and two reader outputs; no scanner/converter UI is fabricated.
+- **iOS screenshots:** None were available at creation. The iOS tab explicitly says images are coming soon. Replace its placeholder panel with actual iOS Simulator captures and descriptive alt text when provided; never relabel Android screenshots as iOS.
+- **Benchmarks:** `BENCHMARKS` in `app.js` transcribes nine selected pairs from [pdf-common/docs/BENCHMARKS.md at 2d3032e](https://github.com/megabyte0x/pdf-common/blob/2d3032ec16d7e4d5c8508b2e77ff003256dc44ab/docs/BENCHMARKS.md). Displayed ratios match that table. The source and full methodology, including below-target results, are linked in the page. These are library microbenchmarks on desktop, **not app performance on phones**. Each horizontal bar pair shares a zero baseline and unit. Refresh the data and source together.
+- Re-run `build.py` after any change. Generated `local-pdf.html` is ignored to avoid duplicating the source/assets in git.
+
+The page supports narrow screens, horizontal screenshot swiping, keyboard tab selection (arrow keys/Home/End), native modal focus handling and Escape, reduced motion, and accessible textual chart descriptions.
