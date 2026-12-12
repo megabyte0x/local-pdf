@@ -7,232 +7,578 @@ import { encodeJpeg } from './jpeg-encoding.js';
 import { loadPdfWasmTools } from './pdf-wasm-loader.js';
 import { escapeXml, openPdf, pdfBlob, pdfText, renderPage } from './pdf-operations.js';
 
-const jpegDataUrl = async canvas => {
-  const jpeg = await encodeJpeg(canvas);
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(jpeg);
-  });
-};
-const pixels = (canvas, type) => new Promise((resolve, reject) =>
-  canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Couldn’t render this page.')), type, .9));
+const CANVAS_QUALITY_DEFAULT = 0.9;
+const IMAGE_SCALE_MAX = 0.75;
+const PDF_PAGE_EDGE_PT_MAX = 14400;
 
-export async function imagesToPdf(files, format, update) {
-  const pdf = await PDFDocument.create();
-  for (const [index, file] of files.entries()) {
-    update(`Adding image ${index + 1} of ${files.length}…`);
-    let image;
+const A4_WIDTH_PT = 595;
+const A4_HEIGHT_PT = 842;
+const TEXT_MARGIN_PT = 53;
+const TITLE_FONT_SIZE_PT = 21;
+const TITLE_LINE_STEP_PT = 32;
+const HANDWRITING_FONT_SIZE_PT = 16;
+const HANDWRITING_LINE_STEP_PT = 24;
+const BODY_FONT_SIZE_PT = 11;
+const BODY_LINE_STEP_PT = 18;
+
+const HTML_RENDER_EDGE_PX_MAX = 1500;
+const HTML_LAYOUT_WIDTH_PX = 900;
+const SLIDE_WIDTH_IN = 13.33;
+const SLIDE_HEIGHT_IN = 7.5;
+const SLIDE_RENDER_EDGE_PX_MAX = 1600;
+const POINTS_PER_INCH = 72;
+const THUMBPRINT_EDGE_PX_MAX = 1600;
+const RGBA_CHANNELS = 4;
+
+const INK_RGB = {
+    black: [20, 23, 25],
+    blue: [34, 67, 176],
+    red: [164, 36, 36],
+    violet: [96, 43, 128],
+};
+
+function assert(condition, message) {
+    if (!condition) {
+        throw new Error(`Assertion failed: ${message}`);
+    }
+}
+
+async function jpegDataUrl(canvas) {
+    assert(canvas != null, 'jpegDataUrl requires a canvas');
+    assert(canvas.width > 0 && canvas.height > 0, 'canvas must have positive dimensions');
+    const jpeg = await encodeJpeg(canvas);
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(jpeg);
+    });
+}
+
+function canvasToBlob(canvas, mimeType) {
+    assert(canvas != null, 'canvasToBlob requires a canvas');
+    assert(typeof mimeType === 'string' && mimeType.length > 0, 'mimeType is required');
+    return new Promise((resolve, reject) => {
+        canvas.toBlob(
+            (blob) => {
+                if (blob) {
+                    resolve(blob);
+                } else {
+                    reject(new Error('Couldn’t render this page.'));
+                }
+            },
+            mimeType,
+            CANVAS_QUALITY_DEFAULT,
+        );
+    });
+}
+
+async function embedImageFile(pdf, file, format) {
+    assert(pdf != null && file != null, 'embedImageFile requires a PDFDocument and File');
     if (format === 'jfif') {
-      image = await pdf.embedJpg(await file.arrayBuffer());
-    } else {
-      const frame = await createImageBitmap(file);
-      const canvas = document.createElement('canvas');
-      canvas.width = frame.width;
-      canvas.height = frame.height;
-      try {
-        canvas.getContext('2d').drawImage(frame, 0, 0);
-        image = await pdf.embedPng(await (await pixels(canvas, 'image/png')).arrayBuffer());
-      } finally {
+        const image = await pdf.embedJpg(await file.arrayBuffer());
+        assert(image.width > 0 && image.height > 0, 'embedded JPEG must have positive dimensions');
+        return image;
+    }
+    const frame = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    canvas.width = frame.width;
+    canvas.height = frame.height;
+    try {
+        const context = canvas.getContext('2d');
+        assert(context != null, '2D canvas context must be available');
+        context.drawImage(frame, 0, 0);
+        const pngBlob = await canvasToBlob(canvas, 'image/png');
+        const image = await pdf.embedPng(await pngBlob.arrayBuffer());
+        assert(image.width > 0 && image.height > 0, 'embedded PNG must have positive dimensions');
+        return image;
+    } finally {
         frame.close();
         canvas.width = 0;
-      }
     }
-    const scale = Math.min(0.75, 14400 / Math.max(image.width, image.height));
-    const width = image.width * scale;
-    const height = image.height * scale;
-    pdf.addPage([width, height]).drawImage(image, { x: 0, y: 0, width, height });
-  }
-  return pdfBlob(await pdf.save());
+}
+
+export async function imagesToPdf(files, format, update) {
+    assert(Array.isArray(files) && files.length > 0, 'imagesToPdf requires at least one file');
+    assert(typeof update === 'function', 'imagesToPdf update callback must be a function');
+    const pdf = await PDFDocument.create();
+    for (const [index, file] of files.entries()) {
+        update(`Adding image ${index + 1} of ${files.length}…`);
+        const image = await embedImageFile(pdf, file, format);
+        const longestEdgePx = Math.max(image.width, image.height);
+        const scale = Math.min(IMAGE_SCALE_MAX, PDF_PAGE_EDGE_PT_MAX / longestEdgePx);
+        const widthPt = image.width * scale;
+        const heightPt = image.height * scale;
+        assert(widthPt > 0 && heightPt > 0, 'PDF page dimensions must be positive');
+        pdf.addPage([widthPt, heightPt]).drawImage(image, {
+            x: 0,
+            y: 0,
+            width: widthPt,
+            height: heightPt,
+        });
+    }
+    assert(pdf.getPageCount() === files.length, 'output PDF must contain one page per image');
+    return pdfBlob(await pdf.save());
+}
+
+function drawRuledPaper(page, topLineY) {
+    assert(page != null, 'drawRuledPaper requires a PDFPage');
+    assert(topLineY >= TEXT_MARGIN_PT, 'topLineY must be above the bottom margin');
+    for (let lineY = topLineY - 4; lineY >= TEXT_MARGIN_PT - 4; lineY -= HANDWRITING_LINE_STEP_PT) {
+        page.drawLine({
+            start: { x: 35, y: lineY },
+            end: { x: A4_WIDTH_PT - 32, y: lineY },
+            color: rgb(0.82, 0.88, 0.94),
+            thickness: 0.6,
+        });
+    }
+    page.drawLine({
+        start: { x: 45, y: TEXT_MARGIN_PT - 5 },
+        end: { x: 45, y: A4_HEIGHT_PT - TEXT_MARGIN_PT + 6 },
+        color: rgb(0.94, 0.72, 0.75),
+        thickness: 0.75,
+    });
+}
+
+function wrap(line, font, fontSizePt, maxWidthPt) {
+    assert(font != null, 'wrap requires an embedded font');
+    assert(fontSizePt > 0 && maxWidthPt > 0, 'fontSizePt and maxWidthPt must be positive');
+    const result = [];
+    let current = '';
+    const fits = (candidate) => font.widthOfTextAtSize(candidate, fontSizePt) <= maxWidthPt;
+    for (const word of line.split(/\s+/).filter(Boolean)) {
+        const combined = current ? `${current} ${word}` : word;
+        if (fits(combined)) {
+            current = combined;
+            continue;
+        }
+        if (current) {
+            result.push(current);
+        }
+        current = '';
+        for (const char of word) {
+            if (current && !fits(current + char)) {
+                result.push(current);
+                current = '';
+            }
+            current += char;
+        }
+    }
+    result.push(current);
+    assert(result.length >= 1, 'wrap must always return at least one line');
+    return result;
 }
 
 export async function textToPdf(text, options = {}) {
-  if (!String(text).trim()) throw new Error('Enter some text first.');
-  const { title = '', handwriting = false, ink = 'blue' } = options;
-  const pdf = await PDFDocument.create();
-  pdf.registerFontkit(fontkit);
-  const fontFile = handwriting ? 'Kalam-Regular.ttf' : 'NotoSans-Regular.ttf';
-  const font = await pdf.embedFont(await (await fetch('/local-fonts/' + fontFile)).arrayBuffer(), { subset: true });
-  const color = handwriting && ink === 'blue' ? rgb(.11, .24, .5) : rgb(.09, .11, .14);
-  const width = 595, height = 842, margin = 53;
-  const fontSize = handwriting ? 16 : 11, step = handwriting ? 24 : 18;
-  let page, y;
-  const addPage = () => {
-    page = pdf.addPage([width, height]);
-    y = height - margin - fontSize;
-    if (handwriting) {
-      for (let line = y - 4; line >= margin - 4; line -= step) {
-        page.drawLine({ start: { x: 35, y: line }, end: { x: width - 32, y: line },
-          color: rgb(.82, .88, .94), thickness: .6 });
-      }
-      page.drawLine({ start: { x: 45, y: margin - 5 }, end: { x: 45, y: height - margin + 6 },
-        color: rgb(.94, .72, .75), thickness: .75 });
+    if (!String(text).trim()) {
+        throw new Error('Enter some text first.');
     }
-  };
-  addPage();
-  const draw = (line, sz, lineStep) => {
-    if (y < margin) addPage();
-    if (line) page.drawText(line, { x: margin, y, size: sz, font, color });
-    y -= lineStep;
-  };
-  if (title) for (const line of wrap(title, font, 21, width - 2 * margin)) draw(line, 21, 32);
-  for (const paragraph of text.replace(/\r/g, '').split('\n')) {
-    for (const line of wrap(paragraph, font, fontSize, width - 2 * margin)) draw(line, fontSize, step);
-  }
-  return pdfBlob(await pdf.save());
-}
+    const { title = '', handwriting = false, ink = 'blue' } = options;
+    const pdf = await PDFDocument.create();
+    pdf.registerFontkit(fontkit);
+    const fontFile = handwriting ? 'Kalam-Regular.ttf' : 'NotoSans-Regular.ttf';
+    const fontResponse = await fetch(`/local-fonts/${fontFile}`);
+    if (!fontResponse.ok) {
+        throw new Error(`Could not load local font (${fontResponse.status}).`);
+    }
+    const font = await pdf.embedFont(await fontResponse.arrayBuffer(), { subset: true });
+    const color = handwriting && ink === 'blue' ? rgb(0.11, 0.24, 0.5) : rgb(0.09, 0.11, 0.14);
+    const fontSizePt = handwriting ? HANDWRITING_FONT_SIZE_PT : BODY_FONT_SIZE_PT;
+    const stepPt = handwriting ? HANDWRITING_LINE_STEP_PT : BODY_LINE_STEP_PT;
+    const textWidthPt = A4_WIDTH_PT - 2 * TEXT_MARGIN_PT;
+    assert(textWidthPt > 0, 'printable text width must be positive');
 
-function wrap(line, font, fontSize, maxWidth) {
-  const result = [];
-  let current = '';
-  const fits = (text) => font.widthOfTextAtSize(text, fontSize) <= maxWidth;
-  for (const word of line.split(/\s+/).filter(Boolean)) {
-    const combined = current ? current + ' ' + word : word;
-    if (fits(combined)) { current = combined; continue; }
-    if (current) result.push(current);
-    current = '';
-    for (const char of word) {
-      if (current && !fits(current + char)) { result.push(current); current = ''; }
-      current += char;
+    let page = null;
+    let cursorY = 0;
+    const addPage = () => {
+        page = pdf.addPage([A4_WIDTH_PT, A4_HEIGHT_PT]);
+        cursorY = A4_HEIGHT_PT - TEXT_MARGIN_PT - fontSizePt;
+        if (handwriting) {
+            drawRuledPaper(page, cursorY);
+        }
+    };
+    const draw = (line, sizePt, lineStepPt) => {
+        if (cursorY < TEXT_MARGIN_PT) {
+            addPage();
+        }
+        if (line) {
+            page.drawText(line, { x: TEXT_MARGIN_PT, y: cursorY, size: sizePt, font, color });
+        }
+        cursorY -= lineStepPt;
+    };
+
+    addPage();
+    if (title) {
+        for (const line of wrap(title, font, TITLE_FONT_SIZE_PT, textWidthPt)) {
+            draw(line, TITLE_FONT_SIZE_PT, TITLE_LINE_STEP_PT);
+        }
     }
-  }
-  result.push(current);
-  return result;
+    for (const paragraph of String(text).replace(/\r/g, '').split('\n')) {
+        for (const line of wrap(paragraph, font, fontSizePt, textWidthPt)) {
+            draw(line, fontSizePt, stepPt);
+        }
+    }
+    assert(pdf.getPageCount() >= 1, 'textToPdf must produce at least one page');
+    return pdfBlob(await pdf.save());
 }
 
 export async function htmlPdf(html) {
-  if (!html.trim()) throw new Error('Select an HTML file or paste markup.');
-  const sanitized = DOMPurify.sanitize(html, {
-    USE_PROFILES: { html: true },
-    FORBID_TAGS: ['iframe', 'link', 'object', 'embed', 'form', 'base'],
-  });
-  const print = document.createElement('article');
-  print.innerHTML = sanitized;
-  Object.assign(print.style, { width: '720px', colorScheme: 'light', color: '#111', background: '#fff',
-    fontFamily: 'sans-serif', lineHeight: '1.45', padding: '20px' });
-  const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
-  await pdf.html(print, { x: 0, y: 0, width: 523, windowWidth: 720, margin: [36, 36, 36, 36],
-    autoPaging: 'text', html2canvas: { backgroundColor: '#ffffff', useCORS: false, logging: false } });
-  return pdf.output('blob');
+    assert(typeof html === 'string', 'htmlPdf requires an HTML string');
+    if (!html.trim()) {
+        throw new Error('Select an HTML file or paste markup.');
+    }
+    const sanitized = DOMPurify.sanitize(html, {
+        USE_PROFILES: { html: true },
+        FORBID_TAGS: ['iframe', 'link', 'object', 'embed', 'form', 'base'],
+    });
+    const container = document.createElement('article');
+    container.innerHTML = sanitized;
+    Object.assign(container.style, {
+        width: '720px',
+        colorScheme: 'light',
+        color: '#111',
+        background: '#fff',
+        fontFamily: 'sans-serif',
+        lineHeight: '1.45',
+        padding: '20px',
+    });
+    const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
+    await pdf.html(container, {
+        x: 0,
+        y: 0,
+        width: 523,
+        windowWidth: 720,
+        margin: [36, 36, 36, 36],
+        autoPaging: 'text',
+        html2canvas: { backgroundColor: '#ffffff', useCORS: false, logging: false },
+    });
+    const blob = pdf.output('blob');
+    assert(blob instanceof Blob, 'htmlPdf must produce a Blob');
+    return blob;
+}
+
+function buildHtmlHeader(fileName) {
+    assert(typeof fileName === 'string', 'buildHtmlHeader requires a file name');
+    const style = [
+        'body{margin:0;background:#ddd}',
+        `main{max-width:${HTML_LAYOUT_WIDTH_PX}px;margin:auto}`,
+        'section{position:relative;margin:12px 0}',
+        'img{width:100%;display:block}',
+        '.text{position:absolute;white-space:pre;color:transparent;line-height:1;user-select:text}',
+        'a{position:absolute}',
+    ].join('');
+    const chunks = [
+        '<!doctype html><html lang="en"><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        '<title>',
+        escapeXml(fileName),
+        `</title><style>${style}</style><main>`,
+    ];
+    assert(chunks.length > 0, 'HTML header chunks must not be empty');
+    return chunks;
+}
+
+function appendHtmlTextLayer(chunks, items, viewport) {
+    assert(Array.isArray(chunks) && Array.isArray(items), 'text layer requires chunk/item arrays');
+    assert(viewport.width > 0 && viewport.height > 0, 'viewport dimensions must be positive');
+    for (const item of items) {
+        if (!item.str) {
+            continue;
+        }
+        const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
+        const fontPx = Math.abs(item.height * viewport.scale);
+        const leftPct = (x / viewport.width) * 100;
+        const topPct = ((y - fontPx) / viewport.height) * 100;
+        const fontVw = (fontPx / viewport.width) * 100;
+        const fontMaxPx = (fontPx / viewport.width) * HTML_LAYOUT_WIDTH_PX;
+        chunks.push(
+            `<span class="text" style="left:${leftPct}%;top:${topPct}%;` +
+                `font-size:clamp(4px,${fontVw}vw,${fontMaxPx}px)">`,
+            escapeXml(item.str),
+            '</span>',
+        );
+    }
+}
+
+function appendHtmlLinkLayer(chunks, annotations, viewport) {
+    assert(Array.isArray(chunks) && Array.isArray(annotations), 'link layer requires arrays');
+    assert(viewport.width > 0 && viewport.height > 0, 'viewport dimensions must be positive');
+    for (const item of annotations) {
+        if (!item.url || !/^https?:\/\//i.test(item.url) || !item.rect) {
+            continue;
+        }
+        const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(item.rect);
+        const leftPct = (Math.min(x1, x2) / viewport.width) * 100;
+        const topPct = (Math.min(y1, y2) / viewport.height) * 100;
+        const widthPct = (Math.abs(x2 - x1) / viewport.width) * 100;
+        const heightPct = (Math.abs(y2 - y1) / viewport.height) * 100;
+        chunks.push(
+            `<a aria-label="PDF link" href="${escapeXml(item.url)}" rel="noreferrer" ` +
+                `style="left:${leftPct}%;top:${topPct}%;width:${widthPct}%;height:${heightPct}%">` +
+                '</a>',
+        );
+    }
 }
 
 export async function pdfHtml(file, update) {
-  const pdf = await openPdf(file);
-  const chunks = ['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-    '<title>', escapeXml(file.name), '</title><style>body{margin:0;background:#ddd}main{max-width:900px;margin:auto}section{position:relative;margin:12px 0}img{width:100%;display:block}.text{position:absolute;white-space:pre;color:transparent;line-height:1;user-select:text}a{position:absolute}</style><main>'];
-  try {
-    for (let i = 1; i <= pdf.numPages; i++) {
-      update(`Rendering page ${i} of ${pdf.numPages}…`);
-      const page = await pdf.getPage(i);
-      const { canvas, viewport } = await renderPage(page, 1500);
-      chunks.push('<section><img alt="', `Page ${i}`, '" src="', await jpegDataUrl(canvas), '">');
-      const { items } = await page.getTextContent();
-      for (const item of items) {
-        if (!item.str) continue;
-        const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
-        const font = Math.abs(item.height * viewport.scale);
-        chunks.push(`<span class="text" style="left:${x / viewport.width * 100}%;top:${(y - font) / viewport.height * 100}%;font-size:clamp(4px,${font / viewport.width * 100}vw,${font / viewport.width * 900}px)">`,
-          escapeXml(item.str), '</span>');
-      }
-      for (const item of await page.getAnnotations()) {
-        if (!item.url || !/^https?:\/\//i.test(item.url) || !item.rect) continue;
-        const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(item.rect);
-        chunks.push(`<a aria-label="PDF link" href="${escapeXml(item.url)}" rel="noreferrer" style="left:${Math.min(x1, x2) / viewport.width * 100}%;top:${Math.min(y1, y2) / viewport.height * 100}%;width:${Math.abs(x2 - x1) / viewport.width * 100}%;height:${Math.abs(y2 - y1) / viewport.height * 100}%"></a>`);
-      }
-      chunks.push('</section>');
-      canvas.width = 0;
-      page.cleanup();
+    assert(file != null && typeof file.name === 'string', 'pdfHtml requires a File');
+    assert(typeof update === 'function', 'pdfHtml update callback must be a function');
+    const pdf = await openPdf(file);
+    const chunks = buildHtmlHeader(file.name);
+    try {
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+            update(`Rendering page ${pageNumber} of ${pdf.numPages}…`);
+            const page = await pdf.getPage(pageNumber);
+            let canvas = null;
+            try {
+                const rendered = await renderPage(page, HTML_RENDER_EDGE_PX_MAX);
+                canvas = rendered.canvas;
+                const { viewport } = rendered;
+                const imageUrl = await jpegDataUrl(canvas);
+                chunks.push('<section><img alt="', `Page ${pageNumber}`, '" src="', imageUrl, '">');
+                const { items } = await page.getTextContent();
+                appendHtmlTextLayer(chunks, items, viewport);
+                appendHtmlLinkLayer(chunks, await page.getAnnotations(), viewport);
+                chunks.push('</section>');
+            } finally {
+                if (canvas) {
+                    canvas.width = 0;
+                }
+                page.cleanup();
+            }
+        }
+        chunks.push('</main></html>');
+        return new Blob(chunks, { type: 'text/html' });
+    } finally {
+        await pdf.destroy();
     }
-    chunks.push('</main></html>');
-    return new Blob(chunks, { type: 'text/html' });
-  } finally { await pdf.destroy(); }
+}
+
+async function addEditableSlide(slide, page) {
+    assert(slide != null && page != null, 'addEditableSlide requires a slide and PDF page');
+    const viewport = page.getViewport({ scale: 1 });
+    assert(viewport.width > 0 && viewport.height > 0, 'page viewport must have positive size');
+    const scale = Math.min(SLIDE_WIDTH_IN / viewport.width, SLIDE_HEIGHT_IN / viewport.height);
+    const offsetX = (SLIDE_WIDTH_IN - viewport.width * scale) / 2;
+    const offsetY = (SLIDE_HEIGHT_IN - viewport.height * scale) / 2;
+    const { items } = await page.getTextContent();
+    for (const item of items) {
+        if (!item.str) {
+            continue;
+        }
+        const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
+        const fontPt = Math.max(4, Math.abs(item.height * scale * POINTS_PER_INCH));
+        slide.addText(item.str, {
+            x: offsetX + x * scale,
+            y: offsetY + y * scale - fontPt / POINTS_PER_INCH,
+            w: Math.max(0.03, item.width * scale * 1.14),
+            h: fontPt / 57,
+            margin: 0,
+            fontFace: 'Arial',
+            fontSize: fontPt,
+            breakLine: false,
+            valign: 'top',
+            wrap: false,
+        });
+    }
+}
+
+async function addImageSlide(slide, page) {
+    assert(slide != null && page != null, 'addImageSlide requires a slide and PDF page');
+    const { canvas } = await renderPage(page, SLIDE_RENDER_EDGE_PX_MAX);
+    try {
+        assert(canvas.width > 0 && canvas.height > 0, 'rendered slide canvas must be positive');
+        const scale = Math.min(SLIDE_WIDTH_IN / canvas.width, SLIDE_HEIGHT_IN / canvas.height);
+        const widthIn = canvas.width * scale;
+        const heightIn = canvas.height * scale;
+        slide.addImage({
+            data: await jpegDataUrl(canvas),
+            x: (SLIDE_WIDTH_IN - widthIn) / 2,
+            y: (SLIDE_HEIGHT_IN - heightIn) / 2,
+            w: widthIn,
+            h: heightIn,
+        });
+    } finally {
+        canvas.width = 0;
+    }
 }
 
 export async function pdfPptx(file, mode, update) {
-  const pdf = await openPdf(file);
-  const pptx = new PptxGenJS();
-  const width = 13.33, height = 7.5;
-  pptx.layout = 'LAYOUT_WIDE';
-  try {
-    for (let i = 1; i <= pdf.numPages; i++) {
-      update(`Making slide ${i} of ${pdf.numPages}…`);
-      const page = await pdf.getPage(i);
-      const slide = pptx.addSlide();
-      if (mode === 'editable') {
-        const viewport = page.getViewport({ scale: 1 });
-        const scale = Math.min(width / viewport.width, height / viewport.height);
-        const dx = (width - viewport.width * scale) / 2;
-        const dy = (height - viewport.height * scale) / 2;
-        const { items } = await page.getTextContent();
-        for (const item of items) {
-          if (!item.str) continue;
-          const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
-          const font = Math.max(4, Math.abs(item.height * scale * 72));
-          slide.addText(item.str, { x: dx + x * scale, y: dy + y * scale - font / 72,
-            w: Math.max(.03, item.width * scale * 1.14), h: font / 57,
-            margin: 0, fontFace: 'Arial', fontSize: font, breakLine: false, valign: 'top', wrap: false });
+    assert(file != null, 'pdfPptx requires a File');
+    assert(mode === 'image' || mode === 'editable', 'pdfPptx mode must be image or editable');
+    assert(typeof update === 'function', 'pdfPptx update callback must be a function');
+    const pdf = await openPdf(file);
+    const pptx = new PptxGenJS();
+    pptx.layout = 'LAYOUT_WIDE';
+    try {
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+            update(`Making slide ${pageNumber} of ${pdf.numPages}…`);
+            const page = await pdf.getPage(pageNumber);
+            try {
+                const slide = pptx.addSlide();
+                if (mode === 'editable') {
+                    await addEditableSlide(slide, page);
+                } else {
+                    await addImageSlide(slide, page);
+                }
+            } finally {
+                page.cleanup();
+            }
         }
-      } else {
-        const { canvas } = await renderPage(page, 1600);
-        const scale = Math.min(width / canvas.width, height / canvas.height);
-        const w = canvas.width * scale, h = canvas.height * scale;
-        slide.addImage({ data: await jpegDataUrl(canvas), x: (width - w) / 2, y: (height - h) / 2, w, h });
-        canvas.width = 0;
-      }
-      page.cleanup();
+        return await pptx.write({ outputType: 'blob', compression: true });
+    } finally {
+        await pdf.destroy();
     }
-    return await pptx.write({ outputType: 'blob', compression: true });
-  } finally { await pdf.destroy(); }
+}
+
+function buildEpubPageXhtml(pageNumber, pageText) {
+    assert(Number.isInteger(pageNumber) && pageNumber >= 1, 'pageNumber must be >= 1');
+    assert(typeof pageText === 'string', 'pageText must be a string');
+    const body = pageText
+        .split('\n')
+        .filter(Boolean)
+        .map((line) => `<p>${escapeXml(line)}</p>`)
+        .join('');
+    return [
+        '<?xml version="1.0"?>',
+        '<html xmlns="http://www.w3.org/1999/xhtml">',
+        `<head><title>Page ${pageNumber}</title></head>`,
+        `<body><h1>Page ${pageNumber}</h1>${body}</body></html>`,
+    ].join('');
+}
+
+function buildEpubPackageOpf(id, escapedTitle, manifest, spine) {
+    assert(typeof id === 'string' && id.length > 0, 'EPUB package requires a UUID');
+    assert(Array.isArray(manifest) && Array.isArray(spine), 'manifest and spine must be arrays');
+    const modified = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    return [
+        '<?xml version="1.0"?>',
+        '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">',
+        '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">',
+        `<dc:identifier id="uid">urn:uuid:${id}</dc:identifier>`,
+        `<dc:title>${escapedTitle}</dc:title>`,
+        '<dc:language>und</dc:language>',
+        `<meta property="dcterms:modified">${modified}</meta>`,
+        '</metadata>',
+        '<manifest>',
+        '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+        manifest.join(''),
+        '</manifest>',
+        `<spine>${spine.join('')}</spine>`,
+        '</package>',
+    ].join('');
 }
 
 export async function pdfEpub(file, update) {
-  const pdf = await openPdf(file);
-  try {
-    const pages = await pdfText(pdf, update);
-    if (!pages.some(Boolean)) throw new Error('No selectable text found. Run OCR first.');
-    const entries = [], id = crypto.randomUUID();
-    const title = escapeXml(file.name.replace(/\.pdf$/i, ''));
-    entries.push({ name: 'mimetype', data: 'application/epub+zip', compression: 0 });
-    entries.push({ name: 'META-INF/container.xml', data: '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>' });
-    const manifest = [], spine = [], links = [];
-    for (let i = 0; i < pages.length; i++) {
-      const key = `p${i + 1}`;
-      manifest.push(`<item id="${key}" href="${key}.xhtml" media-type="application/xhtml+xml"/>`);
-      spine.push(`<itemref idref="${key}"/>`);
-      links.push(`<li><a href="${key}.xhtml">Page ${i + 1}</a></li>`);
-      entries.push({ name: `EPUB/${key}.xhtml`, data: `<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>Page ${i + 1}</title></head><body><h1>Page ${i + 1}</h1>${pages[i].split('\n').filter(Boolean).map(line => `<p>${escapeXml(line)}</p>`).join('')}</body></html>` });
+    assert(file != null && typeof file.name === 'string', 'pdfEpub requires a File');
+    assert(typeof update === 'function', 'pdfEpub update callback must be a function');
+    const pdf = await openPdf(file);
+    try {
+        const pages = await pdfText(pdf, update);
+        if (!pages.some(Boolean)) {
+            throw new Error('No selectable text found. Run OCR first.');
+        }
+        const id = crypto.randomUUID();
+        const title = escapeXml(file.name.replace(/\.pdf$/i, ''));
+        const containerXml = [
+            '<?xml version="1.0"?>',
+            '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">',
+            '<rootfiles>',
+            '<rootfile full-path="EPUB/book.opf" media-type="application/oebps-package+xml"/>',
+            '</rootfiles></container>',
+        ].join('');
+        const entries = [
+            { name: 'mimetype', data: 'application/epub+zip', compression: 0 },
+            { name: 'META-INF/container.xml', data: containerXml },
+        ];
+        const manifest = [];
+        const spine = [];
+        const links = [];
+        for (let index = 0; index < pages.length; index++) {
+            const pageNumber = index + 1;
+            const key = `p${pageNumber}`;
+            manifest.push(
+                `<item id="${key}" href="${key}.xhtml" media-type="application/xhtml+xml"/>`,
+            );
+            spine.push(`<itemref idref="${key}"/>`);
+            links.push(`<li><a href="${key}.xhtml">Page ${pageNumber}</a></li>`);
+            entries.push({
+                name: `EPUB/${key}.xhtml`,
+                data: buildEpubPageXhtml(pageNumber, pages[index]),
+            });
+        }
+        const navXhtml = [
+            '<?xml version="1.0"?>',
+            '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">',
+            `<head><title>${title}</title></head>`,
+            `<body><nav epub:type="toc"><h1>Contents</h1><ol>${links.join('')}</ol></nav>`,
+            '</body></html>',
+        ].join('');
+        entries.push({ name: 'EPUB/nav.xhtml', data: navXhtml });
+        entries.push({
+            name: 'EPUB/book.opf',
+            data: buildEpubPackageOpf(id, title, manifest, spine),
+        });
+        assert(entries.length === pages.length + 4, 'EPUB zip must contain all expected entries');
+        const { buildZip } = await loadPdfWasmTools();
+        return new Blob([buildZip(entries)], { type: 'application/epub+zip' });
+    } finally {
+        await pdf.destroy();
     }
-    entries.push({ name: 'EPUB/nav.xhtml', data: `<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>${title}</title></head><body><nav epub:type="toc"><h1>Contents</h1><ol>${links.join('')}</ol></nav></body></html>` });
-    entries.push({ name: 'EPUB/book.opf', data: `<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:uuid:${id}</dc:identifier><dc:title>${title}</dc:title><dc:language>und</dc:language><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>${manifest.join('')}</manifest><spine>${spine.join('')}</spine></package>` });
-    const { buildZip } = await loadPdfWasmTools();
-    return new Blob([buildZip(entries)], { type: 'application/epub+zip' });
-  } finally { await pdf.destroy(); }
 }
 
-const INK = {
-  black: [20, 23, 25], blue: [34, 67, 176], red: [164, 36, 36], violet: [96, 43, 128],
-};
+function computeThumbprintIntensity(r, g, b, ink) {
+    assert(r >= 0 && r <= 255 && g >= 0 && g <= 255 && b >= 0 && b <= 255, 'RGB must be 0..255');
+    assert(typeof ink === 'string', 'ink must be a string');
+    if (ink === 'black') {
+        return r * 0.21 + g * 0.72 + b * 0.07;
+    }
+    const channelDelta = ink === 'red'
+        ? r - Math.max(g, b)
+        : Math.max(b, ink === 'violet' ? r : 0) - g;
+    return 255 - Math.max(0, channelDelta) * 2.2;
+}
 
 export async function thumbprint(file, ink, threshold) {
-  const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-  const context = canvas.getContext('2d', { willReadFrequently: true });
-  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  const image = context.getImageData(0, 0, canvas.width, canvas.height);
-  const color = INK[ink] || INK.black;
-  const limit = Number(threshold);
-  for (let i = 0; i < image.data.length; i += 4) {
-    const [r, g, b] = [image.data[i], image.data[i + 1], image.data[i + 2]];
-    const intensity = ink === 'black' ? (r * .21 + g * .72 + b * .07)
-      : 255 - Math.max(0, (ink === 'red' ? r - Math.max(g, b) : Math.max(b, ink === 'violet' ? r : 0) - g)) * 2.2;
-    const alpha = Math.min(255, Math.max(0, (limit - intensity) * 4));
-    image.data.set([...color, alpha], i);
-  }
-  context.putImageData(image, 0, 0);
-  return pixels(canvas, 'image/png');
+    assert(file != null, 'thumbprint requires an image File');
+    const limit = Number(threshold);
+    assert(Number.isFinite(limit), 'thumbprint threshold must be finite');
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const canvas = document.createElement('canvas');
+    try {
+        const longestEdgePx = Math.max(bitmap.width, bitmap.height);
+        assert(longestEdgePx > 0, 'thumbprint bitmap must have positive dimensions');
+        const scale = Math.min(1, THUMBPRINT_EDGE_PX_MAX / longestEdgePx);
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        assert(context != null, '2D canvas context must be available');
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        const image = context.getImageData(0, 0, canvas.width, canvas.height);
+        const data = image.data;
+        assert(
+            data.length === canvas.width * canvas.height * RGBA_CHANNELS,
+            'image data length must match RGBA buffer size',
+        );
+        const color = INK_RGB[ink] || INK_RGB.black;
+        const [inkR, inkG, inkB] = color;
+        for (let offset = 0; offset < data.length; offset += RGBA_CHANNELS) {
+            const intensity = computeThumbprintIntensity(
+                data[offset],
+                data[offset + 1],
+                data[offset + 2],
+                ink,
+            );
+            const alpha = Math.min(255, Math.max(0, (limit - intensity) * 4));
+            data[offset] = inkR;
+            data[offset + 1] = inkG;
+            data[offset + 2] = inkB;
+            data[offset + 3] = alpha;
+        }
+        context.putImageData(image, 0, 0);
+        return await canvasToBlob(canvas, 'image/png');
+    } finally {
+        bitmap.close();
+        canvas.width = 0;
+    }
 }
