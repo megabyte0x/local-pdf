@@ -554,6 +554,12 @@ h2 {
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:22px
 }
+.ios-screen-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr))
+}
+.ios-screen-grid .screen-phone {
+  max-width:190px
+}
 .screen-card {
   margin:0;
   min-width:0
@@ -632,67 +638,6 @@ h2 {
   color:var(--muted);
   margin-top:16px;
   text-align:right
-}
-.ios-preview {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:65px;
-  min-height:505px;
-  border-radius:13px;
-  background:#e8e9e2;
-  border:1px solid var(--line)
-}
-.ios-outline {
-  position:relative;
-  border:2px solid #9da99c;
-  border-radius:40px;
-  height:365px;
-  width:180px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:14px;
-  background:var(--paper)
-}
-.ios-outline .island {
-  position:absolute;
-  top:14px;
-  background:#a1ab9b;
-  width:64px;
-  height:17px;
-  border-radius:10px
-}
-.ios-outline svg {
-  width:60px;
-  height:60px;
-  color:var(--green);
-  stroke-width:1
-}
-.ios-outline>span {
-  font-size:15px;
-  letter-spacing:2px;
-  color:var(--green)
-}
-.ios-preview h3 {
-  font-size:35px;
-  letter-spacing:-1px;
-  margin:20px 0 10px;
-  font-weight:500
-}
-.ios-preview p {
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.8
-}
-.honest-label {
-  display:inline-block;
-  border:1px dashed #a0aa98;
-  padding:6px 11px;
-  border-radius:5px;
-  font-size:10px;
-  margin-top:12px
 }
 .benchmark-section {
   background:#e9ece3;
@@ -1319,45 +1264,6 @@ dialog .dialog-note {
     text-align:left;
     font-size:8px;
     margin-bottom:0
-  }
-  .ios-preview {
-    min-height:540px;
-    gap:25px;
-    flex-direction:column;
-    padding:30px 15px;
-    text-align:center
-  }
-  .ios-outline {
-    height:235px;
-    width:116px;
-    border-radius:29px;
-    gap:4px
-  }
-  .ios-outline svg {
-    width:42px;
-    height:42px
-  }
-  .ios-outline .island {
-    width:43px;
-    height:12px;
-    top:10px
-  }
-  .ios-outline>span {
-    font-size:12px
-  }
-  .ios-preview .eyebrow {
-    justify-content:center;
-    font-size:8px
-  }
-  .ios-preview h3 {
-    font-size:28px;
-    margin-top:14px
-  }
-  .ios-preview p {
-    font-size:12px
-  }
-  .honest-label {
-    font-size:9px
   }
   .engine-badge {
     font-size:6px;
