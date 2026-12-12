@@ -89,11 +89,21 @@ function fittedSize({ width, height }, scale) {
     return size;
 }
 
-async function drawPage(page, size, output, style, top = 0) {
+async function drawPage(page, size, output, style, top = 0, direct = false) {
     assert(style in filters, 'image style is known');
     assert(top >= 0 && top + size.height <= output.canvas.height, 'page fits output height');
     assert(size.width <= output.canvas.width, 'page fits output width');
     const viewport = page.getViewport({ scale: size.factor });
+    if (direct) {
+        try {
+            await page.render({
+                canvas: output.canvas, canvasContext: output.context, viewport, background: '#fff',
+            }).promise;
+        } finally {
+            page.cleanup();
+        }
+        return;
+    }
     const { canvas, context } = makeCanvas(size.width, size.height);
     try {
         await page.render({ canvas, canvasContext: context, viewport, background: '#fff' })
@@ -222,7 +232,7 @@ async function convertSeparateImages(pdf, pages, settings, progress, output) {
         assert(size.width * size.height <= imagePixelsMax, 'page area fits');
         const image = makeCanvas(size.width, size.height);
         try {
-            await drawPage(page, size, image, settings.style);
+            await drawPage(page, size, image, settings.style, 0, settings.style === 'original');
             await outputImage(image, settings, scale, pageNumber, output);
         } finally {
             image.canvas.width = 0;
