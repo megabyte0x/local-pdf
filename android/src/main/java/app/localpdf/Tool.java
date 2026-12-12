@@ -6,7 +6,9 @@ import java.util.Locale;
 
 final class Tool {
     static final String PDF_IMAGES = "pdf-images";
-    static final String[] GROUPS = {"All", "Open", "Organize", "Edit", "Convert", "Protect", "Analyze", "Create", "More"};
+    static final String[] GROUPS = {
+        "All", "Open", "Organize", "Edit", "Convert", "Protect", "Analyze", "Create", "More"
+    };
     static final List<Tool> ALL = new ArrayList<>();
 
     static {
@@ -165,7 +167,8 @@ final class Tool {
 
     String url() {
         int query = path.indexOf('?');
-        return query < 0 ? path + ".html" : path.substring(0, query) + ".html" + path.substring(query);
+        return query < 0 ? path + ".html"
+                : path.substring(0, query) + ".html" + path.substring(query);
     }
 
     private static void group(String name, String definition) {

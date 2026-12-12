@@ -46,7 +46,9 @@ public class ImageShareProvider extends ContentProvider {
         return null;
     }
 
-    @Override public Cursor query(Uri uri, String[] projection, String selection, String[] arguments, String order) {
+    @Override
+    public Cursor query(Uri uri, String[] projection, String selection, String[] arguments,
+            String order) {
         File file = file(uri);
         if (file == null) return null;
         String[] columns = projection == null
@@ -61,15 +63,20 @@ public class ImageShareProvider extends ContentProvider {
         return cursor;
     }
 
-    @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
+    @Override
+    public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
         File file = file(uri);
         if (file == null || !"r".equals(mode)) throw new FileNotFoundException();
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
     }
 
-    @Override public Uri insert(Uri uri, ContentValues values) { throw new UnsupportedOperationException(); }
-    @Override public int delete(Uri uri, String selection, String[] arguments) { throw new UnsupportedOperationException(); }
-    @Override public int update(Uri uri, ContentValues values, String selection, String[] arguments) {
+    @Override
+    public Uri insert(Uri uri, ContentValues values) { throw new UnsupportedOperationException(); }
+    @Override
+    public int delete(Uri uri, String selection,
+            String[] arguments) { throw new UnsupportedOperationException(); }
+    @Override
+    public int update(Uri uri, ContentValues values, String selection, String[] arguments) {
         throw new UnsupportedOperationException();
     }
 }
