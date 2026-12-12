@@ -17,10 +17,9 @@ import {
 } from './pdf-merge-fixtures.js';
 import { createSizeAnalyzerFixture } from './size-analyzer-fixtures.js';
 
-const wasmJsUrl = new URL('../.rust-candidate-build/local_pdf_wasm.js', import.meta.url);
-const wasmBgUrl = new URL('../.rust-candidate-build/local_pdf_wasm_bg.wasm', import.meta.url);
-const standaloneSizeUrl = new URL('../.rust-candidate-build/local_pdf_size_analyzer_bg.wasm', import.meta.url);
-const standaloneMergeUrl = new URL('../.rust-candidate-build/local_pdf_merge_bg.wasm', import.meta.url);
+const wasmBgUrl = new URL('../.rust-candidate-build/local_pdf_wasm.wasm', import.meta.url);
+const standaloneSizeUrl = new URL('../.rust-candidate-build/local_pdf_size_analyzer.wasm', import.meta.url);
+const standaloneMergeUrl = new URL('../.rust-candidate-build/local_pdf_merge.wasm', import.meta.url);
 const gsJsUrl = new URL('../../build/bentopdf-2.8.12/public/engines/ghostscript/assets/gs.js', import.meta.url);
 const gsAssetsDir = fileURLToPath(new URL('../../build/bentopdf-2.8.12/public/engines/ghostscript/assets/', import.meta.url));
 const encryptedRc4Path = fileURLToPath(new URL('../../build/encrypted-size-analyzer.pdf', import.meta.url));
@@ -29,8 +28,8 @@ const encryptedAesPath = fileURLToPath(new URL('../../build/review-aes-empty-pas
 let cachedExports = null;
 async function loadConsolidatedExports() {
   if (cachedExports) return cachedExports;
-  const { default: init } = await import(wasmJsUrl.href);
-  cachedExports = await init({ module_or_path: readFileSync(wasmBgUrl) });
+  const { instance } = await WebAssembly.instantiate(readFileSync(wasmBgUrl), {});
+  cachedExports = instance.exports;
   return cachedExports;
 }
 
@@ -321,4 +320,38 @@ test('merge router cleanly falls back on unsupported PDFs (status 2) without los
 
   // Truly invalid bytes: fallback also throws cleanly
   await assert.rejects(() => router([new Uint8Array([1, 2, 3, 4])]));
+});
+
+test('consolidated WASM binary encodes JPEG, builds ZIP archives, and hashes MD5 via pdf-common', async () => {
+  const exports = await loadConsolidatedExports();
+  const { encodeJpeg, buildZip, md5Hex } = createPdfToolsFromExports(exports);
+
+  // MD5 known RFC 1321 test vectors
+  assert.equal(md5Hex(new Uint8Array()), 'd41d8cd98f00b204e9800998ecf8427e');
+  assert.equal(md5Hex(new TextEncoder().encode('abc')), '900150983cd24fb0d6963f7d28e17f72');
+
+  // JPEG 4:4:4 baseline encoding with JFIF DPI
+  const rgba = new Uint8Array(16 * 16 * 4);
+  for (let i = 0; i < rgba.length; i += 4) {
+    rgba[i] = 180;
+    rgba[i + 1] = 100;
+    rgba[i + 2] = 60;
+    rgba[i + 3] = 255;
+  }
+  const jpg = encodeJpeg(rgba, 16, 16, { quality: 92, dpi: 300 });
+  assert.equal(jpg[0], 0xff);
+  assert.equal(jpg[1], 0xd8);
+  assert.equal(jpg[jpg.length - 2], 0xff);
+  assert.equal(jpg[jpg.length - 1], 0xd9);
+
+  // ZIP creation with stored mimetype (EPUB pattern) + deflated entry
+  const zip = buildZip([
+    { name: 'mimetype', data: 'application/epub+zip', compression: 0 },
+    { name: 'hello.txt', data: 'hello local-pdf '.repeat(64), compression: 1 },
+  ]);
+  assert.equal(zip[0], 0x50); // 'P'
+  assert.equal(zip[1], 0x4b); // 'K'
+  assert.equal(zip[2], 0x03);
+  assert.equal(zip[3], 0x04);
+  assert.ok(Buffer.from(zip).includes('application/epub+zip'));
 });

@@ -2,8 +2,16 @@
 members = ["pdf-size-analyzer", "pdf-merge", "pdf-wasm"]
 resolver = "3"
 
+[workspace.dependencies]
+pdfc-crypto = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
+pdfc-jpeg = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
+pdfc-ops = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
+pdfc-wasm = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
+pdfc-zip = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
+
 [profile.release]
 codegen-units = 1
 lto = true
 opt-level = "s"
 panic = "abort"
+strip = "symbols"

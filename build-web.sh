@@ -77,11 +77,9 @@ tar -xOzf "$build/engines/coherentpdf-2.5.5.tgz" package/LICENSE.md > "$bento/pu
 
 (
   cd "$bento"
-  if [[ "${1:-android}" == android ]]; then
-    merge_patch="$root/web/bento-merge-worker.patch"
-    patch --batch --forward -p1 < "$merge_patch"
-    trap 'patch --batch -R -p1 < "$merge_patch"' EXIT
-  fi
+  merge_patch="$root/web/bento-merge-worker.patch"
+  patch --batch --forward -p1 < "$merge_patch"
+  trap 'patch --batch -R -p1 < "$merge_patch"' EXIT
   node scripts/generate-blog.mjs
   node scripts/generate-static-tool-links.mjs
   SIMPLE_MODE=true DISABLE_GITHUB_STARS=true VITE_BRAND_NAME='Local PDF' VITE_USE_CDN=false \
@@ -106,13 +104,11 @@ mkdir -p "$dist"
 rsync -a --delete --exclude=/ocr/lang/*.map "$bento/dist/" "$dist/"
 cp -R "$root/web/dist/." "$dist/"
 cp "$root/web/dist-compat/android-webview-compat.js" "$dist/"
-if [[ "${1:-android}" == android ]]; then
-  npm run --prefix "$root/web" build:rust-wasm-candidate
-  cp "$root/web/local-pdf-merge.worker.js" "$dist/workers/"
-  mkdir -p "$dist/rust"
-  cp "$root/web/"pdf-{merge-worker-router,merge-router,merge-wasm-runtime,size-wasm-runtime,wasm-runtime}.js "$dist/rust/"
-  cp "$root/web/.rust-candidate-build/"local_pdf_wasm{.js,_bg.wasm} "$dist/rust/"
-fi
+npm run --prefix "$root/web" build:rust-wasm-candidate
+cp "$root/web/local-pdf-merge.worker.js" "$dist/workers/"
+mkdir -p "$dist/rust"
+cp "$root/web/"pdf-{merge-worker-router,merge-router,merge-wasm-runtime,size-wasm-runtime,wasm-loader,wasm-runtime}.js "$dist/rust/"
+cp "$root/web/.rust-candidate-build/local_pdf_wasm.wasm" "$dist/rust/"
 mkdir -p "$dist/models/whisper-tiny" "$dist/ort" "$dist/local-fonts" "$dist/licenses"
 cp -R "$build/model/." "$dist/models/whisper-tiny/"
 if [[ "${1:-android}" == android ]]; then
@@ -123,7 +119,6 @@ cp "$root/web/node_modules/onnxruntime-web/dist/"ort-wasm-simd-threaded{,.jsep}.
 cp "$build/local-fonts/"* "$dist/local-fonts/"
 cp "$bento/LICENSE" "$dist/licenses/BentoPDF-AGPL-3.0.txt"
 cp "$root/web/node_modules/core-js/LICENSE" "$dist/licenses/core-js-MIT.txt"
-cp "$root/web/node_modules/@jsquash/jpeg/LICENSE" "$dist/licenses/jsquash-jpeg-Apache-2.0.txt"
 cp "$root/web/node_modules/@jsquash/webp/LICENSE" "$dist/licenses/jsquash-webp-Apache-2.0.txt"
 cp "$root/web/libwebp-LICENSE.txt" "$dist/licenses/libwebp-BSD-3-Clause.txt"
 cp "$root/THIRD_PARTY.md" "$dist/licenses/NOTICE.txt"

@@ -5,7 +5,6 @@ import { createRequire } from 'node:module';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRef } from 'pdf-lib';
-import { initSync } from '../.rust-candidate-build/local_pdf_merge.js';
 import { createPdfMergerFromExports } from '../pdf-merge-wasm-runtime.js';
 import {
   createAnnotatedOrdinaryPdf,
@@ -15,7 +14,7 @@ import {
 } from './pdf-merge-fixtures.js';
 
 const require = createRequire(import.meta.url);
-const wasmPath = new URL('../.rust-candidate-build/local_pdf_merge_bg.wasm', import.meta.url);
+const wasmPath = new URL('../.rust-candidate-build/local_pdf_merge.wasm', import.meta.url);
 const encryptedPath = new URL('../../build/encrypted-size-analyzer.pdf', import.meta.url);
 const passwordRequiredPath = new URL('../../build/review-password-required.pdf', import.meta.url);
 const aesEmptyPasswordPath = new URL('../../build/review-aes-empty-password.pdf', import.meta.url);
@@ -27,7 +26,8 @@ const qpdfAssetsDir = fileURLToPath(new URL('../../build/bentopdf-2.8.12/node_mo
 const cpdfJsPath = fileURLToPath(new URL('../../build/bentopdf-2.8.12/public/engines/cpdf/coherentpdf.browser.min.js', import.meta.url));
 
 const wasmBytes = await readFile(wasmPath);
-const mergeRust = createPdfMergerFromExports(initSync({ module: wasmBytes }));
+const { instance: mergeInstance } = await WebAssembly.instantiate(wasmBytes, {});
+const mergeRust = createPdfMergerFromExports(mergeInstance.exports);
 
 function getBox(page, key) {
   const value = page.node.lookup(PDFName.of(key));

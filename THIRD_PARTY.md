@@ -9,8 +9,7 @@ The mobile wrappers and added tool sources are distributed under AGPL-3.0-only. 
 - EmbedPDF and its PDFium-based editor binaries are from the BentoPDF release. https://github.com/embedpdf/embed-pdf-viewer
 - Tesseract.js and OCR training assets, Apache-2.0. https://github.com/naptha/tesseract.js and https://github.com/tesseract-ocr/tessdata_fast
 - core-js 3.51.0, MIT. https://github.com/zloirock/core-js/tree/v3.51.0
-- lopdf 0.47.0, MIT. https://github.com/J-F-Liu/lopdf/tree/v0.47.0
-- jSquash JPEG 1.6.0, Apache-2.0, using MozJPEG. https://github.com/jamsinclair/jSquash and https://github.com/mozilla/mozjpeg
+- pdf-common, AGPL-3.0-only (from-scratch Rust PDF, DEFLATE, crypto, ZIP, and JPEG crates). https://github.com/megabyte0x/pdf-common
 - jSquash WebP 1.4.0, Apache-2.0, with libwebp under BSD-3-Clause. https://github.com/jamsinclair/jSquash/tree/main/packages/webp and https://chromium.googlesource.com/webm/libwebp/
 - FlyingFox and FlyingSocks 0.23.0, MIT. https://github.com/swhitty/FlyingFox/tree/0.23.0
 - Transformers.js and the bundled Whisper Tiny conversion, Apache-2.0. The original OpenAI Whisper project is MIT licensed. https://github.com/huggingface/transformers.js and https://huggingface.co/Xenova/whisper-tiny and https://github.com/openai/whisper
