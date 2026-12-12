@@ -130,4 +130,5 @@ cp "$root/web/node_modules/core-js/LICENSE" "$dist/licenses/core-js-MIT.txt"
 cp "$root/web/node_modules/@jsquash/webp/LICENSE" "$dist/licenses/jsquash-webp-Apache-2.0.txt"
 cp "$root/web/libwebp-LICENSE.txt" "$dist/licenses/libwebp-BSD-3-Clause.txt"
 cp "$root/THIRD_PARTY.md" "$dist/licenses/NOTICE.txt"
+find "$dist" -type f -name '*.map' -delete
 python3 "$root/prepare-web.py" "$dist"
