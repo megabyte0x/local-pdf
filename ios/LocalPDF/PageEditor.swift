@@ -7,18 +7,22 @@ final class PageEditor: UIViewController {
     private var sliders = [UISlider]()
 
     init(page: ScanPage, number: Int) {
+        assert(number > 0)
         self.page = page
         super.init(nibName: nil, bundle: nil)
         title = "Page \(number)"
         navigationItem.largeTitleDisplayMode = .never
+        assert(ScanPage.validCrop(page.crop))
     }
     required init?(coder: NSCoder) { return nil }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "rotate.right"),
-            style: .plain, target: self, action: #selector(rotate))
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            image: UIImage(systemName: "rotate.right"),
+            style: .plain, target: self, action: #selector(rotate)
+        )
         navigationItem.rightBarButtonItem?.accessibilityLabel = "Rotate right"
 
         let filters = UISegmentedControl(items: ScanPage.Mode.allCases.map(\.title))
@@ -32,7 +36,7 @@ final class PageEditor: UIViewController {
         for (index, name) in edgeNames.enumerated() {
             let slider = UISlider()
             slider.tag = index
-            slider.maximumValue = 0.85
+            slider.maximumValue = ScanPage.maximumTrimFraction
             slider.accessibilityLabel = "Trim \(name.lowercased()) edge"
             slider.addTarget(self, action: #selector(changeCrop), for: .valueChanged)
             sliders.append(slider)
@@ -57,30 +61,39 @@ final class PageEditor: UIViewController {
     }
 
     private func updatePreview() {
+        assert(ScanPage.validCrop(page.crop))
         preview.image = page.rendered(preview: true)
         preview.crop = page.crop
         let values = [page.crop.minX, page.crop.minY, 1 - page.crop.maxX, 1 - page.crop.maxY]
+        assert(sliders.count == values.count)
         for (slider, value) in zip(sliders, values) { slider.value = Float(value) }
     }
 
     @objc private func changeCrop(_ slider: UISlider) {
-        let opposite = sliders[(slider.tag + 2) % 4]
-        slider.value = min(slider.value, 0.85 - opposite.value)
+        assert(sliders.indices.contains(slider.tag) && sliders[slider.tag] === slider)
+        let opposite = sliders[(slider.tag + sliders.count / 2) % sliders.count]
+        slider.value = min(slider.value, ScanPage.maximumTrimFraction - opposite.value)
         let values = sliders.map { CGFloat($0.value) }
         page.crop = CGRect(x: values[0], y: values[1], width: 1 - values[0] - values[2],
                            height: 1 - values[1] - values[3])
+        assert(ScanPage.validCrop(page.crop))
         preview.crop = page.crop
     }
 
     @objc private func selectFilter(_ control: UISegmentedControl) {
-        page.mode = ScanPage.Mode.allCases[control.selectedSegmentIndex]
+        let modes = ScanPage.Mode.allCases
+        guard modes.indices.contains(control.selectedSegmentIndex) else { return }
+        page.mode = modes[control.selectedSegmentIndex]
         updatePreview()
     }
 
     @objc private func rotate() {
-        page.rotation = (page.rotation + 1) % 4
+        assert(ScanPage.validCrop(page.crop))
+        page.clockwiseQuarterTurns = (page.clockwiseQuarterTurns + 1) %
+            ScanPage.quarterTurnsPerRotation
         let old = page.crop
         page.crop = CGRect(x: 1 - old.maxY, y: old.minX, width: old.height, height: old.width)
+        assert(ScanPage.validCrop(page.crop))
         updatePreview()
     }
 }
@@ -112,14 +125,15 @@ private final class CropPreview: UIView {
         super.layoutSubviews()
         content.frame = bounds
         guard let image, bounds.width > 0, bounds.height > 0 else { outline.path = nil; return }
-        let fitted = min(bounds.width / image.size.width, bounds.height / image.size.height)
-        let width = image.size.width * fitted
-        let height = image.size.height * fitted
-        let rect = CGRect(x: (bounds.width - width) / 2, y: (bounds.height - height) / 2,
-                          width: width, height: height)
-        let path = UIBezierPath(rect: rect)
-        path.append(UIBezierPath(rect: CGRect(x: rect.minX + crop.minX * width, y: rect.minY + crop.minY * height,
-                                              width: crop.width * width, height: crop.height * height)))
+        let rectPoints = centeredImageRect(sizePoints: image.size, in: bounds)
+        let cropPoints = CGRect(
+            x: rectPoints.minX + crop.minX * rectPoints.width,
+            y: rectPoints.minY + crop.minY * rectPoints.height,
+            width: crop.width * rectPoints.width,
+            height: crop.height * rectPoints.height
+        )
+        let path = UIBezierPath(rect: rectPoints)
+        path.append(UIBezierPath(rect: cropPoints))
         outline.path = path.cgPath
     }
 }
