@@ -1469,6 +1469,14 @@ dialog .dialog-note {
 
 /* Keep store badges inside the smallest supported phone viewport. */
 @media (max-width: 360px) {
+  .feature-strip > .wrap {
+    font-size: 7px;
+    letter-spacing: .6px;
+    gap: 4px;
+  }
+  .feature-strip i {
+    font-size: 10px;
+  }
   .store-buttons { gap: 7px; }
   .store-button { min-width: 0; flex: 1; justify-content: center; gap: 7px; padding-inline: 8px; }
   .store-button strong { font-size: 16px; }
