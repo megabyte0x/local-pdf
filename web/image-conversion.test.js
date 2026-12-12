@@ -72,29 +72,29 @@ function mockPdf(pages, failOnRender = 0) {
   };
 }
 
-const capture = outputs => async (blob, page, scaled) => outputs.push({ blob, page, scaled });
+const capture = outputs => async (blob, page, effectiveDpi) => outputs.push({ blob, page, effectiveDpi });
 
 test('original single-page conversion renders to its final white, resized canvas', async t => {
-  const mock = mockPdf([{ width: 3000, height: 4000, rotation: 90 }]);
+  const mock = mockPdf([{ width: 3000, height: 16000, rotation: 90 }]);
   t.after(mock.restoreDocument);
   const outputs = [];
 
   await convertPdfImages(mock.pdf, [1],
-    { quality: 'low', layout: 'pages', style: 'original', format: 'png' }, () => {}, capture(outputs));
+    { dpi: '72', quality: 'low', layout: 'separate', style: 'original', format: 'png' }, () => {}, capture(outputs));
 
   assert.equal(mock.canvases.length, 1);
   assert.strictEqual(mock.renders[0].canvas, mock.canvases[0]);
-  assert.deepEqual(mock.renders[0].targetSize, [1200, 900]);
-  assert.deepEqual(mock.renders[0].viewport, { width: 1200, height: 900, rotation: 90, scale: 0.3 });
+  assert.deepEqual(mock.renders[0].targetSize, [8000, 1500]);
+  assert.deepEqual(mock.renders[0].viewport, { width: 8000, height: 1500, rotation: 90, scale: 0.5 });
   assert.equal(mock.renders[0].background, '#fff');
   assert.deepEqual(mock.canvases[0].calls.contextOptions, { alpha: false });
-  assert.deepEqual(mock.canvases[0].calls.fills, [[0, 0, 1200, 900]]);
+  assert.deepEqual(mock.canvases[0].calls.fills, [[0, 0, 8000, 1500]]);
   assert.equal(mock.canvases[0].calls.draws.length, 0);
   assert.equal(mock.canvases[0].width, 0);
   assert.equal(mock.cleanups(), 1);
   assert.equal(outputs[0].blob.type, 'image/png');
   assert.equal(outputs[0].page, 1);
-  assert.equal(outputs[0].scaled, false);
+  assert.equal(outputs[0].effectiveDpi, 36);
 });
 
 test('filtered pages keep the intermediate canvas and filter pass', async t => {
@@ -103,7 +103,7 @@ test('filtered pages keep the intermediate canvas and filter pass', async t => {
   const outputs = [];
 
   await convertPdfImages(mock.pdf, [1],
-    { quality: 'low', layout: 'pages', style: 'sepia', format: 'jpg' }, () => {}, capture(outputs));
+    { quality: 'low', layout: 'separate', style: 'sepia', format: 'png' }, () => {}, capture(outputs));
 
   assert.equal(mock.canvases.length, 2);
   assert.strictEqual(mock.renders[0].canvas, mock.canvases[1]);
@@ -121,7 +121,7 @@ test('long images preserve page centering and vertical placement', async t => {
   const outputs = [];
 
   await convertPdfImages(mock.pdf, [1, 2],
-    { quality: 'low', layout: 'long', style: 'original', format: 'png' }, () => {}, capture(outputs));
+    { dpi: '72', quality: 'low', layout: 'long', style: 'original', format: 'png' }, () => {}, capture(outputs));
 
   assert.equal(mock.canvases.length, 3);
   assert.deepEqual(mock.canvases[0].calls.fills, [[0, 0, 200, 300]]);
@@ -138,7 +138,7 @@ test('render failure releases the direct output canvas and page', async t => {
   t.after(mock.restoreDocument);
 
   await assert.rejects(convertPdfImages(mock.pdf, [1],
-    { quality: 'low', layout: 'pages', style: 'original', format: 'png' }, () => {}, async () => {}),
+    { quality: 'low', layout: 'separate', style: 'original', format: 'png' }, () => {}, async () => {}),
   /mock render failed/);
 
   assert.equal(mock.canvases.length, 1);
@@ -152,7 +152,7 @@ test('filtered render failure releases both canvases and the page', async t => {
   t.after(mock.restoreDocument);
 
   await assert.rejects(convertPdfImages(mock.pdf, [1],
-    { quality: 'low', layout: 'pages', style: 'sepia', format: 'png' }, () => {}, async () => {}),
+    { quality: 'low', layout: 'separate', style: 'sepia', format: 'png' }, () => {}, async () => {}),
   /mock render failed/);
 
   assert.equal(mock.canvases.length, 2);

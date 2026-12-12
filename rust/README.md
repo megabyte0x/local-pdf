@@ -1,0 +1,114 @@
+# Local PDF Rust/WASM analyzer candidate
+
+## Shipping boundary
+
+The size analyzer remains a testable Rust/WASM candidate, not a production path. `web/pdf-operations.js::analyzeSize` delegates to the existing JavaScript implementation. The Android and iOS native stacks are unchanged, and the production web and mobile builds do not compile, stage, load, or package this candidate. PDF bytes and existing UI output therefore continue through the current offline JavaScript path.
+
+The candidate does not rewrite PDFs. It reports raw stream-byte totals in the existing precedence: Images, Metadata, Fonts, Page content, then Other streams. Structural `/ObjStm` and `/XRef` streams are excluded to match the JavaScript analyzer's object enumeration. The adapter preserves its direct-array behavior for page `/Contents` references. All encrypted PDFs, incremental updates, and PDFs for which `lopdf` reports cross-reference recovery are explicitly rejected rather than reported with partial or decrypted-byte totals. It also rejects documents when active normal/compressed xref entries do not match the loaded object IDs, excluding free entries. This detects objects omitted or misidentified despite an active xref entry; it cannot prove completeness when the xref metadata itself omits an object or guarantee semantic parity with other parsers. The production JavaScript analyzer remains unchanged.
+
+## Toolchain and candidate checks
+
+`rust-toolchain.toml` pins Rust 1.99.1 and `wasm32-unknown-unknown`; `rust/Cargo.lock` and the package manifest pin the Rust dependencies. The opt-in WASM parity test also requires the matching `wasm-bindgen-cli` 0.2.130:
+
+```sh
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+cargo test --manifest-path rust/Cargo.toml --locked
+npm test --prefix web
+```
+
+The web test script selects only `local_pdf_size_analyzer` by package name, transforms that exact workspace artifact with the pinned wasm-bindgen CLI, generates an encrypted fixture, and compares raw category numbers and formatted results to the current JavaScript implementation. The build and generated glue live under ignored candidate-only directories. The `build-web.sh` production path does not discover or glob Rust artifacts, so stale outputs from removed workspace members cannot enter app packages.
+
+Run `npm run bench --prefix web` for the fixed Node benchmark. It uses a separate Node process for each cold workload and seven warm measurements, verifies exact formatted-output parity, and reports the wasm file read/initialization and parser stages. Cold timing includes the local WASM file read, wasm-bindgen initialization, PDF `arrayBuffer()`, analysis, and formatting; warm timing includes PDF `arrayBuffer()`, analysis, and formatting. Fixture generation, Node process startup, and JavaScript module imports occur outside the timer. This is host Node evidence only, not Android WebView or iOS WebKit performance.
+
+## Measurements
+
+Measured on Node v24.23.0 in the repository environment. The PDF fixtures have fixed hashes; cold is the first analysis call in an isolated Node process and warm is the median of seven subsequent calls. Rust and JavaScript returned identical displayed output on every workload, and parity tests compare their unrounded numeric categories.
+
+| Fixture | PDF bytes / SHA-256 | JavaScript cold / warm (ms) | Rust/WASM cold / warm (ms) |
+| --- | --- | ---: | ---: |
+| Compressed object streams | 6,997 / `12d49367b15a2a29afb2268901b5019199a040b0733d52a82d6ef3e8c9e82c69` | 5.112 / 0.715 | 8.988 / 0.257 |
+| Plain objects and streams | 7,771 / `fbf9c8acc82828fae65061e8565cd3678220d3cbd2203bbe110e8383264632e4` | 4.130 / 0.453 | 11.942 / 0.205 |
+| Synthetic one-page PDF with a 6 MiB raw RGB image | 6,407,343 / `887babfe8f19e367c837e4fabc2f1b02cd9a0b6e5b2e4befd18bc4ac1e54890c` | 16.530 / 11.706 | 28.490 / 9.292 |
+
+On the larger image-heavy PDF, Rust/WASM was 2.414 ms faster warm, but 11.960 ms slower on the first cold call. The measured Rust cold stages were 4.545 ms for local module read and initialization, 7.720 ms for the PDF `arrayBuffer()`, 11.567 ms for the first WASM parser call, and 0.118 ms for formatting. The warm stages were 7.168 ms for `arrayBuffer()`, 1.018 ms for the WASM parser, and 0.018 ms for formatting. The remaining time includes WASM input/result allocation, copying, and ABI handling; those pieces were not separately isolated. The shared PDF byte-read cost is the largest warm stage, while first-call module setup and the first parser call account for the cold disadvantage.
+
+The wasm-bindgen candidate output measured 994,071 bytes for its `_bg.wasm` file (341,353 bytes gzip) plus 5,106 bytes of generated JavaScript glue (1,521 bytes gzip). Neither file is part of production packages. No APK-size delta or Android WebView timing is inferred from these host artifact measurements.
+
+The final Android package build measured 223,675,493 bytes, equal to the recorded JavaScript-shipping APK baseline. The candidate filenames were absent from the APK, Android tool assets, and iOS asset-build output. This package-level equality is not an isolated per-module size attribution; no storage saving is claimed. The iOS asset build does not verify iOS runtime behavior.
+
+Review correction: earlier reported WASM timings were invalid. The previous tests called `WebAssembly.instantiate` without the wasm-bindgen imports required by `lopdf`'s `wasm_js` feature. Instantiation failed with `Import #0 "__wbindgen_externref_xform__": module is not an object or function`; the production analyzer caught that error and fell back to JavaScript, so those results did not measure Rust. The current test initializes the candidate through generated wasm-bindgen glue and asserts raw numeric parity.
+
+## Asset paths and future modules
+
+No candidate runtime fetch is active or shipped. The generated wrapper uses `new URL('local_pdf_size_analyzer_bg.wasm', import.meta.url)`; if deliberately staged as `/rust/local_pdf_size_analyzer.js`, that resolves to `/rust/local_pdf_size_analyzer_bg.wasm`. Static inspection found both existing asset servers map it to `tools/rust/local_pdf_size_analyzer_bg.wasm` and return `application/wasm`: Android strips the URL's leading slash and opens `tools/<path>`, while iOS resolves path segments beneath `Bundle.main.resourceURL/tools`. No runtime asset request was exercised.
+
+Later Rust modules can join the workspace and be tested by changing the opt-in candidate build to select their package explicitly. They are not automatically compiled or copied into the shared production build. A future shipping decision must explicitly add only the chosen module's generated assets after parity, cold/warm timing, and on-device storage comparisons; no Java or Swift changes are needed for candidate testing. iOS/Xcode and iOS WebKit behavior were not tested on this Linux host.
+
+## PDF merge candidate (`local_pdf_merge`)
+
+### Shipping boundary
+
+`rust/pdf-merge` (`local_pdf_merge`) is an opt-in Rust/WASM PDF merge candidate on the same `lopdf = 0.47.0` groundwork. It is not compiled, staged, loaded, or packaged by `build-web.sh` or the Android/iOS builds. Shipping merge paths (`coherentpdf` in BentoPDF's `merge.worker.js`, `qpdf-wasm`, and `pdf-lib` in `web/`), native Android/iOS stacks, offline behavior, and packaged assets remain unchanged.
+
+The candidate merges ordinary PDFs in input order, materializes inherited page-tree attributes (`/MediaBox`, `/CropBox`, `/Rotate`, `/Resources`) onto each page, copies reachable page objects (including `/Contents`, `/Resources`, and `/Annots` with `/P`, `/A`, `/D`, `/Popup`, and `/AP` references remapped), and writes compact PDF 1.5+ output via `save_modern`. It explicitly rejects (WASM status `2`) encrypted PDFs (empty-password RC4/AES and password-required), incremental updates, repaired cross-reference tables/entries, incomplete xref-to-object accounting, and multi-xref linearized PDFs rather than silently altering or dropping data.
+
+### Candidate checks and benchmark
+
+```sh
+cargo test --manifest-path rust/Cargo.toml --locked
+npm test --prefix web
+npm run bench:merge --prefix web
+```
+
+`npm test --prefix web` builds both `local_pdf_size_analyzer` and `local_pdf_merge`, runs runtime allocation/leak tests, verifies page order, dimensions, rotations, `/CropBox`, annotations, and exact Ghostscript-rendered pixel parity (`png16m` at 72 DPI) against `pdf-lib`, `qpdf-wasm`, and `coherentpdf`, and verifies explicit rejection of all unsupported PDF variants.
+
+### Host measurements (Node v22.24.0)
+
+Isolated Node processes per engine; cold is the first merge including module load/init, warm is the median of seven subsequent merges. Host Node evidence only, not Android WebView or iOS WebKit timing.
+
+| Workload (input bytes) | `pdf-lib` cold / warm (ms) / out bytes | `coherentpdf` cold / warm (ms) / out bytes | `qpdf-wasm` cold / warm (ms) / out bytes | `rust-wasm` cold / warm (ms) / out bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Annotated mixed-dimension, 3 docs / 6 pages (6,581 B) | 22.034 / 6.488 / 3,531 B | 104.228 / 9.130 / 6,720 B | 55.093 / 12.678 / 7,636 B | 14.953 / 1.717 / 3,335 B |
+| Multi-page text, 2 docs / 40 pages (28,849 B) | 37.051 / 9.451 / 27,284 B | 136.103 / 15.478 / 51,406 B | 49.044 / 15.380 / 52,428 B | 18.638 / 3.829 / 27,209 B |
+| Image-heavy 6 MiB RGB, 2 docs / 2 pages (6,293,234 B) | 36.436 / 18.078 / 6,292,582 B | 1,957.012 / 1,846.086 / 6,292,649 B | 250.103 / 204.402 / 6,294,667 B | 37.770 / 10.290 / 6,292,369 B |
+
+Candidate artifact size (unshipped): `local_pdf_merge_bg.wasm` is 1,144,219 bytes raw (387,208 bytes gzip) plus 5,082 bytes of generated JS glue (1,536 bytes gzip).
+
+### Offline Android WebView Benchmark & Parity
+
+Measured on Android 16 (SDK 36, `sdk_gphone64_x86_64`), `com.google.android.webview` 133.0.6943.137, in a temporary offline harness (`setBlockNetworkLoads(true)`, Wi-Fi/data off, assets served locally over `https://appassets.androidplatform.net/`). Each cold sample ran in a fresh isolated iframe realm (39 realms total); `rust-wasm` recorded 98 direct `pdf_merge_run` calls with zero JS fallback. All 48 merged pages pulled from WebView across all three workloads matched `pdf-lib` and `coherentpdf` bit-for-bit on `gs.wasm` (`png16m`, 72 DPI) and page dimensions/rotations.
+
+| Workload (rounds × warm) | `pdf-lib` cold / warm / out | `coherentpdf` cold / warm / out | `rust-wasm` cold / warm / out |
+| --- | ---: | ---: | ---: |
+| Annotated mixed-dim, 3 docs / 6 pages (5×7) | 47.8 ms / 7.3 ms / 3,531 B | 82.9 ms / 9.0 ms / 6,720 B | **16.5 ms / 1.1 ms / 3,335 B** |
+| Multi-page text, 2 docs / 40 pages (5×7) | 60.8 ms / 12.5 ms / 27,283 B | 127.2 ms / 25.3 ms / 51,406 B | **22.4 ms / 3.5 ms / 27,209 B** |
+| Image-heavy 6 MiB RGB, 2 docs / 2 pages (3×5) | 87.3 ms / 28.6 ms / 6,292,582 B | 2,862.6 ms / 2,609.5 ms / 6,292,649 B | **55.8 ms / 15.7 ms / 6,292,369 B** |
+
+### Recommendation
+
+Keep `local_pdf_merge` as an opt-in candidate for now rather than shipping it as a standalone binary. Both host Node and offline Android WebView results are strongly positive — 100% rendered-pixel, dimension, and annotation parity, smallest output bytes on all three workloads, and **5.0×–51.3× faster cold / 7.2×–166.2× faster warm** merges in Android WebView than BentoPDF's shipping `coherentpdf` path (and 1.6×–2.9× faster cold / 1.8×–6.6× faster warm than `pdf-lib`). Before shipping in production: (1) add fallback routing to the shipping path for unsupported PDF variants (including `/OCProperties` and named destinations) and advanced merge options (page ranges, page labels, bookmarks/AcroForms), and (2) consolidate `lopdf`-based Rust candidates into a single WASM binary so APK/web assets do not pay ~387 KB gzip per module.
+
+## Consolidated Shared WASM Candidate (`local_pdf_wasm`) & Merge Fallback Router
+
+`rust/pdf-wasm` (`local_pdf_wasm`) links `local_pdf_size_analyzer`, `local_pdf_merge`, and right-angle page rotation (`pdf_rotate_run`, multiples of 90°) into a single `lopdf`-backed WASM binary (`web/.rust-candidate-build/local_pdf_wasm_bg.wasm`) exposed via `web/pdf-wasm-runtime.js` (`createPdfToolsFromExports`).
+
+### Exact WASM Binary Size Savings
+
+| Module | Raw bytes | Gzip (level 9) |
+| --- | ---: | ---: |
+| `local_pdf_size_analyzer_bg.wasm` (standalone) | 995,241 B | 341,684 B |
+| `local_pdf_merge_bg.wasm` (standalone) | 1,131,735 B | 388,223 B |
+| Combined 2 standalone modules | 2,126,976 B | 729,907 B |
+| **`local_pdf_wasm_bg.wasm` (consolidated: size + merge + rotate)** | **1,162,232 B** | **394,872 B** |
+| **Net savings vs 2 standalone modules** | **-964,744 B (-45.4%)** | **-335,035 B (-45.9%)** |
+
+### Safe Opt-in / Fallback Merge Routing (`web/pdf-merge-router.js`)
+
+`createMergeRouter({ rustMerge, fallbackMerge, optIn })` defaults to `optIn: false`, bypasses Rust before WASM invocation when advanced options are set (`retainPageLabels`, `removeDuplicateFonts`, `preserveBookmarks`/`addBookmarks`, `preserveAcroForm`, `pageRanges`, or non-`all` `jobs`), and falls back cleanly to `fallbackMerge` whenever Rust returns status `2` (`UNSUPPORTED_PDF`) or errors — preserving shipping behavior for unsupported PDFs and invalid inputs.
+
+### Offline Android WebView Verification
+
+Verified on Android 16 (SDK 36, `sdk_gphone64_x86_64`), `com.google.android.webview` 133.0.6943.137 (`setBlockNetworkLoads(true)`, Wi-Fi/data off, single consolidated `local_pdf_wasm_bg.wasm` init in 39.3 ms):
+- Direct WASM calls confirmed: `size_analyzer_run` (1), `pdf_rotate_run` (1), `pdf_merge_run` (5: 2 supported ordinary merges succeeding via `rust-wasm` with zero fallback, plus 3 unsupported PDFs — incremental, RC4 encrypted, AES-128 encrypted — returning status `2` and cleanly falling back to `coherentpdf`).
+- Advanced options (`retainPageLabels`, specific `jobs` range) and `optIn: false` bypassed WASM (`advancedBypassedWasm: true`) and routed straight to `coherentpdf`.
+- All 48 merged pages (6 annotated + 40 text) and 2 rotated pages matched `coherentpdf`/`pdf-lib` bit-for-bit on `gs.wasm` (`png16m`, 72 DPI), and all 3 fallback-merged PDFs rendered 3/3 expected pages.

@@ -1,0 +1,15 @@
+[package]
+name = "local_pdf_wasm"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pdfc-crypto = { workspace = true }
+pdfc-jpeg = { workspace = true }
+pdfc-ops = { workspace = true }
+pdfc-wasm = { workspace = true }
+pdfc-zip = { workspace = true }

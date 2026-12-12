@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build:rust-candidate": "mkdir -p .rust-candidate-build && cargo build --locked --release --target wasm32-unknown-unknown --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_size_analyzer && cp ../build/rust-candidate-target/wasm32-unknown-unknown/release/local_pdf_size_analyzer.wasm .rust-candidate-build/local_pdf_size_analyzer.wasm",
+    "build:rust-merge-candidate": "mkdir -p .rust-candidate-build && cargo build --locked --release --target wasm32-unknown-unknown --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_merge && cp ../build/rust-candidate-target/wasm32-unknown-unknown/release/local_pdf_merge.wasm .rust-candidate-build/local_pdf_merge.wasm",
+    "build:rust-wasm-candidate": "mkdir -p .rust-candidate-build && cargo build --locked --release --target wasm32-unknown-unknown --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_wasm && cp ../build/rust-candidate-target/wasm32-unknown-unknown/release/local_pdf_wasm.wasm .rust-candidate-build/local_pdf_wasm.wasm",
+    "test": "npm run build:rust-candidate && npm run build:rust-merge-candidate && npm run build:rust-wasm-candidate && cargo run --locked --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_size_analyzer --example encrypted_fixture -- ../build/encrypted-size-analyzer.pdf && cargo run --locked --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_size_analyzer --example encrypted_fixture -- ../build/review-password-required.pdf password-required && cargo run --locked --manifest-path ../rust/Cargo.toml --target-dir ../build/rust-candidate-target --package local_pdf_size_analyzer --example encrypted_fixture -- ../build/review-aes-empty-password.pdf aes-empty && node --test test/*.test.js",
+    "bench": "npm run build:rust-candidate && node test/size-analyzer-bench.js",
+    "bench:merge": "npm run build:rust-merge-candidate && node test/pdf-merge-bench.js"
+  },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",
     "@jsquash/webp": "1.4.0",
@@ -11,11 +19,9 @@
     "dompurify": "3.4.17",
     "html2canvas": "1.4.1",
     "jspdf": "4.2.1",
-    "jszip": "3.10.1",
     "lamejs": "1.2.1",
     "pdf-lib": "1.17.1",
-    "pptxgenjs": "3.12.0",
-    "spark-md5": "3.0.2"
+    "pptxgenjs": "3.12.0"
   },
   "devDependencies": {
     "vite": "8.3.6"

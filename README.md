@@ -13,13 +13,13 @@ Android loads the bundle through a restricted WebView and has no internet permis
 
 ## Build for Android
 
-Use Linux, JDK 17+, Node.js 24, Python 3, Android SDK platform 35, Android build tools 35.0.0, OpenSSL, curl, tar, rsync, and zip. Set `ANDROID_SDK_ROOT` if the SDK is elsewhere. Run `bash build.sh` to generate the signed APK under `out/`.
+Use Linux, JDK 17+, Node.js 24, Python 3, Android SDK platform 35, Android build tools 35.0.0, OpenSSL, curl, patch, tar, rsync, and zip. Install Rust with rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Set `ANDROID_SDK_ROOT` if the SDK is elsewhere. Run `bash build.sh` to generate the signed APK under `out/`.
 
 The build creates a local sideload signing key under `~/.config/local-pdf` if none exists. Preserve it to sign installable updates. You can supply `LOCALPDF_KEYSTORE` and `LOCALPDF_KEY_PASSWORD` for an existing key with alias `localpdf`.
 
 ## Build for iOS
 
-Use macOS with Xcode 26, Node.js 24, Python 3, OpenSSL, curl, tar, rsync, and XcodeGen. Run `bash build-ios.sh`, then open `ios/LocalPDF.xcodeproj` using the LocalPDF scheme. The app targets iOS and iPadOS 17 or later. The camera scanner requires a supported device. Simulator users can import photos.
+Use macOS with Xcode 26, Node.js 24, Python 3, OpenSSL, curl, tar, rsync, XcodeGen, and Rust via rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Run `bash build-ios.sh`, then open `ios/LocalPDF.xcodeproj` using the LocalPDF scheme. The app targets iOS and iPadOS 17 or later. The camera scanner requires a supported device. Simulator users can import photos.
 
 To build from the shell:
 
@@ -27,11 +27,13 @@ To build from the shell:
 bash build-ios.sh -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-Both platforms fetch pinned dependencies at build time. See [THIRD_PARTY.md](THIRD_PARTY.md) for upstream sources and license notices.
+Both platforms fetch pinned dependencies at build time, including the `megabyte0x/pdf-common` Rust crates (clean builds without a populated Cargo cache require authenticated GitHub access while that repository is private). See [THIRD_PARTY.md](THIRD_PARTY.md) for upstream sources and license notices.
+
+Both Android and iOS bundle the `pdf-common` Rust/WASM engine (`local_pdf_wasm.wasm`) for Merge PDFs (falling back to CoherentPDF for unsupported PDFs and advanced options), PDF size analysis (falling back to JavaScript), JPEG encoding, ZIP/EPUB archive creation, and MD5 fingerprinting. See [Rust/WASM processing](rust/README.md) for scope, tests, and measurements.
 
 ## Release from GitHub
 
-The [Mobile releases workflow](.github/workflows/release.yml) submits iOS builds to TestFlight on pushes to `main`. Android releases use `android-vX.Y.Z` tags. An `ios-vX.Y.Z` tag also submits a build and creates a GitHub prerelease for that version.
+The [Mobile releases workflow](.github/workflows/release.yml) runs automatically for `android-vX.Y.Z` and `ios-vX.Y.Z` tags. An `android-vX.Y.Z` tag publishes the signed APK, while an `ios-vX.Y.Z` tag submits a build to TestFlight and creates a GitHub prerelease. Pushes to `main`, including merged pull requests, do not start a release. To submit the current iOS version from `main`, run the workflow manually on `main`.
 
 ### Set up release credentials
 
@@ -47,7 +49,7 @@ The [Mobile releases workflow](.github/workflows/release.yml) submits iOS builds
 ### Cut a release
 
 - Android. Set `versionName` and increase `versionCode` in the Android manifest. Commit it and push a matching tag such as `android-v1.0.3`. GitHub publishes the verified, signed APK and its SHA-256 checksum for sideloading.
-- iOS. Push to `main` to upload the current version. When changing `MARKETING_VERSION`, update the XcodeGen specification and regenerate and commit the Xcode project. EAS increments the iOS build number. The GitHub Actions summary records the Expo build ID, version, and source commit. In App Store Connect, confirm Apple processing, any export compliance requirements, and tester access before sharing the TestFlight install link.
+- iOS. Run the Mobile releases workflow manually on `main` to upload the current version. When changing `MARKETING_VERSION`, update the XcodeGen specification and regenerate and commit the Xcode project. EAS increments the iOS build number. The GitHub Actions summary records the Expo build ID, version, and source commit. In App Store Connect, confirm Apple processing, any export compliance requirements, and tester access before sharing the TestFlight install link.
 
 ```sh
 # Publish an Android release after committing the matching version.

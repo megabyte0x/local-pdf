@@ -108,6 +108,7 @@ final class HomeView extends ScrollView {
 
         quick = Ui.column(context);
         quick.addView(Ui.text(context, "Quick tools", 19, Ui.TEXT, true));
+        addSection(quick, tile(Tool.find("open-pdf"), true), 9);
         for (String[] pair : new String[][]{{"merge-pdf", "compress-pdf"}, {"sign-pdf", "image-to-pdf"}}) {
             LinearLayout row = new LinearLayout(context);
             for (int i = 0; i < pair.length; i++) {

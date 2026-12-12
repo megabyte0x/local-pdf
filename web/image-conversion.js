@@ -1,11 +1,13 @@
+import { encodeJpeg } from './jpeg-encoding.js';
+
 export const formats = {
   jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
 };
 
 const quality = {
-  low: { scale: 1, edge: 1200, encoding: 0.65 },
-  normal: { scale: 2, edge: 2200, encoding: 0.85 },
-  high: { scale: 3, edge: 3600, encoding: 0.97 },
+  low: .65,
+  normal: .85,
+  high: .97,
 };
 const filters = {
   original: 'none',
@@ -40,10 +42,16 @@ function makeCanvas(width, height) {
   return { canvas, context };
 }
 
-function pageSize(page, settings) {
-  const { width, height } = page.getViewport({ scale: 1 });
-  const factor = Math.min(settings.scale, settings.edge / Math.max(width, height), Math.sqrt(maxPixels / (width * height)));
-  return { width: width * factor, height: height * factor, factor };
+function fitScale(width, height, target) {
+  return Math.min(target, maxEdge / Math.max(width, height), Math.sqrt(maxPixels / (width * height)));
+}
+
+function fittedSize({ width, height }, scale) {
+  return {
+    width: Math.max(1, Math.floor(width * scale)),
+    height: Math.max(1, Math.floor(height * scale)),
+    factor: scale,
+  };
 }
 
 async function drawPage(page, size, output, style, top = 0, direct = false) {
@@ -89,7 +97,8 @@ function filterPixels(context, width, height, style) {
   context.putImageData(pixels, 0, 0);
 }
 
-async function encode(canvas, format, encoding) {
+async function encode(canvas, format, encoding, dpi) {
+  if (format === 'jpg') return encodeJpeg(canvas, { quality: encoding, dpi });
   const mime = formats[format];
   const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, encoding));
   if (blob?.type === mime) return blob;
@@ -100,26 +109,24 @@ async function encode(canvas, format, encoding) {
 }
 
 export async function convertPdfImages(pdf, pages, options, progress, output) {
-  const settings = quality[options.quality];
+  const encoding = quality[options.quality];
+  const dpi = Number(options.dpi) || 300;
+  const target = dpi / 72;
   if (options.layout === 'long') {
     const measurements = [];
     for (const pageNumber of pages) {
       const page = await pdf.getPage(pageNumber);
-      measurements.push(pageSize(page, settings));
+      measurements.push(page.getViewport({ scale: 1 }));
       page.cleanup();
     }
     const totalHeight = measurements.reduce((sum, size) => sum + size.height, 0);
     const maxWidth = measurements.reduce((width, size) => Math.max(width, size.width), 0);
-    const scale = Math.min(1, maxEdge / Math.max(maxWidth, totalHeight),
-      Math.sqrt(maxPixels / (maxWidth * totalHeight)));
-    const sizes = measurements.map(size => ({
-      width: Math.max(1, Math.floor(size.width * scale)),
-      height: Math.max(1, Math.floor(size.height * scale)),
-      factor: size.factor * scale,
-    }));
+    if (!measurements.length) return;
+    const scale = fitScale(maxWidth, totalHeight, target);
+    const sizes = measurements.map(size => fittedSize(size, scale));
     const width = sizes.reduce((largest, size) => Math.max(largest, size.width), 0);
     const height = sizes.reduce((sum, size) => sum + size.height, 0);
-    if (height > maxEdge || width * height > maxPixels) throw new Error('tooManyPages');
+    if (Math.max(width, height) > maxEdge || width * height > maxPixels) throw new Error('tooManyPages');
     const image = makeCanvas(width, height);
     try {
       let top = 0;
@@ -128,7 +135,8 @@ export async function convertPdfImages(pdf, pages, options, progress, output) {
         await drawPage(await pdf.getPage(pageNumber), sizes[index], image, options.style, top);
         top += sizes[index].height;
       }
-      await output(await encode(image.canvas, options.format, settings.encoding), null, scale < 1);
+      const effectiveDpi = scale * 72;
+      await output(await encode(image.canvas, options.format, encoding, effectiveDpi), null, scale < target ? effectiveDpi : null);
     } finally {
       image.canvas.width = 0;
     }
@@ -138,13 +146,14 @@ export async function convertPdfImages(pdf, pages, options, progress, output) {
   for (const [index, pageNumber] of pages.entries()) {
     progress(index + 1);
     const page = await pdf.getPage(pageNumber);
-    const size = pageSize(page, settings);
-    size.width = Math.max(1, Math.ceil(size.width));
-    size.height = Math.max(1, Math.ceil(size.height));
+    const base = page.getViewport({ scale: 1 });
+    const scale = fitScale(base.width, base.height, target);
+    const size = fittedSize(base, scale);
     const image = makeCanvas(size.width, size.height);
     try {
       await drawPage(page, size, image, options.style, 0, options.style === 'original');
-      await output(await encode(image.canvas, options.format, settings.encoding), pageNumber, false);
+      const effectiveDpi = scale * 72;
+      await output(await encode(image.canvas, options.format, encoding, effectiveDpi), pageNumber, scale < target ? effectiveDpi : null);
     } finally {
       image.canvas.width = 0;
     }
