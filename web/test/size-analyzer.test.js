@@ -29,11 +29,12 @@ async function assertParity(bytes) {
 function damagedStartXref(bytes) {
   const text = Buffer.from(bytes).toString('latin1');
   const marker = text.lastIndexOf('startxref');
+  assert.ok(marker >= 0, 'fixture contains a startxref marker');
   const start = marker + 'startxref'.length;
   let digits = start;
-  while (/\s/.test(text[digits] ?? '')) digits++;
+  for (; digits < text.length && /\s/.test(text[digits]); digits++) {}
   let end = digits;
-  while (/\d/.test(text[end] ?? '')) end++;
+  for (; end < text.length && /\d/.test(text[end]); end++) {}
   assert.ok(end > digits, 'fixture has a startxref offset');
   assert.notEqual(text.slice(digits, end), '0');
   return Buffer.from(`${text.slice(0, digits)}0${text.slice(end)}`, 'latin1');
@@ -62,14 +63,18 @@ async function createCrossReferenceReviewFixtures(bytes) {
 
   const xrefOffset = Number(startxref[1]);
   const trailerOffset = text.indexOf('trailer', xrefOffset);
+  assert.ok(trailerOffset > xrefOffset, 'fixture has a trailer after xref');
   const xrefLines = text.slice(xrefOffset, trailerOffset).split('\n');
   let position = 1;
   let targetRow = -1;
   while (position < xrefLines.length) {
     const section = xrefLines[position].match(/^(\d+)\s+(\d+)$/);
-    if (!section) break;
+    if (!section) {
+      break;
+    }
     const firstObject = Number(section[1]);
     const count = Number(section[2]);
+    assert.ok(count < xrefLines.length - position, 'xref subsection fits the fixture');
     if (reference.objectNumber >= firstObject && reference.objectNumber < firstObject + count) {
       targetRow = position + 1 + reference.objectNumber - firstObject;
       break;

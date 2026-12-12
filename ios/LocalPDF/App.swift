@@ -32,7 +32,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
-        guard let tool = home.navigationController?.topViewController as? WebToolController else { return }
+        let current = home.navigationController?.topViewController
+        guard let tool = current as? WebToolController else { return }
         tool.resumeServer()
     }
 }
@@ -45,7 +46,9 @@ struct AppError: LocalizedError {
 
 extension UIViewController {
     func report(_ error: Error) {
-        let alert = UIAlertController(title: "Local PDF", message: error.localizedDescription, preferredStyle: .alert)
+        let alert = UIAlertController(
+            title: "Local PDF", message: error.localizedDescription, preferredStyle: .alert
+        )
         alert.addAction(UIAlertAction(title: "OK", style: .default))
         present(alert, animated: true)
     }
@@ -53,8 +56,9 @@ extension UIViewController {
     func share(_ urls: [URL], completion: (() -> Void)? = nil) {
         let sheet = UIActivityViewController(activityItems: urls, applicationActivities: nil)
         sheet.popoverPresentationController?.sourceView = view
-        sheet.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY,
-                                                                  width: 1, height: 1)
+        sheet.popoverPresentationController?.sourceRect = CGRect(
+            x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1
+        )
         sheet.completionWithItemsHandler = { _, _, _, _ in completion?() }
         present(sheet, animated: true)
     }
@@ -64,7 +68,9 @@ extension UIViewController {
         // Retain the file until the system picker finishes copying it.
         let delegate = FileExportDelegate(file)
         picker.delegate = delegate
-        objc_setAssociatedObject(picker, &FileExportDelegate.association, delegate, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        objc_setAssociatedObject(
+            picker, &FileExportDelegate.association, delegate, .OBJC_ASSOCIATION_RETAIN_NONATOMIC
+        )
         present(picker, animated: true)
     }
 }
@@ -76,11 +82,14 @@ private final class FileExportDelegate: NSObject, UIDocumentPickerDelegate {
 }
 
 final class LocalFile {
+    private static let stemMaxCharacters = 160
+    private static let extensionMaxCharacters = 16
     let id = UUID()
     let url: URL
     private let directory: URL
 
     init(name: String, in root: URL = FileManager.default.temporaryDirectory) throws {
+        assert(root.isFileURL)
         directory = root.appendingPathComponent(id.uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let invalid = CharacterSet.controlCharacters.union(CharacterSet(charactersIn: "/\\:"))
@@ -89,8 +98,11 @@ final class LocalFile {
         let safe = clean.isEmpty || clean == "." || clean == ".." ? "document" : clean
         let nameURL = URL(fileURLWithPath: safe)
         let suffix = nameURL.pathExtension
-        let stem = String(nameURL.deletingPathExtension().lastPathComponent.prefix(160))
-        url = directory.appendingPathComponent(suffix.isEmpty ? stem : "\(stem).\(String(suffix.prefix(16)))")
+        let stem = nameURL.deletingPathExtension().lastPathComponent.prefix(Self.stemMaxCharacters)
+        let shortSuffix = suffix.prefix(Self.extensionMaxCharacters)
+        let name = suffix.isEmpty ? String(stem) : "\(stem).\(shortSuffix)"
+        url = directory.appendingPathComponent(name)
+        assert(url.deletingLastPathComponent().path == directory.path)
     }
 
     static func copyPDF(_ source: URL) throws -> LocalFile {
@@ -98,13 +110,14 @@ final class LocalFile {
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }
         let file = try LocalFile(name: source.lastPathComponent)
         var coordinationError: NSError?
-        var copyError: Error?
-        NSFileCoordinator().coordinate(readingItemAt: source, options: [], error: &coordinationError) { url in
-            do { try FileManager.default.copyItem(at: url, to: file.url) }
-            catch { copyError = error }
+        var copy: Result<Void, Error>?
+        let coordinator = NSFileCoordinator()
+        coordinator.coordinate(readingItemAt: source, options: [], error: &coordinationError) {
+            url in copy = Result { try FileManager.default.copyItem(at: url, to: file.url) }
         }
         if let coordinationError { throw coordinationError }
-        if let copyError { throw copyError }
+        guard let copy else { throw AppError("The PDF could not be copied.") }
+        try copy.get()
         return file
     }
 
@@ -119,25 +132,40 @@ struct Tool: Decodable {
 
     var page: String {
         let parts = path.split(separator: "?", maxSplits: 1)
+        assert(!parts.isEmpty)
         return String(parts[0]) + ".html" + (parts.count == 2 ? "?" + String(parts[1]) : "")
     }
 
     static func catalog() throws -> [Tool] {
-        guard let url = Bundle.main.url(forResource: "tool-catalog", withExtension: "json", subdirectory: "tools") else {
-            throw AppError("The offline tool bundle is missing. Rebuild Local PDF with build-ios.sh.")
+        guard let url = Bundle.main.url(
+            forResource: "tool-catalog", withExtension: "json", subdirectory: "tools"
+        ) else {
+            throw AppError(
+                "The offline tool bundle is missing. Rebuild Local PDF with build-ios.sh."
+            )
         }
         let tools = try JSONDecoder().decode([Tool].self, from: Data(contentsOf: url))
+        guard tools.allSatisfy({ $0.path.contains(where: { $0 != "?" }) }) else {
+            throw AppError("The offline tool catalog contains an invalid path.")
+        }
         return tools.map { tool in
-            let description = tool.description.replacingOccurrences(of: "Android voice", with: "iOS voice")
+            let description = tool.description
+                .replacingOccurrences(of: "Android voice", with: "iOS voice")
                 .replacingOccurrences(of: "Android share sheet", with: "iOS share sheet")
                 .replacingOccurrences(of: "to Gallery", with: "to Photos")
-            return Tool(group: tool.group, path: tool.path, title: tool.title, description: description)
+            return Tool(
+                group: tool.group, path: tool.path, title: tool.title, description: description
+            )
         }
     }
 }
 
-final class HomeController: UITableViewController, UISearchResultsUpdating, UIDocumentPickerDelegate {
-    private let open = Tool(group: "Quick tools", path: "read", title: "Open PDF", description: "Read a document from Files")
+final class HomeController: UITableViewController,
+    UISearchResultsUpdating, UIDocumentPickerDelegate {
+    private let open = Tool(
+        group: "Quick tools", path: "read", title: "Open PDF",
+        description: "Read a document from Files"
+    )
     private let search = UISearchController(searchResultsController: nil)
     private var catalog = [Tool]()
     private var sections = [(title: String, tools: [Tool])]()
@@ -173,10 +201,16 @@ final class HomeController: UITableViewController, UISearchResultsUpdating, UIDo
                 catalog.first { $0.path == path }
             }
             sections = [("Quick tools", [open] + quick)]
-            var seen = Set<String>()
-            for tool in catalog where seen.insert(tool.group).inserted {
-                sections.append((tool.group, catalog.filter { $0.group == tool.group }))
+            var groupIndices = [String: Int]()
+            for tool in catalog {
+                if let index = groupIndices[tool.group] {
+                    sections[index].tools.append(tool)
+                } else {
+                    groupIndices[tool.group] = sections.count
+                    sections.append((tool.group, [tool]))
+                }
             }
+            assert(sections.count == groupIndices.count + 1)
         } else {
             let matches = ([open] + catalog).filter { tool in
                 let text = "\(tool.title) \(tool.description) \(tool.path)"
@@ -191,10 +225,14 @@ final class HomeController: UITableViewController, UISearchResultsUpdating, UIDo
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         sections[section].tools.count
     }
-    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+    override func tableView(
+        _ tableView: UITableView, titleForHeaderInSection section: Int
+    ) -> String? {
         sections[section].title
     }
-    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+    override func tableView(
+        _ tableView: UITableView, cellForRowAt indexPath: IndexPath
+    ) -> UITableViewCell {
         let tool = sections[indexPath.section].tools[indexPath.row]
         let cell = tableView.dequeueReusableCell(withIdentifier: "tool") ??
             UITableViewCell(style: .default, reuseIdentifier: "tool")
@@ -215,15 +253,20 @@ final class HomeController: UITableViewController, UISearchResultsUpdating, UIDo
             navigationController?.pushViewController(ScannerController(), animated: true)
         case "read", "from-device":
             shareSelectedFile = tool.path == "from-device"
-            let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.pdf], asCopy: true)
+            let picker = UIDocumentPickerViewController(
+                forOpeningContentTypes: [.pdf], asCopy: true
+            )
             picker.delegate = self
             present(picker, animated: true)
         default:
-            navigationController?.pushViewController(WebToolController(title: tool.title, page: tool.page), animated: true)
+            let controller = WebToolController(title: tool.title, page: tool.page)
+            navigationController?.pushViewController(controller, animated: true)
         }
     }
 
-    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+    func documentPicker(
+        _ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]
+    ) {
         guard let url = urls.first else { return }
         if shareSelectedFile {
             do {
@@ -250,7 +293,9 @@ final class ReaderController: UIViewController {
     private let pdfView = PDFView()
 
     init(file: LocalFile) throws {
-        guard let document = PDFDocument(url: file.url) else { throw AppError("This PDF could not be opened.") }
+        guard let document = PDFDocument(url: file.url) else {
+            throw AppError("This PDF could not be opened.")
+        }
         self.file = file
         self.document = document
         super.init(nibName: nil, bundle: nil)
@@ -267,8 +312,12 @@ final class ReaderController: UIViewController {
         pdfView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(pdfView)
         navigationItem.rightBarButtonItems = [
-            UIBarButtonItem(title: "Convert", style: .plain, target: self, action: #selector(convert)),
-            UIBarButtonItem(barButtonSystemItem: .action, target: self, action: #selector(shareCurrent))
+            UIBarButtonItem(
+                title: "Convert", style: .plain, target: self, action: #selector(convert)
+            ),
+            UIBarButtonItem(
+                barButtonSystemItem: .action, target: self, action: #selector(shareCurrent)
+            )
         ]
     }
 
@@ -278,9 +327,12 @@ final class ReaderController: UIViewController {
     }
 
     private func unlock(incorrect: Bool = false) {
-        let alert = UIAlertController(title: "PDF password",
-            message: incorrect ? "That password was incorrect." : "Enter the password to open this PDF.",
-            preferredStyle: .alert)
+        assert(document.isLocked)
+        let message = incorrect ? "That password was incorrect."
+            : "Enter the password to open this PDF."
+        let alert = UIAlertController(
+            title: "PDF password", message: message, preferredStyle: .alert
+        )
         alert.addTextField { $0.isSecureTextEntry = true }
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { [weak self] _ in
             self?.navigationController?.popViewController(animated: true)
@@ -288,6 +340,7 @@ final class ReaderController: UIViewController {
         alert.addAction(UIAlertAction(title: "Open", style: .default) { [weak self, weak alert] _ in
             guard let self, let password = alert?.textFields?.first?.text else { return }
             if self.document.unlock(withPassword: password) {
+                assert(!self.document.isLocked)
                 self.pdfView.document = nil
                 self.pdfView.document = self.document
                 self.pdfView.autoScales = true
@@ -299,9 +352,9 @@ final class ReaderController: UIViewController {
     }
 
     @objc private func convert() {
-        navigationController?.pushViewController(
-            WebToolController(title: "PDF to images", page: "pdf-images.html?reader=\(file.id.uuidString)", source: file),
-            animated: true)
+        let page = "pdf-images.html?reader=\(file.id.uuidString)"
+        let controller = WebToolController(title: "PDF to images", page: page, source: file)
+        navigationController?.pushViewController(controller, animated: true)
     }
 
     @objc private func shareCurrent() { share([file.url]) }

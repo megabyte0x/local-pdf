@@ -1,10 +1,29 @@
-# Local PDF Rust/WASM candidates
+# Local PDF Rust/WASM processing
 
-## Shipping boundary
+## Shipping module
 
-The size analyzer remains a testable Rust/WASM candidate, not a production path. `web/pdf-operations.js::analyzeSize` delegates to the existing JavaScript implementation. The Android and iOS native stacks are unchanged, and the production web and mobile builds do not compile, stage, load, or package this candidate. PDF bytes and existing UI output therefore continue through the current offline JavaScript path.
+`build-web.sh` stages `local_pdf_wasm.wasm` for both mobile platforms. The runtime in `web/pdf-wasm-runtime.js` shares one instance across analysis, merge, rotation, JPEG, ZIP, MD5 and PowerPoint. The standalone analyzer and merger are comparison builds. No wasm-bindgen step is needed for the current module.
 
-The candidate does not rewrite PDFs. It reports raw stream-byte totals in the existing precedence: Images, Metadata, Fonts, Page content, then Other streams. Structural `/ObjStm` and `/XRef` streams are excluded to match the JavaScript analyzer's object enumeration. The adapter preserves its direct-array behavior for page `/Contents` references. All encrypted PDFs, incremental updates, and PDFs for which `lopdf` reports cross-reference recovery are explicitly rejected rather than reported with partial or decrypted-byte totals. It also rejects documents when active normal/compressed xref entries do not match the loaded object IDs, excluding free entries. This detects objects omitted or misidentified despite an active xref entry; it cannot prove completeness when the xref metadata itself omits an object or guarantee semantic parity with other parsers. The production JavaScript analyzer remains unchanged.
+The manifest and lockfile pin all pdf-common crates to the same Git revision. Update these pins together. Clean builds require Git read access to pdf-common.
+
+## PowerPoint export
+
+- `buildSlides` creates a widescreen deck with one slide per page. The placement calculation retains the 13.33 × 7.5 inch fit area. Image mode embeds the original quality-95 JPEG at a 1,600-pixel render target. Editable mode uses PDF.js coordinates, a four-point minimum, Arial, top alignment, zero margins and no wrapping. Text boxes preserve the earlier width and height adjustments. This mode does not reconstruct graphics or embed source fonts.
+- `pptx_build_run` reads a flat packet with no recursion. It carries a slide count and an object count for each slide. Each object contains five little-endian binary64 fields (x, y, width and height in inches, font size in points), a byte count and UTF-8 text or JPEG bytes for zero font size. Counts are little-endian u32. The function returns an owned pointer and length through the existing eight-byte descriptor and shares the ZIP allocator.
+- Deck limits are 512 slides, 65,536 source items, 32,768 objects, 2 MiB of UTF-8 text, 32,767 bytes per text box, 12 MiB per JPEG and 64 MiB of packed input. Presentation results above 96 MiB are rejected before transfer. These limits do not guarantee a device can allocate every intermediate buffer.
+
+## Local checks
+
+With the wasm32 target installed and the pinned BentoPDF reference engines staged under `build/`, run from the app root.
+
+```sh
+npm ci --prefix web --ignore-scripts
+cargo test --manifest-path rust/Cargo.toml --locked
+npm test --prefix web
+node --test web/test/pptx-wasm.test.js
+```
+
+Use `RUSTUP_TOOLCHAIN=stable` if the pinned compiler is unavailable. The web suite builds all three modules and generates encrypted fixtures. The PowerPoint tests use fflate to inspect the generated WASM archives. They verify slide geometry, editable text styling, page order, JPEG identity and rejection of malformed packets.
 
 ## Right-angle rotation candidate
 
@@ -12,21 +31,13 @@ The candidate does not rewrite PDFs. It reports raw stream-byte totals in the ex
 
 This candidate is not enabled by default or included in shipping assets. The app's normal path remains BentoPDF's existing pdf-lib rotation. `npm test --prefix web` runs the candidate WASM checks and `npm run render:pdf-operations --prefix web` performs the host right-angle rendering comparison. These are host checks, not Android WebView evidence.
 
-## Toolchain and candidate checks
+Build only the standalone candidate with `npm run build:rust-page-operations-candidate --prefix web` (requires `wasm-bindgen-cli` 0.2.130). Its generated WASM and glue stay in ignored test build directories.
 
-`rust-toolchain.toml` pins Rust 1.99.1 and `wasm32-unknown-unknown`; `rust/Cargo.lock` and the package manifest pin the Rust dependencies. The opt-in WASM parity test also requires the matching `wasm-bindgen-cli` 0.2.130:
+## Historical analyzer and merger experiments
 
-```sh
-cargo install wasm-bindgen-cli --version 0.2.130 --locked
-cargo test --manifest-path rust/Cargo.toml --locked
-npm test --prefix web
-```
+The following measurements, toolchain instructions, asset names and rollout decisions describe earlier candidates. They predate the current pdf-common module and do not measure the current app.
 
-The web test script builds the Rust candidates and generates the analyzer's encrypted fixtures before running the tests. To build only the standalone right-angle rotation candidate, run `npm run build:rust-page-operations-candidate --prefix web`. The build and generated glue live under ignored candidate-only directories. The `build-web.sh` production path does not discover or glob Rust artifacts, so candidate outputs cannot enter app packages by default.
-
-Run `npm run bench --prefix web` for the size-analyzer benchmark. Right-angle rotation output fidelity is checked against pdf-lib by the host rendering test; device performance and package cost must be measured on Android before adoption.
-
-## Measurements
+### Analyzer measurements
 
 Measured on Node v24.23.0 in the repository environment. The PDF fixtures have fixed hashes; cold is the first analysis call in an isolated Node process and warm is the median of seven subsequent calls. Rust and JavaScript returned identical displayed output on every workload, and parity tests compare their unrounded numeric categories.
 
@@ -61,6 +72,7 @@ The candidate merges ordinary PDFs in input order, materializes inherited page-t
 ### Candidate checks and benchmark
 
 ```sh
+npm ci --prefix web --ignore-scripts
 cargo test --manifest-path rust/Cargo.toml --locked
 npm test --prefix web
 npm run bench:merge --prefix web

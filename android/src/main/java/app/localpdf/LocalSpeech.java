@@ -15,11 +15,21 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 final class LocalSpeech {
+    static final int MAX_TEXT_UTF16_UNITS = 150_000;
+    private static final int MAX_SEGMENT_UTF16_UNITS = 3200;
+    private static final int WAV_COPY_BUFFER_BYTES = 64 * 1024;
+    private static final int WAV_CHUNK_HEADER_BYTES = 8;
+    private static final int WAV_MIN_FORMAT_BYTES = 16;
+    private static final int WAV_MAX_FORMAT_BYTES = 1024;
+    private static final long RIFF_MAX_SIZE_BYTES = 0xffff_ffffL;
+    private static final long WAV_MAX_DATA_BYTES = 0xffff_ffefL;
+
     private final MainActivity activity;
     private final Executor files;
     private TextToSpeech engine;
@@ -35,28 +45,36 @@ final class LocalSpeech {
         this.files = files;
     }
 
-    void request(LocalWeb page, String text, String language, boolean export, Consumer<String> feedback) {
+    void request(LocalWeb page, String text, String language, boolean export,
+            Consumer<String> feedback) {
         String cleaned = text == null ? "" : text.trim();
-        if (cleaned.isEmpty()) { feedback.accept("This PDF has no selectable text. Run OCR first."); return; }
-        if (cleaned.length() > 150_000) { feedback.accept("This tool supports up to 150,000 characters per export."); return; }
+        if (cleaned.isEmpty()) {
+            feedback.accept("This PDF has no selectable text. Run OCR first.");
+            return;
+        }
+        if (cleaned.length() > MAX_TEXT_UTF16_UNITS) {
+            feedback.accept("This tool supports up to 150,000 characters per export.");
+            return;
+        }
         if (generating) { feedback.accept("An audio export is already running."); return; }
         Runnable process = () -> {
-            if (!available || closed) { feedback.accept("An Android text-to-speech engine is unavailable."); return; }
+            if (!available || closed) {
+                feedback.accept("An Android text-to-speech engine is unavailable.");
+                return;
+            }
             Locale requested = Locale.forLanguageTag(language == null ? "en" : language);
-            Voice voice = engine.getVoices() == null ? null : engine.getVoices().stream()
-                    .filter(v -> !v.isNetworkConnectionRequired()
-                            && v.getLocale().getLanguage().equals(requested.getLanguage())
-                            && (v.getFeatures() == null || !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)))
-                    .max(Comparator.comparingInt(Voice::getQuality)).orElse(null);
+            Voice voice = offlineVoice(requested);
             if (voice == null || engine.setVoice(voice) != TextToSpeech.SUCCESS) {
-                feedback.accept("Install an offline Android voice for this language in your text-to-speech settings.");
+                feedback.accept("Install an offline Android voice for this language "
+                        + "in your text-to-speech settings.");
                 return;
             }
             engine.stop();
             List<String> textParts = split(cleaned);
             if (export) export(page, textParts, feedback);
             else {
-                for (String segment : textParts) engine.speak(segment, TextToSpeech.QUEUE_ADD, null, UUID.randomUUID().toString());
+                for (String segment : textParts) engine.speak(segment,
+                        TextToSpeech.QUEUE_ADD, null, UUID.randomUUID().toString());
                 feedback.accept("Reading aloud. Use Stop to end playback.");
             }
         };
@@ -72,7 +90,25 @@ final class LocalSpeech {
         else feedback.accept("The Android voice is loading.");
     }
 
+    private Voice offlineVoice(Locale requested) {
+        Set<Voice> voices = engine.getVoices();
+        if (voices == null) return null;
+        return voices.stream()
+                .filter(voice -> isOfflineVoice(voice, requested))
+                .max(Comparator.comparingInt(Voice::getQuality)).orElse(null);
+    }
+
+    private static boolean isOfflineVoice(Voice voice, Locale requested) {
+        Set<String> features = voice.getFeatures();
+        return !voice.isNetworkConnectionRequired()
+                && voice.getLocale().getLanguage().equals(requested.getLanguage())
+                && (features == null
+                        || !features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED));
+    }
+
     private void export(LocalWeb page, List<String> text, Consumer<String> feedback) {
+        assert !generating && exportId == null && parts.isEmpty();
+        assert !text.isEmpty();
         generating = true;
         exportId = UUID.randomUUID().toString();
         String id = exportId;
@@ -96,12 +132,15 @@ final class LocalSpeech {
         });
         try {
             for (int i = 0; i < text.size(); i++) {
-                File destination = File.createTempFile("local-voice-", ".wav", activity.getCacheDir());
+                File destination = File.createTempFile("local-voice-", ".wav",
+                        activity.getCacheDir());
                 parts.add(destination);
-                if (engine.synthesizeToFile(text.get(i), new Bundle(), destination, id + "-" + i) != TextToSpeech.SUCCESS) {
+                if (engine.synthesizeToFile(text.get(i), new Bundle(), destination, id + "-" + i)
+                        != TextToSpeech.SUCCESS) {
                     throw new IOException("Synthesis could not be queued");
                 }
             }
+            assert text.size() == parts.size();
         } catch (IOException error) {
             feedback.accept("Couldn’t start the audio export.");
             stop();
@@ -128,7 +167,10 @@ final class LocalSpeech {
             } catch (IOException error) {
                 if (output != null) output.delete();
                 activity.runOnUiThread(() -> {
-                    if (id.equals(exportId)) { status.accept("Couldn’t assemble the audio file."); stop(); }
+                    if (id.equals(exportId)) {
+                        status.accept("Couldn’t assemble the audio file.");
+                        stop();
+                    }
                 });
             } finally { finished.forEach(File::delete); }
         });
@@ -149,15 +191,23 @@ final class LocalSpeech {
     }
 
     private static List<String> split(String text) {
-        int max = Math.min(3200, TextToSpeech.getMaxSpeechInputLength());
+        assert !text.isEmpty() && text.length() <= MAX_TEXT_UTF16_UNITS;
+        int maxUnits = Math.min(MAX_SEGMENT_UTF16_UNITS, TextToSpeech.getMaxSpeechInputLength());
+        // Android fixes its input limit above this minimum, which lets a surrogate pair fit.
+        assert maxUnits >= 2;
         ArrayList<String> parts = new ArrayList<>();
         for (int start = 0; start < text.length();) {
-            int end = Math.min(text.length(), start + max);
+            int end = Math.min(text.length(), start + maxUnits);
             if (end < text.length()) {
-                int boundary = text.lastIndexOf(' ', end);
-                if (boundary > start + max / 2) end = boundary;
-                if (end > start && Character.isHighSurrogate(text.charAt(end - 1))) end--;
+                for (int boundary = end; boundary > start + maxUnits / 2; boundary--) {
+                    if (text.charAt(boundary) == ' ') {
+                        end = boundary;
+                        break;
+                    }
+                }
+                if (Character.isHighSurrogate(text.charAt(end - 1))) end--;
             }
+            assert end > start && end - start <= maxUnits;
             parts.add(text.substring(start, end).trim());
             start = end;
         }
@@ -166,58 +216,107 @@ final class LocalSpeech {
 
     private static void combine(List<File> parts, File output) throws IOException {
         if (parts.isEmpty()) throw new IOException("No audio");
-        byte[] format = null, buffer = new byte[65536];
-        long length = 0;
+        assert parts.size() <= MAX_TEXT_UTF16_UNITS;
+        WavAssembly assembly = new WavAssembly();
         try (BufferedOutputStream target = new BufferedOutputStream(new FileOutputStream(output))) {
-            for (File part : parts) try (RandomAccessFile input = new RandomAccessFile(part, "r")) {
-                if (!tag(input).equals("RIFF")) throw new IOException("Invalid WAV");
-                input.skipBytes(4);
-                if (!tag(input).equals("WAVE")) throw new IOException("Invalid WAV header");
-                boolean foundData = false, foundFormat = false;
-                while (input.getFilePointer() + 8 <= input.length()) {
-                    String name = tag(input);
-                    long size = Integer.toUnsignedLong(Integer.reverseBytes(input.readInt()));
-                    long end = input.getFilePointer() + size + (size & 1);
-                    if (input.getFilePointer() + size > input.length()) throw new IOException("Incomplete WAV");
-                    if (name.equals("fmt ")) {
-                        if (size < 16 || size > 1024) throw new IOException("Invalid WAV format");
-                        byte[] current = new byte[(int) size];
-                        input.readFully(current);
-                        foundFormat = true;
-                        if (format == null) {
-                            format = current;
-                            target.write("RIFF".getBytes(StandardCharsets.US_ASCII));
-                            target.write(new byte[4]);
-                            target.write("WAVEfmt ".getBytes(StandardCharsets.US_ASCII));
-                            writeInt(target, format.length);
-                            target.write(format);
-                            if ((format.length & 1) != 0) target.write(0);
-                            target.write("data".getBytes(StandardCharsets.US_ASCII));
-                            target.write(new byte[4]);
-                        } else if (!Arrays.equals(format, current)) throw new IOException("Audio formats differ");
-                    } else if (name.equals("data") && foundFormat) {
-                        long remaining = size;
-                        while (remaining > 0) {
-                            int read = (int) Math.min(remaining, buffer.length);
-                            input.readFully(buffer, 0, read);
-                            target.write(buffer, 0, read);
-                            remaining -= read;
-                        }
-                        length += size;
-                        foundData = true;
-                    }
-                    input.seek(end);
+            for (File part : parts) {
+                try (RandomAccessFile input = new RandomAccessFile(part, "r")) {
+                    assembly.append(input, target);
                 }
-                if (!foundData) throw new IOException("Missing audio data");
             }
-            if ((length & 1) != 0) target.write(0);
+            if ((assembly.dataBytes & 1) != 0) target.write(0);
         }
-        if (length >= 0xfffffff0L || format == null) throw new IOException("Invalid audio size");
+        assert assembly.format != null;
         try (RandomAccessFile result = new RandomAccessFile(output, "rw")) {
+            long riffSizeBytes = result.length() - WAV_CHUNK_HEADER_BYTES;
+            assert riffSizeBytes == assembly.riffSizeBytes(assembly.dataBytes);
             result.seek(4);
-            result.writeInt(Integer.reverseBytes((int) (result.length() - 8)));
-            result.seek(24L + format.length + (format.length & 1));
-            result.writeInt(Integer.reverseBytes((int) length));
+            result.writeInt(Integer.reverseBytes((int) riffSizeBytes));
+            result.seek(assembly.dataSizeOffsetBytes());
+            result.writeInt(Integer.reverseBytes((int) assembly.dataBytes));
+        }
+    }
+
+    private static final class WavAssembly {
+        private final byte[] buffer = new byte[WAV_COPY_BUFFER_BYTES];
+        private byte[] format;
+        private long dataBytes;
+
+        private void append(RandomAccessFile input, BufferedOutputStream target)
+                throws IOException {
+            assert input.getFilePointer() == 0;
+            long inputBytes = input.length();
+            if (!tag(input).equals("RIFF")) throw new IOException("Invalid WAV");
+            input.skipBytes(4);
+            if (!tag(input).equals("WAVE")) throw new IOException("Invalid WAV header");
+            boolean foundData = false;
+            boolean foundFormat = false;
+            while (inputBytes - input.getFilePointer() >= WAV_CHUNK_HEADER_BYTES) {
+                String name = tag(input);
+                long sizeBytes = Integer.toUnsignedLong(Integer.reverseBytes(input.readInt()));
+                long startBytes = input.getFilePointer();
+                if (sizeBytes > inputBytes - startBytes) throw new IOException("Incomplete WAV");
+                if (name.equals("fmt ")) {
+                    readFormat(input, target, sizeBytes);
+                    foundFormat = true;
+                } else if (name.equals("data") && foundFormat) {
+                    copyData(input, target, sizeBytes);
+                    foundData = true;
+                }
+                // A final odd-sized chunk may omit its pad in Android engine output.
+                input.seek(startBytes + sizeBytes + (sizeBytes & 1));
+            }
+            if (!foundData) throw new IOException("Missing audio data");
+            assert format != null && riffSizeBytes(dataBytes) <= RIFF_MAX_SIZE_BYTES;
+        }
+
+        private void readFormat(RandomAccessFile input, BufferedOutputStream target, long sizeBytes)
+                throws IOException {
+            if (sizeBytes < WAV_MIN_FORMAT_BYTES || sizeBytes > WAV_MAX_FORMAT_BYTES) {
+                throw new IOException("Invalid WAV format");
+            }
+            byte[] current = new byte[(int) sizeBytes];
+            input.readFully(current);
+            if (format != null) {
+                if (!Arrays.equals(format, current)) throw new IOException("Audio formats differ");
+                return;
+            }
+            format = current;
+            target.write("RIFF".getBytes(StandardCharsets.US_ASCII));
+            writeInt(target, 0);
+            target.write("WAVEfmt ".getBytes(StandardCharsets.US_ASCII));
+            writeInt(target, format.length);
+            target.write(format);
+            if ((format.length & 1) != 0) target.write(0);
+            target.write("data".getBytes(StandardCharsets.US_ASCII));
+            writeInt(target, 0);
+        }
+
+        private void copyData(RandomAccessFile input, BufferedOutputStream target, long sizeBytes)
+                throws IOException {
+            assert format != null;
+            long nextDataBytes = dataBytes + sizeBytes;
+            if (nextDataBytes > WAV_MAX_DATA_BYTES
+                    || riffSizeBytes(nextDataBytes) > RIFF_MAX_SIZE_BYTES) {
+                throw new IOException("Invalid audio size");
+            }
+            long startBytes = input.getFilePointer();
+            for (long remainingBytes = sizeBytes; remainingBytes > 0;) {
+                int count = (int) Math.min(remainingBytes, buffer.length);
+                input.readFully(buffer, 0, count);
+                target.write(buffer, 0, count);
+                remainingBytes -= count;
+            }
+            dataBytes = nextDataBytes;
+            assert input.getFilePointer() - startBytes == sizeBytes;
+        }
+
+        private long dataSizeOffsetBytes() {
+            return 24L + format.length + (format.length & 1);
+        }
+
+        private long riffSizeBytes(long audioBytes) {
+            return dataSizeOffsetBytes() - 4 + audioBytes + (audioBytes & 1);
         }
     }
 

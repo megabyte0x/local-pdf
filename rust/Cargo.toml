@@ -3,11 +3,12 @@ members = ["pdf-size-analyzer", "pdf-merge", "pdf-wasm", "pdf-page-operations"]
 resolver = "3"
 
 [workspace.dependencies]
-pdfc-crypto = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
-pdfc-jpeg = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
-pdfc-ops = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
-pdfc-wasm = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
-pdfc-zip = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "2d3032ec16d7e4d5c8508b2e77ff003256dc44ab" }
+pdfc-crypto = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
+pdfc-jpeg = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
+pdfc-ops = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
+pdfc-wasm = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
+pdfc-zip = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
+pdfc-pptx = { git = "https://github.com/megabyte0x/pdf-common.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
 
 [profile.release]
 codegen-units = 1

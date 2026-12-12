@@ -31,6 +31,7 @@ final class HomeView extends ScrollView {
     HomeView(Context context, Consumer<Tool> onTool, Runnable about) {
         super(context);
         this.context = context;
+        assert onTool != null;
         this.onTool = onTool;
         setBackgroundColor(Ui.BG);
         setFillViewport(true);
@@ -41,10 +42,33 @@ final class HomeView extends ScrollView {
         wrapper.setFocusableInTouchMode(true);
         addView(wrapper, new LayoutParams(-1, -2));
         LinearLayout body = Ui.column(context);
-        int screenWidth = getResources().getDisplayMetrics().widthPixels;
-        wrapper.addView(body, new LinearLayout.LayoutParams(Math.min(screenWidth, dp(740)), -2));
+        int screenWidthPx = getResources().getDisplayMetrics().widthPixels;
+        wrapper.addView(body, new LinearLayout.LayoutParams(Math.min(screenWidthPx, dp(740)), -2));
         body.setPadding(dp(20), dp(18), dp(20), dp(32));
 
+        body.addView(createHeader(about));
+        addSection(body, createHero(screenWidthPx), 20);
+        search = createSearch();
+        addSection(body, search, 19);
+        quick = createQuickTools();
+        addSection(body, quick, 21);
+        addSection(body, Ui.text(context, "All tools", 19, Ui.TEXT, true), 24);
+
+        HorizontalScrollView scroll = new HorizontalScrollView(context);
+        scroll.setHorizontalScrollBarEnabled(false);
+        chips = new LinearLayout(context);
+        scroll.addView(chips);
+        addSection(body, scroll, 9);
+        results = Ui.column(context);
+        addSection(body, results, 2);
+        refresh();
+        watchSearch();
+        wrapper.requestFocus();
+        assert results.getParent() == body && body.getParent() == wrapper;
+    }
+
+    private LinearLayout createHeader(Runnable about) {
+        assert about != null;
         LinearLayout header = new LinearLayout(context);
         header.setGravity(Gravity.CENTER_VERTICAL);
         Mark appMark = new Mark(context, "scan", false);
@@ -60,8 +84,12 @@ final class HomeView extends ScrollView {
         info.setContentDescription("About Local PDF");
         info.setOnClickListener(view -> about.run());
         header.addView(info);
-        body.addView(header);
+        assert info.hasOnClickListeners();
+        return header;
+    }
 
+    private FrameLayout createHero(int screenWidthPx) {
+        assert screenWidthPx > 0;
         FrameLayout hero = new FrameLayout(context);
         GradientDrawable heroShade = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{0xff25434a, 0xff203039});
@@ -70,16 +98,18 @@ final class HomeView extends ScrollView {
         hero.setBackground(heroShade);
         hero.setClipChildren(true);
         Mark illustration = new Mark(context, "scan", true);
-        FrameLayout.LayoutParams artPosition = new FrameLayout.LayoutParams(dp(126), dp(142), Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        FrameLayout.LayoutParams artPosition = new FrameLayout.LayoutParams(dp(126),
+                dp(142), Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         artPosition.rightMargin = dp(7);
         hero.addView(illustration, artPosition);
-        if (screenWidth < dp(335)) illustration.setAlpha(0.3f);
+        if (screenWidthPx < dp(335)) illustration.setAlpha(0.3f);
 
         LinearLayout heroCopy = Ui.column(context);
         heroCopy.setPadding(dp(19), dp(19), dp(16), dp(19));
         TextView headline = Ui.text(context, "Scan a document", 23, Ui.TEXT, true);
         heroCopy.addView(headline);
-        TextView subtitle = Ui.text(context, "Turn paper into a multi-page PDF.", 14, 0xffcadbda, false);
+        TextView subtitle = Ui.text(context, "Turn paper into a multi-page PDF.", 14,
+                0xffcadbda, false);
         LinearLayout.LayoutParams subtitleSize = new LinearLayout.LayoutParams(-2, -2);
         subtitleSize.topMargin = dp(5);
         heroCopy.addView(subtitle, subtitleSize);
@@ -89,10 +119,13 @@ final class HomeView extends ScrollView {
         heroCopy.addView(scan, scanSize);
         scan.setOnClickListener(view -> open(Tool.find("scan")));
         hero.addView(heroCopy, new FrameLayout.LayoutParams(
-                screenWidth < dp(380) ? dp(240) : dp(270), -2));
-        addSection(body, hero, 20);
+                screenWidthPx < dp(380) ? dp(240) : dp(270), -2));
+        assert heroCopy.getParent() == hero && illustration.getParent() == hero;
+        return hero;
+    }
 
-        search = new EditText(context);
+    private EditText createSearch() {
+        EditText search = new EditText(context);
         search.setSingleLine(true);
         search.setTextSize(16);
         search.setTextColor(Ui.TEXT);
@@ -104,12 +137,16 @@ final class HomeView extends ScrollView {
         search.setInputType(android.text.InputType.TYPE_CLASS_TEXT);
         search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         search.setOnEditorActionListener((v, action, event) -> { hideKeyboard(); return true; });
-        addSection(body, search, 19);
+        return search;
+    }
 
-        quick = Ui.column(context);
+    private LinearLayout createQuickTools() {
+        LinearLayout quick = Ui.column(context);
         quick.addView(Ui.text(context, "Quick tools", 19, Ui.TEXT, true));
         addSection(quick, tile(Tool.find("open-pdf"), true), 9);
-        for (String[] pair : new String[][]{{"merge-pdf", "compress-pdf"}, {"sign-pdf", "image-to-pdf"}}) {
+        for (String[] pair : new String[][]{
+                {"merge-pdf", "compress-pdf"}, {"sign-pdf", "image-to-pdf"}
+        }) {
             LinearLayout row = new LinearLayout(context);
             for (int i = 0; i < pair.length; i++) {
                 LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(0, -1, 1);
@@ -119,26 +156,19 @@ final class HomeView extends ScrollView {
             addSection(quick, row, 9);
         }
         addSection(quick, tile(Tool.find(Tool.PDF_IMAGES), true), 9);
-        addSection(body, quick, 21);
-        addSection(body, Ui.text(context, "All tools", 19, Ui.TEXT, true), 24);
+        return quick;
+    }
 
-        HorizontalScrollView scroll = new HorizontalScrollView(context);
-        scroll.setHorizontalScrollBarEnabled(false);
-        chips = new LinearLayout(context);
-        scroll.addView(chips);
-        addSection(body, scroll, 9);
-        results = Ui.column(context);
-        addSection(body, results, 2);
-        refresh();
+    private void watchSearch() {
         search.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (s.length() > 0) category = "All";
                 refresh();
             }
             @Override public void afterTextChanged(Editable value) {}
         });
-        wrapper.requestFocus();
     }
 
     private void refresh() {
@@ -173,7 +203,8 @@ final class HomeView extends ScrollView {
         row.setBackground(Ui.background(context, Ui.PANEL, Ui.LINE, 13));
         Mark mark = new Mark(context, compact ? tool.path : tool.group, false);
         mark.setBackground(Ui.background(context, 0xff25383e, 0, 9));
-        row.addView(mark, new LinearLayout.LayoutParams(dp(compact ? 30 : 37), dp(compact ? 30 : 37)));
+        int markSizePx = dp(compact ? 30 : 37);
+        row.addView(mark, new LinearLayout.LayoutParams(markSizePx, markSizePx));
         LinearLayout copy = Ui.column(context);
         copy.setPadding(dp(compact ? 7 : 10), 0, dp(4), 0);
         copy.addView(Ui.text(context, tool.title, compact ? 13 : 15, Ui.TEXT, true));
@@ -191,7 +222,8 @@ final class HomeView extends ScrollView {
     }
 
     private void hideKeyboard() {
-        context.getSystemService(InputMethodManager.class).hideSoftInputFromWindow(getWindowToken(), 0);
+        context.getSystemService(InputMethodManager.class)
+                .hideSoftInputFromWindow(getWindowToken(), 0);
         search.clearFocus();
     }
 

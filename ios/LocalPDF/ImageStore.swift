@@ -4,36 +4,47 @@ import Photos
 import UniformTypeIdentifiers
 
 final class ImageStore {
-    private(set) var converted = [UUID: LocalFile]()
-    private var bytes = 0
-    static let limit = 512 * 1024 * 1024
+    static let capacityBytes = 512 * 1024 * 1024
+    private var converted = [UUID: LocalFile]()
+    private var convertedBytes = 0
 
     static func directory(kind: String) -> URL? {
         let manager = FileManager.default
         switch kind {
-        case "converted": return manager.temporaryDirectory.appendingPathComponent("converted-images", isDirectory: true)
-        case "saved": return manager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("saved-images", isDirectory: true)
+        case "converted":
+            return manager.temporaryDirectory
+                .appendingPathComponent("converted-images", isDirectory: true)
+        case "saved":
+            return manager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
+                .appendingPathComponent("saved-images", isDirectory: true)
         default: return nil
         }
     }
 
     static func file(in root: URL, id: UUID) -> URL? {
         let folder = root.appendingPathComponent(id.uuidString, isDirectory: true)
-        return (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.isRegularFileKey]))?
-            .first { (try? $0.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true }
+        let keys: Set<URLResourceKey> = [.isRegularFileKey]
+        guard let files = try? FileManager.default.contentsOfDirectory(
+            at: folder, includingPropertiesForKeys: Array(keys)
+        ) else { return nil }
+        return files.first { (try? $0.resourceValues(forKeys: keys).isRegularFile) == true }
     }
 
-    func admit(_ file: LocalFile, bytes size: Int) -> String? {
-        guard size <= Self.limit - bytes else { return nil }
+    func admit(_ file: LocalFile, sizeBytes: Int) -> String? {
+        assert((0...Self.capacityBytes).contains(convertedBytes))
+        assert(converted[file.id] == nil)
+        guard sizeBytes >= 0, sizeBytes <= Self.capacityBytes - convertedBytes else {
+            return nil
+        }
         converted[file.id] = file
-        bytes += size
+        convertedBytes += sizeBytes
+        assert(convertedBytes <= Self.capacityBytes && converted[file.id] === file)
         return file.id.uuidString
     }
 
     func clear() {
         converted.removeAll()
-        bytes = 0
+        convertedBytes = 0
     }
 
     func urls(_ ids: [UUID], saved: Bool) -> [URL] {
@@ -71,8 +82,12 @@ final class ImageStore {
         } catch { return ("unavailable", 0, ids.count) }
 
         var saved = 0
+        var failed = 0
         for id in ids {
-            guard let original = converted[id] else { continue }
+            guard let original = converted[id] else {
+                failed += 1
+                continue
+            }
             let folder = root.appendingPathComponent(UUID().uuidString, isDirectory: true)
             let copy = folder.appendingPathComponent(original.url.lastPathComponent)
             do {
@@ -87,10 +102,12 @@ final class ImageStore {
                 }
                 saved += 1
             } catch {
+                failed += 1
                 try? manager.removeItem(at: folder)
             }
         }
-        return ("done", saved, ids.count - saved)
+        assert(saved + failed == ids.count)
+        return ("done", saved, failed)
     }
 
     private func addToPhotos(_ url: URL) async throws {
@@ -102,10 +119,15 @@ final class ImageStore {
     private func photosPNG(_ source: URL) throws -> LocalFile {
         let png = try LocalFile(name: source.deletingPathExtension().lastPathComponent + ".png")
         guard let image = CGImageSourceCreateWithURL(source as CFURL, nil),
-              let destination = CGImageDestinationCreateWithURL(png.url as CFURL, UTType.png.identifier as CFString, 1, nil)
-        else { throw AppError("This image could not be prepared for Photos.") }
+              let destination = CGImageDestinationCreateWithURL(
+                png.url as CFURL, UTType.png.identifier as CFString, 1, nil
+              ) else {
+            throw AppError("This image could not be prepared for Photos.")
+        }
         CGImageDestinationAddImageFromSource(destination, image, 0, nil)
-        guard CGImageDestinationFinalize(destination) else { throw AppError("Photos could not read this image.") }
+        guard CGImageDestinationFinalize(destination) else {
+            throw AppError("Photos could not read this image.")
+        }
         return png
     }
 }

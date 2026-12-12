@@ -308,6 +308,7 @@ dependencies = [
  "pdfc-crypto",
  "pdfc-jpeg",
  "pdfc-ops",
+ "pdfc-pptx",
  "pdfc-wasm",
  "pdfc-zip",
 ]
@@ -389,7 +390,7 @@ dependencies = [
 [[package]]
 name = "pdfc-core"
 version = "0.1.0"
-source = "git+https://github.com/megabyte0x/pdf-common.git?rev=2d3032ec16d7e4d5c8508b2e77ff003256dc44ab#2d3032ec16d7e4d5c8508b2e77ff003256dc44ab"
+source = "git+https://github.com/megabyte0x/pdf-common.git?rev=5259673563851c8dc40bb487a4dcdd199d4a0a97#5259673563851c8dc40bb487a4dcdd199d4a0a97"
 dependencies = [
  "pdfc-crypto",
  "pdfc-flate",
@@ -398,30 +399,40 @@ dependencies = [
 [[package]]
 name = "pdfc-crypto"
 version = "0.1.0"
-source = "git+https://github.com/megabyte0x/pdf-common.git?rev=2d3032ec16d7e4d5c8508b2e77ff003256dc44ab#2d3032ec16d7e4d5c8508b2e77ff003256dc44ab"
+source = "git+https://github.com/megabyte0x/pdf-common.git?rev=5259673563851c8dc40bb487a4dcdd199d4a0a97#5259673563851c8dc40bb487a4dcdd199d4a0a97"
 
 [[package]]
 name = "pdfc-flate"
 version = "0.1.0"
-source = "git+https://github.com/megabyte0x/pdf-common.git?rev=2d3032ec16d7e4d5c8508b2e77ff003256dc44ab#2d3032ec16d7e4d5c8508b2e77ff003256dc44ab"
+source = "git+https://github.com/megabyte0x/pdf-common.git?rev=5259673563851c8dc40bb487a4dcdd199d4a0a97#5259673563851c8dc40bb487a4dcdd199d4a0a97"
 
 [[package]]
 name = "pdfc-jpeg"
 version = "0.1.0"
-source = "git+https://github.com/megabyte0x/pdf-common.git?rev=2d3032ec16d7e4d5c8508b2e77ff003256dc44ab#2d3032ec16d7e4d5c8508b2e77ff003256dc44ab"
+source = "git+https://github.com/megabyte0x/pdf-common.git?rev=5259673563851c8dc40bb487a4dcdd199d4a0a97#5259673563851c8dc40bb487a4dcdd199d4a0a97"
 
 [[package]]
 name = "pdfc-ops"
 version = "0.1.0"
-source = "git+https://github.com/megabyte0x/pdf-common.git?rev=2d3032ec16d7e4d5c8508b2e77ff003256dc44ab#2d3032ec16d7e4d5c8508b2e77ff003256dc44ab"
+source = "git+https://github.com/megabyte0x/pdf-common.git?rev=5259673563851c8dc40bb487a4dcdd199d4a0a97#5259673563851c8dc40bb487a4dcdd199d4a0a97"
 dependencies = [
  "pdfc-core",
+ "pdfc-flate",
+]
+
+[[package]]
+name = "pdfc-pptx"
+version = "0.1.0"
+source = "git+https://github.com/megabyte0x/pdf-common.git?rev=5259673563851c8dc40bb487a4dcdd199d4a0a97#5259673563851c8dc40bb487a4dcdd199d4a0a97"
+dependencies = [
+ "pdfc-flate",
+ "pdfc-zip",
 ]
 
 [[package]]
 name = "pdfc-wasm"
 version = "0.1.0"
-source = "git+https://github.com/megabyte0x/pdf-common.git?rev=2d3032ec16d7e4d5c8508b2e77ff003256dc44ab#2d3032ec16d7e4d5c8508b2e77ff003256dc44ab"
+source = "git+https://github.com/megabyte0x/pdf-common.git?rev=5259673563851c8dc40bb487a4dcdd199d4a0a97#5259673563851c8dc40bb487a4dcdd199d4a0a97"
 dependencies = [
  "pdfc-core",
  "pdfc-ops",
@@ -430,7 +441,7 @@ dependencies = [
 [[package]]
 name = "pdfc-zip"
 version = "0.1.0"
-source = "git+https://github.com/megabyte0x/pdf-common.git?rev=2d3032ec16d7e4d5c8508b2e77ff003256dc44ab#2d3032ec16d7e4d5c8508b2e77ff003256dc44ab"
+source = "git+https://github.com/megabyte0x/pdf-common.git?rev=5259673563851c8dc40bb487a4dcdd199d4a0a97#5259673563851c8dc40bb487a4dcdd199d4a0a97"
 dependencies = [
  "pdfc-flate",
 ]

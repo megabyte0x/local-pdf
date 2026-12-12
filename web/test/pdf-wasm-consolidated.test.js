@@ -7,7 +7,8 @@ import zlib from 'node:zlib';
 import { PDFDocument, PDFName, degrees } from 'pdf-lib';
 
 import { analyzeSizeJavaScriptRaw } from '../pdf-size-js.js';
-import { createPdfToolsFromExports } from '../pdf-wasm-runtime.js';
+import { loadPdfWasmExports } from '../pdf-wasm-loader.js';
+import { createJpegEncoderFromExports, createPdfToolsFromExports } from '../pdf-wasm-runtime.js';
 import { canUseRustMerge, createMergeRouter } from '../pdf-merge-router.js';
 import { createMergeWorkerRouter } from '../pdf-merge-worker-router.js';
 import {
@@ -118,6 +119,78 @@ test('shipping merge worker routes ordered whole-file jobs through WASM and dele
   }
 });
 
+test('incomplete worker merge messages fall back without loading WASM', async () => {
+    const route = createMergeWorkerRouter({
+        loadExports: () => assert.fail('incomplete job must not load WASM'),
+    });
+    for (const message of [
+        null,
+        { command: 'merge' },
+        { command: 'merge', files: [{ name: 'A', data: new ArrayBuffer(1) }] },
+        { command: 'merge', files: [], jobs: [] },
+        { command: 'merge', files: [{}], jobs: [] },
+    ]) {
+        assert.deepEqual(await route(message), {
+            bytes: null, engine: 'fallback', reason: 'opt-in-disabled',
+        });
+    }
+});
+
+test('explicit WASM bytes and non-WASM MIME URLs bypass the default export cache', async () => {
+    const emptyModule = Uint8Array.of(0, 0x61, 0x73, 0x6d, 1, 0, 0, 0);
+    const defaultExports = await loadPdfWasmExports();
+    const explicitExports = [
+        await loadPdfWasmExports(emptyModule.buffer),
+        await loadPdfWasmExports(emptyModule),
+        await loadPdfWasmExports(
+            `data:application/octet-stream;base64,${Buffer.from(emptyModule).toString('base64')}`,
+        ),
+    ];
+    for (const exports of explicitExports) {
+        assert.deepEqual(Object.keys(exports), []);
+        assert.notEqual(exports, defaultExports);
+    }
+    assert.equal(await loadPdfWasmExports(), defaultExports);
+});
+
+test('JPEG observes memory growth and copies output before releasing all three allocations', () => {
+    const memory = new WebAssembly.Memory({ initial: 1, maximum: 3 });
+    const inputPtr = 16;
+    const descriptorPtr = 64;
+    const outputPtr = 128;
+    const pixels = Uint8Array.of(1, 2, 3, 255);
+    const jpeg = Uint8Array.of(0xff, 0xd8, 0xff, 0xd9);
+    const releases = [];
+    const encode = createJpegEncoderFromExports({
+        memory,
+        jpeg_encode_alloc(lengthBytes) {
+            if (lengthBytes === pixels.byteLength) {
+                return inputPtr;
+            }
+            assert.equal(lengthBytes, 8);
+            memory.grow(1);
+            return descriptorPtr;
+        },
+        jpeg_encode_run(input, lengthBytes, width, height, quality, dpi, descriptor) {
+            assert.deepEqual([input, lengthBytes, width, height, quality, dpi, descriptor],
+                [inputPtr, pixels.byteLength, 1, 1, 95, 300, descriptorPtr]);
+            assert.deepEqual(new Uint8Array(memory.buffer, input, lengthBytes), pixels);
+            memory.grow(1);
+            new Uint8Array(memory.buffer, outputPtr, jpeg.byteLength).set(jpeg);
+            const result = new DataView(memory.buffer, descriptor, 8);
+            result.setUint32(0, outputPtr, true);
+            result.setUint32(4, jpeg.byteLength, true);
+            return 0;
+        },
+        jpeg_encode_dealloc(pointer, lengthBytes) {
+            releases.push([pointer, lengthBytes]);
+            new Uint8Array(memory.buffer, pointer, lengthBytes).fill(0);
+        },
+    });
+    assert.deepEqual(encode(pixels, 1, 1, { dpi: 300 }), jpeg);
+    assert.deepEqual(releases, [[outputPtr, 4], [descriptorPtr, 8], [inputPtr, 4]]);
+});
+
 async function renderPngs(pdfBytes) {
   const gsMod = (await import(gsJsUrl.href)).default;
   const gs = await gsMod({
@@ -133,10 +206,10 @@ async function renderPngs(pdfBytes) {
     '/in.pdf',
   ]);
   assert.equal(exitCode, 0);
+  const pageCount = gs.FS.readdir('/').filter(name => /^page-\d+\.png$/.test(name)).length;
   const pngs = [];
-  for (let i = 1; ; i++) {
-    try { pngs.push(Buffer.from(gs.FS.readFile(`/page-${i}.png`))); }
-    catch { break; }
+  for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
+    pngs.push(Buffer.from(gs.FS.readFile(`/page-${pageNumber}.png`)));
   }
   return pngs;
 }

@@ -43,6 +43,31 @@ test('canvas encoding fallback inserts density when the JPEG has no JFIF', async
   assert.deepEqual([...density.subarray(11, 16)], [1, 0, 150, 0, 150]);
 });
 
+test('canvas fallback rewrites existing JFIF density after marker fill bytes', async () => {
+    const source = { width: 1, height: 1, data: new Uint8ClampedArray(4).fill(255) };
+    const original = await encodeJpeg(source);
+    const bytes = new Uint8Array(await original.arrayBuffer());
+    const jfifOffsetBytes = bytes.byteLength - marker(bytes, 0xe0).byteLength;
+    const canvas = {
+        width: 1,
+        height: 1,
+        getContext() { throw new Error('pixel read unavailable'); },
+        toBlob(callback, type) {
+            callback(new Blob([
+                bytes.subarray(0, jfifOffsetBytes),
+                Uint8Array.of(0xff),
+                bytes.subarray(jfifOffsetBytes),
+            ], { type }));
+        },
+    };
+    const blob = await encodeJpeg(canvas, { dpi: 70_000 });
+    const rewritten = new Uint8Array(await blob.arrayBuffer());
+    assert.equal(rewritten.length, bytes.length + 1);
+    const densityOffsetBytes = jfifOffsetBytes + 1 + 11;
+    const density = rewritten.subarray(densityOffsetBytes, densityOffsetBytes + 5);
+    assert.deepEqual([...density], [1, 255, 255, 255, 255]);
+});
+
 test('invalid or unavailable JPEG output is rejected', async () => {
   await assert.rejects(encodeJpeg({ width: 0, height: 0 }), /Could not encode JPEG/);
   await assert.rejects(encodeJpeg({

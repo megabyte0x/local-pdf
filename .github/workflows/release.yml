@@ -25,6 +25,8 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-24.04
+    # Tag parsing and one release lookup; a stall here should not hold the release queue.
+    timeout-minutes: 10
     outputs:
       platform: ${{ steps.tag.outputs.platform }}
       version: ${{ steps.tag.outputs.version }}
@@ -38,7 +40,8 @@ jobs:
             printf 'platform=ios\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [[ "$GITHUB_REF_TYPE" != tag || ! "$GITHUB_REF_NAME" =~ ^(android|ios)-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+          tag_pattern='^(android|ios)-v([0-9]+\.[0-9]+\.[0-9]+)$'
+          if [[ "$GITHUB_REF_TYPE" != tag || ! "$GITHUB_REF_NAME" =~ $tag_pattern ]]; then
             echo 'Select main or a tag named android-vX.Y.Z or ios-vX.Y.Z.' >&2
             exit 1
           fi
@@ -55,7 +58,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'This tag already has a GitHub release. Use its existing assets or edit the release in GitHub.' >&2
+            echo 'This tag already has a GitHub release.' \
+              'Use its existing assets or edit the release in GitHub.' >&2
             exit 1
           fi
 
@@ -63,6 +67,8 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.platform == 'android'
     runs-on: ubuntu-24.04
+    # SDK, Rust and the offline web bundle build from a cold runner; matches the iOS bound.
+    timeout-minutes: 120
     permissions:
       contents: write
     env:
@@ -135,7 +141,10 @@ jobs:
           EXISTING_BUILD_ID: ${{ inputs.ios_build_id }}
         run: |
           : "${EXPO_TOKEN:?Configure LOCALPDF_EXPO_TOKEN}"
-          [[ "$ASC_APP_ID" =~ ^[0-9]+$ ]] || { echo 'Set LOCALPDF_ASC_APP_ID to the numeric Apple app ID.' >&2; exit 1; }
+          if [[ ! "$ASC_APP_ID" =~ ^[0-9]+$ ]]; then
+            echo 'Set LOCALPDF_ASC_APP_ID to the numeric Apple app ID.' >&2
+            exit 1
+          fi
           if [[ -n "$RELEASE_VERSION" ]]; then
             python3 scripts/check-ios-version.py "$RELEASE_VERSION"
             version="$RELEASE_VERSION"
@@ -144,7 +153,8 @@ jobs:
           fi
           commit="$(git rev-parse HEAD)"
           if [[ -n "$EXISTING_BUILD_ID" ]]; then
-            npx --yes eas-cli@23.2.0 build:view "$EXISTING_BUILD_ID" --json > "$RUNNER_TEMP/localpdf-build.json"
+            npx --yes eas-cli@23.2.0 build:view "$EXISTING_BUILD_ID" --json \
+              > "$RUNNER_TEMP/localpdf-build.json"
           else
             npx --yes eas-cli@23.2.0 build --platform ios --profile testflight \
               --message "$GITHUB_REF_NAME @ $commit" --wait --json --non-interactive |
@@ -171,12 +181,14 @@ jobs:
           ASC_APP_ID: ${{ vars.LOCALPDF_ASC_APP_ID }}
           BUILD_ID: ${{ steps.build.outputs.id }}
         run: |
-          jq --arg id "$ASC_APP_ID" '.submit.testflight.ios.ascAppId = $id' eas.json > "$RUNNER_TEMP/localpdf-eas.json"
+          jq --arg id "$ASC_APP_ID" '.submit.testflight.ios.ascAppId = $id' eas.json \
+            > "$RUNNER_TEMP/localpdf-eas.json"
           mv "$RUNNER_TEMP/localpdf-eas.json" eas.json
           npx --yes eas-cli@23.2.0 submit --platform ios --profile testflight \
             --id "$BUILD_ID" --wait --non-interactive
-          printf '\nUploaded to [App Store Connect](https://appstoreconnect.apple.com/apps/%s/testflight/ios).\n' \
-            "$ASC_APP_ID" >> "$GITHUB_STEP_SUMMARY"
+          testflight_url="https://appstoreconnect.apple.com/apps/$ASC_APP_ID/testflight/ios"
+          printf '\nUploaded to [App Store Connect](%s).\n' "$testflight_url" \
+            >> "$GITHUB_STEP_SUMMARY"
       - name: Record the iOS submission in GitHub Releases
         if: github.ref_type == 'tag'
         env:
@@ -194,4 +206,5 @@ jobs:
           Source commit: $(git rev-parse HEAD)
           EOF
           gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease --latest=false \
-            --title "Local PDF iOS $RELEASE_VERSION (TestFlight)" --notes-file "$RUNNER_TEMP/localpdf-release.md"
+            --title "Local PDF iOS $RELEASE_VERSION (TestFlight)" \
+            --notes-file "$RUNNER_TEMP/localpdf-release.md"

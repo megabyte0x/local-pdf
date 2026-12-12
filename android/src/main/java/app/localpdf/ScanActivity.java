@@ -14,6 +14,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.Surface;
 import android.view.TextureView;
@@ -40,12 +41,28 @@ import java.util.concurrent.Executors;
 
 @SuppressWarnings("deprecation")
 public class ScanActivity extends Activity {
-    private static final int PERMISSION = 30, IMPORT = 31, SAVE = 32;
+    private static final int PERMISSION = 30;
+    private static final int IMPORT = 31;
+    private static final int SAVE = 32;
+    private static final String TAG = "ScanActivity";
+    private static final String SESSION_PREFIX = "scan-";
+    private static final String CAMERA_SCREEN = "camera";
+    private static final String CROP_SCREEN = "crop";
+    private static final String REVIEW_SCREEN = "review";
+    private static final int QUARTER_TURN_DEGREES = 90;
+    private static final int FULL_TURN_DEGREES = 360;
+    private static final int PICTURE_MAX_WIDTH_PX = 3600;
+    private static final int PREVIEW_MAX_WIDTH_PX = 1920;
+    private static final int PREVIEW_PREFERRED_WIDTH_PX = 1280;
+    private static final int THUMBNAIL_MAX_SIDE_PX = 160;
+    private static final int CAPTURE_JPEG_QUALITY = 94;
+    private static final int PAGE_JPEG_QUALITY = 91;
+    private static final long IMPORT_MAX_BYTES = 70L * 1024 * 1024;
     private static final Executor FILES = Executors.newSingleThreadExecutor();
     private static final String[] FILTERS = {"Color", "Grayscale", "B&W"};
     private final ArrayList<File> pages = new ArrayList<>();
     private File session, original, pendingSave;
-    private String screen = "camera";
+    private String screen = CAMERA_SCREEN;
     private TextureView preview;
     private FrameLayout cameraFrame;
     private Camera camera;
@@ -53,47 +70,61 @@ public class ScanActivity extends Activity {
     private TextView capture, flashButton, cameraMessage;
     private Bitmap bitmap;
     private CropView crop;
-    private int rotation, filter;
+    private int rotationDegrees, filter;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        String sessionId = state == null ? UUID.randomUUID().toString() : state.getString("session");
-        session = new File(getCacheDir(), "scan-" + sessionId);
-        session.mkdirs();
-        if (state != null) {
-            ArrayList<String> names = state.getStringArrayList("pages");
-            if (names != null) for (String name : names) {
+        String sessionId = state == null ? null : state.getString("session");
+        if (sessionId == null) sessionId = UUID.randomUUID().toString();
+        session = new File(getCacheDir(), SESSION_PREFIX + sessionId);
+        if (!session.isDirectory() && !session.mkdirs()) {
+            Log.w(TAG, "Could not create the scan cache directory");
+        }
+        if (state == null || !restoreSession(state)) showCamera();
+    }
+
+    private boolean restoreSession(Bundle state) {
+        assert pages.isEmpty();
+        assert session.getName().startsWith(SESSION_PREFIX);
+        ArrayList<String> names = state.getStringArrayList("pages");
+        if (names != null) {
+            for (String name : names) {
                 File file = new File(session, name);
                 if (file.isFile()) pages.add(file);
             }
-            if (state.getString("save") != null) pendingSave = new File(session, state.getString("save"));
-            rotation = state.getInt("rotation");
-            filter = state.getInt("filter");
-            permissionRequested = state.getBoolean("permission");
-            if (state.getString("original") != null) {
-                original = new File(session, state.getString("original"));
-                if (original.isFile() && "crop".equals(state.getString("screen"))) {
-                    loadCrop(original, state.getFloatArray("crop"));
-                    return;
-                }
-            }
-            if ("review".equals(state.getString("screen"))) {
-                showReview();
-                return;
+        }
+        String saveName = state.getString("save");
+        if (saveName != null) pendingSave = new File(session, saveName);
+        rotationDegrees = state.getInt("rotation");
+        filter = state.getInt("filter");
+        permissionRequested = state.getBoolean("permission");
+        String originalName = state.getString("original");
+        String savedScreen = state.getString("screen");
+        if (originalName != null) {
+            original = new File(session, originalName);
+            if (original.isFile() && CROP_SCREEN.equals(savedScreen)) {
+                loadCrop(original, state.getFloatArray("crop"));
+                return true;
             }
         }
-        showCamera();
+        if (REVIEW_SCREEN.equals(savedScreen)) {
+            showReview();
+            return true;
+        }
+        return false;
     }
 
     @Override protected void onResume() {
         super.onResume();
         resumed = true;
-        if ("camera".equals(screen) && preview != null && !busy) {
+        if (CAMERA_SCREEN.equals(screen) && preview != null && !busy) {
             if (!permissionRequested && !hasCameraPermission()) {
                 permissionRequested = true;
-                requestPermissions(new String[]{Manifest.permission.CAMERA}, PERMISSION);
-            } else if (preview.isAvailable()) startCamera();
+                requestCameraPermission();
+            } else if (preview.isAvailable()) {
+                startCamera();
+            }
         }
     }
 
@@ -105,14 +136,16 @@ public class ScanActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
-        state.putString("session", session.getName().substring(5));
+        assert session.getName().startsWith(SESSION_PREFIX);
+        assert rotationDegrees >= 0 && rotationDegrees < FULL_TURN_DEGREES;
+        state.putString("session", session.getName().substring(SESSION_PREFIX.length()));
         ArrayList<String> names = new ArrayList<>();
         for (File file : pages) names.add(file.getName());
         state.putStringArrayList("pages", names);
         state.putString("screen", screen);
         if (pendingSave != null) state.putString("save", pendingSave.getName());
         if (original != null) state.putString("original", original.getName());
-        state.putInt("rotation", rotation);
+        state.putInt("rotation", rotationDegrees);
         state.putInt("filter", filter);
         state.putBoolean("permission", permissionRequested);
         if (crop != null) state.putFloatArray("crop", crop.points());
@@ -129,10 +162,18 @@ public class ScanActivity extends Activity {
     }
 
     private void showCamera() {
-        screen = "camera";
+        screen = CAMERA_SCREEN;
         crop = null;
         bitmap = null;
-        LinearLayout root = shell("Scan document", pages.isEmpty() ? "Fit the paper inside the guide." : pageCount());
+        String subtitle = pages.isEmpty() ? "Fit the paper inside the guide." : pageCount();
+        LinearLayout root = shell("Scan document", subtitle);
+        addCameraFrame(root);
+        addCameraControls(root);
+        setContentView(root);
+        if (resumed && preview.isAvailable()) startCamera();
+    }
+
+    private void addCameraFrame(LinearLayout root) {
         cameraFrame = new FrameLayout(this);
         cameraFrame.setBackgroundColor(0xff0a1014);
         cameraFrame.setClipChildren(true);
@@ -143,16 +184,35 @@ public class ScanActivity extends Activity {
         cameraMessage.setGravity(Gravity.CENTER);
         cameraMessage.setPadding(dp(20), 0, dp(20), 0);
         cameraFrame.addView(cameraMessage, new FrameLayout.LayoutParams(-1, -1));
-        cameraFrame.addOnLayoutChangeListener((view, l, t, r, b, ol, ot, or, ob) -> updatePreviewSize());
+        cameraFrame.addOnLayoutChangeListener(
+                (view, l, t, r, b, ol, ot, or, ob) -> updatePreviewSize());
         root.addView(cameraFrame, new LinearLayout.LayoutParams(-1, 0, 1));
+        preview.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
+            @Override public void onSurfaceTextureAvailable(SurfaceTexture surface,
+                    int width, int height) {
+                startCamera();
+            }
+
+            @Override public void onSurfaceTextureSizeChanged(SurfaceTexture surface,
+                    int width, int height) {}
+
+            @Override public boolean onSurfaceTextureDestroyed(SurfaceTexture surface) {
+                stopCamera();
+                return true;
+            }
+
+            @Override public void onSurfaceTextureUpdated(SurfaceTexture surface) {}
+        });
+    }
+
+    private void addCameraControls(LinearLayout root) {
         LinearLayout controls = controls(root);
         flashButton = Ui.button(this, "Flash off", false);
         flashButton.setVisibility(View.GONE);
         flashButton.setOnClickListener(v -> setFlash());
         slot(controls, flashButton);
         capture = Ui.button(this, "Capture", true);
-        capture.setEnabled(false);
-        capture.setAlpha(.55f);
+        setCaptureEnabled(false);
         capture.setOnClickListener(v -> takePhoto());
         slot(controls, capture);
         TextView importPhoto = Ui.button(this, "Import", false);
@@ -163,62 +223,20 @@ public class ScanActivity extends Activity {
             review.setOnClickListener(v -> showReview());
             fullAction(root, review);
         }
-        preview.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
-            @Override public void onSurfaceTextureAvailable(SurfaceTexture surface, int width, int height) { startCamera(); }
-            @Override public void onSurfaceTextureSizeChanged(SurfaceTexture surface, int width, int height) {}
-            @Override public boolean onSurfaceTextureDestroyed(SurfaceTexture surface) { stopCamera(); return true; }
-            @Override public void onSurfaceTextureUpdated(SurfaceTexture surface) {}
-        });
-        setContentView(root);
-        if (resumed && preview.isAvailable()) startCamera();
     }
 
     private void startCamera() {
-        if (!resumed || busy || camera != null || preview == null || !preview.isAvailable() || !screen.equals("camera")) return;
+        if (!resumed || busy || camera != null || preview == null || !preview.isAvailable()
+                || !CAMERA_SCREEN.equals(screen)) return;
         if (!hasCameraPermission()) {
             cameraMessage.setText("Allow camera access, or import a photo.");
-            cameraMessage.setOnClickListener(v -> requestPermissions(new String[]{Manifest.permission.CAMERA}, PERMISSION));
+            cameraMessage.setOnClickListener(v -> requestCameraPermission());
             return;
         }
         try {
             Camera.CameraInfo info = new Camera.CameraInfo();
-            int id = -1;
-            for (int i = 0; i < Camera.getNumberOfCameras(); i++) {
-                Camera.getCameraInfo(i, info);
-                if (info.facing == Camera.CameraInfo.CAMERA_FACING_BACK) { id = i; break; }
-            }
-            if (id < 0) throw new IOException("No back camera");
-            camera = Camera.open(id);
-            int display = getWindowManager().getDefaultDisplay().getRotation();
-            int degrees = display == Surface.ROTATION_90 ? 90 : display == Surface.ROTATION_180 ? 180 : display == Surface.ROTATION_270 ? 270 : 0;
-            camera.setDisplayOrientation((info.orientation - degrees + 360) % 360);
-            Camera.Parameters parameters = camera.getParameters();
-            List<String> focus = parameters.getSupportedFocusModes();
-            if (focus != null && focus.contains(Camera.Parameters.FOCUS_MODE_CONTINUOUS_PICTURE)) {
-                parameters.setFocusMode(Camera.Parameters.FOCUS_MODE_CONTINUOUS_PICTURE);
-            }
-            parameters.setJpegQuality(94);
-            parameters.setRotation((info.orientation + degrees) % 360);
-            Camera.Size selected = parameters.getPictureSize();
-            Camera.Size smallest = selected;
-            for (Camera.Size size : parameters.getSupportedPictureSizes()) {
-                if ((long) size.width * size.height < (long) smallest.width * smallest.height) smallest = size;
-                if (size.width <= 3600 && (selected.width > 3600
-                        || (long) size.width * size.height > (long) selected.width * selected.height)) selected = size;
-            }
-            if (selected.width > 3600) selected = smallest;
-            parameters.setPictureSize(selected.width, selected.height);
-            Camera.Size best = parameters.getPreviewSize();
-            for (Camera.Size size : parameters.getSupportedPreviewSizes()) {
-                if (size.width > 1920) continue;
-                if (previewScore(size, selected) < previewScore(best, selected)) best = size;
-            }
-            parameters.setPreviewSize(best.width, best.height);
-            List<String> supportedFlash = parameters.getSupportedFlashModes();
-            boolean canFlash = supportedFlash != null && supportedFlash.contains(Camera.Parameters.FLASH_MODE_TORCH)
-                    && supportedFlash.contains(Camera.Parameters.FLASH_MODE_OFF);
-            if (canFlash) parameters.setFlashMode(flash ? Camera.Parameters.FLASH_MODE_TORCH : Camera.Parameters.FLASH_MODE_OFF);
-            camera.setParameters(parameters);
+            camera = Camera.open(backCameraId(info));
+            boolean canFlash = configureCamera(info);
             camera.setPreviewTexture(preview.getSurfaceTexture());
             camera.startPreview();
             cameraMessage.setText("");
@@ -226,8 +244,7 @@ public class ScanActivity extends Activity {
             cameraMessage.setClickable(false);
             flashButton.setVisibility(canFlash ? View.VISIBLE : View.GONE);
             flashButton.setText(flash ? "Flash on" : "Flash off");
-            capture.setEnabled(true);
-            capture.setAlpha(1);
+            setCaptureEnabled(true);
             updatePreviewSize();
         } catch (RuntimeException | IOException error) {
             stopCamera();
@@ -235,21 +252,109 @@ public class ScanActivity extends Activity {
         }
     }
 
+    private static int backCameraId(Camera.CameraInfo info) throws IOException {
+        int cameraCount = Camera.getNumberOfCameras();
+        for (int i = 0; i < cameraCount; i++) {
+            Camera.getCameraInfo(i, info);
+            if (info.facing == Camera.CameraInfo.CAMERA_FACING_BACK) return i;
+        }
+        throw new IOException("No back camera");
+    }
+
+    private boolean configureCamera(Camera.CameraInfo info) {
+        assert camera != null;
+        assert info.facing == Camera.CameraInfo.CAMERA_FACING_BACK;
+        int displayDegrees = displayRotationDegrees();
+        camera.setDisplayOrientation(
+                (info.orientation - displayDegrees + FULL_TURN_DEGREES) % FULL_TURN_DEGREES);
+        Camera.Parameters parameters = camera.getParameters();
+        List<String> focus = parameters.getSupportedFocusModes();
+        if (focus != null && focus.contains(Camera.Parameters.FOCUS_MODE_CONTINUOUS_PICTURE)) {
+            parameters.setFocusMode(Camera.Parameters.FOCUS_MODE_CONTINUOUS_PICTURE);
+        }
+        parameters.setJpegQuality(CAPTURE_JPEG_QUALITY);
+        parameters.setRotation((info.orientation + displayDegrees) % FULL_TURN_DEGREES);
+        Camera.Size picture = selectPictureSize(parameters);
+        parameters.setPictureSize(picture.width, picture.height);
+        Camera.Size view = selectPreviewSize(parameters, picture);
+        parameters.setPreviewSize(view.width, view.height);
+        List<String> modes = parameters.getSupportedFlashModes();
+        boolean canFlash = modes != null && modes.contains(Camera.Parameters.FLASH_MODE_TORCH)
+                && modes.contains(Camera.Parameters.FLASH_MODE_OFF);
+        if (canFlash) parameters.setFlashMode(flashMode(flash));
+        camera.setParameters(parameters);
+        return canFlash;
+    }
+
+    private int displayRotationDegrees() {
+        switch (getWindowManager().getDefaultDisplay().getRotation()) {
+            case Surface.ROTATION_90: return QUARTER_TURN_DEGREES;
+            case Surface.ROTATION_180: return 2 * QUARTER_TURN_DEGREES;
+            case Surface.ROTATION_270: return 3 * QUARTER_TURN_DEGREES;
+            default: return 0;
+        }
+    }
+
+    private static Camera.Size selectPictureSize(Camera.Parameters parameters) {
+        Camera.Size selected = parameters.getPictureSize();
+        Camera.Size smallest = selected;
+        for (Camera.Size size : parameters.getSupportedPictureSizes()) {
+            long pixels = imageAreaPixels(size);
+            if (pixels < imageAreaPixels(smallest)) smallest = size;
+            if (size.width <= PICTURE_MAX_WIDTH_PX && (selected.width > PICTURE_MAX_WIDTH_PX
+                    || pixels > imageAreaPixels(selected))) {
+                selected = size;
+            }
+        }
+        assert imageAreaPixels(smallest) <= imageAreaPixels(selected);
+        return selected.width <= PICTURE_MAX_WIDTH_PX ? selected : smallest;
+    }
+
+    private static Camera.Size selectPreviewSize(Camera.Parameters parameters, Camera.Size photo) {
+        Camera.Size best = parameters.getPreviewSize();
+        double bestScore = previewScore(best, photo);
+        for (Camera.Size size : parameters.getSupportedPreviewSizes()) {
+            if (size.width > PREVIEW_MAX_WIDTH_PX) continue;
+            double score = previewScore(size, photo);
+            if (score < bestScore) {
+                best = size;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    private static long imageAreaPixels(Camera.Size size) {
+        assert size.width > 0 : size.width;
+        assert size.height > 0 : size.height;
+        return (long) size.width * size.height;
+    }
+
     private static double previewScore(Camera.Size preview, Camera.Size photo) {
-        return Math.abs((double) preview.width / preview.height - (double) photo.width / photo.height) * 10
-                + Math.abs(1280 - preview.width) / 4000.0;
+        assert preview.height > 0;
+        assert photo.height > 0;
+        double aspectError = (double) preview.width / preview.height
+                - (double) photo.width / photo.height;
+        return Math.abs(aspectError) * 10
+                + Math.abs(PREVIEW_PREFERRED_WIDTH_PX - preview.width) / 4000.0;
     }
 
     private void updatePreviewSize() {
-        if (camera == null || preview == null || cameraFrame.getHeight() == 0 || cameraFrame.getWidth() == 0) return;
+        if (camera == null || preview == null) return;
+        int frameWidthPx = cameraFrame.getWidth();
+        int frameHeightPx = cameraFrame.getHeight();
+        if (frameWidthPx == 0 || frameHeightPx == 0) return;
         Camera.Size image = camera.getParameters().getPreviewSize();
-        int width = cameraFrame.getWidth(), height = cameraFrame.getHeight();
-        float scale = Math.min((float) width / image.height, (float) height / image.width);
+        assert image.width > 0 && image.height > 0;
+        float scale = Math.min((float) frameWidthPx / image.height,
+                (float) frameHeightPx / image.width);
         FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) preview.getLayoutParams();
-        int w = Math.round(image.height * scale), h = Math.round(image.width * scale);
-        if (params.width == w && params.height == h) return;
-        params.width = w;
-        params.height = h;
+        int widthPx = Math.round(image.height * scale);
+        int heightPx = Math.round(image.width * scale);
+        assert widthPx <= frameWidthPx && heightPx <= frameHeightPx;
+        if (params.width == widthPx && params.height == heightPx) return;
+        params.width = widthPx;
+        params.height = heightPx;
         preview.setLayoutParams(params);
     }
 
@@ -257,11 +362,17 @@ public class ScanActivity extends Activity {
         if (camera == null) return;
         try {
             Camera.Parameters params = camera.getParameters();
-            params.setFlashMode(flash ? Camera.Parameters.FLASH_MODE_OFF : Camera.Parameters.FLASH_MODE_TORCH);
+            params.setFlashMode(flashMode(!flash));
             camera.setParameters(params);
             flash = !flash;
             flashButton.setText(flash ? "Flash on" : "Flash off");
-        } catch (RuntimeException error) { notifyUser("Flash couldn’t be changed."); }
+        } catch (RuntimeException error) {
+            notifyUser("Flash couldn’t be changed.");
+        }
+    }
+
+    private static String flashMode(boolean enabled) {
+        return enabled ? Camera.Parameters.FLASH_MODE_TORCH : Camera.Parameters.FLASH_MODE_OFF;
     }
 
     private void stopCamera() {
@@ -269,35 +380,49 @@ public class ScanActivity extends Activity {
             camera.release();
             camera = null;
         }
-        if (capture != null) {
-            capture.setEnabled(false);
-            capture.setAlpha(.55f);
-        }
+        if (capture != null) setCaptureEnabled(false);
+    }
+
+    private void setCaptureEnabled(boolean enabled) {
+        capture.setEnabled(enabled);
+        capture.setAlpha(enabled ? 1 : .55f);
     }
 
     private void takePhoto() {
         if (camera == null || busy) return;
         busy = true;
         capture.setEnabled(false);
-        rotation = 0;
-        filter = 0;
+        resetPhotoOptions();
         try {
-            camera.takePicture(null, null, (jpeg, source) -> {
-                stopCamera();
-                showLoading("Preparing photo…");
-                FILES.execute(() -> {
-                    File photo = randomFile("photo");
-                    try (FileOutputStream output = new FileOutputStream(photo)) { output.write(jpeg); }
-                    catch (IOException error) { photo.delete(); cropFailed(); return; }
-                    runOnUiThread(() -> loadCrop(photo, null));
-                });
-            });
+            camera.takePicture(null, null, this::onPhotoCaptured);
         } catch (RuntimeException error) {
             busy = false;
             stopCamera();
             startCamera();
             notifyUser("Couldn’t take a photo. Try again.");
         }
+    }
+
+    private void onPhotoCaptured(byte[] jpeg, Camera source) {
+        stopCamera();
+        showLoading("Preparing photo…");
+        FILES.execute(() -> {
+            File photo = randomFile("photo");
+            try (FileOutputStream output = new FileOutputStream(photo)) {
+                if (jpeg == null || jpeg.length == 0) throw new IOException("Empty capture");
+                output.write(jpeg);
+            } catch (IOException error) {
+                photo.delete();
+                cropFailed();
+                return;
+            }
+            runOnUiThread(() -> loadCrop(photo, null));
+        });
+    }
+
+    private void resetPhotoOptions() {
+        rotationDegrees = 0;
+        filter = ScanImages.FILTER_COLOR;
     }
 
     private void importPhoto() {
@@ -310,46 +435,51 @@ public class ScanActivity extends Activity {
     }
 
     private void loadCrop(File file, float[] savedPoints) {
-        if (isDestroyed() || isFinishing()) { file.delete(); return; }
-        screen = "crop";
+        if (isDestroyed() || isFinishing()) {
+            file.delete();
+            return;
+        }
+        screen = CROP_SCREEN;
         original = file;
         busy = true;
         showLoading("Preparing photo…");
-        int savedRotation = rotation;
-        FILES.execute(() -> {
-            try {
-                Bitmap loaded = ScanImages.decode(file, 2200);
-                if (savedRotation != 0) loaded = rotated(loaded, savedRotation);
-                float[] points = savedPoints == null ? ScanImages.suggest(loaded) : savedPoints;
-                Bitmap ready = loaded;
-                runOnUiThread(() -> {
-                    if (isDestroyed() || isFinishing()) return;
-                    bitmap = ready;
-                    busy = false;
-                    showCrop(points);
-                });
-            } catch (IOException | RuntimeException error) { cropFailed(); }
+        int savedRotationDegrees = rotationDegrees;
+        FILES.execute(() -> prepareCrop(file, savedPoints, savedRotationDegrees));
+    }
+
+    private void prepareCrop(File file, float[] savedPoints, int savedRotationDegrees) {
+        Bitmap ready;
+        float[] points;
+        try {
+            Bitmap loaded = ScanImages.decode(file, ScanImages.PAGE_MAX_SIDE_PX);
+            ready = savedRotationDegrees == 0 ? loaded : rotated(loaded, savedRotationDegrees);
+            if (ready != loaded) loaded.recycle();
+            points = ScanImages.normalized(savedPoints) ? savedPoints : ScanImages.suggest(ready);
+        } catch (IOException | RuntimeException error) {
+            cropFailed();
+            return;
+        }
+        runOnUiThread(() -> {
+            if (isDestroyed() || isFinishing()) {
+                ready.recycle();
+                return;
+            }
+            bitmap = ready;
+            busy = false;
+            showCrop(points);
         });
     }
 
     private void showCrop(float[] points) {
-        screen = "crop";
+        assert bitmap != null && !bitmap.isRecycled();
+        assert ScanImages.normalized(points);
+        screen = CROP_SCREEN;
         LinearLayout root = shell("Crop page", "Drag the corners to fit the paper.");
         crop = new CropView(this, bitmap, points);
         root.addView(crop, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout options = controls(root);
         TextView rotate = Ui.button(this, "Rotate", false);
-        rotate.setOnClickListener(v -> {
-            float[] previous = crop.points(), next = new float[8];
-            for (int i = 0; i < 4; i++) {
-                int source = ((i + 3) % 4) * 2;
-                next[i * 2] = 1 - previous[source + 1];
-                next[i * 2 + 1] = previous[source];
-            }
-            bitmap = rotated(bitmap, 90);
-            rotation = (rotation + 90) % 360;
-            showCrop(next);
-        });
+        rotate.setOnClickListener(v -> rotateCrop());
         slot(options, rotate);
         TextView reset = Ui.button(this, "Full frame", false);
         reset.setOnClickListener(v -> crop.setPoints(ScanImages.fullFrame()));
@@ -368,6 +498,23 @@ public class ScanActivity extends Activity {
         setContentView(root);
     }
 
+    private void rotateCrop() {
+        assert crop != null && CROP_SCREEN.equals(screen);
+        float[] previous = crop.points();
+        float[] next = new float[ScanImages.COORDINATE_COUNT];
+        int corners = ScanImages.CORNER_COUNT;
+        int stride = ScanImages.COORDINATES_PER_CORNER;
+        for (int corner = 0; corner < corners; corner++) {
+            int source = ((corner + corners - 1) % corners) * stride;
+            next[corner * stride] = 1 - previous[source + 1];
+            next[corner * stride + 1] = previous[source];
+        }
+        assert ScanImages.normalized(next);
+        bitmap = rotated(bitmap, QUARTER_TURN_DEGREES);
+        rotationDegrees = (rotationDegrees + QUARTER_TURN_DEGREES) % FULL_TURN_DEGREES;
+        showCrop(next);
+    }
+
     private void keepPage() {
         if (busy || crop == null) return;
         busy = true;
@@ -379,12 +526,12 @@ public class ScanActivity extends Activity {
         FILES.execute(() -> {
             File page = randomFile("page");
             try {
-                Bitmap result = ScanImages.crop(source, points, selectedFilter);
-                try (FileOutputStream out = new FileOutputStream(page)) {
-                    if (!result.compress(Bitmap.CompressFormat.JPEG, 91, out)) throw new IOException("Compression failed");
-                } finally { result.recycle(); }
+                writePage(source, points, selectedFilter, page);
                 runOnUiThread(() -> {
-                    if (isDestroyed() || isFinishing()) { page.delete(); return; }
+                    if (isDestroyed() || isFinishing()) {
+                        page.delete();
+                        return;
+                    }
                     photo.delete();
                     original = null;
                     bitmap = null;
@@ -404,9 +551,23 @@ public class ScanActivity extends Activity {
         });
     }
 
+    private static void writePage(Bitmap source, float[] points, int filter, File target)
+            throws IOException {
+        assert !source.isRecycled();
+        assert ScanImages.normalized(points);
+        Bitmap result = ScanImages.crop(source, points, filter);
+        try (FileOutputStream output = new FileOutputStream(target)) {
+            if (!result.compress(Bitmap.CompressFormat.JPEG, PAGE_JPEG_QUALITY, output)) {
+                throw new IOException("Compression failed");
+            }
+        } finally {
+            result.recycle();
+        }
+    }
+
     private void showReview() {
         stopCamera();
-        screen = "review";
+        screen = REVIEW_SCREEN;
         crop = null;
         bitmap = null;
         LinearLayout root = shell("Review scan", pageCount());
@@ -415,37 +576,7 @@ public class ScanActivity extends Activity {
         list.setPadding(dp(16), 0, dp(16), dp(12));
         scroll.addView(list);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        for (int i = 0; i < pages.size(); i++) {
-            final int index = i;
-            File page = pages.get(i);
-            LinearLayout row = new LinearLayout(this);
-            row.setPadding(dp(10), dp(9), dp(10), dp(9));
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setBackground(Ui.background(this, Ui.PANEL, Ui.LINE, 12));
-            LinearLayout.LayoutParams rowSize = new LinearLayout.LayoutParams(-1, -2);
-            rowSize.topMargin = dp(7);
-            list.addView(row, rowSize);
-            ImageView thumb = new ImageView(this);
-            thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            row.addView(thumb, new LinearLayout.LayoutParams(dp(59), dp(74)));
-            FILES.execute(() -> {
-                try {
-                    Bitmap thumbnail = ScanImages.decode(page, 160);
-                    runOnUiThread(() -> { if (thumb.isAttachedToWindow()) thumb.setImageBitmap(thumbnail); });
-                } catch (IOException ignored) {}
-            });
-            TextView title = Ui.text(this, "Page " + (i + 1), 15, Ui.TEXT, true);
-            title.setPadding(dp(8), 0, 0, 0);
-            row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-            smallAction(row, "↑", "Move page up", i > 0, () -> reorder(index, index - 1));
-            smallAction(row, "↓", "Move page down", i < pages.size() - 1, () -> reorder(index, index + 1));
-            smallAction(row, "×", "Delete page", true, () -> new AlertDialog.Builder(this)
-                    .setTitle("Delete page " + (index + 1) + "?")
-                    .setNegativeButton("Cancel", null).setPositiveButton("Delete", (dialog, which) -> {
-                        pages.remove(index).delete();
-                        if (pages.isEmpty()) showCamera(); else showReview();
-                    }).show());
-        }
+        for (int i = 0; i < pages.size(); i++) addPageRow(list, i);
         LinearLayout actions = controls(root);
         TextView more = Ui.button(this, "Add page", false);
         more.setOnClickListener(v -> showCamera());
@@ -457,7 +588,59 @@ public class ScanActivity extends Activity {
         setContentView(root);
     }
 
+    private void addPageRow(LinearLayout list, int index) {
+        assert index >= 0 && index < pages.size();
+        LinearLayout row = new LinearLayout(this);
+        row.setPadding(dp(10), dp(9), dp(10), dp(9));
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(Ui.background(this, Ui.PANEL, Ui.LINE, 12));
+        LinearLayout.LayoutParams rowSize = new LinearLayout.LayoutParams(-1, -2);
+        rowSize.topMargin = dp(7);
+        list.addView(row, rowSize);
+        ImageView thumb = new ImageView(this);
+        thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        row.addView(thumb, new LinearLayout.LayoutParams(dp(59), dp(74)));
+        File page = pages.get(index);
+        FILES.execute(() -> loadThumbnail(page, thumb));
+        TextView title = Ui.text(this, "Page " + (index + 1), 15, Ui.TEXT, true);
+        title.setPadding(dp(8), 0, 0, 0);
+        row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        smallAction(row, "↑", "Move page up", index > 0, () -> reorder(index, index - 1));
+        smallAction(row, "↓", "Move page down", index < pages.size() - 1,
+                () -> reorder(index, index + 1));
+        smallAction(row, "×", "Delete page", true, () -> confirmDelete(index));
+    }
+
+    private void loadThumbnail(File page, ImageView view) {
+        try {
+            Bitmap thumbnail = ScanImages.decode(page, THUMBNAIL_MAX_SIDE_PX);
+            runOnUiThread(() -> {
+                if (view.isAttachedToWindow()) {
+                    view.setImageBitmap(thumbnail);
+                } else {
+                    thumbnail.recycle();
+                }
+            });
+        } catch (IOException ignored) {
+            // Thumbnails are optional, and the page may have been deleted before decoding.
+        }
+    }
+
+    private void confirmDelete(int index) {
+        new AlertDialog.Builder(this).setTitle("Delete page " + (index + 1) + "?")
+                .setNegativeButton("Cancel", null).setPositiveButton("Delete", (dialog, which) -> {
+                    pages.remove(index).delete();
+                    if (pages.isEmpty()) {
+                        showCamera();
+                    } else {
+                        showReview();
+                    }
+                }).show();
+    }
+
     private void reorder(int from, int to) {
+        assert from >= 0 && from < pages.size();
+        assert to >= 0 && to < pages.size();
         Collections.swap(pages, from, to);
         showReview();
     }
@@ -469,8 +652,9 @@ public class ScanActivity extends Activity {
         ArrayList<File> images = new ArrayList<>(pages);
         FILES.execute(() -> {
             File output = new File(session, UUID.randomUUID().toString() + ".pdf");
-            try { ScanImages.pdf(images, output); }
-            catch (IOException | RuntimeException error) {
+            try {
+                ScanImages.pdf(images, output);
+            } catch (IOException | RuntimeException error) {
                 output.delete();
                 runOnUiThread(() -> {
                     if (isDestroyed()) return;
@@ -480,47 +664,36 @@ public class ScanActivity extends Activity {
                 });
                 return;
             }
-            runOnUiThread(() -> {
-                if (isDestroyed() || isFinishing()) { output.delete(); return; }
-                busy = false;
-                pendingSave = output;
-                showReview();
-                String stamp = new SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.ROOT).format(new Date());
-                try { OutputFiles.choose(this, SAVE, "Scan_" + stamp + ".pdf", "application/pdf"); }
-                catch (RuntimeException error) {
-                    pendingSave = null;
-                    output.delete();
-                    showReview();
-                    notifyUser("Android’s file picker is unavailable.");
-                }
-            });
+            runOnUiThread(() -> choosePdfTarget(output));
         });
+    }
+
+    private void choosePdfTarget(File output) {
+        if (isDestroyed() || isFinishing()) {
+            output.delete();
+            return;
+        }
+        assert busy && pendingSave == null;
+        assert output.isFile();
+        busy = false;
+        pendingSave = output;
+        showReview();
+        String stamp = new SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.ROOT).format(new Date());
+        try {
+            OutputFiles.choose(this, SAVE, "Scan_" + stamp + ".pdf", "application/pdf");
+        } catch (RuntimeException error) {
+            pendingSave = null;
+            output.delete();
+            showReview();
+            notifyUser("Android’s file picker is unavailable.");
+        }
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
         if (request == IMPORT && uri != null) {
-            stopCamera();
-            busy = true;
-            rotation = 0;
-            filter = 0;
-            showLoading("Importing photo…");
-            FILES.execute(() -> {
-                File photo = randomFile("photo");
-                try (InputStream in = getContentResolver().openInputStream(uri); FileOutputStream out = new FileOutputStream(photo)) {
-                    if (in == null) throw new IOException("Missing input stream");
-                    byte[] buffer = new byte[65536];
-                    int read;
-                    long total = 0;
-                    while ((read = in.read(buffer)) != -1) {
-                        total += read;
-                        if (total > 70L * 1024 * 1024) throw new IOException("Image too large");
-                        out.write(buffer, 0, read);
-                    }
-                } catch (IOException | RuntimeException error) { photo.delete(); cropFailed(); return; }
-                runOnUiThread(() -> loadCrop(photo, null));
-            });
+            startImport(uri);
         } else if (request == SAVE && pendingSave != null) {
             File output = pendingSave;
             pendingSave = null;
@@ -530,14 +703,51 @@ public class ScanActivity extends Activity {
         }
     }
 
-    @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+    private void startImport(Uri uri) {
+        stopCamera();
+        busy = true;
+        resetPhotoOptions();
+        showLoading("Importing photo…");
+        FILES.execute(() -> {
+            File photo = randomFile("photo");
+            try (InputStream input = getContentResolver().openInputStream(uri);
+                    FileOutputStream output = new FileOutputStream(photo)) {
+                if (input == null) throw new IOException("Missing input stream");
+                copyImportedPhoto(input, output);
+            } catch (IOException | RuntimeException error) {
+                photo.delete();
+                cropFailed();
+                return;
+            }
+            runOnUiThread(() -> loadCrop(photo, null));
+        });
+    }
+
+    private static void copyImportedPhoto(InputStream input, FileOutputStream output)
+            throws IOException {
+        byte[] buffer = new byte[ScanImages.COPY_BUFFER_BYTES];
+        for (long remainingBytes = IMPORT_MAX_BYTES; remainingBytes > 0; ) {
+            int chunkBytes = (int) Math.min(buffer.length, remainingBytes);
+            int readBytes = input.read(buffer, 0, chunkBytes);
+            if (readBytes == -1) return;
+            if (readBytes == 0) throw new IOException("Image stream made no progress");
+            assert readBytes > 0 && readBytes <= chunkBytes;
+            output.write(buffer, 0, readBytes);
+            remainingBytes -= readBytes;
+            assert remainingBytes >= 0;
+        }
+        if (input.read() != -1) throw new IOException("Image too large");
+    }
+
+    @Override public void onRequestPermissionsResult(int request, String[] permissions,
+            int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request == PERMISSION) startCamera();
     }
 
     @Override public void onBackPressed() {
         if (busy) return;
-        if (screen.equals("crop")) {
+        if (CROP_SCREEN.equals(screen)) {
             if (original != null) original.delete();
             original = null;
             showCamera();
@@ -546,7 +756,9 @@ public class ScanActivity extends Activity {
                     .setMessage("Any pages you haven’t saved will be lost.")
                     .setNegativeButton("Keep scanning", null)
                     .setPositiveButton("Discard", (dialog, which) -> finish()).show();
-        } else super.onBackPressed();
+        } else {
+            super.onBackPressed();
+        }
     }
 
     private void cropFailed() {
@@ -606,7 +818,8 @@ public class ScanActivity extends Activity {
         root.addView(button, size);
     }
 
-    private void smallAction(LinearLayout row, String label, String hint, boolean enabled, Runnable action) {
+    private void smallAction(LinearLayout row, String label, String hint, boolean enabled,
+            Runnable action) {
         TextView button = Ui.button(this, label, false);
         button.setTextSize(18);
         button.setPadding(0, 0, 0, 0);
@@ -620,34 +833,70 @@ public class ScanActivity extends Activity {
     }
 
     private static Bitmap rotated(Bitmap source, int degrees) {
+        assert !source.isRecycled();
+        assert degrees >= 0 && degrees < FULL_TURN_DEGREES && degrees % QUARTER_TURN_DEGREES == 0;
+        int widthPx = source.getWidth();
+        int heightPx = source.getHeight();
         Matrix matrix = new Matrix();
         matrix.postRotate(degrees);
-        return Bitmap.createBitmap(source, 0, 0, source.getWidth(), source.getHeight(), matrix, true);
+        Bitmap result = Bitmap.createBitmap(source, 0, 0, widthPx, heightPx, matrix, true);
+        boolean swapSides = degrees % (2 * QUARTER_TURN_DEGREES) != 0;
+        assert result.getWidth() == (swapSides ? heightPx : widthPx);
+        assert result.getHeight() == (swapSides ? widthPx : heightPx);
+        return result;
     }
 
-    private boolean hasCameraPermission() { return checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED; }
-    private int dp(float value) { return Ui.dp(this, value); }
-    private String pageCount() { return pages.size() + (pages.size() == 1 ? " page" : " pages"); }
-    private File randomFile(String type) { return new File(session, type + "-" + UUID.randomUUID() + ".jpg"); }
-    private void notifyUser(String text) { Toast.makeText(this, text, Toast.LENGTH_LONG).show(); }
+    private void requestCameraPermission() {
+        requestPermissions(new String[]{Manifest.permission.CAMERA}, PERMISSION);
+    }
+
+    private boolean hasCameraPermission() {
+        return checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private int dp(float value) {
+        return Ui.dp(this, value);
+    }
+
+    private String pageCount() {
+        return pages.size() + (pages.size() == 1 ? " page" : " pages");
+    }
+
+    private File randomFile(String type) {
+        return new File(session, type + "-" + UUID.randomUUID() + ".jpg");
+    }
+
+    private void notifyUser(String text) {
+        Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+    }
 
     private final class Guide extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        Guide() { super(ScanActivity.this); }
+        Guide() {
+            super(ScanActivity.this);
+        }
+
         @Override protected void onDraw(Canvas canvas) {
-            int width = Math.min(getWidth(), Math.round(getHeight() * .77f));
-            int height = Math.min(Math.round(width * 1.25f), getHeight());
-            float l = (getWidth() - width) / 2f + dp(18), r = getWidth() - l;
-            float t = (getHeight() - height) / 2f + dp(20), b = getHeight() - t;
-            if (r <= l || b <= t) return;
+            int widthPx = Math.min(getWidth(), Math.round(getHeight() * .77f));
+            int heightPx = Math.min(Math.round(widthPx * 1.25f), getHeight());
+            float leftPx = (getWidth() - widthPx) / 2f + dp(18);
+            float rightPx = getWidth() - leftPx;
+            float topPx = (getHeight() - heightPx) / 2f + dp(20);
+            float bottomPx = getHeight() - topPx;
+            if (rightPx <= leftPx || bottomPx <= topPx) return;
             paint.setColor(Ui.ACCENT);
             paint.setStrokeWidth(dp(2));
             paint.setStrokeCap(Paint.Cap.ROUND);
-            int edge = dp(23);
-            for (float x : new float[]{l, r}) for (float y : new float[]{t, b}) {
-                canvas.drawLine(x, y, x + (x == l ? edge : -edge), y, paint);
-                canvas.drawLine(x, y, x, y + (y == t ? edge : -edge), paint);
-            }
+            int edgePx = dp(23);
+            drawCorner(canvas, leftPx, topPx, edgePx, edgePx);
+            drawCorner(canvas, leftPx, bottomPx, edgePx, -edgePx);
+            drawCorner(canvas, rightPx, topPx, -edgePx, edgePx);
+            drawCorner(canvas, rightPx, bottomPx, -edgePx, -edgePx);
+        }
+
+        private void drawCorner(Canvas canvas, float xPx, float yPx, int dxPx, int dyPx) {
+            canvas.drawLine(xPx, yPx, xPx + dxPx, yPx, paint);
+            canvas.drawLine(xPx, yPx, xPx, yPx + dyPx, paint);
         }
     }
 }
