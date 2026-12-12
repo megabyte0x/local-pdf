@@ -21,7 +21,7 @@ def inline_text(html: str, placeholder: str, filename: str, tag: str) -> str:
     return html.replace(placeholder, f"<{tag}>\n{content}\n</{tag}>", 1)
 
 
-def inline_image(match: re.Match[str]) -> str:
+def inline_image(match: re.Match) -> str:
     path = ROOT / match[1]
     image = path.read_bytes()
     if not image.startswith(PNG_SIGNATURE):
