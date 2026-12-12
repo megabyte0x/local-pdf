@@ -2,6 +2,7 @@ import AVFoundation
 import Foundation
 
 final class OfflineVoice: NSObject, AVSpeechSynthesizerDelegate {
+    private static let textMaxUTF16CodeUnits = 200_000
     private let synthesizer = AVSpeechSynthesizer()
     private var recording: SpeechRecording?
     private var speaking: AVSpeechUtterance?
@@ -15,25 +16,26 @@ final class OfflineVoice: NSObject, AVSpeechSynthesizerDelegate {
     func start(text: String, language: String, export: Bool, status: @escaping (String) -> Void,
                save: @escaping (LocalFile) -> Void) throws {
         let words = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !words.isEmpty, words.utf16.count <= 200_000 else {
+        guard !words.isEmpty, words.utf16.count <= Self.textMaxUTF16CodeUnits else {
             throw AppError("Choose a PDF with up to 200,000 characters of selectable text.")
         }
         let locale = language == "system" ? Locale.current.identifier : language
         let prefix = locale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first?.lowercased()
         let voices = AVSpeechSynthesisVoice.speechVoices().filter { voice in
-            voice.quality == .default && voice.language.split(separator: "-").first?.lowercased() == prefix
+            let voicePrefix = voice.language.split(separator: "-").first?.lowercased()
+            return voice.quality == .default && voicePrefix == prefix
         }
         guard let voice = voices.first(where: { $0.language == locale }) ?? voices.first else {
             throw AppError("No installed offline voice matches that language.")
         }
 
         stop()
-        self.status = status
+        let output = export ? try SpeechRecording() : nil
         let request = AVSpeechUtterance(string: words)
         request.voice = voice
+        self.status = status
         speaking = request
-        if export {
-            let output = try SpeechRecording()
+        if let output {
             recording = output
             status("Preparing WAV on this device…")
             synthesizer.write(request) { [weak self] buffer in
@@ -58,16 +60,20 @@ final class OfflineVoice: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     func stop() {
+        assert(recording == nil || speaking != nil)
         let callback = status
         status = nil
         let active = speaking != nil
         recording = nil
         speaking = nil
         synthesizer.stopSpeaking(at: .immediate)
+        assert(recording == nil && speaking == nil)
         if active { callback?("Speech stopped.") }
     }
 
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+    func speechSynthesizer(
+        _ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance
+    ) {
         if recording == nil, utterance === speaking {
             speaking = nil
             status?("Finished reading.")
@@ -86,20 +92,29 @@ private final class SpeechRecording {
     func consume(_ buffer: AVAudioPCMBuffer) -> Result<LocalFile, Error>? {
         lock.lock()
         defer { lock.unlock() }
+        assert(!finished || output == nil)
         guard !finished else { return nil }
         do {
             if buffer.frameLength == 0 {
                 finished = true
-                guard output != nil else { throw AppError("The offline voice did not produce audio.") }
+                guard output != nil else {
+                    throw AppError("The offline voice did not produce audio.")
+                }
                 output = nil
                 return .success(file)
             }
-            if output == nil {
-                output = try AVAudioFile(forWriting: file.url, settings: buffer.format.settings,
+            let writer: AVAudioFile
+            if let output {
+                writer = output
+            } else {
+                writer = try AVAudioFile(forWriting: file.url, settings: buffer.format.settings,
                                          commonFormat: buffer.format.commonFormat,
                                          interleaved: buffer.format.isInterleaved)
+                output = writer
             }
-            try output?.write(from: buffer)
+            let firstFrame = writer.framePosition
+            try writer.write(from: buffer)
+            assert(writer.framePosition - firstFrame == AVAudioFramePosition(buffer.frameLength))
             return nil
         } catch {
             finished = true

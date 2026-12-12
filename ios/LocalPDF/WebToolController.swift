@@ -2,6 +2,8 @@ import UIKit
 import WebKit
 
 final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+    private static let shareImageCountMax = 100
+    private static let imageExtensions: Set<String> = ["png", "jpg", "jpeg", "webp"]
     private let page: String
     private let source: LocalFile?
     private let images = ImageStore()
@@ -26,12 +28,14 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
 
     private func loadTool() async {
+        assert(web == nil)
         do {
             guard let rules = try await WKContentRuleListStore.default().compileContentRuleList(
                 forIdentifier: "LocalPDFOffline", encodedContentRuleList: #"""
                 [
                   {"trigger":{"url-filter":"^https?://"},"action":{"type":"block"}},
-                  {"trigger":{"url-filter":"^http://127[.]0[.]0[.]1:48765/"},"action":{"type":"ignore-previous-rules"}}
+                  {"trigger":{"url-filter":"^http://127[.]0[.]0[.]1:48765/"},
+                   "action":{"type":"ignore-previous-rules"}}
                 ]
                 """#) else {
                 throw AppError("Could not prepare the offline tools' network rules.")
@@ -40,13 +44,17 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
             let configuration = WKWebViewConfiguration()
             let controller = configuration.userContentController
             controller.add(rules)
-            controller.addScriptMessageHandler(ExportProxy(self), contentWorld: .page, name: "LocalPDF")
-            controller.addUserScript(WKUserScript(source: Self.adapter, injectionTime: .atDocumentStart,
-                                                   forMainFrameOnly: true))
+            controller.addScriptMessageHandler(
+                ExportProxy(self), contentWorld: .page, name: "LocalPDF"
+            )
+            controller.addUserScript(WKUserScript(
+                source: Self.adapter, injectionTime: .atDocumentStart, forMainFrameOnly: true
+            ))
             if let cookie = OfflineServer.shared.cookie {
                 await configuration.websiteDataStore.httpCookieStore.setCookie(cookie)
             }
-            guard let url = URL(string: "/" + page, relativeTo: OfflineServer.origin)?.absoluteURL else {
+            let relativeURL = URL(string: "/" + page, relativeTo: OfflineServer.origin)
+            guard let url = relativeURL?.absoluteURL, Self.isLocal(url) else {
                 throw AppError("Could not open this tool.")
             }
             let web = WKWebView(frame: .zero, configuration: configuration)
@@ -62,6 +70,7 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 web.bottomAnchor.constraint(equalTo: safe.bottomAnchor)
             ])
             self.web = web
+            assert(web.superview === view)
             web.load(URLRequest(url: url))
         } catch { report(error) }
     }
@@ -83,7 +92,8 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
 
     private static func isLocal(_ url: URL) -> Bool {
-        url.scheme == "http" && url.host == OfflineServer.host && url.port == Int(OfflineServer.port)
+        url.scheme == "http" && url.host == OfflineServer.host &&
+            url.port == Int(OfflineServer.port)
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
@@ -96,7 +106,10 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
         decisionHandler(Self.isLocal(url) || internalFrame ? .allow : .cancel)
     }
 
-    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+    func webView(
+        _ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
+        withError error: Error
+    ) {
         if (error as NSError).code != NSURLErrorCancelled { report(error) }
     }
 
@@ -111,9 +124,15 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
         let alert = UIAlertController(title: "Local PDF", message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) })
-        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
-        guard presentedViewController == nil, view.window != nil else { return completionHandler(false) }
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
+            completionHandler(false)
+        })
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
+            completionHandler(true)
+        })
+        guard presentedViewController == nil, view.window != nil else {
+            return completionHandler(false)
+        }
         present(alert, animated: true)
     }
 
@@ -132,27 +151,12 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private func bridge(_ method: String, _ args: [Any]) throws -> Any {
         switch method {
         case "begin":
-            guard transfer == nil, presentedViewController == nil, args.count == 3,
-                  let name = args[0] as? String, let size = args[2] as? Int,
-                  (0...ImageStore.limit).contains(size),
-                  let root = ImageStore.directory(kind: "converted") else { return false }
-            let file = try LocalFile(name: name, in: root)
-            transfer = try FileTransfer(file: file, size: size)
-            return true
+            return try beginTransfer(args)
         case "append":
             guard let transfer, let encoded = args.first as? String else { return false }
             return try transfer.append(encoded)
         case "finish", "finishImage":
-            guard let transfer, try transfer.finish() else { return false }
-            self.transfer = nil
-            if method == "finishImage" {
-                guard ["png", "jpg", "jpeg", "webp"].contains(transfer.file.url.pathExtension.lowercased()),
-                      let id = images.admit(transfer.file, bytes: transfer.size) else { return false }
-                return id
-            }
-            guard presentedViewController == nil else { return false }
-            saveToFiles(transfer.file)
-            return true
+            return try finishTransfer(asImage: method == "finishImage")
         case "abort":
             transfer = nil
             return true
@@ -163,14 +167,20 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
             return try images.savedJSON()
         case "imageAction":
             guard args.count == 2, let action = args[0] as? String, let json = args[1] as? String,
-                  let ids = try? JSONDecoder().decode([UUID].self, from: Data(json.utf8)) else { return false }
+                  let ids = try? JSONDecoder().decode([UUID].self, from: Data(json.utf8)) else {
+                return false
+            }
             return imageAction(action, ids: ids)
         case "voice":
             guard args.count == 3, let text = args[0] as? String,
-                  let language = args[1] as? String, let export = args[2] as? Bool else { return false }
-            try voice.start(text: text, language: language, export: export,
-                            status: { [weak self] text in self?.notify("onLocalSpeechStatus", args: [text]) },
-                            save: { [weak self] file in self?.saveToFiles(file) })
+                  let language = args[1] as? String, let export = args[2] as? Bool else {
+                return false
+            }
+            try voice.start(
+                text: text, language: language, export: export,
+                status: { [weak self] text in self?.notify("onLocalSpeechStatus", args: [text]) },
+                save: { [weak self] file in self?.saveToFiles(file) }
+            )
             return true
         case "stopVoice":
             voice.stop()
@@ -180,8 +190,36 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
         }
     }
 
+    private func beginTransfer(_ args: [Any]) throws -> Bool {
+        guard transfer == nil, presentedViewController == nil, args.count == 3,
+              let name = args[0] as? String, let sizeBytes = args[2] as? Int,
+              (0...ImageStore.capacityBytes).contains(sizeBytes),
+              let root = ImageStore.directory(kind: "converted") else { return false }
+        let file = try LocalFile(name: name, in: root)
+        transfer = try FileTransfer(file: file, sizeBytes: sizeBytes)
+        return true
+    }
+
+    private func finishTransfer(asImage: Bool) throws -> Any {
+        guard let transfer, try transfer.finish() else { return false }
+        self.transfer = nil
+        if asImage {
+            let extensionName = transfer.file.url.pathExtension.lowercased()
+            guard Self.imageExtensions.contains(extensionName),
+                  let id = images.admit(transfer.file, sizeBytes: transfer.sizeBytes) else {
+                return false
+            }
+            return id
+        }
+        guard presentedViewController == nil else { return false }
+        saveToFiles(transfer.file)
+        return true
+    }
+
     private func imageAction(_ action: String, ids: [UUID]) -> Bool {
-        guard !performingImageAction, presentedViewController == nil, !ids.isEmpty else { return false }
+        guard !performingImageAction, presentedViewController == nil, !ids.isEmpty else {
+            return false
+        }
         if action == "gallery" {
             performingImageAction = true
             Task {
@@ -191,7 +229,8 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
             }
             return true
         }
-        guard ["share", "share-saved"].contains(action), ids.count <= 100 else { return false }
+        guard action == "share" || action == "share-saved",
+              ids.count <= Self.shareImageCountMax else { return false }
         let urls = images.urls(ids, saved: action == "share-saved")
         guard urls.count == ids.count else { return false }
         performingImageAction = true
@@ -204,16 +243,18 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
 
     private func notify(_ callback: String, args: [Any]) {
         guard let data = try? JSONSerialization.data(withJSONObject: args) else { return }
-        web?.evaluateJavaScript("window.\(callback)?.(...\(String(decoding: data, as: UTF8.self)))", completionHandler: nil)
+        let json = String(decoding: data, as: UTF8.self)
+        web?.evaluateJavaScript("window.\(callback)?.(...\(json))", completionHandler: nil)
     }
 
     private static let adapter = """
         (() => {
-          const send = (method, ...args) => window.webkit.messageHandlers.LocalPDF.postMessage({ method, args });
-          const methods = ['begin', 'append', 'finish', 'finishImage', 'abort', 'clearImages',
-                           'savedImages', 'imageAction', 'voice', 'stopVoice'];
-          window.LocalPdfExport = Object.freeze(Object.fromEntries(
-            methods.map(method => [method, (...args) => send(method, ...args)])));
+            const send = (method, ...args) =>
+                window.webkit.messageHandlers.LocalPDF.postMessage({ method, args });
+            const methods = ['begin', 'append', 'finish', 'finishImage', 'abort', 'clearImages',
+                             'savedImages', 'imageAction', 'voice', 'stopVoice'];
+            window.LocalPdfExport = Object.freeze(Object.fromEntries(
+                methods.map(method => [method, (...args) => send(method, ...args)])));
         })();
         """
 }
@@ -222,22 +263,26 @@ private final class ExportProxy: NSObject, WKScriptMessageHandlerWithReply {
     private weak var owner: WebToolController?
     init(_ owner: WebToolController) { self.owner = owner }
 
-    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
-                               replyHandler: @escaping (Any?, String?) -> Void) {
+    func userContentController(
+        _ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
+        replyHandler: @escaping (Any?, String?) -> Void
+    ) {
         if let owner { owner.receive(message, reply: replyHandler) }
         else { replyHandler(nil, "This tool is closed.") }
     }
 }
 
 private final class FileTransfer {
+    private static let encodedChunkMaxBytes = 262_144
     let file: LocalFile
-    let size: Int
+    let sizeBytes: Int
     private let output: FileHandle
-    private var written = 0
+    private var writtenBytes = 0
 
-    init(file: LocalFile, size: Int) throws {
+    init(file: LocalFile, sizeBytes: Int) throws {
+        assert((0...ImageStore.capacityBytes).contains(sizeBytes))
         self.file = file
-        self.size = size
+        self.sizeBytes = sizeBytes
         guard FileManager.default.createFile(atPath: file.url.path, contents: nil) else {
             throw AppError("The export file could not be created.")
         }
@@ -245,15 +290,18 @@ private final class FileTransfer {
     }
 
     func append(_ encoded: String) throws -> Bool {
-        guard encoded.utf8.count <= 262_144, let bytes = Data(base64Encoded: encoded),
-              bytes.count <= size - written else { return false }
+        assert((0...sizeBytes).contains(writtenBytes))
+        guard encoded.utf8.count <= Self.encodedChunkMaxBytes,
+              let bytes = Data(base64Encoded: encoded),
+              bytes.count <= sizeBytes - writtenBytes else { return false }
         try output.write(contentsOf: bytes)
-        written += bytes.count
+        writtenBytes += bytes.count
+        assert(writtenBytes <= sizeBytes)
         return true
     }
 
     func finish() throws -> Bool {
-        guard written == size else { return false }
+        guard writtenBytes == sizeBytes else { return false }
         try output.close()
         return true
     }

@@ -1,6 +1,7 @@
 import FlyingFox
 import FlyingSocks
 import Foundation
+import OSLog
 import UniformTypeIdentifiers
 
 @MainActor
@@ -11,6 +12,8 @@ final class OfflineServer {
     nonisolated static let authority = "\(host):\(port)"
     nonisolated static let origin = URL(string: "http://\(authority)")!
     nonisolated static let cookieName = "LocalPDFSession"
+    private static let listeningTimeoutSeconds: TimeInterval = 3
+    private static let logger = Logger(subsystem: "com.megabyte0x.localpdf", category: "server")
 
     private let token = UUID().uuidString
     private var server: HTTPServer?
@@ -37,15 +40,23 @@ final class OfflineServer {
             self.server = server
             run = Task {
                 defer { self.run = nil }
-                try? await server.run()
+                do {
+                    try await server.run()
+                } catch is CancellationError {
+                    return
+                } catch {
+                    Self.logger.error("The offline tool server stopped with an error.")
+                }
             }
         }
         guard let server else { throw AppError("Could not start the offline tools.") }
-        try await server.waitUntilListening(timeout: 3)
+        assert(run != nil)
+        try await server.waitUntilListening(timeout: Self.listeningTimeoutSeconds)
     }
 }
 
 private struct ToolResources: HTTPHandler {
+    private static let sourcePath = "/android-conversion-source.pdf"
     let root: URL
     let token: String
 
@@ -56,45 +67,73 @@ private struct ToolResources: HTTPHandler {
         }
 
         let segments = request.path.split(separator: "/").map(String.init)
-        let file: URL
-        let privateFile: Bool
-        if request.path == "/android-conversion-source.pdf" {
-            privateFile = true
-            guard authorized(request),
-                  let value = request.query.first(where: { $0.name == "reader" })?.value,
-                  let id = UUID(uuidString: value),
-                  let source = ImageStore.file(in: FileManager.default.temporaryDirectory, id: id),
-                  source.pathExtension.lowercased() == "pdf" else { return HTTPResponse(statusCode: .notFound) }
-            file = source
-        } else if segments.first == "android-images" {
-            privateFile = true
-            guard authorized(request), segments.count == 3, let id = UUID(uuidString: segments[2]),
-                  let directory = ImageStore.directory(kind: segments[1]),
-                  let image = ImageStore.file(in: directory, id: id) else { return HTTPResponse(statusCode: .notFound) }
-            file = image
+        let sourceRequest = request.path == Self.sourcePath
+        let privateFile = sourceRequest || segments.first == "android-images"
+        let resolved: URL?
+        if privateFile {
+            guard authorized(request) else {
+                return HTTPResponse(statusCode: .notFound)
+            }
+            resolved = sourceRequest ? sourcePDF(for: request) : imageFile(segments)
         } else {
-            privateFile = false
-            guard !segments.isEmpty, !segments.contains("."), !segments.contains("..") else {
-                return HTTPResponse(statusCode: .notFound)
-            }
-            let base = root.resolvingSymlinksInPath()
-            let asset = base.appendingPathComponent(segments.joined(separator: "/")).resolvingSymlinksInPath()
-            guard asset.path.hasPrefix(base.path + "/"),
-                  (try? asset.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else {
-                return HTTPResponse(statusCode: .notFound)
-            }
-            file = asset
+            resolved = bundledAsset(segments)
         }
+        guard let file = resolved else { return HTTPResponse(statusCode: .notFound) }
+        assert(file.isFileURL)
+        let handler = FileHTTPHandler(path: file, contentType: mimeType(for: file))
+        var response = try await handler.handleRequest(request)
+        setHeaders(&response, privateFile: privateFile)
+        if sourceRequest {
+            response.headers[HTTPHeader("X-Local-PDF-Name")] =
+                file.lastPathComponent.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+        }
+        return response
+    }
 
-        let mime: String
-        switch file.pathExtension.lowercased() {
-        case "js", "mjs": mime = "application/javascript"
-        case "wasm": mime = "application/wasm"
-        case "webp": mime = "image/webp"
-        case "json": mime = "application/json"
-        default: mime = UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
+    private func sourcePDF(for request: HTTPRequest) -> URL? {
+        assert(request.path == Self.sourcePath)
+        guard let value = request.query.first(where: { $0.name == "reader" })?.value,
+              let id = UUID(uuidString: value),
+              let source = ImageStore.file(in: FileManager.default.temporaryDirectory, id: id),
+              source.pathExtension.lowercased() == "pdf" else { return nil }
+        return source
+    }
+
+    private func imageFile(_ segments: [String]) -> URL? {
+        assert(segments.first == "android-images")
+        guard segments.count == 3, let id = UUID(uuidString: segments[2]),
+              let directory = ImageStore.directory(kind: segments[1]) else { return nil }
+        return ImageStore.file(in: directory, id: id)
+    }
+
+    private func bundledAsset(_ segments: [String]) -> URL? {
+        assert(root.isFileURL)
+        guard !segments.isEmpty, !segments.contains("."), !segments.contains("..") else {
+            return nil
         }
-        var response = try await FileHTTPHandler(path: file, contentType: mime).handleRequest(request)
+        let base = root.resolvingSymlinksInPath()
+        let path = segments.joined(separator: "/")
+        let asset = base.appendingPathComponent(path).resolvingSymlinksInPath()
+        guard asset.path.hasPrefix(base.path + "/"),
+              let values = try? asset.resourceValues(forKeys: [.isRegularFileKey]),
+              values.isRegularFile == true else { return nil }
+        return asset
+    }
+
+    private func mimeType(for file: URL) -> String {
+        let extensionName = file.pathExtension
+        switch extensionName.lowercased() {
+        case "js", "mjs": return "application/javascript"
+        case "wasm": return "application/wasm"
+        case "webp": return "image/webp"
+        case "json": return "application/json"
+        default:
+            return UTType(filenameExtension: extensionName)?.preferredMIMEType ??
+                "application/octet-stream"
+        }
+    }
+
+    private func setHeaders(_ response: inout HTTPResponse, privateFile: Bool) {
         response.headers[HTTPHeader("Cache-Control")] = privateFile ? "no-store" : "no-cache"
         response.headers[HTTPHeader("X-Content-Type-Options")] = "nosniff"
         response.headers[HTTPHeader("Referrer-Policy")] = "no-referrer"
@@ -106,11 +145,6 @@ private struct ToolResources: HTTPHandler {
             media-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob: data:;
             object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
             """.replacingOccurrences(of: "\n", with: " ")
-        if request.path == "/android-conversion-source.pdf" {
-            response.headers[HTTPHeader("X-Local-PDF-Name")] = file.lastPathComponent.addingPercentEncoding(
-                withAllowedCharacters: .alphanumerics)
-        }
-        return response
     }
 
     private func authorized(_ request: HTTPRequest) -> Bool {
