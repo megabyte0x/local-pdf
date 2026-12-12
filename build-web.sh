@@ -104,6 +104,14 @@ mkdir -p "$dist"
 rsync -a --delete --exclude=/ocr/lang/*.map "$bento/dist/" "$dist/"
 cp -R "$root/web/dist/." "$dist/"
 cp "$root/web/dist-compat/android-webview-compat.js" "$dist/"
+if ! command -v cargo >/dev/null 2>&1; then
+  echo "error: Rust/Cargo is required to build local_pdf_wasm.wasm. Install rustup and the wasm32-unknown-unknown target (see README.md)." >&2
+  exit 1
+fi
+if command -v rustup >/dev/null 2>&1 && ! rustup target list --installed 2>/dev/null | grep -qx 'wasm32-unknown-unknown'; then
+  echo "error: Rust target wasm32-unknown-unknown is not installed. Run: rustup target add wasm32-unknown-unknown" >&2
+  exit 1
+fi
 npm run --prefix "$root/web" build:rust-wasm-candidate
 cp "$root/web/local-pdf-merge.worker.js" "$dist/workers/"
 mkdir -p "$dist/rust"
