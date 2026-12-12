@@ -27,9 +27,9 @@ To build from the shell:
 bash build-ios.sh -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
-Both platforms fetch pinned dependencies at build time, including the `megabyte0x/pdf-common` Rust crates (clean builds without a populated Cargo cache require authenticated GitHub access while that repository is private). See [THIRD_PARTY.md](THIRD_PARTY.md) for upstream sources and license notices.
+The Rust workspace pins all `pdfc-*` crates to one Git revision. Builders need read access to the pdf-common repository. If Cargo cannot use your existing Git authentication, set `CARGO_NET_GIT_FETCH_WITH_CLI=true`. See [THIRD_PARTY.md](THIRD_PARTY.md) for upstream sources and license notices.
 
-Both Android and iOS bundle the `pdf-common` Rust/WASM engine (`local_pdf_wasm.wasm`) for Merge PDFs (falling back to CoherentPDF for unsupported PDFs and advanced options), PDF size analysis (falling back to JavaScript), JPEG encoding, ZIP/EPUB archive creation, and MD5 fingerprinting. See [Rust/WASM processing](rust/README.md) for scope, tests, and measurements.
+Both Android and iOS bundle the `pdf-common` Rust/WASM engine (`local_pdf_wasm.wasm`) for Merge PDFs (falling back to CoherentPDF for unsupported PDFs and advanced options), PDF size analysis (falling back to JavaScript), JPEG encoding, ZIP/EPUB archive creation, MD5 fingerprinting and PowerPoint export. Image slides center a JPEG of each rendered page. Editable slides position Arial text boxes from PDF.js text items. See [Rust/WASM processing](rust/README.md) for scope, tests, and measurements.
 
 ## Release from GitHub
 

@@ -2,7 +2,6 @@ import { PDFDocument, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import DOMPurify from 'dompurify';
 import { jsPDF } from 'jspdf';
-import PptxGenJS from 'pptxgenjs';
 import { encodeJpeg } from './jpeg-encoding.js';
 import { loadPdfWasmTools } from './pdf-wasm-loader.js';
 import { escapeXml, openPdf, pdfBlob, pdfText, renderPage } from './pdf-operations.js';
@@ -354,7 +353,7 @@ export async function pdfHtml(file, update) {
     }
 }
 
-async function addEditableSlide(slide, page) {
+async function addEditableSlide(slide, page, budget) {
     assert(slide != null && page != null, 'addEditableSlide requires a slide and PDF page');
     const viewport = page.getViewport({ scale: 1 });
     assert(viewport.width > 0 && viewport.height > 0, 'page viewport must have positive size');
@@ -362,6 +361,10 @@ async function addEditableSlide(slide, page) {
     const offsetX = (SLIDE_WIDTH_IN - viewport.width * scale) / 2;
     const offsetY = (SLIDE_HEIGHT_IN - viewport.height * scale) / 2;
     const { items } = await page.getTextContent();
+    if (!Array.isArray(items) || items.length > budget.itemsLeft) {
+        throw new RangeError('Too many PDF text items.');
+    }
+    budget.itemsLeft -= items.length;
     for (const item of items) {
         if (!item.str) {
             continue;
@@ -373,13 +376,7 @@ async function addEditableSlide(slide, page) {
             y: offsetY + y * scale - fontPt / POINTS_PER_INCH,
             w: Math.max(0.03, item.width * scale * 1.14),
             h: fontPt / 57,
-            margin: 0,
-            fontFace: 'Arial',
-            fontSize: fontPt,
-            breakLine: false,
-            valign: 'top',
-            wrap: false,
-        });
+        }, fontPt);
     }
 }
 
@@ -391,8 +388,9 @@ async function addImageSlide(slide, page) {
         const scale = Math.min(SLIDE_WIDTH_IN / canvas.width, SLIDE_HEIGHT_IN / canvas.height);
         const widthIn = canvas.width * scale;
         const heightIn = canvas.height * scale;
-        slide.addImage({
-            data: await jpegDataUrl(canvas),
+        const jpeg = await encodeJpeg(canvas);
+        if (jpeg.size > 12 << 20) throw new RangeError('Slide image too large.');
+        slide.addImage(new Uint8Array(await jpeg.arrayBuffer()), {
             x: (SLIDE_WIDTH_IN - widthIn) / 2,
             y: (SLIDE_HEIGHT_IN - heightIn) / 2,
             w: widthIn,
@@ -408,27 +406,36 @@ export async function pdfPptx(file, mode, update) {
     assert(mode === 'image' || mode === 'editable', 'pdfPptx mode must be image or editable');
     assert(typeof update === 'function', 'pdfPptx update callback must be a function');
     const pdf = await openPdf(file);
-    const pptx = new PptxGenJS();
-    pptx.layout = 'LAYOUT_WIDE';
     try {
-        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
-            update(`Making slide ${pageNumber} of ${pdf.numPages}…`);
-            const page = await pdf.getPage(pageNumber);
-            try {
-                const slide = pptx.addSlide();
-                if (mode === 'editable') {
-                    await addEditableSlide(slide, page);
-                } else {
-                    await addImageSlide(slide, page);
-                }
-            } finally {
-                page.cleanup();
-            }
-        }
-        return await pptx.write({ outputType: 'blob', compression: true });
+        return await buildSlides(pdf, mode, update);
     } finally {
         await pdf.destroy();
     }
+}
+
+export async function buildSlides(pdf, mode, update) {
+    if (mode !== 'image' && mode !== 'editable') throw new Error('Invalid slide mode.');
+    const { createPresentation } = await loadPdfWasmTools();
+    const pageCount = pdf.numPages;
+    const pptx = createPresentation(pageCount);
+    const budget = { itemsLeft: 65536 };
+    for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
+        update(`Making slide ${pageNumber} of ${pageCount}…`);
+        const page = await pdf.getPage(pageNumber);
+        try {
+            pptx.addSlide();
+            if (mode === 'editable') {
+                await addEditableSlide(pptx, page, budget);
+            } else {
+                await addImageSlide(pptx, page);
+            }
+        } finally {
+            page.cleanup();
+        }
+    }
+    return new Blob([pptx.write()], {
+        type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    });
 }
 
 function buildEpubPageXhtml(pageNumber, pageText) {

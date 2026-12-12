@@ -1,3 +1,5 @@
+mod pptx;
+
 use std::alloc::{Layout, alloc_zeroed, dealloc};
 use std::ptr::{self, NonNull};
 use std::slice;
