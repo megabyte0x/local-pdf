@@ -1,3 +1,5 @@
+import { loadPdfWasmTools } from './pdf-wasm-loader.js';
+
 const mime = 'image/jpeg';
 
 function withDensity(bytes, dpi) {
@@ -28,12 +30,15 @@ export async function encodeJpeg(source, { quality = .95, dpi } = {}) {
   if (!source.width || !source.height) throw new Error('Could not encode JPEG.');
   const isCanvas = typeof source.getContext === 'function';
   let bytes;
+  let usedWasm = false;
   try {
-    const { default: encode } = await import('@jsquash/jpeg/encode.js');
     const pixels = isCanvas ? source.getContext('2d').getImageData(0, 0, source.width, source.height) : source;
-    bytes = new Uint8Array(await encode(pixels, {
-      quality: Math.round(quality * 100), auto_subsample: false, chroma_subsample: 1, progressive: false,
-    }));
+    const { encodeJpeg: encodeWasm } = await loadPdfWasmTools();
+    bytes = encodeWasm(pixels.data, source.width, source.height, {
+      quality: Math.round(quality * 100),
+      dpi,
+    });
+    usedWasm = true;
   } catch {
     const canvas = isCanvas ? source : document.createElement('canvas');
     try {
@@ -50,5 +55,5 @@ export async function encodeJpeg(source, { quality = .95, dpi } = {}) {
     }
   }
   if (bytes[0] !== 255 || bytes[1] !== 216) throw new Error('Could not encode JPEG.');
-  return withDensity(bytes, dpi);
+  return usedWasm ? new Blob([bytes], { type: mime }) : withDensity(bytes, dpi);
 }

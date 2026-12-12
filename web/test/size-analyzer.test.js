@@ -4,16 +4,16 @@ import { test } from 'node:test';
 import { PDFDocument, PDFName, PDFRawStream } from 'pdf-lib';
 import { analyzeSize } from '../pdf-operations.js';
 import { analyzeSizeJavaScript, analyzeSizeJavaScriptRaw, formatSizeAnalysis } from '../pdf-size-js.js';
-import { initSync } from '../.rust-candidate-build/local_pdf_size_analyzer.js';
 import { createSizeAnalyzerFromExports } from '../pdf-size-wasm-runtime.js';
 import { asPdfFile, createLargeSizeAnalyzerFixture, createSizeAnalyzerFixture } from './size-analyzer-fixtures.js';
 
-const wasmPath = new URL('../.rust-candidate-build/local_pdf_size_analyzer_bg.wasm', import.meta.url);
+const wasmPath = new URL('../.rust-candidate-build/local_pdf_size_analyzer.wasm', import.meta.url);
 const encryptedPath = new URL('../../build/encrypted-size-analyzer.pdf', import.meta.url);
 const passwordRequiredPath = new URL('../../build/review-password-required.pdf', import.meta.url);
 const aesEmptyPasswordPath = new URL('../../build/review-aes-empty-password.pdf', import.meta.url);
 const wasmBytes = await readFile(wasmPath);
-const analyzeSizeWasm = createSizeAnalyzerFromExports(initSync({ module: wasmBytes }));
+const { instance: sizeInstance } = await WebAssembly.instantiate(wasmBytes, {});
+const analyzeSizeWasm = createSizeAnalyzerFromExports(sizeInstance.exports);
 
 async function assertParity(bytes) {
   const file = asPdfFile(bytes);

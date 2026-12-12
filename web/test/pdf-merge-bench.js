@@ -7,7 +7,6 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
-import { initSync } from '../.rust-candidate-build/local_pdf_merge.js';
 import { createPdfMergerFromExports } from '../pdf-merge-wasm-runtime.js';
 import {
   createAnnotatedOrdinaryPdf,
@@ -17,7 +16,7 @@ import {
 } from './pdf-merge-fixtures.js';
 
 const require = createRequire(import.meta.url);
-const wasmPath = new URL('../.rust-candidate-build/local_pdf_merge_bg.wasm', import.meta.url);
+const wasmPath = new URL('../.rust-candidate-build/local_pdf_merge.wasm', import.meta.url);
 const qpdfJsUrl = new URL('../../build/bentopdf-2.8.12/node_modules/@neslinesli93/qpdf-wasm/dist/qpdf.js', import.meta.url);
 const qpdfAssetsDir = fileURLToPath(new URL('../../build/bentopdf-2.8.12/node_modules/@neslinesli93/qpdf-wasm/dist/', import.meta.url));
 const cpdfJsPath = fileURLToPath(new URL('../../build/bentopdf-2.8.12/public/engines/cpdf/coherentpdf.browser.min.js', import.meta.url));
@@ -137,7 +136,8 @@ if (process.argv[2] === '--child') {
     runner = async files => {
       if (!mergeRust) {
         const initStart = performance.now();
-        const exports = initSync({ module: await readFile(wasmPath) });
+        const { instance } = await WebAssembly.instantiate(await readFile(wasmPath), {});
+        const { exports } = instance;
         moduleInitMs = performance.now() - initStart;
         mergeRust = createPdfMergerFromExports({
           ...exports,

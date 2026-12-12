@@ -8,6 +8,8 @@ license = "AGPL-3.0-only"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-local_pdf_merge = { path = "../pdf-merge" }
-local_pdf_size_analyzer = { path = "../pdf-size-analyzer" }
-lopdf = { version = "=0.47.0", default-features = false, features = ["wasm_js"] }
+pdfc-crypto = { workspace = true }
+pdfc-jpeg = { workspace = true }
+pdfc-ops = { workspace = true }
+pdfc-wasm = { workspace = true }
+pdfc-zip = { workspace = true }

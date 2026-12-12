@@ -13,9 +13,12 @@ function useLegacyMerge(event) {
 async function handleMerge(event) {
   let result;
   try {
-    routeMerge ??= import('../rust/pdf-merge-worker-router.js').then(
-      ({ createMergeWorkerRouter }) => createMergeWorkerRouter({
-        loadExports: async () => (await import('../rust/local_pdf_wasm.js')).default(),
+    routeMerge ??= Promise.all([
+      import('../rust/pdf-merge-worker-router.js'),
+      import('../rust/pdf-wasm-loader.js'),
+    ]).then(
+      ([{ createMergeWorkerRouter }, { loadPdfWasmExports }]) => createMergeWorkerRouter({
+        loadExports: () => loadPdfWasmExports(new URL('../rust/local_pdf_wasm.wasm', self.location.href)),
       }),
     );
     const route = await routeMerge;

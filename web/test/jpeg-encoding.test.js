@@ -1,11 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { init } from '@jsquash/jpeg/encode.js';
 import { encodeJpeg } from '../jpeg-encoding.js';
-
-const wasm = await readFile(new URL(import.meta.resolve('@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm')));
-await init(await WebAssembly.compile(wasm), { locateFile: name => name });
 
 function marker(bytes, id) {
   for (let offset = 2; offset < bytes.length && bytes[offset] === 255;) {

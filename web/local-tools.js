@@ -1,5 +1,5 @@
-import SparkMD5 from 'spark-md5';
 import { analyzeSize, archiveSections, asBlob, excerpts, filename, flip, openPdf, pdfText, renderPage } from './pdf-operations.js';
+import { loadPdfWasmTools } from './pdf-wasm-loader.js';
 import { htmlPdf, imagesToPdf, pdfEpub, pdfHtml, pdfPptx, textToPdf, thumbprint } from './conversions.js';
 import { autoRedact, redactionReport } from './privacy.js';
 import { gstAnnexures, gstInvoice, pointOfSale, resume, whiteboard } from './creation-tools.js';
@@ -36,7 +36,8 @@ const tools = {
     async f => {
       const bytes = await f.file.arrayBuffer();
       const hex = async alg => Array.from(new Uint8Array(await crypto.subtle.digest(alg, bytes)), n => n.toString(16).padStart(2, '0')).join('');
-      const message = `${f.file.name}\n\nSHA-256\n${await hex('SHA-256')}\n\nSHA-1\n${await hex('SHA-1')}\n\nMD5\n${SparkMD5.ArrayBuffer.hash(bytes)}`;
+      const { md5Hex } = await loadPdfWasmTools();
+      const message = `${f.file.name}\n\nSHA-256\n${await hex('SHA-256')}\n\nSHA-1\n${await hex('SHA-1')}\n\nMD5\n${md5Hex(new Uint8Array(bytes))}`;
       return out(asBlob(message, 'text/plain'), suffix(f.file.name, '_hashes.txt'), message);
     }),
   size: decl('PDF size analyzer', 'Estimate how much space images, fonts, and other streams use.', 'Analyze size', [file()],

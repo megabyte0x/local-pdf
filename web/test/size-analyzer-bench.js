@@ -6,11 +6,10 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath } from 'node:url';
 import { analyzeSizeJavaScript, formatSizeAnalysis } from '../pdf-size-js.js';
-import { initSync } from '../.rust-candidate-build/local_pdf_size_analyzer.js';
 import { createSizeAnalyzerFromExports } from '../pdf-size-wasm-runtime.js';
 import { asPdfFile, createLargeSizeAnalyzerFixture, createSizeAnalyzerFixture } from './size-analyzer-fixtures.js';
 
-const wasmPath = new URL('../.rust-candidate-build/local_pdf_size_analyzer_bg.wasm', import.meta.url);
+const wasmPath = new URL('../.rust-candidate-build/local_pdf_size_analyzer.wasm', import.meta.url);
 
 function median(values) {
   const sorted = [...values].sort((left, right) => left - right);
@@ -71,7 +70,8 @@ if (process.argv[2] === '--child') {
     : async file => {
       if (!analyzer) {
         const start = performance.now();
-        const exports = initSync({ module: await readFile(wasmPath) });
+        const { instance } = await WebAssembly.instantiate(await readFile(wasmPath), {});
+        const { exports } = instance;
         moduleReadAndInitMs = performance.now() - start;
         analyzer = createSizeAnalyzerFromExports({
           ...exports,

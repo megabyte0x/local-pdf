@@ -2,9 +2,9 @@ import { PDFDocument, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import DOMPurify from 'dompurify';
 import { jsPDF } from 'jspdf';
-import JSZip from 'jszip';
 import PptxGenJS from 'pptxgenjs';
 import { encodeJpeg } from './jpeg-encoding.js';
+import { loadPdfWasmTools } from './pdf-wasm-loader.js';
 import { escapeXml, openPdf, pdfBlob, pdfText, renderPage } from './pdf-operations.js';
 
 const jpegDataUrl = async canvas => {
@@ -191,22 +191,22 @@ export async function pdfEpub(file, update) {
   try {
     const pages = await pdfText(pdf, update);
     if (!pages.some(Boolean)) throw new Error('No selectable text found. Run OCR first.');
-    const zip = new JSZip(), id = crypto.randomUUID();
+    const entries = [], id = crypto.randomUUID();
     const title = escapeXml(file.name.replace(/\.pdf$/i, ''));
-    zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
-    zip.file('META-INF/container.xml', '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
-    const book = zip.folder('EPUB');
+    entries.push({ name: 'mimetype', data: 'application/epub+zip', compression: 0 });
+    entries.push({ name: 'META-INF/container.xml', data: '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/book.opf" media-type="application/oebps-package+xml"/></rootfiles></container>' });
     const manifest = [], spine = [], links = [];
     for (let i = 0; i < pages.length; i++) {
       const key = `p${i + 1}`;
       manifest.push(`<item id="${key}" href="${key}.xhtml" media-type="application/xhtml+xml"/>`);
       spine.push(`<itemref idref="${key}"/>`);
       links.push(`<li><a href="${key}.xhtml">Page ${i + 1}</a></li>`);
-      book.file(`${key}.xhtml`, `<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>Page ${i + 1}</title></head><body><h1>Page ${i + 1}</h1>${pages[i].split('\n').filter(Boolean).map(line => `<p>${escapeXml(line)}</p>`).join('')}</body></html>`);
+      entries.push({ name: `EPUB/${key}.xhtml`, data: `<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>Page ${i + 1}</title></head><body><h1>Page ${i + 1}</h1>${pages[i].split('\n').filter(Boolean).map(line => `<p>${escapeXml(line)}</p>`).join('')}</body></html>` });
     }
-    book.file('nav.xhtml', `<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>${title}</title></head><body><nav epub:type="toc"><h1>Contents</h1><ol>${links.join('')}</ol></nav></body></html>`);
-    book.file('book.opf', `<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:uuid:${id}</dc:identifier><dc:title>${title}</dc:title><dc:language>und</dc:language><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>${manifest.join('')}</manifest><spine>${spine.join('')}</spine></package>`);
-    return zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/epub+zip' });
+    entries.push({ name: 'EPUB/nav.xhtml', data: `<?xml version="1.0"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>${title}</title></head><body><nav epub:type="toc"><h1>Contents</h1><ol>${links.join('')}</ol></nav></body></html>` });
+    entries.push({ name: 'EPUB/book.opf', data: `<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">urn:uuid:${id}</dc:identifier><dc:title>${title}</dc:title><dc:language>und</dc:language><meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>${manifest.join('')}</manifest><spine>${spine.join('')}</spine></package>` });
+    const { buildZip } = await loadPdfWasmTools();
+    return new Blob([buildZip(entries)], { type: 'application/epub+zip' });
   } finally { await pdf.destroy(); }
 }
 
