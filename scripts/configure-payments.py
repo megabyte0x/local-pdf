@@ -8,6 +8,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
+APPLE_PRODUCT_ID = "com.megabyte0x.localpdf.premium"
+
+
 def main():
     platform, destination = sys.argv[1:]
     config = {
@@ -18,8 +21,9 @@ def main():
     if platform == "ios":
         origin = os.getenv("LOCALPDF_PAYMENTS_ORIGIN", "")
         key = os.getenv("LOCALPDF_ENTITLEMENT_PUBLIC_KEY", "")
-        product = os.getenv("LOCALPDF_APPLE_PRODUCT_ID", "")
-        if any((origin, key, product)):
+        product_override = os.getenv("LOCALPDF_APPLE_PRODUCT_ID", "")
+        product = product_override or APPLE_PRODUCT_ID
+        if any((origin, key, product_override)):
             parsed = urlsplit(origin)
             if (parsed.scheme != "https" or not parsed.hostname or parsed.netloc != parsed.hostname
                     or parsed.path or parsed.query or parsed.fragment):

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { generateKeyPairSync } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -33,6 +34,26 @@ test('both platform builds bundle the same premium catalog, without gating docum
     for (const path of ['open-pdf', 'from-device', 'pdf-images', 'scan', 'merge-pdf', 'rotate-pdf']) {
       assert(!configs[0].premiumTools.includes(path), `${path} remains free`);
     }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('the iOS build and both Wrangler environments default to the same StoreKit product', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'localpdf-storekit-'));
+  try {
+    const { publicKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+    const key = publicKey.export({ type: 'spki', format: 'der' }).subarray(-65).toString('base64');
+    const env = { LOCALPDF_PAYMENTS_ORIGIN: 'https://example.test', LOCALPDF_ENTITLEMENT_PUBLIC_KEY: key };
+    const command = ['scripts/configure-payments.py', 'ios', directory];
+    const config = () => JSON.parse(readFileSync(join(directory, 'purchase-config.json'), 'utf8'));
+    execFileSync('python3', command, { cwd, env });
+    assert.equal(config().appleProductId, 'com.megabyte0x.localpdf.premium');
+    const wrangler = readFileSync(join(cwd, 'server/wrangler.toml'), 'utf8');
+    assert.deepEqual([...wrangler.matchAll(/^APPLE_PRODUCT_ID = "(.+)"$/gm)].map(match => match[1]),
+      [config().appleProductId, config().appleProductId]);
+    execFileSync('python3', command, { cwd, env: { ...env, LOCALPDF_APPLE_PRODUCT_ID: 'example.sandbox' } });
+    assert.equal(config().appleProductId, 'example.sandbox');
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
