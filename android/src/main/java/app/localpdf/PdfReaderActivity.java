@@ -23,6 +23,7 @@ public class PdfReaderActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        PremiumAccess.startTrial(this);
         Intent intent = getIntent();
         Uri source = intent.getData();
         if (!Intent.ACTION_VIEW.equals(intent.getAction()) || !PdfContent.isContentUri(source)) {

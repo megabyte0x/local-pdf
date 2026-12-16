@@ -13,6 +13,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                options connectionOptions: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: scene)
+        PremiumAccess.shared.start()
         let navigation = UINavigationController(rootViewController: home)
         navigation.navigationBar.prefersLargeTitles = true
         window.rootViewController = navigation
@@ -32,6 +33,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
+        Task { await PremiumAccess.shared.refresh() }
         let current = home.navigationController?.topViewController
         guard let tool = current as? WebToolController else { return }
         tool.resumeServer()
@@ -177,11 +179,18 @@ final class HomeController: UITableViewController,
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Local PDF"
-        if Analytics.shared.available {
-            navigationItem.rightBarButtonItem = UIBarButtonItem(
-                title: "Settings", style: .plain, target: self, action: #selector(showSettings)
-            )
+        var buttons: [UIBarButtonItem] = []
+        if PremiumAccess.shared.configured {
+            buttons.append(UIBarButtonItem(
+                title: "Premium", style: .plain, target: self, action: #selector(showPremium)
+            ))
         }
+        if Analytics.shared.available {
+            buttons.append(UIBarButtonItem(
+                title: "Settings", style: .plain, target: self, action: #selector(showSettings)
+            ))
+        }
+        navigationItem.rightBarButtonItems = buttons
         search.searchResultsUpdater = self
         search.searchBar.placeholder = "Search PDF tools"
         search.obscuresBackgroundDuringPresentation = false
@@ -324,6 +333,10 @@ final class HomeController: UITableViewController,
     }
 
     private func openTool(_ tool: Tool) {
+        if PremiumAccess.shared.locked(tool.path) {
+            showPremium()
+            return
+        }
         switch tool.path {
         case "scan":
             navigationController?.pushViewController(ScannerController(), animated: true)
@@ -342,6 +355,8 @@ final class HomeController: UITableViewController,
             navigationController?.pushViewController(controller, animated: true)
         }
     }
+
+    @objc private func showPremium() { presentPremium() }
 
     func documentPicker(
         _ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]
@@ -372,6 +387,53 @@ final class HomeController: UITableViewController,
             Analytics.shared.record(.tool_fail, "open-pdf")
             report(error)
         }
+    }
+}
+
+extension UIViewController {
+    func presentPremium() {
+        let premium = PremiumAccess.shared
+        if premium.unlocked {
+            premiumMessage("Premium tools are already unlocked on this device.")
+            return
+        }
+        guard premium.configured else {
+            premiumMessage("Your 7-day trial has ended. Purchases are not available in this build. " +
+                           "You can still open, share, and use free PDF tools.")
+            return
+        }
+        Task {
+            let product = try? await premium.product()
+            let details = "Premium tools are free for 7 days. After the trial, unlock them with a " +
+                          "one-time purchase. No automatic charge. Free tools and saved files remain available."
+            let alert = UIAlertController(title: "Local PDF Premium",
+                message: details + (product == nil ? "\n\nThe price is unavailable. Try again when online." : ""),
+                preferredStyle: .alert)
+            if let product {
+                alert.addAction(UIAlertAction(title: "Unlock — \(product.displayPrice)", style: .default) { _ in
+                    Task {
+                        do { if let result = try await premium.purchase(product) { self.premiumMessage(result) } }
+                        catch { self.report(error) }
+                    }
+                })
+            }
+            alert.addAction(UIAlertAction(title: "Restore Purchases", style: .default) { _ in
+                Task {
+                    do {
+                        self.premiumMessage(try await premium.restore() ? "Premium purchases restored."
+                            : "No eligible purchase was found for this Apple Account.")
+                    } catch { self.report(error) }
+                }
+            })
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+            if viewIfLoaded?.window != nil, presentedViewController == nil { present(alert, animated: true) }
+        }
+    }
+
+    private func premiumMessage(_ message: String) {
+        let alert = UIAlertController(title: "Local PDF Premium", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Done", style: .default))
+        present(alert, animated: true)
     }
 }
 

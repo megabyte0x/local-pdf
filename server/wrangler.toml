@@ -1,0 +1,20 @@
+name = "localpdf-purchases"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+APPLE_ENVIRONMENT = "Sandbox"
+APPLE_BUNDLE_ID = "com.megabyte0x.localpdf"
+APPLE_PRODUCT_ID = "com.megabyte0x.localpdf.premium"
+
+[env.production]
+name = "localpdf-purchases-production"
+workers_dev = true
+preview_urls = false
+
+[env.production.vars]
+APPLE_ENVIRONMENT = "Production"
+APPLE_ALLOW_SANDBOX = "true"
+APPLE_BUNDLE_ID = "com.megabyte0x.localpdf"
+APPLE_PRODUCT_ID = "com.megabyte0x.localpdf.premium"

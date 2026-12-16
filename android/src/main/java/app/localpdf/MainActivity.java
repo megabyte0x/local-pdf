@@ -29,6 +29,7 @@ public class MainActivity extends Activity {
     private static final int PHOTO_PERMISSION = 20;
     private static final Executor FILES = Executors.newSingleThreadExecutor();
     private HomeView home;
+    private PremiumAccess premium;
     private LocalWeb web;
     private String toolPath;
     private volatile File pendingSave;
@@ -39,6 +40,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        premium = new PremiumAccess(this);
         speech = new LocalSpeech(this, FILES);
         readerPdf = readerSource();
         home = new HomeView(this, this::open, this::about);
@@ -72,6 +74,10 @@ public class MainActivity extends Activity {
     }
 
     private void open(Tool tool) {
+        if (blockPremium(tool.path)) {
+            if (web == null) showHome();
+            return;
+        }
         if (tool.path.equals("scan")) {
             startActivity(new Intent(this, ScanActivity.class));
             return;
@@ -119,6 +125,15 @@ public class MainActivity extends Activity {
         frame.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(frame);
         web.loadUrl(url.toString());
+    }
+
+    boolean blockPremium(String path) {
+        if (!premium.locked(path)) return false;
+        new AlertDialog.Builder(this).setTitle("Premium tool locked")
+                .setMessage("Your 7-day trial has ended. Purchases are not available in this "
+                        + "Android build. You can still open, share, and use free PDF tools.")
+                .setPositiveButton("Done", null).show();
+        return true;
     }
 
     private void leaveTool() {

@@ -239,6 +239,7 @@ assemble_dist() {
     stage_rust_wasm "$dist" "$prebuilt_wasm"
     stage_models_and_licenses "$platform" "$dist"
     python3 "$root/prepare-web.py" "$dist"
+    python3 "$root/scripts/configure-payments.py" "$platform" "$dist"
     [[ -s "$dist/tool-catalog.json" ]] || fail "The tool catalog was not generated."
 }
 
