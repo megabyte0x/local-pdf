@@ -31,6 +31,7 @@ public class MainActivity extends Activity {
     private static final int PHOTO_PERMISSION = 20;
     private static final Executor FILES = Executors.newSingleThreadExecutor();
     private HomeView home;
+    private PremiumAccess premium;
     private LocalWeb web;
     private OnBackInvokedCallback toolBack;
     private String toolPath;
@@ -42,6 +43,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        premium = new PremiumAccess(this);
         speech = new LocalSpeech(this, FILES);
         readerPdf = readerSource();
         home = new HomeView(this, this::open, this::about);
@@ -52,6 +54,18 @@ public class MainActivity extends Activity {
                 : state == null ? null : Tool.find(state.getString("tool"));
         if (tool == null) showHome();
         else open(tool);
+        Analytics analytics = Analytics.get(this);
+        if (analytics.available() && !analytics.decided() && tool == null) {
+            new AlertDialog.Builder(this).setTitle("Share anonymous analytics?")
+                    .setMessage(Analytics.DISCLOSURE)
+                    .setNegativeButton("Decline", (dialog, which) -> analytics.setEnabled(false))
+                    .setPositiveButton("Allow", (dialog, which) -> {
+                        analytics.setEnabled(true);
+                        analytics.record(Analytics.Event.screen_view, "home");
+                    })
+                    .setOnCancelListener(dialog -> analytics.setEnabled(false))
+                    .show();
+        }
     }
 
     Uri readerSource() { return null; }
@@ -63,6 +77,10 @@ public class MainActivity extends Activity {
     }
 
     private void open(Tool tool) {
+        if (blockPremium(tool.path)) {
+            if (web == null) showHome();
+            return;
+        }
         if (tool.path.equals("scan")) {
             startActivity(new Intent(this, ScanActivity.class));
             return;
@@ -76,6 +94,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (tool.path.equals("from-device")) {
+            Analytics.get(this).record(Analytics.Event.tool_start, tool.path);
             Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             pick.setType("application/pdf");
             pick.addCategory(Intent.CATEGORY_OPENABLE);
@@ -116,6 +135,15 @@ public class MainActivity extends Activity {
         web.loadUrl(url.toString());
     }
 
+    boolean blockPremium(String path) {
+        if (!premium.locked(path)) return false;
+        new AlertDialog.Builder(this).setTitle("Premium tool locked")
+                .setMessage("Your 7-day trial has ended. Purchases are not available in this "
+                        + "Android build. You can still open, share, and use free PDF tools.")
+                .setPositiveButton("Done", null).show();
+        return true;
+    }
+
     private void leaveTool() {
         if (readerPdf == null) showHome();
         else finish();
@@ -126,6 +154,7 @@ public class MainActivity extends Activity {
         toolPath = null;
         if (home.getParent() instanceof ViewGroup) ((ViewGroup) home.getParent()).removeView(home);
         setContentView(home);
+        Analytics.get(this).record(Analytics.Event.screen_view, "home");
     }
 
     private void disposeWeb() {
@@ -269,18 +298,41 @@ public class MainActivity extends Activity {
             share.putExtra(Intent.EXTRA_STREAM, uri);
             share.setClipData(android.content.ClipData.newRawUri("PDF", uri));
             share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            startActivity(Intent.createChooser(share, "Share PDF"));
+            try {
+                startActivity(Intent.createChooser(share, "Share PDF"));
+                Analytics.get(this).record(Analytics.Event.tool_complete, "from-device");
+            } catch (android.content.ActivityNotFoundException error) {
+                Analytics.get(this).record(Analytics.Event.tool_fail, "from-device");
+                Toast.makeText(this, "Couldn’t share the PDF.", Toast.LENGTH_LONG).show();
+            }
         }
     }
 
     private void about() {
-        new AlertDialog.Builder(this).setTitle("About Local PDF")
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle("About Local PDF")
                 .setMessage("PDF tools and camera scanning run on this device. "
                         + "Files are saved to the location you select.\n\n"
                         + "PDF tools are built on BentoPDF 2.8.12 (AGPL-3.0). "
                         + "OCR is powered by Tesseract. "
                         + "License and corresponding source are included with the distribution.")
+                .setPositiveButton("Done", null);
+        if (Analytics.get(this).available()) {
+            dialog.setNeutralButton("Settings", (ignored, which) -> showSettings());
+        }
+        dialog.show();
+    }
+
+    private void showSettings() {
+        Analytics analytics = Analytics.get(this);
+        new AlertDialog.Builder(this).setTitle("Settings")
+                .setMultiChoiceItems(new String[]{"Share anonymous analytics"},
+                        new boolean[]{analytics.enabled()},
+                        (dialog, which, checked) -> analytics.setEnabled(checked))
                 .setPositiveButton("Done", null).show();
+    }
+
+    void recordWebAnalytics(LocalWeb sender, Analytics.Event event) {
+        if (sender == web && !isFinishing()) Analytics.get(this).record(event, toolPath);
     }
 
     private int dp(float value) { return Ui.dp(this, value); }

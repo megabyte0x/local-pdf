@@ -4,6 +4,13 @@ const annotationEditorModeDisabled = -1;
 const annotationModeEnabled = 1;
 
 document.addEventListener('webviewerloaded', ({ detail }) => {
+    const app = detail.source.PDFViewerApplication;
+    if (window.LocalPdfReader && app) {
+        app.initializedPromise.then(() => {
+            app.eventBus.on('documentloaded', () => window.LocalPdfReader.loaded(true), { once: true });
+            app.eventBus.on('documenterror', () => window.LocalPdfReader.loaded(false), { once: true });
+        });
+    }
     detail.source.PDFViewerApplicationOptions.setAll({
         disablePreferences: true,
         disableRange: true,

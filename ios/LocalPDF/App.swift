@@ -13,6 +13,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                options connectionOptions: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: scene)
+        PremiumAccess.shared.start()
         let navigation = UINavigationController(rootViewController: home)
         navigation.navigationBar.prefersLargeTitles = true
         window.rootViewController = navigation
@@ -32,6 +33,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
+        Task { await PremiumAccess.shared.refresh() }
         let current = home.navigationController?.topViewController
         guard let tool = current as? WebToolController else { return }
         tool.resumeServer()
@@ -177,6 +179,18 @@ final class HomeController: UITableViewController,
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Local PDF"
+        var buttons: [UIBarButtonItem] = []
+        if PremiumAccess.shared.configured {
+            buttons.append(UIBarButtonItem(
+                title: "Premium", style: .plain, target: self, action: #selector(showPremium)
+            ))
+        }
+        if Analytics.shared.available {
+            buttons.append(UIBarButtonItem(
+                title: "Settings", style: .plain, target: self, action: #selector(showSettings)
+            ))
+        }
+        navigationItem.rightBarButtonItems = buttons
         search.searchResultsUpdater = self
         search.searchBar.placeholder = "Search PDF tools"
         search.obscuresBackgroundDuringPresentation = false
@@ -192,6 +206,51 @@ final class HomeController: UITableViewController,
             tableView.tableFooterView = footer
         }
         updateSearchResults(for: search)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        let analytics = Analytics.shared
+        analytics.record(.screen_view, "home")
+        guard analytics.available, !analytics.decided, presentedViewController == nil else { return }
+        let alert = UIAlertController(title: "Share anonymous analytics?",
+                                      message: Analytics.disclosure, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Decline", style: .default) { _ in
+            analytics.setEnabled(false)
+        })
+        alert.addAction(UIAlertAction(title: "Allow", style: .default) { _ in
+            analytics.setEnabled(true)
+            analytics.record(.screen_view, "home")
+        })
+        present(alert, animated: true)
+    }
+
+    @objc private func showSettings() {
+        let settings = UIViewController()
+        settings.title = "Settings"
+        settings.view.backgroundColor = .systemBackground
+        let label = UILabel()
+        label.text = "Share anonymous analytics"
+        label.numberOfLines = 0
+        let toggle = UISwitch()
+        toggle.accessibilityLabel = label.text
+        toggle.isOn = Analytics.shared.enabled
+        toggle.addAction(UIAction { [weak toggle] _ in
+            if let toggle { Analytics.shared.setEnabled(toggle.isOn) }
+        }, for: .valueChanged)
+        let row = UIStackView(arrangedSubviews: [label, toggle])
+        row.spacing = 12
+        row.alignment = .center
+        row.translatesAutoresizingMaskIntoConstraints = false
+        settings.view.addSubview(row)
+        let margins = settings.view.layoutMarginsGuide
+        NSLayoutConstraint.activate([
+            row.leadingAnchor.constraint(equalTo: margins.leadingAnchor),
+            row.trailingAnchor.constraint(equalTo: margins.trailingAnchor),
+            row.topAnchor.constraint(equalTo: settings.view.safeAreaLayoutGuide.topAnchor,
+                                     constant: 20)
+        ])
+        navigationController?.pushViewController(settings, animated: true)
     }
 
     func updateSearchResults(for searchController: UISearchController) {
@@ -274,21 +333,30 @@ final class HomeController: UITableViewController,
     }
 
     private func openTool(_ tool: Tool) {
+        if PremiumAccess.shared.locked(tool.path) {
+            showPremium()
+            return
+        }
         switch tool.path {
         case "scan":
             navigationController?.pushViewController(ScannerController(), animated: true)
         case "open-pdf", "from-device":
             shareSelectedFile = tool.path == "from-device"
+            if shareSelectedFile { Analytics.shared.record(.tool_start, "from-device") }
             let picker = UIDocumentPickerViewController(
                 forOpeningContentTypes: [.pdf], asCopy: true
             )
             picker.delegate = self
             present(picker, animated: true)
         default:
-            let controller = WebToolController(title: tool.title, page: tool.page)
+            let controller = WebToolController(
+                title: tool.title, page: tool.page, analyticsSurface: tool.path
+            )
             navigationController?.pushViewController(controller, animated: true)
         }
     }
+
+    @objc private func showPremium() { presentPremium() }
 
     func documentPicker(
         _ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]
@@ -298,18 +366,74 @@ final class HomeController: UITableViewController,
             do {
                 let file = try LocalFile.copyPDF(url)
                 share([file.url]) { withExtendedLifetime(file) {} }
-            } catch { report(error) }
+                Analytics.shared.record(.tool_complete, "from-device")
+            } catch {
+                Analytics.shared.record(.tool_fail, "from-device")
+                report(error)
+            }
         } else {
             openPDF(url)
         }
     }
 
     func openPDF(_ url: URL) {
+        Analytics.shared.record(.tool_start, "open-pdf")
         do {
             let file = try LocalFile.copyPDF(url)
             let reader = try ReaderController(file: file)
             navigationController?.pushViewController(reader, animated: true)
-        } catch { report(error) }
+            Analytics.shared.record(.tool_complete, "open-pdf")
+        } catch {
+            Analytics.shared.record(.tool_fail, "open-pdf")
+            report(error)
+        }
+    }
+}
+
+extension UIViewController {
+    func presentPremium() {
+        let premium = PremiumAccess.shared
+        if premium.unlocked {
+            premiumMessage("Premium tools are already unlocked on this device.")
+            return
+        }
+        guard premium.configured else {
+            premiumMessage("Your 7-day trial has ended. Purchases are not available in this build. " +
+                           "You can still open, share, and use free PDF tools.")
+            return
+        }
+        Task {
+            let product = try? await premium.product()
+            let details = "Premium tools are free for 7 days. After the trial, unlock them with a " +
+                          "one-time purchase. No automatic charge. Free tools and saved files remain available."
+            let alert = UIAlertController(title: "Local PDF Premium",
+                message: details + (product == nil ? "\n\nThe price is unavailable. Try again when online." : ""),
+                preferredStyle: .alert)
+            if let product {
+                alert.addAction(UIAlertAction(title: "Unlock — \(product.displayPrice)", style: .default) { _ in
+                    Task {
+                        do { if let result = try await premium.purchase(product) { self.premiumMessage(result) } }
+                        catch { self.report(error) }
+                    }
+                })
+            }
+            alert.addAction(UIAlertAction(title: "Restore Purchases", style: .default) { _ in
+                Task {
+                    do {
+                        self.premiumMessage(try await premium.restore() ? "Premium purchases restored."
+                            : "No eligible purchase was found for this Apple Account.")
+                    } catch { self.report(error) }
+                }
+            })
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+            if viewIfLoaded?.window != nil, presentedViewController == nil { present(alert, animated: true) }
+        }
+    }
+
+    private func premiumMessage(_ message: String) {
+        let alert = UIAlertController(title: "Local PDF Premium", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Done", style: .default))
+        present(alert, animated: true)
     }
 }
 
@@ -349,6 +473,7 @@ final class ReaderController: UIViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        Analytics.shared.record(.screen_view, "reader")
         if document.isLocked { unlock() }
     }
 
@@ -379,7 +504,9 @@ final class ReaderController: UIViewController {
 
     @objc private func convert() {
         let page = "pdf-images.html?reader=\(file.id.uuidString)"
-        let controller = WebToolController(title: "PDF to images", page: page, source: file)
+        let controller = WebToolController(
+            title: "PDF to images", page: page, analyticsSurface: "pdf-images", source: file
+        )
         navigationController?.pushViewController(controller, animated: true)
     }
 

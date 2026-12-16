@@ -62,7 +62,9 @@ package_unsigned_apk() {
     [[ -d "$build/app-assets/tools" ]] || fail "The offline web bundle was not staged."
     mkdir -p "$out" "$build/classes" "$build/dex"
     "$tools/aapt2" compile --dir "$root/android/src/main/res" -o "$build/resources.zip"
-    "$tools/aapt2" link -I "$sdk_jar" --manifest "$manifest" \
+    python3 "$root/scripts/configure-analytics.py" "$build/app-assets" "$manifest" \
+        "$build/AndroidManifest.xml"
+    "$tools/aapt2" link -I "$sdk_jar" --manifest "$build/AndroidManifest.xml" \
         -A "$build/app-assets" -o "$build/unsigned.apk" "$build/resources.zip"
     compile_classes
     (cd "$build/dex" && zip -q -0 "$build/unsigned.apk" classes.dex)

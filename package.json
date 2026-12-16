@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "eas-build-post-install": "bash build-web.sh ios"
+    "eas-build-post-install": "bash scripts/eas-build-ios.sh"
   }
 }

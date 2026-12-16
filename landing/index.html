@@ -6,11 +6,82 @@
     <meta name="theme-color" content="#f5f4ee" />
     <meta
       name="description"
-      content="A free, open-source PDF toolkit for Android and iOS.
-        Scan, convert, merge, and read. Your files stay on your phone."
+      content="Local PDF is an open-source PDF app for Android and iOS. Scan documents, merge PDFs, and convert PDF pages to images offline, without uploading files."
     />
-    <title>Local PDF — Your files. Your phone. Your business.</title>
+    <title>Local PDF – Offline PDF Tools &amp; Scanner for Android and iOS</title>
+    <link rel="canonical" href="https://megabyte0x.github.io/local-pdf/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Local PDF" />
+    <meta property="og:title" content="Local PDF – Offline PDF Tools &amp; Scanner for Android and iOS" />
+    <meta property="og:description" content="Scan, merge, read, and convert PDFs on your phone without uploading files." />
+    <meta property="og:url" content="https://megabyte0x.github.io/local-pdf/" />
+    <meta property="og:image" content="https://megabyte0x.github.io/local-pdf/assets/ios-home.png" />
+    <meta property="og:image:alt" content="Local PDF's home screen on iPhone" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Local PDF – Offline PDF Tools &amp; Scanner for Android and iOS" />
+    <meta name="twitter:description" content="Scan, merge, read, and convert PDFs on your phone without uploading files." />
+    <meta name="twitter:image" content="https://megabyte0x.github.io/local-pdf/assets/ios-home.png" />
+    <meta name="twitter:image:alt" content="Local PDF's home screen on iPhone" />
     <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "MobileApplication",
+            "@id": "https://megabyte0x.github.io/local-pdf/#app",
+            "name": "Local PDF",
+            "url": "https://megabyte0x.github.io/local-pdf/",
+            "description": "Open-source PDF tools, document scanner, and PDF reader that process files on-device.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Android 9+, iOS 17+, iPadOS 17+",
+            "featureList": ["Document scanning", "PDF reading", "PDF merging", "PDF compression", "PDF to JPG, PNG, or WebP"],
+            "publisher": {
+              "@type": "Person",
+              "@id": "https://github.com/megabyte0x",
+              "name": "Megabyte"
+            },
+            "offers": {
+              "@type": "Offer",
+              "name": "Build from source",
+              "price": 0,
+              "priceCurrency": "USD",
+              "url": "https://github.com/megabyte0x/local-pdf"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://megabyte0x.github.io/local-pdf/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Local PDF work offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Local PDF processes documents on your device without an account or uploading your files. Choose files already downloaded to your device to work offline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which devices does Local PDF support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Local PDF supports Android 9 or later and iPhone and iPad running iOS or iPadOS 17 or later."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where can I get Local PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The source code and build instructions are on GitHub. No public App Store or Google Play listing is linked yet."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -80,6 +151,7 @@
       <nav aria-label="Main navigation">
         <a href="#app">The app</a>
         <a href="#benchmarks">The engine</a>
+        <a href="#guides">Guides</a>
         <a
           class="source-link"
           href="https://github.com/megabyte0x/local-pdf"
@@ -98,8 +170,8 @@
           </div>
           <h1 id="hero-title">Big PDF energy.<br /><span>Zero uploads.</span></h1>
           <p class="hero-description">
-            Scan, convert, merge. Get it all done on your phone.<br class="desktop-break" />
-            Your files never leave your hands.
+            Local PDF is an offline PDF toolkit, scanner, and reader for Android and iOS.
+            Scan, merge, and convert PDFs on your device.
           </p>
           <div class="store-buttons" aria-label="Download Local PDF">
             <a class="store-button" data-store="android" href="#downloads"
@@ -122,7 +194,7 @@
             <span
               ><svg><use href="#icon-check" /></svg>No account</span
             ><span
-              ><svg><use href="#icon-check" /></svg>No cloud</span
+              ><svg><use href="#icon-check" /></svg>No cloud processing</span
             ><span
               ><svg><use href="#icon-check" /></svg>Works offline</span
             >
@@ -459,13 +531,33 @@
           </details>
         </div>
       </section>
+      <section class="section wrap discovery-section" id="guides" aria-labelledby="guides-title">
+        <div class="section-topline"><span class="eyebrow">03 / DO IT OFFLINE</span></div>
+        <h2 id="guides-title">PDF guides</h2>
+        <ul class="guide-list">
+          <li><a href="merge-pdfs.html">Merge PDFs without uploading</a> — combine documents or selected page ranges.</li>
+          <li><a href="extract-pdf-pages.html">Extract pages from a PDF</a> — save selected pages as individual PDFs in a ZIP.</li>
+          <li><a href="pdf-to-images.html">Convert PDF to JPG, PNG, or WebP</a> — export individual pages or a long image.</li>
+          <li><a href="scan-to-pdf.html">Scan documents to PDF</a> — capture pages, review them, and make the scan searchable.</li>
+          <li><a href="offline-vs-online-pdf-tools.html">Compare offline and online PDF tools</a> — decide which workflow fits your files.</li>
+        </ul>
+      </section>
+      <section class="section wrap discovery-section" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Local PDF FAQ</h2>
+        <h3>Does Local PDF work offline?</h3>
+        <p>Yes. Local PDF processes documents on your device without an account or uploading your files. Choose files already downloaded to your device to work offline.</p>
+        <h3>Which devices does Local PDF support?</h3>
+        <p>Local PDF supports Android 9 or later and iPhone and iPad running iOS or iPadOS 17 or later.</p>
+        <h3>Where can I get Local PDF?</h3>
+        <p>The <a href="https://github.com/megabyte0x/local-pdf">source code and build instructions</a> are on GitHub. No public App Store or Google Play listing is linked yet.</p>
+      </section>
     </main>
     <footer class="wrap">
       <a class="brand footer-brand" href="#"
         ><span class="brand-icon"
           ><svg><use href="#icon-logo" /></svg></span
         >Local PDF<span class="brand-dot">.</span></a
-      ><span>Your files. Your phone. Your business.</span
+      ><span>Your files. Your phone. Your business. · <a href="privacy.html">Privacy Policy</a></span
       ><a href="https://github.com/megabyte0x" target="_blank" rel="noopener noreferrer"
         >Built by <strong>Megabyte</strong> <svg><use href="#icon-external" /></svg
       ></a>

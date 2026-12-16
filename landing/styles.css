@@ -488,6 +488,31 @@ a svg,button svg {
 .section {
   padding-block:76px
 }
+.discovery-section + .discovery-section {
+  border-top:1px solid var(--line)
+}
+.discovery-section p,.guide-list,.guide-page {
+  max-width:70ch
+}
+.guide-list li,.guide-page ol li {
+  margin-block:10px
+}
+.discovery-section a,.guide-page a {
+  color:var(--green);
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+.guide-page h1 {
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:500;
+  line-height:1.08;
+  margin:12px 0 24px
+}
+.guide-page h2 {
+  font-size:clamp(1.4rem,3vw,2rem);
+  letter-spacing:-.02em;
+  margin-top:32px
+}
 .section-topline {
   display:flex;
   justify-content:space-between;
@@ -877,6 +902,10 @@ footer .brand-icon svg {
 footer>span {
   font-size:10px;
   color:var(--muted)
+}
+footer>span a {
+  text-decoration:underline;
+  text-underline-offset:2px
 }
 footer>a:last-child {
   display:flex;

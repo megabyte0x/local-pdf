@@ -43,6 +43,7 @@ final class ScannerController: UITableViewController,
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        Analytics.shared.record(.screen_view, "scan")
         navigationController?.setToolbarHidden(false, animated: animated)
         tableView.reloadData()
     }
@@ -201,6 +202,7 @@ final class ScannerController: UITableViewController,
 
     @objc private func exportPDF() {
         guard !pages.isEmpty else { return }
+        Analytics.shared.record(.tool_start, "scan")
         do {
             let date = Date().formatted(.iso8601.year().month().day())
             let file = try LocalFile(name: "Scan-\(date).pdf")
@@ -220,7 +222,11 @@ final class ScannerController: UITableViewController,
                 throw AppError("A scanned page could not be read.")
             }
             saveToFiles(file)
-        } catch { report(error) }
+            Analytics.shared.record(.tool_complete, "scan")
+        } catch {
+            Analytics.shared.record(.tool_fail, "scan")
+            report(error)
+        }
     }
 }
 

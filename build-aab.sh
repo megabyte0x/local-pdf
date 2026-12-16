@@ -31,7 +31,9 @@ build_base_module() {
     local -a sources classes
     mkdir -p "$work/classes" "$work/base/dex" "$work/base/manifest"
     "$tools/aapt2" compile --dir "$root/android/src/main/res" -o "$work/resources.zip"
-    "$tools/aapt2" link --proto-format -I "$sdk_jar" --manifest "$manifest" \
+    python3 "$root/scripts/configure-analytics.py" "$root/build/app-assets" "$manifest" \
+        "$work/AndroidManifest.xml"
+    "$tools/aapt2" link --proto-format -I "$sdk_jar" --manifest "$work/AndroidManifest.xml" \
         -A "$root/build/app-assets" -o "$work/resources.apk" "$work/resources.zip"
     unzip -q "$work/resources.apk" -d "$work/base"
     mv "$work/base/AndroidManifest.xml" "$work/base/manifest/"
