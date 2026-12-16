@@ -13,9 +13,11 @@ Android loads the bundle through a restricted WebView and has no internet permis
 
 ## Build for Android
 
-Use Linux, JDK 17+, Node.js 24, Python 3, Android SDK platform 35, Android build tools 35.0.0, OpenSSL, curl, patch, tar, rsync, and zip. Install Rust with rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Set `ANDROID_SDK_ROOT` if the SDK is elsewhere. Run `bash build.sh` to generate the signed APK under `out/`.
+Use Linux, JDK 17+, Node.js 24, Python 3, Android SDK platform 36, Android build tools 35.0.0, OpenSSL, curl, patch, tar, rsync, and zip. Install Rust with rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Set `ANDROID_SDK_ROOT` if the SDK is elsewhere. Run `bash build.sh` to generate the signed APK under `out/`.
 
 The build creates a local sideload signing key under `~/.config/local-pdf` if none exists. Preserve it to sign installable updates. You can supply `LOCALPDF_KEYSTORE` and `LOCALPDF_KEY_PASSWORD` for an existing key with alias `localpdf`.
+
+To build a signed Android App Bundle locally, install `unzip` and run `bash build-aab.sh`. It uses `BUNDLETOOL_JAR` when set, otherwise `bundletool` on PATH or `/tmp/bundletool.jar`, and writes `out/Local-PDF-<version>.aab`. Use the registered Play upload keystore with the same signing environment variables for a real release; a locally generated key is for testing unless registered with Play. The script does not upload anything. Draft listing assets are in `play-store/` and the privacy policy is in `landing/privacy.html`.
 
 ## Build for iOS
 

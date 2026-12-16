@@ -85,7 +85,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Install Android SDK packages
-        run: sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
+        run: sdkmanager --install 'platforms;android-36' 'build-tools;35.0.0'
       - name: Install Rust WASM build tools
         run: |
           rustup toolchain install 1.99.1 --profile minimal --target wasm32-unknown-unknown
