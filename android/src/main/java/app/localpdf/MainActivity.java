@@ -13,6 +13,8 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
@@ -31,6 +33,7 @@ public class MainActivity extends Activity {
     private HomeView home;
     private PremiumAccess premium;
     private LocalWeb web;
+    private OnBackInvokedCallback toolBack;
     private String toolPath;
     private volatile File pendingSave;
     private LocalSpeech speech;
@@ -122,6 +125,11 @@ public class MainActivity extends Activity {
             }
         }
         web = new LocalWeb(this, convertImages, readerPdf);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            toolBack = this::leaveTool;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, toolBack);
+        }
         frame.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(frame);
         web.loadUrl(url.toString());
@@ -151,6 +159,10 @@ public class MainActivity extends Activity {
 
     private void disposeWeb() {
         if (web == null) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(toolBack);
+            toolBack = null;
+        }
         LocalWeb old = web;
         web = null;
         speech.stop();

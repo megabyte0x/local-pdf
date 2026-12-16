@@ -17,7 +17,7 @@ Android loads the bundle through a restricted WebView. iOS serves the bundle to 
 
 ## Optional anonymous analytics
 
-Analytics is disabled unless both of these build-time values are set when running `bash build.sh` or `bash build-web.sh ios`:
+Analytics is disabled unless both of these build-time values are set when running `bash build.sh`, `bash build-aab.sh`, or `bash build-web.sh ios`:
 
 - `LOCALPDF_POSTHOG_KEY`: the PostHog **project API key** (project token starting with `phc_`). It is bundled in the app; never use a personal API key.
 - `LOCALPDF_POSTHOG_HOST`: the HTTPS **event ingestion origin**, without a path, such as `https://us.i.posthog.com` or `https://eu.i.posthog.com` (use the project's region).
@@ -30,9 +30,11 @@ The app sends no document contents, filenames, free text, or device, account, or
 
 ## Build for Android
 
-Use Linux, JDK 17+, Node.js 24, Python 3, Android SDK platform 35, Android build tools 35.0.0, OpenSSL, curl, patch, tar, rsync, and zip. Install Rust with rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Set `ANDROID_SDK_ROOT` if the SDK is elsewhere. Run `bash build.sh` to generate the signed APK under `out/`.
+Use Linux, JDK 17+, Node.js 24, Python 3, Android SDK platform 36, Android build tools 35.0.0, OpenSSL, curl, patch, tar, rsync, and zip. Install Rust with rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Set `ANDROID_SDK_ROOT` if the SDK is elsewhere. Run `bash build.sh` to generate the signed APK under `out/`.
 
 The build creates a local sideload signing key under `~/.config/local-pdf` if none exists. Preserve it to sign installable updates. You can supply `LOCALPDF_KEYSTORE` and `LOCALPDF_KEY_PASSWORD` for an existing key with alias `localpdf`.
+
+To build a signed Android App Bundle locally, install `unzip` and run `bash build-aab.sh`. Set `BUNDLETOOL_JAR` to the bundletool-all JAR or install `bundletool` on PATH. The script writes `out/Local-PDF-<version>.aab`. Use the registered Play upload keystore with the same signing environment variables for a real release; a locally generated key is for testing unless registered with Play. The script does not upload anything. Draft listing assets are in `play-store/` and the privacy policy is in `landing/privacy.html`.
 
 ## Build for iOS
 
