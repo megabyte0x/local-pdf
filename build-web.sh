@@ -195,8 +195,11 @@ build_local_tools() {
 }
 
 stage_rust_wasm() {
-    local dist="$1"
-    npm run --prefix "$root/web" build:rust-wasm-candidate
+    local dist="$1" wasm="$2"
+    if [[ -z "$wasm" ]]; then
+        npm run --prefix "$root/web" build:rust-wasm-candidate
+        wasm="$root/web/.rust-candidate-build/local_pdf_wasm.wasm"
+    fi
     cp "$root/web/local-pdf-merge.worker.js" "$dist/workers/"
     mkdir -p "$dist/rust"
     local runtime
@@ -204,7 +207,7 @@ stage_rust_wasm() {
         wasm-loader wasm-runtime; do
         cp "$root/web/pdf-$runtime.js" "$dist/rust/"
     done
-    cp "$root/web/.rust-candidate-build/local_pdf_wasm.wasm" "$dist/rust/"
+    cp "$wasm" "$dist/rust/local_pdf_wasm.wasm"
     [[ -s "$dist/rust/local_pdf_wasm.wasm" ]] || fail "The Rust WASM module was not staged."
 }
 
@@ -228,19 +231,19 @@ stage_models_and_licenses() {
 }
 
 assemble_dist() {
-    local platform="$1" dist="$2"
+    local platform="$1" dist="$2" prebuilt_wasm="$3"
     mkdir -p "$dist"
     rsync -a --delete --exclude=/ocr/lang/*.map "$bento/dist/" "$dist/"
     cp -R "$root/web/dist/." "$dist/"
     cp "$root/web/dist-compat/android-webview-compat.js" "$dist/"
-    stage_rust_wasm "$dist"
+    stage_rust_wasm "$dist" "$prebuilt_wasm"
     stage_models_and_licenses "$platform" "$dist"
     python3 "$root/prepare-web.py" "$dist"
     [[ -s "$dist/tool-catalog.json" ]] || fail "The tool catalog was not generated."
 }
 
 main() {
-    local platform="${1:-android}" origin assets
+    local platform="${1:-android}" origin assets prebuilt_wasm=''
     case "$platform" in
         android)
             origin=https://appassets.androidplatform.net
@@ -249,13 +252,16 @@ main() {
         ios)
             origin=http://127.0.0.1:48765
             assets="$build/ios-assets"
+            prebuilt_wasm="${2:-}"
             ;;
         *)
             echo 'Usage: bash build-web.sh [android|ios]' >&2
             exit 2
             ;;
     esac
-    check_rust_toolchain
+    if [[ -z "$prebuilt_wasm" ]]; then
+        check_rust_toolchain
+    fi
     mkdir -p "$build" "$build/engines" "$build/model/onnx" "$build/local-fonts"
 
     prepare_bento_source
@@ -265,7 +271,7 @@ main() {
     run_logged "$build/bento-build.log" "$bento_log_tail_lines" build_bento "$origin"
     run_logged "$build/local-tools-build.log" "$local_tools_log_tail_lines" \
         build_local_tools "$platform"
-    assemble_dist "$platform" "$assets/tools"
+    assemble_dist "$platform" "$assets/tools" "$prebuilt_wasm"
     if [[ "$platform" == ios ]]; then
         python3 "$root/scripts/configure-analytics.py" "$assets"
     fi
