@@ -64,7 +64,7 @@ class DiscoveryTest(unittest.TestCase):
         home_links = {urljoin(SITE, href) for href in home.links}
         self.assertEqual(set(urls) - {SITE}, {
             url for url in home_links if url.startswith(SITE) and url.endswith(".html")
-        })
+        } - {urljoin(SITE, "privacy.html")})
         for url in urls:
             with self.subTest(url=url):
                 page = Page(self.local_target(url))
@@ -88,6 +88,17 @@ class DiscoveryTest(unittest.TestCase):
                     resolved = urljoin(url, link)
                     if urlsplit(resolved).netloc == urlsplit(SITE).netloc:
                         self.local_target(resolved)
+
+    def test_privacy_policy_links(self):
+        url = urljoin(SITE, "privacy.html")
+        home = Page(ROOT / "index.html")
+        self.assertIn(url, {urljoin(SITE, link) for link in home.links})
+        policy = Page(self.local_target(url))
+        self.assertIn("https://github.com/megabyte0x/local-pdf/issues", policy.links)
+        local_links = {urljoin(url, link) for link in policy.links if not urlsplit(link).netloc}
+        self.assertTrue({f"{SITE}index.html", f"{SITE}styles.css", f"{url}#main"} <= local_links)
+        for link in local_links:
+            self.local_target(link)
 
     def test_discovery_files_list_the_site(self):
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")

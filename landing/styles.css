@@ -903,6 +903,10 @@ footer>span {
   font-size:10px;
   color:var(--muted)
 }
+footer>span a {
+  text-decoration:underline;
+  text-underline-offset:2px
+}
 footer>a:last-child {
   display:flex;
   gap:5px;
