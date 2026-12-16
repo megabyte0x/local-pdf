@@ -264,7 +264,16 @@ final class HomeController: UITableViewController,
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let tool = sections[indexPath.section].tools[indexPath.row]
         tableView.deselectRow(at: indexPath, animated: true)
-        search.isActive = false
+        if search.isActive {
+            search.dismiss(animated: true) { [weak self] in
+                self?.openTool(tool)
+            }
+        } else {
+            openTool(tool)
+        }
+    }
+
+    private func openTool(_ tool: Tool) {
         switch tool.path {
         case "scan":
             navigationController?.pushViewController(ScannerController(), animated: true)
