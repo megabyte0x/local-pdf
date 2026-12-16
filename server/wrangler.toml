@@ -7,20 +7,14 @@ compatibility_flags = ["nodejs_compat"]
 APPLE_ENVIRONMENT = "Sandbox"
 APPLE_BUNDLE_ID = "com.megabyte0x.localpdf"
 APPLE_PRODUCT_ID = "com.megabyte0x.localpdf.premium"
-APPLE_ISSUER_ID = ""
-APPLE_KEY_ID = ""
-APPLE_APP_ID = ""
-APPLE_ROOT_CA_DER_BASE64 = ""
 
 [env.production]
 name = "localpdf-purchases-production"
+workers_dev = true
+preview_urls = false
 
 [env.production.vars]
 APPLE_ENVIRONMENT = "Production"
 APPLE_ALLOW_SANDBOX = "true"
 APPLE_BUNDLE_ID = "com.megabyte0x.localpdf"
 APPLE_PRODUCT_ID = "com.megabyte0x.localpdf.premium"
-APPLE_ISSUER_ID = ""
-APPLE_KEY_ID = ""
-APPLE_APP_ID = ""
-APPLE_ROOT_CA_DER_BASE64 = ""

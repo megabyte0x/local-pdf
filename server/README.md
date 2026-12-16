@@ -12,15 +12,17 @@ The iOS app offers one StoreKit non-consumable for lifetime access to premium to
 
 Use a team-owned Workers account and an HTTPS Worker origin. The default Wrangler configuration is Sandbox; the `production` environment validates production transactions and also accepts independently verified Sandbox transactions for TestFlight/App Review. Sandbox grants expire after 24 hours and may be restored online. Production grants do not expire offline. Keep separate Worker signing keys if pointing different app builds at separate Workers.
 
-Set the non-secret `APPLE_APP_ID`, `APPLE_ISSUER_ID`, `APPLE_KEY_ID`, and `APPLE_ROOT_CA_DER_BASE64` in the appropriate Wrangler environment. `APPLE_PRODUCT_ID` defaults to `com.megabyte0x.localpdf.premium` in both environments. Set `APPLE_PRIVATE_KEY` and `ENTITLEMENT_SIGNING_KEY` only as Worker secrets, using `wrangler secret put` (select `--env production` for the production Worker). Generate a dedicated P-256 entitlement key (`openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256`), store the private key securely, and retain it across deploys. Changing the only trust key invalidates old cached entitlements on app builds using the new public key until purchases are restored.
+For the production release, run `npx wrangler deploy --env production` from `server/`. Set `APPLE_APP_ID`, `APPLE_ROOT_CA_DER_BASE64`, and the In-App Purchase credentials (`APPLE_ISSUER_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`) with `wrangler secret put <NAME> --env production`. For local Sandbox work, use the corresponding Sandbox bindings. `APPLE_PRODUCT_ID` defaults to `com.megabyte0x.localpdf.premium` in both environments. Generate a dedicated P-256 entitlement key (`openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256`), store it securely as `ENTITLEMENT_SIGNING_KEY`, and retain it across deploys. Changing the only trust key invalidates old cached entitlements on app builds using the new public key until purchases are restored.
+
+`GET /healthz` returns 200 for a running Worker. `GET /readyz` checks that the Apple bindings are present and the signing key is usable; it returns 503 until then. Readiness does not test a live Apple transaction. Leave iOS purchase configuration unset until the Worker is ready for Sandbox verification.
 
 For the iOS EAS build environment, set these public values before building:
 
 | Variable | Value |
 | --- | --- |
-| `LOCALPDF_PAYMENTS_ORIGIN` | HTTPS Worker origin, without a path or trailing slash |
+| `LOCALPDF_PAYMENTS_ORIGIN` | `https://localpdf-purchases-production.harpocrates.workers.dev` |
 | `LOCALPDF_APPLE_PRODUCT_ID` | Optional product override; defaults to `com.megabyte0x.localpdf.premium`. If overridden, use the same `APPLE_PRODUCT_ID` in Wrangler. |
-| `LOCALPDF_ENTITLEMENT_PUBLIC_KEY` | Standard base64 of the uncompressed P-256 X9.63 key (65 bytes, starts with `04` hex) |
+| `LOCALPDF_ENTITLEMENT_PUBLIC_KEY` | `BCrcfXtk3yNw8Aiwt9nYsHByNTqimRG89l9tkqbZJBBrl84IPk5uCxR8MhQvYxfGZRfDAOz5OGYMIKwQX+w+0EI=` |
 
 With OpenSSL, use `openssl pkey -in <secure-private-key-path> -pubout -outform DER | tail -c 65 | openssl base64 -A` to export the X9.63 public key. Set the origin and entitlement key together, or leave all values unset. An unconfigured build offers trial/free access but does not show a buy button.
 

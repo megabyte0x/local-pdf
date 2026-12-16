@@ -26,10 +26,16 @@ export interface ApplePurchases {
     status(purchase: ApplePurchase): Promise<'active' | 'revoked'>;
 }
 
+export function appleConfigured(env: AppleEnvironment): boolean {
+    const appId = Number(env.APPLE_APP_ID);
+    return (env.APPLE_ENVIRONMENT === 'Sandbox' ||
+        (env.APPLE_ENVIRONMENT === 'Production' && Number.isSafeInteger(appId) && appId > 0)) &&
+        [env.APPLE_BUNDLE_ID, env.APPLE_PRODUCT_ID, env.APPLE_ROOT_CA_DER_BASE64,
+            env.APPLE_PRIVATE_KEY, env.APPLE_KEY_ID, env.APPLE_ISSUER_ID].every(Boolean);
+}
+
 export async function applePurchases(env: AppleEnvironment): Promise<ApplePurchases> {
-    if (!['Sandbox', 'Production'].includes(env.APPLE_ENVIRONMENT) ||
-        ![env.APPLE_BUNDLE_ID, env.APPLE_PRODUCT_ID, env.APPLE_ROOT_CA_DER_BASE64,
-            env.APPLE_PRIVATE_KEY, env.APPLE_KEY_ID, env.APPLE_ISSUER_ID].every(Boolean)) {
+    if (!appleConfigured(env)) {
         throw new Error('App Store verification is not configured');
     }
     const library = await import('@apple/app-store-server-library');
@@ -56,9 +62,6 @@ function appleStore(mode: StoreEnvironment, env: AppleEnvironment,
     { Environment, SignedDataVerifier, Type, VerificationException }: typeof import('@apple/app-store-server-library')) {
     const environment = mode === 'Production' ? Environment.PRODUCTION : Environment.SANDBOX;
     const appId = mode === 'Production' ? Number(env.APPLE_APP_ID) : undefined;
-    if (appId !== undefined && (!Number.isSafeInteger(appId) || appId <= 0)) {
-        throw new Error('A valid Apple app ID is required for production verification');
-    }
     const verifier = new SignedDataVerifier([Buffer.from(env.APPLE_ROOT_CA_DER_BASE64, 'base64')],
         false, environment, env.APPLE_BUNDLE_ID, appId);
     const host = mode === 'Production' ? 'https://api.storekit.apple.com' : 'https://api.storekit-sandbox.apple.com';

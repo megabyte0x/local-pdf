@@ -1,4 +1,4 @@
-import { applePurchases, type AppleEnvironment, type ApplePurchases } from './apple.js';
+import { appleConfigured, applePurchases, type AppleEnvironment, type ApplePurchases } from './apple.js';
 import { isDeviceId, signer } from './entitlement.js';
 
 interface Env extends AppleEnvironment {
@@ -36,6 +36,19 @@ async function parse(request: Request): Promise<Record<string, unknown>> {
 export function handler(apple: (env: AppleEnvironment) => ApplePurchases | Promise<ApplePurchases>) {
     return async (request: Request, env: Env): Promise<Response> => {
         const { pathname } = new URL(request.url);
+        if (pathname === '/healthz' || pathname === '/readyz') {
+            if (request.method !== 'GET') return json({ error: 'method_not_allowed' }, 405);
+            if (pathname === '/healthz') return json({ status: 'ok' }, 200);
+            if (appleConfigured(env)) {
+                try {
+                    signer(env.ENTITLEMENT_SIGNING_KEY);
+                    return json({ status: 'ready' }, 200);
+                } catch {
+                    return json({ status: 'not_ready' }, 503);
+                }
+            }
+            return json({ status: 'not_ready' }, 503);
+        }
         if (pathname !== verifyRoute && pathname !== refreshRoute) return json({ error: 'not_found' }, 404);
         if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
         const data = await parse(request).catch(() => undefined);

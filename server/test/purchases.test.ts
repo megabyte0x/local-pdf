@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, verify } from 'node:crypto';
 import test from 'node:test';
-import { handler } from '../src/index.js';
+import worker, { handler } from '../src/index.js';
 import type { ApplePurchases } from '../src/apple.js';
 
 const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
@@ -76,4 +76,29 @@ test('invalid input and store outages do not grant entitlement or signal revocat
     assert.equal((await call('verify', { device, transaction: 'x'.repeat(17000) })).status, 400);
     assert.equal((await call('verify', { device, transaction: 'header.payload.signature' })).status, 503);
     assert.equal((await call('refresh', { entitlement: 'some.bad.token' })).status, 403);
+});
+
+test('health stays up but readiness and purchases fail closed without Apple credentials', async () => {
+    const production = { ...env, APPLE_ENVIRONMENT: 'Production' as const, APPLE_APP_ID: '123456' };
+    const call = (path: string, bindings = production, init?: RequestInit) =>
+        worker.fetch(new Request(`https://example.test${path}`, init), bindings);
+    const health = await call('/healthz');
+    assert.equal(health.status, 200);
+    assert.deepEqual(await health.json(), { status: 'ok' });
+    const readiness = await call('/readyz');
+    assert.equal(readiness.status, 503);
+    assert.deepEqual(await readiness.json(), { status: 'not_ready' });
+    const purchase = await call('/v1/apple/verify', production, {
+        method: 'POST', body: JSON.stringify({ device, transaction: 'header.payload.signature' }),
+    });
+    assert.equal(purchase.status, 503);
+    assert.deepEqual(await purchase.json(), { error: 'verification_unavailable' });
+
+    const configured = {
+        ...production, APPLE_ROOT_CA_DER_BASE64: 'root', APPLE_PRIVATE_KEY: 'apple-key',
+        APPLE_KEY_ID: 'key-id', APPLE_ISSUER_ID: 'issuer-id',
+    };
+    assert.equal((await call('/readyz', configured)).status, 200);
+    assert.equal((await call('/readyz', { ...configured, ENTITLEMENT_SIGNING_KEY: 'invalid' })).status, 503);
+    assert.equal((await call('/readyz', { ...configured, APPLE_APP_ID: '' })).status, 503);
 });
