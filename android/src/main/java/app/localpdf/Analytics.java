@@ -33,6 +33,7 @@ final class Analytics {
 
     private final SharedPreferences preferences;
     private final URL endpoint;
+    private final String projectKey;
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
     private final ArrayDeque<JSONObject> queue = new ArrayDeque<>();
     private boolean scheduled;
@@ -47,14 +48,20 @@ final class Analytics {
     private Analytics(Context context) {
         preferences = context.getSharedPreferences("anonymous_analytics", Context.MODE_PRIVATE);
         URL configured = null;
+        String key = null;
         try (BufferedReader file = new BufferedReader(new InputStreamReader(
-                context.getAssets().open("analytics-endpoint.txt"), StandardCharsets.UTF_8))) {
-            URL candidate = new URL(file.readLine());
-            if ("https".equals(candidate.getProtocol()) && !candidate.getHost().isEmpty()) {
+                context.getAssets().open("posthog-config.json"), StandardCharsets.UTF_8))) {
+            JSONObject config = new JSONObject(file.readLine());
+            URL candidate = new URL(config.getString("endpoint"));
+            String token = config.getString("key");
+            if ("https".equals(candidate.getProtocol()) && !candidate.getHost().isEmpty()
+                    && token.startsWith("phc_")) {
                 configured = candidate;
+                key = token;
             }
-        } catch (IOException | RuntimeException ignored) {}
+        } catch (IOException | JSONException | RuntimeException ignored) {}
         endpoint = configured;
+        projectKey = key;
     }
 
     boolean available() { return endpoint != null; }
@@ -75,7 +82,10 @@ final class Analytics {
         if (!enabled() || surface == null || !(Tool.find(surface) != null
                 || surface.equals("home") || surface.equals("reader"))) return;
         try {
-            JSONObject entry = new JSONObject().put("event", event.name()).put("surface", surface);
+            JSONObject properties = new JSONObject().put("surface", surface)
+                    .put("$process_person_profile", false).put("$geoip_disable", true);
+            JSONObject entry = new JSONObject().put("event", event.name())
+                    .put("distinct_id", "anonymous").put("properties", properties);
             if (queue.size() == QUEUE_LIMIT) queue.removeFirst();
             queue.addLast(entry);
             schedule(5);
@@ -118,7 +128,8 @@ final class Analytics {
         boolean sent = false;
         if (connection != null) {
             try {
-                byte[] data = new JSONArray(batch).toString().getBytes(StandardCharsets.UTF_8);
+                byte[] data = new JSONObject().put("api_key", projectKey)
+                        .put("batch", new JSONArray(batch)).toString().getBytes(StandardCharsets.UTF_8);
                 connection.setFixedLengthStreamingMode(data.length);
                 synchronized (this) {
                     if (consentGeneration != generation) return;
@@ -131,7 +142,7 @@ final class Analytics {
                 }
                 int status = connection.getResponseCode();
                 sent = status >= 200 && status < 300;
-            } catch (IOException | RuntimeException ignored) {
+            } catch (IOException | JSONException | RuntimeException ignored) {
             } finally {
                 connection.disconnect();
                 finish(consentGeneration, batch, sent);

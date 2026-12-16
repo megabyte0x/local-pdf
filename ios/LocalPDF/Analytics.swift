@@ -8,10 +8,30 @@ final class Analytics {
 
     private struct Entry: Encodable {
         let event: Event
+        let distinct_id = "anonymous"
+        let properties: Properties
+    }
+    private struct Properties: Encodable {
         let surface: String
+        let processPersonProfile = false
+        let geoipDisable = true
+
+        enum CodingKeys: String, CodingKey {
+            case surface
+            case processPersonProfile = "$process_person_profile"
+            case geoipDisable = "$geoip_disable"
+        }
+    }
+    private struct Batch: Encodable {
+        let api_key: String
+        let batch: [Entry]
+    }
+    private struct Configuration: Decodable {
+        let endpoint: URL
+        let key: String
     }
     private let consentKey = "anonymousAnalyticsConsent"
-    private let endpoint: URL?
+    private let configuration: Configuration?
     private lazy var surfaces = Set((try? Tool.catalog().map(\.path)) ?? [])
         .union(["home", "reader"])
     private var queue: [Entry] = []
@@ -30,14 +50,19 @@ final class Analytics {
     }()
 
     private init() {
-        let resource = Bundle.main.url(forResource: "analytics-endpoint", withExtension: "txt",
+        let resource = Bundle.main.url(forResource: "posthog-config", withExtension: "json",
                                        subdirectory: "tools")
-        let value = resource.flatMap { try? String(contentsOf: $0, encoding: .ascii) }
-        let url = value.flatMap { URL(string: $0) }
-        endpoint = url?.scheme == "https" && url?.host != nil ? url : nil
+        let data = resource.flatMap { try? Data(contentsOf: $0) }
+        let config = data.flatMap { try? JSONDecoder().decode(Configuration.self, from: $0) }
+        if let config, config.endpoint.scheme == "https", config.endpoint.host != nil,
+           config.key.hasPrefix("phc_") {
+            configuration = config
+        } else {
+            configuration = nil
+        }
     }
 
-    var available: Bool { endpoint != nil }
+    var available: Bool { configuration != nil }
     var decided: Bool { UserDefaults.standard.object(forKey: consentKey) != nil }
     var enabled: Bool { available && UserDefaults.standard.bool(forKey: consentKey) }
 
@@ -54,7 +79,7 @@ final class Analytics {
     func record(_ event: Event, _ surface: String) {
         guard enabled, surfaces.contains(surface) else { return }
         if queue.count == 100 { queue.removeFirst() }
-        queue.append(Entry(event: event, surface: surface))
+        queue.append(Entry(event: event, properties: Properties(surface: surface)))
         schedule(after: 5)
     }
 
@@ -68,14 +93,14 @@ final class Analytics {
     }
 
     private func flush() async {
-        guard enabled, let endpoint else { pending = nil; return }
+        guard enabled, let configuration else { pending = nil; return }
         let batch = Array(queue.prefix(20))
         queue.removeFirst(batch.count)
-        var request = URLRequest(url: endpoint)
+        var request = URLRequest(url: configuration.endpoint)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("Local PDF", forHTTPHeaderField: "User-Agent")
-        request.httpBody = try? JSONEncoder().encode(batch)
+        request.httpBody = try? JSONEncoder().encode(Batch(api_key: configuration.key, batch: batch))
         let response = try? await session.data(for: request)
         guard !Task.isCancelled else { return }
         let status = (response?.1 as? HTTPURLResponse)?.statusCode ?? 0

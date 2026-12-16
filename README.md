@@ -13,11 +13,16 @@ Android loads the bundle through a restricted WebView. iOS serves the bundle to 
 
 ## Optional anonymous analytics
 
-Ordinary builds do not include an analytics endpoint or prompt, and the Android APK does not request internet permission. To enable the opt-in feature at build time, set `LOCALPDF_ANALYTICS_ENDPOINT` to an HTTPS collector URL, for example `https://analytics.example.com/v1/events`, when running `bash build.sh` or `bash build-web.sh ios`. No SDK, account, or app key is needed. Do not include credentials in the URL; it is bundled in the app. Keep the setting unset until a privacy-reviewed collector is available.
+Analytics is disabled unless both of these build-time values are set when running `bash build.sh` or `bash build-web.sh ios`:
 
-The native app sends a POST with a JSON array of up to 20 events after consent. Each event has only `event` (`screen_view`, `tool_start`, `tool_complete`, or `tool_fail`) and `surface` (a predefined screen or tool from the app catalog), for example `[{"event":"tool_complete","surface":"merge-pdf"}]`. A 2xx response acknowledges the batch; redirects are not followed. Failed batches can be retried from a bounded, in-memory queue.
+- `LOCALPDF_POSTHOG_KEY`: the PostHog **project API key** (project token starting with `phc_`). It is bundled in the app; never use a personal API key.
+- `LOCALPDF_POSTHOG_HOST`: the HTTPS **event ingestion origin**, without a path, such as `https://us.i.posthog.com` or `https://eu.i.posthog.com` (use the project's region).
 
-The collector and any proxies/CDNs must not retain IP addresses, request identifiers, or other request metadata, or derive or persist identifiers from them. The app sends no document contents, filenames, free text, or device, account, or installation identifiers. Document tools remain offline even with analytics enabled. Users can withdraw consent in **Settings** (**About Local PDF → Settings** on Android), which cancels pending transmission and discards queued events.
+Before setting these values, enable **Discard client IP data** (disable IP data capture) in PostHog under **Settings → Project → Privacy → IP data capture**. Do not enable collection through a proxy or CDN that retains client IPs or derives identifiers from request metadata. Builds missing either value have no analytics prompt, and Android does not request internet permission.
+
+After consent, the native app POSTs up to 20 events to `/batch/` with no PostHog SDK. The only usage data is the allowlisted event name and surface. Each event uses the same literal `anonymous` distinct ID, disables person profile processing and GeoIP enrichment, and supplies no timestamp or IP field. As a result, use event counts and breakdowns by surface, not unique-user or retention metrics. A 2xx response acknowledges the batch; redirects are not followed. Failed batches can be retried from a bounded, in-memory queue.
+
+The app sends no document contents, filenames, free text, or device, account, or installation identifiers. Document tools remain offline even with analytics enabled. Users can withdraw consent in **Settings** (**About Local PDF → Settings** on Android), which cancels pending transmission and discards queued events.
 
 ## Build for Android
 
