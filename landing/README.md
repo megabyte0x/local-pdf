@@ -10,11 +10,32 @@ To create a **single HTML file** with styles, JavaScript, and screenshots embedd
 python3 landing/build.py
 ```
 
-Open `landing/local-pdf.html` anywhere. Links to GitHub need a connection; the page itself works
-offline. To serve locally:
+Open `landing/local-pdf.html` anywhere. The landing page itself works offline; links to the guides
+require the companion HTML files, and links to GitHub need a connection. To serve the full site locally:
 
 ```sh
 python3 -m http.server 4173 --directory landing --bind 0.0.0.0
+```
+
+## Discovery and publishing
+
+The metadata targets the proposed GitHub Pages project URL, `https://megabyte0x.github.io/local-pdf/`.
+The site is not currently published there. When publishing is approved, serve `landing/` as
+the static site (use `index.html`, not the portable `local-pdf.html` bundle) and verify the public
+URLs before linking them from the repository or submitting `sitemap.xml` to Search Console.
+If the host changes, update the canonical, social and JSON-LD URLs, `sitemap.xml`, `llms.txt`, and
+`robots.txt` together.
+
+Robots rules are only read at the origin root (`https://megabyte0x.github.io/robots.txt` on GitHub
+Pages), not under a project prefix. The supplied file permits crawling the project path; add its
+sitemap directive to the origin's existing robots file if you control it. Otherwise check that
+the origin doesn't block the project and submit the sitemap directly. `llms.txt` is an optional
+content index, not a crawler permission or an indexing guarantee.
+
+Validate discovery files and draft store copy from the repository root:
+
+```sh
+python3 -m unittest discover -s landing
 ```
 
 ## Content updates
