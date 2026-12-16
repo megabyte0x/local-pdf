@@ -24,6 +24,7 @@ compression_sizes_kb = (50, 300)
 
 head_injection = (
     '<script src="/android-webview-compat.js"></script>'
+    '<script src="/analytics.js"></script>'
     '<script src="/android-export.js"></script>'
 )
 bento_injection = '<link rel="stylesheet" href="/android-bento.css">'
@@ -38,7 +39,7 @@ catalog_group = re.compile(r'group\("([^"]+)", """\n(.*?)"""\);', flags=re.DOTAL
 
 def copy_export_adapter(root):
     assert root.is_dir(), root
-    for asset in ("android-export.js", "android-bento.css"):
+    for asset in ("analytics.js", "android-export.js", "android-bento.css"):
         source = wrapper / "web" / asset
         assert source.is_file(), source
         shutil.copy(source, root / asset)

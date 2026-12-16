@@ -154,6 +154,7 @@ build_bento() {
     local origin="$1"
     cd "$bento"
     local merge_patch="$root/web/bento-merge-worker.patch"
+    local analytics_patch="$root/web/bento-analytics.patch"
     if patch --batch --forward --dry-run -p1 < "$merge_patch" >/dev/null; then
         patch --batch --forward -p1 < "$merge_patch"
     else
@@ -162,6 +163,12 @@ build_bento() {
     fi
     # Expand the path now: the trap runs when the phase subshell exits, after this returns.
     trap "patch --batch -R -p1 < $(printf '%q' "$merge_patch")" EXIT
+    if patch --batch --forward --dry-run -p1 < "$analytics_patch" >/dev/null; then
+        patch --batch --forward -p1 < "$analytics_patch"
+    else
+        patch --batch --dry-run -R -p1 < "$analytics_patch" >/dev/null
+    fi
+    trap "patch --batch -R -p1 < $(printf '%q' "$analytics_patch"); patch --batch -R -p1 < $(printf '%q' "$merge_patch")" EXIT
     node scripts/generate-blog.mjs
     node scripts/generate-static-tool-links.mjs
     SIMPLE_MODE=true DISABLE_GITHUB_STARS=true VITE_BRAND_NAME='Local PDF' VITE_USE_CDN=false \
@@ -259,6 +266,9 @@ main() {
     run_logged "$build/local-tools-build.log" "$local_tools_log_tail_lines" \
         build_local_tools "$platform"
     assemble_dist "$platform" "$assets/tools"
+    if [[ "$platform" == ios ]]; then
+        python3 "$root/scripts/configure-analytics.py" "$assets"
+    fi
 }
 
 main "$@"

@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -40,7 +41,22 @@ public class PdfReaderActivity extends Activity {
         Uri viewerUrl = new Uri.Builder().scheme("https").authority(READER_HOST).path(VIEWER_PATH)
                 .appendQueryParameter("file", "https://" + READER_HOST + DOCUMENT_PATH).build();
         assert reader.getParent() == frame && LocalWeb.isOrigin(viewerUrl, READER_HOST);
+        Analytics analytics = Analytics.get(this);
+        analytics.record(Analytics.Event.screen_view, "reader");
+        analytics.record(Analytics.Event.tool_start, "open-pdf");
+        if (analytics.available()) reader.addJavascriptInterface(new ReaderAnalytics(), "LocalPdfReader");
         reader.loadUrl(viewerUrl.toString());
+    }
+
+    final class ReaderAnalytics {
+        private boolean reported;
+
+        @JavascriptInterface public synchronized void loaded(boolean success) {
+            if (reported) return;
+            reported = true;
+            Analytics.get(PdfReaderActivity.this).record(success
+                    ? Analytics.Event.tool_complete : Analytics.Event.tool_fail, "open-pdf");
+        }
     }
 
     private LinearLayout createHeader(Uri source) {

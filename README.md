@@ -9,7 +9,15 @@ Local PDF is an offline PDF toolkit, scanner, and reader for Android and iOS. Th
 
 PDF questions return passages with page references, and summaries extract key sentences. The whiteboard is single-device.
 
-Android loads the bundle through a restricted WebView and has no internet permission. iOS serves the bundle to WebKit over IPv4 loopback to support on-device workers and WebAssembly. Tool pages block external requests. Files and Photos are system pickers on iOS. Choose locally available files and photos for offline use.
+Android loads the bundle through a restricted WebView. iOS serves the bundle to WebKit over IPv4 loopback to support on-device workers and WebAssembly. Tool pages block external requests. Files and Photos are system pickers on iOS. Choose locally available files and photos for offline use.
+
+## Optional anonymous analytics
+
+Ordinary builds do not include an analytics endpoint or prompt, and the Android APK does not request internet permission. To enable the opt-in feature at build time, set `LOCALPDF_ANALYTICS_ENDPOINT` to an HTTPS collector URL, for example `https://analytics.example.com/v1/events`, when running `bash build.sh` or `bash build-web.sh ios`. No SDK, account, or app key is needed. Do not include credentials in the URL; it is bundled in the app. Keep the setting unset until a privacy-reviewed collector is available.
+
+The native app sends a POST with a JSON array of up to 20 events after consent. Each event has only `event` (`screen_view`, `tool_start`, `tool_complete`, or `tool_fail`) and `surface` (a predefined screen or tool from the app catalog), for example `[{"event":"tool_complete","surface":"merge-pdf"}]`. A 2xx response acknowledges the batch; redirects are not followed. Failed batches can be retried from a bounded, in-memory queue.
+
+The collector and any proxies/CDNs must not retain IP addresses, request identifiers, or other request metadata, or derive or persist identifiers from them. The app sends no document contents, filenames, free text, or device, account, or installation identifiers. Document tools remain offline even with analytics enabled. Users can withdraw consent in **Settings** (**About Local PDF → Settings** on Android), which cancels pending transmission and discards queued events.
 
 ## Build for Android
 

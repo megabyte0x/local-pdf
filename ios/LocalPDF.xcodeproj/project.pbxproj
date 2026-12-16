@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA98D8617B7E43CE88E523D1 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA98D8617B7E43CE88E523D2 /* Analytics.swift */; };
 		0564F7EB644DFA02E2A92346 /* ImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F099EFB2B4F15250D7006D7 /* ImageStore.swift */; };
 		1E9B35459A0D47B0DA93D8B9 /* ScannerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0860A6A489FA3A95CC8A84C6 /* ScannerController.swift */; };
 		3907145B00BC871BB4120BBC /* OfflineServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C101EAFDBDB1E1634C06D429 /* OfflineServer.swift */; };
@@ -23,6 +24,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		AA98D8617B7E43CE88E523D2 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		0860A6A489FA3A95CC8A84C6 /* ScannerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerController.swift; sourceTree = "<group>"; };
 		1F099EFB2B4F15250D7006D7 /* ImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStore.swift; sourceTree = "<group>"; };
 		4EFEE94FF854C8AD6F2AD064 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
@@ -71,6 +73,7 @@
 		83EAEEECBBB234E636A9EDB1 /* LocalPDF */ = {
 			isa = PBXGroup;
 			children = (
+				AA98D8617B7E43CE88E523D2 /* Analytics.swift */,
 				4EFEE94FF854C8AD6F2AD064 /* App.swift */,
 				A331D2CE15797D1CEAEDD365 /* Assets.xcassets */,
 				1F099EFB2B4F15250D7006D7 /* ImageStore.swift */,
@@ -171,6 +174,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				64EC79396E0405EFEC9714F3 /* App.swift in Sources */,
+				AA98D8617B7E43CE88E523D1 /* Analytics.swift in Sources */,
 				0564F7EB644DFA02E2A92346 /* ImageStore.swift in Sources */,
 				3907145B00BC871BB4120BBC /* OfflineServer.swift in Sources */,
 				C3543CB5953EC0323388925A /* OfflineVoice.swift in Sources */,

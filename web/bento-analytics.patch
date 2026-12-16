@@ -1,0 +1,51 @@
+--- a/src/js/ui.ts
++++ b/src/js/ui.ts
+@@ -52,2 +52,3 @@
+ export const showLoader = (text = t('common.loading'), progress?: number) => {
++  Reflect.get(window, 'recordBentoPdfAnalytics')?.('start');
+   if (dom.loaderText) dom.loaderText.textContent = trText(text);
+@@ -108,3 +109,4 @@
+ export const hideLoader = () => {
++  Reflect.get(window, 'recordBentoPdfAnalytics')?.('hide');
+   if (dom.loaderModal) dom.loaderModal.classList.add('hidden');
+ };
+@@ -116,4 +118,9 @@
+   callback?: () => void
+ ) => {
++  if (type === 'error') {
++    Reflect.get(window, 'recordBentoPdfAnalytics')?.('fail');
++  } else if (type === 'success') {
++    Reflect.get(window, 'recordBentoPdfAnalytics')?.('complete');
++  }
+   if (dom.alertTitle) dom.alertTitle.textContent = trText(title);
+   if (dom.alertMessage) dom.alertMessage.textContent = trText(message);
+--- a/src/js/utils/helpers.ts
++++ b/src/js/utils/helpers.ts
+@@ -74,2 +74,3 @@
+ export const downloadFile = (blob: Blob, filename: string): void => {
++  Reflect.get(window, 'recordBentoPdfAnalytics')?.('complete');
+   const url = URL.createObjectURL(blob);
+--- a/src/js/logic/view-metadata-page.ts
++++ b/src/js/logic/view-metadata-page.ts
+@@ -268,3 +268,4 @@
+     pdfjsDoc.destroy();
+     createIcons({ icons });
++    Reflect.get(window, 'recordBentoPdfAnalytics')?.('complete');
+   } catch (e) {
+--- a/src/js/logic/page-dimensions-page.ts
++++ b/src/js/logic/page-dimensions-page.ts
+@@ -357,3 +357,4 @@
+     ) {
+       try {
++        Reflect.get(window, 'recordBentoPdfAnalytics')?.('start');
+         const result = await loadPdfWithPasswordPrompt(file);
+@@ -365,6 +366,9 @@
+         updateUI();
+         analyzeAndDisplayDimensions();
++        Reflect.get(window, 'recordBentoPdfAnalytics')?.('complete');
+       } catch (e) {
+         console.error('Error loading PDF:', e);
+         showAlert('Error', 'Failed to load PDF file.');
++      } finally {
++        Reflect.get(window, 'recordBentoPdfAnalytics')?.('hide');
+       }
