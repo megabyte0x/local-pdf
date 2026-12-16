@@ -1,0 +1,37 @@
+# Local PDF purchase verification
+
+The iOS app offers one StoreKit non-consumable for lifetime access to premium tools. New installs get a 7-day local trial with no automatic charge. The PDF reader, basic tools, scanning and sharing do not require a purchase, account, or network connection. Android shares the trial and premium catalog, but does not sell an unlock yet. Do not ship this Android build as a paid release.
+
+## App Store Connect
+
+1. Enable the paid apps agreement, tax and banking, and add a non-consumable to `com.megabyte0x.localpdf`. Use the same product ID across App Store Connect, the Worker, and the app build. Confirm the available India price points before promising ₹200. Set PPP-adjusted country/region prices in App Store Connect; the app displays StoreKit's localized price. Include the local trial and locked-tool behavior in App Review notes.
+2. Get the app's numeric Apple ID, and create an **In-App Purchase** key under Users and Access → Integrations. The Worker needs its key ID, issuer ID, and `.p8` private key. This is not an EAS/App Store Connect submission key. Use [Apple Root CA - G3](https://www.apple.com/certificateauthority/) as the trust anchor (`base64 -w0 AppleRootCA-G3.cer` on Linux).
+3. Test purchase, relaunch offline, restore on a fresh install, and refund/revoke in Sandbox using a TestFlight build before submitting. A local Xcode StoreKit configuration does not use the App Store Server API.
+
+## Cloudflare
+
+Use a team-owned Workers account and an HTTPS Worker origin. The default Wrangler configuration is Sandbox; the `production` environment validates production transactions and also accepts independently verified Sandbox transactions for TestFlight/App Review. Sandbox grants expire after 24 hours and may be restored online. Production grants do not expire offline. Keep separate Worker signing keys if pointing different app builds at separate Workers.
+
+Set the non-secret `APPLE_APP_ID`, `APPLE_PRODUCT_ID`, `APPLE_ISSUER_ID`, `APPLE_KEY_ID`, and `APPLE_ROOT_CA_DER_BASE64` at the appropriate Wrangler environment. Set `APPLE_PRIVATE_KEY` and `ENTITLEMENT_SIGNING_KEY` only as Worker secrets, using `wrangler secret put` (select `--env production` for the production Worker). Generate a dedicated P-256 entitlement key (`openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256`), store the private key securely, and retain it across deploys. Changing the only trust key invalidates old cached entitlements on app builds using the new public key until purchases are restored.
+
+For the iOS EAS build environment, set these public values before building:
+
+| Variable | Value |
+| --- | --- |
+| `LOCALPDF_PAYMENTS_ORIGIN` | HTTPS Worker origin, without a path or trailing slash |
+| `LOCALPDF_APPLE_PRODUCT_ID` | Non-consumable product identifier |
+| `LOCALPDF_ENTITLEMENT_PUBLIC_KEY` | Standard base64 of the uncompressed P-256 X9.63 key (65 bytes, starts with `04` hex) |
+
+With OpenSSL, use `openssl pkey -in <secure-private-key-path> -pubout -outform DER | tail -c 65 | openssl base64 -A` to export the X9.63 public key. Set all three values or leave all unset. An unconfigured build offers trial/free access but does not show a buy button.
+
+The app sends the StoreKit-signed transaction and a random installation ID to `/v1/apple/verify` over HTTPS. The Worker verifies Apple's JWS, rechecks the transaction with Apple's authenticated API, and returns `base64url(JSON claims).base64url(DER ECDSA signature)`. `/v1/apple/refresh` rechecks a previously granted transaction. A verified revocation clears cached access; a network or store outage does not. The Worker does not need D1 or KV for this flow and does not receive document data. Configure production rate limits against an abuse budget before enabling public checkout.
+
+## Local checks
+
+```sh
+npm ci
+npm run check
+npm test
+```
+
+The Worker unit tests run offline against a mocked Apple gateway. The actual StoreKit, certificate verification against Apple's live chain, and App Store Server API flow require Sandbox credentials and an iOS device or TestFlight build.

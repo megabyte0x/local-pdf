@@ -109,6 +109,9 @@ final class LocalWeb extends WebView {
                     activity.showHome();
                     return true;
                 }
+                String tool = path.substring(1).replaceFirst("\\.html$", "");
+                if (tool.equals("local-tools")) tool += "?tool=" + uri.getQueryParameter("tool");
+                if (activity.blockPremium(tool)) return true;
                 return !path.endsWith(".html") && !path.substring(1).matches("[a-z0-9-]+");
             }
 

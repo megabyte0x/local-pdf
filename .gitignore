@@ -13,6 +13,9 @@
 credentials.json
 .DS_Store
 /node_modules/
+/server/node_modules/
+/server/.wrangler/
+/server/.dev.vars*
 /.expo/
 /ios/Pods/
 /ios/LocalPDF.xcworkspace/

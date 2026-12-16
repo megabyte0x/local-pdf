@@ -103,6 +103,17 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
         }
         let internalFrame = !frame.isMainFrame && (url.absoluteString == "about:blank" ||
             url.scheme == "blob" || url.scheme == "data")
+        if Self.isLocal(url) && frame.isMainFrame {
+            let page = url.deletingPathExtension().lastPathComponent
+            let tool = URLComponents(url: url, resolvingAgainstBaseURL: true)?
+                .queryItems?.first { $0.name == "tool" }?.value
+            let path = page == "local-tools" ? "\(page)?tool=\(tool ?? "")" : page
+            if PremiumAccess.shared.locked(path) {
+                decisionHandler(.cancel)
+                presentPremium()
+                return
+            }
+        }
         decisionHandler(Self.isLocal(url) || internalFrame ? .allow : .cancel)
     }
 

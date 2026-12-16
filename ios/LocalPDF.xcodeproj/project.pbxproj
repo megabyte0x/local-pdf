@@ -13,6 +13,7 @@
 		3E121EB2F6902FFCF6BA7D22 /* FlyingSocks in Frameworks */ = {isa = PBXBuildFile; productRef = 5766DCB80ECCEA655838FC82 /* FlyingSocks */; };
 		54CA9CA053CFEC8A82629D9B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A331D2CE15797D1CEAEDD365 /* Assets.xcassets */; };
 		64EC79396E0405EFEC9714F3 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EFEE94FF854C8AD6F2AD064 /* App.swift */; };
+		64EC79396E0405EFEC9714F4 /* PremiumAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EFEE94FF854C8AD6F2AD065 /* PremiumAccess.swift */; };
 		75D13D6F9AE594F40D1DA712 /* WebToolController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB1F5FAAED73419C910CA15A /* WebToolController.swift */; };
 		B16F745E333FC77BDF2756AC /* FlyingFox-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 6E58F146164E7B686D5F4C05 /* FlyingFox-LICENSE.txt */; };
 		C3543CB5953EC0323388925A /* OfflineVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FD946FCEB91B627F2D0A0E6 /* OfflineVoice.swift */; };
@@ -26,6 +27,7 @@
 		0860A6A489FA3A95CC8A84C6 /* ScannerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerController.swift; sourceTree = "<group>"; };
 		1F099EFB2B4F15250D7006D7 /* ImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStore.swift; sourceTree = "<group>"; };
 		4EFEE94FF854C8AD6F2AD064 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		4EFEE94FF854C8AD6F2AD065 /* PremiumAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumAccess.swift; sourceTree = "<group>"; };
 		4FD946FCEB91B627F2D0A0E6 /* OfflineVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineVoice.swift; sourceTree = "<group>"; };
 		5CF77A9342D661C12C29216E /* PageEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageEditor.swift; sourceTree = "<group>"; };
 		6E58F146164E7B686D5F4C05 /* FlyingFox-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "FlyingFox-LICENSE.txt"; sourceTree = "<group>"; };
@@ -72,6 +74,7 @@
 			isa = PBXGroup;
 			children = (
 				4EFEE94FF854C8AD6F2AD064 /* App.swift */,
+				4EFEE94FF854C8AD6F2AD065 /* PremiumAccess.swift */,
 				A331D2CE15797D1CEAEDD365 /* Assets.xcassets */,
 				1F099EFB2B4F15250D7006D7 /* ImageStore.swift */,
 				EE6B21189819D0F6AFF229B3 /* Info.plist */,
@@ -171,6 +174,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				64EC79396E0405EFEC9714F3 /* App.swift in Sources */,
+				64EC79396E0405EFEC9714F4 /* PremiumAccess.swift in Sources */,
 				0564F7EB644DFA02E2A92346 /* ImageStore.swift in Sources */,
 				3907145B00BC871BB4120BBC /* OfflineServer.swift in Sources */,
 				C3543CB5953EC0323388925A /* OfflineVoice.swift in Sources */,
