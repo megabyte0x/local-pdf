@@ -1,13 +1,17 @@
 # Local PDF
 
-Local PDF is an offline PDF toolkit, scanner, and reader for Android and iOS. The apps bundle BentoPDF, document conversion engines, OCR language packs, and a speech recognition model. Processing happens on the device without an account or a remote server.
+Local PDF is an open-source, offline PDF toolkit, document scanner, and PDF reader for Android and iOS. Merge or compress PDFs, extract pages, scan documents to searchable PDFs with OCR, and convert PDF pages to JPG, PNG, or WebP. Documents are processed on your device without an account or file uploads.
+
+**PDF guides:** [Merge PDFs](landing/merge-pdfs.html) · [Extract pages](landing/extract-pdf-pages.html) · [Convert PDF to images](landing/pdf-to-images.html) · [Scan to a searchable PDF](landing/scan-to-pdf.html) · [Compare offline and online PDF tools](landing/offline-vs-online-pdf-tools.html)
+
+Browse the [landing page source](landing/), read the [store listing drafts](docs/store-listing.md), or [report an issue or suggest an improvement](https://github.com/megabyte0x/local-pdf/issues).
 
 - **Scan document** captures or imports pages and exports one PDF. Both platforms support rotation, color filters, review, reordering, and deletion. On iOS, VisionKit handles camera capture and perspective correction, and the page editor provides rectangular trimming. Use OCR to make pages searchable.
 - **Open PDF** uses PDF.js on Android and PDFKit on iOS. Open from a file picker or hand a PDF to Local PDF from another app. Tap **Convert** in the reader to turn its pages into images.
 - **PDF to images** batch-converts PDFs to JPG, PNG, or WebP. Choose pages, quality, and filters, or combine each document into a long image. Protected files prompt for their password. Preview, save to Gallery or Photos, and share the original exports. The converter supports English, Spanish, Portuguese, and Indonesian.
 - **PDF to audio** reads selectable text and exports WAV using a device-installed offline voice. **Audio to PDF** transcribes with bundled Whisper Tiny. OCR supports English, Hindi, French, German, Spanish, Portuguese, Italian, and Indonesian.
 
-PDF questions return passages with page references, and summaries extract key sentences. The whiteboard is single-device.
+The apps bundle BentoPDF, document conversion engines, OCR language packs, and a speech recognition model. PDF questions return passages with page references, and summaries extract key sentences. The whiteboard is single-device.
 
 Android loads the bundle through a restricted WebView. iOS serves the bundle to WebKit over IPv4 loopback to support on-device workers and WebAssembly. Tool pages block external requests. Files and Photos are system pickers on iOS. Choose locally available files and photos for offline use.
 
