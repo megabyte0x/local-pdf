@@ -21,10 +21,8 @@ select_bundletool() {
         bundletool_cmd=(java -jar "$BUNDLETOOL_JAR")
     elif command -v bundletool >/dev/null; then
         bundletool_cmd=(bundletool)
-    elif [[ -r /tmp/bundletool.jar && -s /tmp/bundletool.jar ]]; then
-        bundletool_cmd=(java -jar /tmp/bundletool.jar)
     else
-        fail 'bundletool not found. Set BUNDLETOOL_JAR to the bundletool-all JAR, install bundletool on PATH, or place the JAR at /tmp/bundletool.jar.'
+        fail 'bundletool not found. Set BUNDLETOOL_JAR to the bundletool-all JAR or install bundletool on PATH.'
     fi
 }
 
