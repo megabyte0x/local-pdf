@@ -185,6 +185,7 @@ final class HomeView extends ScrollView {
     private void refresh() {
         String query = search.getText().toString();
         boolean browsing = query.trim().isEmpty() && category.equals("All");
+        if (!browsing && start.getVisibility() == VISIBLE) scrollTo(0, 0);
         start.setVisibility(browsing ? VISIBLE : GONE);
         quick.setVisibility(browsing ? VISIBLE : GONE);
         for (int i = 0; i < chips.getChildCount(); i++) {
