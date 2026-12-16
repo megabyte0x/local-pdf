@@ -274,6 +274,7 @@ function showResults() {
 settings.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy) return;
+    window.recordLocalPdfAnalytics?.('tool_start');
     busy = true;
     byId('convert').disabled = true;
     resetResults();
@@ -286,6 +287,7 @@ settings.addEventListener('submit', async event => {
     } catch (error) {
         addIssue('', label(error.message === 'storage' ? 'storage' : 'unreadable'));
     } finally {
+        window.recordLocalPdfAnalytics?.(converted.length ? 'tool_complete' : 'tool_fail');
         showResults();
         busy = false;
         byId('convert').disabled = false;

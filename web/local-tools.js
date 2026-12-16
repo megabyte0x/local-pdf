@@ -733,6 +733,7 @@ function bindToolForm(tool) {
     run.textContent = tool.action;
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        window.recordLocalPdfAnalytics?.('tool_start');
         result.hidden = true;
         run.disabled = true;
         update('Working on-device…');
@@ -741,7 +742,9 @@ function bindToolForm(tool) {
             const output = await tool.process(values);
             update('');
             renderOutput(output);
+            window.recordLocalPdfAnalytics?.('tool_complete');
         } catch (error) {
+            window.recordLocalPdfAnalytics?.('tool_fail');
             update(error.message || 'Could not process this file.', true);
         } finally {
             run.disabled = false;

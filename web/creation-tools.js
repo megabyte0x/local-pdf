@@ -350,7 +350,9 @@ export function whiteboard(root, download) {
         }
     });
     const save = actionButton('Save PNG', () => {
+        window.recordLocalPdfAnalytics?.('tool_start');
         board.toBlob((blob) => {
+            window.recordLocalPdfAnalytics?.(blob ? 'tool_complete' : 'tool_fail');
             if (blob) {
                 download(blob, 'whiteboard.png');
             }
@@ -477,13 +479,16 @@ function renderPosSale(sale, items, download, status, onRemoveOne, onClearCart) 
     sale.append(
         el('p', `Total · ${money(totals.total)}`),
         actionButton('Save receipt PDF', async () => {
+            window.recordLocalPdfAnalytics?.('tool_start');
             try {
                 const stamp = new Date().toLocaleString('en-IN');
                 const receipt = await textToPdf([stamp, '', ...totals.lines].join('\n'), {
                     title: 'Sales receipt',
                 });
                 download(receipt, 'receipt.pdf');
+                window.recordLocalPdfAnalytics?.('tool_complete');
             } catch (error) {
+                window.recordLocalPdfAnalytics?.('tool_fail');
                 status(error.message, true);
             }
         }),

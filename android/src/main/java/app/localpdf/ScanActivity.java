@@ -117,6 +117,7 @@ public class ScanActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        Analytics.get(this).record(Analytics.Event.screen_view, "scan");
         resumed = true;
         if (CAMERA_SCREEN.equals(screen) && preview != null && !busy) {
             if (!permissionRequested && !hasCameraPermission()) {
@@ -647,6 +648,8 @@ public class ScanActivity extends Activity {
 
     private void save() {
         if (pages.isEmpty() || busy || pendingSave != null) return;
+        Analytics analytics = Analytics.get(this);
+        analytics.record(Analytics.Event.tool_start, "scan");
         busy = true;
         showLoading("Creating PDF…");
         ArrayList<File> images = new ArrayList<>(pages);
@@ -654,7 +657,9 @@ public class ScanActivity extends Activity {
             File output = new File(session, UUID.randomUUID().toString() + ".pdf");
             try {
                 ScanImages.pdf(images, output);
+                analytics.record(Analytics.Event.tool_complete, "scan");
             } catch (IOException | RuntimeException error) {
+                analytics.record(Analytics.Event.tool_fail, "scan");
                 output.delete();
                 runOnUiThread(() -> {
                     if (isDestroyed()) return;
