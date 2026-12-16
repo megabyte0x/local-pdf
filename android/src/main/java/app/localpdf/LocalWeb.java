@@ -279,6 +279,18 @@ final class LocalWeb extends WebView {
             activity.runOnUiThread(() -> activity.stopVoice(LocalWeb.this));
         }
 
+        @JavascriptInterface public void analytics(String event) {
+            Analytics.Event type = switch (event == null ? "" : event) {
+                case "screen_view" -> Analytics.Event.screen_view;
+                case "tool_start" -> Analytics.Event.tool_start;
+                case "tool_complete" -> Analytics.Event.tool_complete;
+                case "tool_fail" -> Analytics.Event.tool_fail;
+                default -> null;
+            };
+            if (type != null) activity.runOnUiThread(
+                    () -> activity.recordWebAnalytics(LocalWeb.this, type));
+        }
+
         @JavascriptInterface
         public synchronized boolean begin(String name, String contentType, long bytes) {
             assert validExportState();

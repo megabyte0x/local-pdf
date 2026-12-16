@@ -1,0 +1,124 @@
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree
+
+
+ROOT = Path(__file__).resolve().parent
+SITE = "https://megabyte0x.github.io/local-pdf/"
+SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.ids = set()
+        self.links = []
+        self.metadata = {}
+        self.schemas = []
+        self.reading_schema = False
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        self.links.extend(attrs[key] for key in ("href", "src") if key in attrs)
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.metadata["canonical"] = attrs["href"]
+        if tag == "meta":
+            self.metadata[attrs.get("name") or attrs.get("property")] = attrs.get("content")
+        if tag == "script":
+            self.reading_schema = attrs.get("type") == "application/ld+json"
+
+    def handle_data(self, data):
+        if self.reading_schema:
+            self.schemas.append(json.loads(data))
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.reading_schema = False
+
+
+class DiscoveryTest(unittest.TestCase):
+    def local_target(self, url):
+        self.assertTrue(url.startswith(SITE), url)
+        parts = urlsplit(url.removeprefix(SITE))
+        target = ROOT / (unquote(parts.path) or "index.html")
+        self.assertTrue(target.is_file(), url)
+        if parts.fragment and target.suffix == ".html":
+            self.assertIn(unquote(parts.fragment), Page(target).ids, url)
+        return target
+
+    def test_pages_and_sitemap(self):
+        sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+        self.assertEqual(sitemap.getroot().tag, f"{{{SITEMAP_NS['s']}}}urlset")
+        urls = [loc.text for loc in sitemap.findall("s:url/s:loc", SITEMAP_NS)]
+        self.assertEqual(len(urls), len(set(urls)), "Duplicate sitemap entry")
+        self.assertIn(SITE, urls)
+
+        home = Page(ROOT / "index.html")
+        home_links = {urljoin(SITE, href) for href in home.links}
+        self.assertEqual(set(urls) - {SITE}, {
+            url for url in home_links if url.startswith(SITE) and url.endswith(".html")
+        })
+        for url in urls:
+            with self.subTest(url=url):
+                page = Page(self.local_target(url))
+                self.assertEqual(page.metadata.get("canonical"), url)
+                self.assertEqual(page.metadata.get("og:url"), url)
+                for key in ("description", "og:description", "og:title", "twitter:card"):
+                    self.assertTrue(page.metadata.get(key), key)
+                self.assertTrue(page.schemas)
+                for schema in page.schemas:
+                    self.assertEqual(schema["@context"], "https://schema.org")
+                    if schema.get("@type") == "HowTo":
+                        self.assertEqual(schema["url"], url)
+                        self.assertGreater(len(schema["step"]), 1)
+                        for step in schema["step"]:
+                            self.assertEqual(step["@type"], "HowToStep")
+                            self.assertEqual(self.local_target(step["url"]), self.local_target(url))
+                for key in ("og:image", "twitter:image"):
+                    if key in page.metadata:
+                        self.local_target(page.metadata[key])
+                for link in page.links:
+                    resolved = urljoin(url, link)
+                    if urlsplit(resolved).netloc == urlsplit(SITE).netloc:
+                        self.local_target(resolved)
+
+    def test_discovery_files_list_the_site(self):
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn(f"Sitemap: {SITE}sitemap.xml", robots.splitlines())
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        llms_links = set(re.findall(r"\]\((https?://[^)]+)\)", llms))
+        sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+        urls = {loc.text for loc in sitemap.findall("s:url/s:loc", SITEMAP_NS)}
+        self.assertEqual({link for link in llms_links if link.startswith(SITE)}, urls)
+        self.assertIn("https://github.com/megabyte0x/local-pdf", llms_links)
+
+    def test_store_listing_character_limits(self):
+        copy = (ROOT.parent / "docs" / "store-listing.md").read_text(encoding="utf-8")
+        platforms = dict(re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", copy, re.M | re.S))
+        limits_by_platform = {
+            "Apple App Store": {
+                "App name": 30,
+                "Subtitle": 30,
+                "Keywords": 100,
+                "Promotional text": 170,
+                "Description": 4000,
+            },
+            "Google Play": {"App name": 30, "Short description": 80, "Full description": 4000},
+        }
+        for platform, limits in limits_by_platform.items():
+            fields = dict(re.findall(r"^### ([^\n]+)\n(.*?)(?=^### |\Z)", platforms[platform], re.M | re.S))
+            for name, limit in limits.items():
+                with self.subTest(platform=platform, field=name):
+                    value = fields[name].strip()
+                    self.assertTrue(value)
+                    self.assertLessEqual(len(value), limit)
+                    if name == "Keywords":
+                        self.assertRegex(value, r"^[a-z0-9]+(?:,[a-z0-9]+)+$")
+                        self.assertEqual(len(value.split(",")), len(set(value.split(","))))

@@ -5,6 +5,7 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private static let shareImageCountMax = 100
     private static let imageExtensions: Set<String> = ["png", "jpg", "jpeg", "webp"]
     private let page: String
+    private let analyticsSurface: String
     private let source: LocalFile?
     private let images = ImageStore()
     private let voice = OfflineVoice()
@@ -12,8 +13,9 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var transfer: FileTransfer?
     private var performingImageAction = false
 
-    init(title: String, page: String, source: LocalFile? = nil) {
+    init(title: String, page: String, analyticsSurface: String, source: LocalFile? = nil) {
         self.page = page
+        self.analyticsSurface = analyticsSurface
         self.source = source
         super.init(nibName: nil, bundle: nil)
         self.title = title
@@ -196,6 +198,11 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "stopVoice":
             voice.stop()
             return true
+        case "analytics":
+            guard args.count == 1, let value = args.first as? String,
+                  let event = Analytics.Event(rawValue: value) else { return false }
+            Analytics.shared.record(event, analyticsSurface)
+            return true
         default:
             return false
         }
@@ -263,7 +270,7 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
             const send = (method, ...args) =>
                 window.webkit.messageHandlers.LocalPDF.postMessage({ method, args });
             const methods = ['begin', 'append', 'finish', 'finishImage', 'abort', 'clearImages',
-                             'savedImages', 'imageAction', 'voice', 'stopVoice'];
+                             'savedImages', 'imageAction', 'voice', 'stopVoice', 'analytics'];
             window.LocalPdfExport = Object.freeze(Object.fromEntries(
                 methods.map(method => [method, (...args) => send(method, ...args)])));
         })();
