@@ -13,6 +13,7 @@ import android.graphics.SurfaceTexture;
 import android.graphics.drawable.GradientDrawable;
 import android.hardware.Camera;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
@@ -25,6 +26,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -70,10 +73,16 @@ public class ScanActivity extends Activity {
     private TextView capture, flashButton, cameraMessage;
     private Bitmap bitmap;
     private CropView crop;
+    private OnBackInvokedCallback scanBack;
     private int rotationDegrees, filter;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            scanBack = this::backFromScan;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, scanBack);
+        }
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         String sessionId = state == null ? null : state.getString("session");
         if (sessionId == null) sessionId = UUID.randomUUID().toString();
@@ -152,6 +161,9 @@ public class ScanActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(scanBack);
+        }
         stopCamera();
         if (isFinishing()) FILES.execute(() -> {
             File[] files = session.listFiles();
@@ -746,7 +758,15 @@ public class ScanActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (busy) return;
+        if (!handleScanBack()) super.onBackPressed();
+    }
+
+    private void backFromScan() {
+        if (!handleScanBack()) finish();
+    }
+
+    private boolean handleScanBack() {
+        if (busy) return true;
         if (CROP_SCREEN.equals(screen)) {
             if (original != null) original.delete();
             original = null;
@@ -757,8 +777,9 @@ public class ScanActivity extends Activity {
                     .setNegativeButton("Keep scanning", null)
                     .setPositiveButton("Discard", (dialog, which) -> finish()).show();
         } else {
-            super.onBackPressed();
+            return false;
         }
+        return true;
     }
 
     private void cropFailed() {
@@ -788,7 +809,7 @@ public class ScanActivity extends Activity {
         TextView back = Ui.button(this, "‹", false);
         back.setTextSize(24);
         back.setContentDescription("Back");
-        back.setOnClickListener(v -> onBackPressed());
+        back.setOnClickListener(v -> backFromScan());
         heading.addView(back, new LinearLayout.LayoutParams(dp(48), -2));
         LinearLayout labels = Ui.column(this);
         labels.setPadding(dp(12), 0, 0, 0);
