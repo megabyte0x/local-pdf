@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Insets;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.SurfaceTexture;
@@ -20,6 +21,7 @@ import android.view.Gravity;
 import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -181,7 +183,7 @@ public class ScanActivity extends Activity {
         LinearLayout root = shell("Scan document", subtitle);
         addCameraFrame(root);
         addCameraControls(root);
-        setContentView(root);
+        showScreen(root);
         if (resumed && preview.isAvailable()) startCamera();
     }
 
@@ -507,7 +509,7 @@ public class ScanActivity extends Activity {
         TextView keep = Ui.button(this, "Keep page", true);
         keep.setOnClickListener(v -> keepPage());
         fullAction(root, keep);
-        setContentView(root);
+        showScreen(root);
     }
 
     private void rotateCrop() {
@@ -597,7 +599,7 @@ public class ScanActivity extends Activity {
         save.setEnabled(!pages.isEmpty() && pendingSave == null);
         save.setOnClickListener(v -> save());
         slot(actions, save);
-        setContentView(root);
+        showScreen(root);
     }
 
     private void addPageRow(LinearLayout list, int index) {
@@ -797,7 +799,19 @@ public class ScanActivity extends Activity {
         TextView status = Ui.text(this, label, 17, Ui.TEXT, true);
         status.setGravity(Gravity.CENTER);
         status.setBackgroundColor(Ui.BG);
-        setContentView(status);
+        showScreen(status);
+    }
+
+    private void showScreen(View content) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            content.setOnApplyWindowInsetsListener((view, insets) -> {
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return insets;
+            });
+        }
+        setContentView(content);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) content.requestApplyInsets();
     }
 
     private LinearLayout shell(String title, String subtitle) {
