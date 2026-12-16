@@ -163,7 +163,7 @@ struct Tool: Decodable {
 final class HomeController: UITableViewController,
     UISearchResultsUpdating, UIDocumentPickerDelegate {
     private let open = Tool(
-        group: "Quick tools", path: "read", title: "Open PDF",
+        group: "Start here", path: "open-pdf", title: "Open PDF",
         description: "Read a document from Files"
     )
     private let search = UISearchController(searchResultsController: nil)
@@ -183,7 +183,7 @@ final class HomeController: UITableViewController,
         navigationItem.searchController = search
         navigationItem.hidesSearchBarWhenScrolling = false
         definesPresentationContext = true
-        do { catalog = try Tool.catalog() }
+        do { catalog = try Tool.catalog().filter { $0.path != open.path } }
         catch {
             let footer = UILabel(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: 64))
             footer.text = error.localizedDescription
@@ -197,10 +197,13 @@ final class HomeController: UITableViewController,
     func updateSearchResults(for searchController: UISearchController) {
         let words = (searchController.searchBar.text ?? "").split(whereSeparator: \.isWhitespace)
         if words.isEmpty {
-            let quick = ["scan", "merge-pdf", "compress-pdf", "pdf-images"].compactMap { path in
+            let scan = catalog.first { $0.path == "scan" }
+            let quick = ["merge-pdf", "compress-pdf", "pdf-images"].compactMap { path in
                 catalog.first { $0.path == path }
             }
-            sections = [("Quick tools", [open] + quick)]
+            sections = [("Start here", [open] + [scan].compactMap { $0 })]
+            if !quick.isEmpty { sections.append(("Quick tools", quick)) }
+            let shortcutSections = sections.count
             var groupIndices = [String: Int]()
             for tool in catalog {
                 if let index = groupIndices[tool.group] {
@@ -210,13 +213,27 @@ final class HomeController: UITableViewController,
                     sections.append((tool.group, [tool]))
                 }
             }
-            assert(sections.count == groupIndices.count + 1)
+            assert(sections.count == groupIndices.count + shortcutSections)
         } else {
             let matches = ([open] + catalog).filter { tool in
                 let text = "\(tool.title) \(tool.description) \(tool.path)"
                 return words.allSatisfy { text.localizedCaseInsensitiveContains(String($0)) }
             }
-            sections = [("Search results", matches)]
+            sections = matches.isEmpty ? [] : [("Search results", matches)]
+        }
+        if sections.isEmpty {
+            var empty = UIContentUnavailableConfiguration.search()
+            empty.secondaryText = "Try another search or clear the current search."
+            empty.button = .bordered()
+            empty.button.title = "Clear search"
+            empty.buttonProperties.primaryAction = UIAction { [weak self] _ in
+                guard let self else { return }
+                self.search.searchBar.text = nil
+                self.updateSearchResults(for: self.search)
+            }
+            contentUnavailableConfiguration = empty
+        } else {
+            contentUnavailableConfiguration = nil
         }
         tableView.reloadData()
     }
@@ -247,11 +264,20 @@ final class HomeController: UITableViewController,
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let tool = sections[indexPath.section].tools[indexPath.row]
         tableView.deselectRow(at: indexPath, animated: true)
-        search.isActive = false
+        if search.isActive {
+            search.dismiss(animated: true) { [weak self] in
+                self?.openTool(tool)
+            }
+        } else {
+            openTool(tool)
+        }
+    }
+
+    private func openTool(_ tool: Tool) {
         switch tool.path {
         case "scan":
             navigationController?.pushViewController(ScannerController(), animated: true)
-        case "read", "from-device":
+        case "open-pdf", "from-device":
             shareSelectedFile = tool.path == "from-device"
             let picker = UIDocumentPickerViewController(
                 forOpeningContentTypes: [.pdf], asCopy: true

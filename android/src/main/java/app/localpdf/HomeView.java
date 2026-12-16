@@ -4,13 +4,14 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
@@ -24,7 +25,9 @@ final class HomeView extends ScrollView {
     private final Consumer<Tool> onTool;
     private final LinearLayout results;
     private final LinearLayout chips;
+    private final LinearLayout start;
     private final LinearLayout quick;
+    private final LinearLayout noResults;
     private String category = "All";
     private final EditText search;
 
@@ -47,20 +50,27 @@ final class HomeView extends ScrollView {
         body.setPadding(dp(20), dp(18), dp(20), dp(32));
 
         body.addView(createHeader(about));
-        addSection(body, createHero(screenWidthPx), 20);
         search = createSearch();
         addSection(body, search, 19);
+        start = Ui.column(context);
+        start.addView(heading("Start here", 19));
+        addSection(start, createHero(screenWidthPx), 9);
+        addSection(start, tile(Tool.find("open-pdf"), false), 9);
+        addSection(body, start, 21);
         quick = createQuickTools();
         addSection(body, quick, 21);
-        addSection(body, Ui.text(context, "All tools", 19, Ui.TEXT, true), 24);
+        addSection(body, heading("All tools", 19), 24);
 
         HorizontalScrollView scroll = new HorizontalScrollView(context);
         scroll.setHorizontalScrollBarEnabled(false);
         chips = new LinearLayout(context);
         scroll.addView(chips);
         addSection(body, scroll, 9);
+        createCategoryChips();
         results = Ui.column(context);
         addSection(body, results, 2);
+        noResults = createNoResults();
+        addSection(body, noResults, 13);
         refresh();
         watchSearch();
         wrapper.requestFocus();
@@ -82,6 +92,7 @@ final class HomeView extends ScrollView {
         info.setMinWidth(dp(48));
         info.setPadding(0, 0, 0, 0);
         info.setContentDescription("About Local PDF");
+        setButtonRole(info);
         info.setOnClickListener(view -> about.run());
         header.addView(info);
         assert info.hasOnClickListeners();
@@ -113,7 +124,8 @@ final class HomeView extends ScrollView {
         LinearLayout.LayoutParams subtitleSize = new LinearLayout.LayoutParams(-2, -2);
         subtitleSize.topMargin = dp(5);
         heroCopy.addView(subtitle, subtitleSize);
-        TextView scan = Ui.button(context, "Open camera", true);
+        TextView scan = Ui.button(context, "Open scanner", true);
+        setButtonRole(scan);
         LinearLayout.LayoutParams scanSize = new LinearLayout.LayoutParams(-2, -2);
         scanSize.topMargin = dp(17);
         heroCopy.addView(scan, scanSize);
@@ -142,8 +154,7 @@ final class HomeView extends ScrollView {
 
     private LinearLayout createQuickTools() {
         LinearLayout quick = Ui.column(context);
-        quick.addView(Ui.text(context, "Quick tools", 19, Ui.TEXT, true));
-        addSection(quick, tile(Tool.find("open-pdf"), true), 9);
+        quick.addView(heading("Quick tools", 19));
         for (String[] pair : new String[][]{
                 {"merge-pdf", "compress-pdf"}, {"sign-pdf", "image-to-pdf"}
         }) {
@@ -173,26 +184,56 @@ final class HomeView extends ScrollView {
 
     private void refresh() {
         String query = search.getText().toString();
-        quick.setVisibility(query.trim().isEmpty() && category.equals("All") ? VISIBLE : GONE);
-        chips.removeAllViews();
-        for (String group : Tool.GROUPS) {
-            boolean selected = category.equals(group);
-            TextView chip = Ui.button(context, group, selected);
-            chip.setTextSize(13);
-            chip.setMinHeight(dp(43));
+        boolean browsing = query.trim().isEmpty() && category.equals("All");
+        if (!browsing && start.getVisibility() == VISIBLE) scrollTo(0, 0);
+        start.setVisibility(browsing ? VISIBLE : GONE);
+        quick.setVisibility(browsing ? VISIBLE : GONE);
+        for (int i = 0; i < chips.getChildCount(); i++) {
+            TextView chip = (TextView) chips.getChildAt(i);
+            boolean selected = category.contentEquals(chip.getText());
             chip.setSelected(selected);
-            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-2, -2);
-            size.rightMargin = dp(7);
-            chips.addView(chip, size);
-            chip.setOnClickListener(v -> { category = group; hideKeyboard(); refresh(); });
+            chip.setTextColor(selected ? Ui.INK : Ui.TEXT);
+            chip.setBackground(Ui.background(context, selected ? Ui.ACCENT : Ui.PANEL,
+                    selected ? 0 : Ui.LINE, 12));
         }
         results.removeAllViews();
         for (Tool tool : Tool.ALL) {
             if (tool.matches(category, query)) addSection(results, tile(tool, false), 7);
         }
-        if (results.getChildCount() == 0) {
-            addSection(results, Ui.text(context, "No matching tools.", 15, Ui.MUTED, false), 13);
+        noResults.setVisibility(results.getChildCount() == 0 ? VISIBLE : GONE);
+    }
+
+    private void createCategoryChips() {
+        for (String group : Tool.GROUPS) {
+            TextView chip = Ui.button(context, group, false);
+            chip.setTextSize(13);
+            setButtonRole(chip);
+            LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(-2, -2);
+            size.rightMargin = dp(7);
+            chips.addView(chip, size);
+            chip.setOnClickListener(v -> { category = group; hideKeyboard(); refresh(); });
         }
+    }
+
+    private LinearLayout createNoResults() {
+        LinearLayout empty = Ui.column(context);
+        empty.setPadding(dp(16), dp(16), dp(16), dp(16));
+        empty.setBackground(Ui.background(context, Ui.PANEL, Ui.LINE, 13));
+        TextView title = heading("No matching tools", 16);
+        title.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
+        empty.addView(title);
+        addSection(empty, Ui.text(context, "Try another search or clear the current filters.",
+                14, Ui.MUTED, false), 6);
+        TextView clear = Ui.button(context, "Clear search and filters", false);
+        setButtonRole(clear);
+        clear.setOnClickListener(v -> {
+            category = "All";
+            search.requestFocus();
+            search.setText("");
+            smoothScrollTo(0, 0);
+        });
+        addSection(empty, clear, 12);
+        return empty;
     }
 
     private View tile(Tool tool, boolean compact) {
@@ -206,11 +247,18 @@ final class HomeView extends ScrollView {
         int markSizePx = dp(compact ? 30 : 37);
         row.addView(mark, new LinearLayout.LayoutParams(markSizePx, markSizePx));
         LinearLayout copy = Ui.column(context);
+        copy.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         copy.setPadding(dp(compact ? 7 : 10), 0, dp(4), 0);
         copy.addView(Ui.text(context, tool.title, compact ? 13 : 15, Ui.TEXT, true));
         if (!compact) copy.addView(Ui.text(context, tool.description, 12, Ui.MUTED, false));
         row.addView(copy, new LinearLayout.LayoutParams(0, -2, 1));
-        if (!compact) row.addView(Ui.text(context, "›", 21, Ui.MUTED, false));
+        if (!compact) {
+            TextView chevron = Ui.text(context, "›", 21, Ui.MUTED, false);
+            chevron.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            row.addView(chevron);
+        }
+        row.setContentDescription(compact ? tool.title : tool.title + ". " + tool.description);
+        setButtonRole(row);
         row.setFocusable(true);
         row.setOnClickListener(view -> open(tool));
         return row;
@@ -231,6 +279,22 @@ final class HomeView extends ScrollView {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         params.topMargin = dp(top);
         parent.addView(child, params);
+    }
+
+    private TextView heading(String label, int size) {
+        TextView heading = Ui.text(context, label, size, Ui.TEXT, true);
+        heading.setAccessibilityHeading(true);
+        return heading;
+    }
+
+    private static void setButtonRole(View view) {
+        view.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(
+                    View host, AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setClassName(Button.class.getName());
+            }
+        });
     }
 
     private int dp(float value) { return Ui.dp(context, value); }
