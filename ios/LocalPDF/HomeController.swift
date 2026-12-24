@@ -19,7 +19,7 @@ final class HomeController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Local PDF"
+        navigationItem.title = "Local PDF"
         navigationItem.largeTitleDisplayMode = .always
         view.backgroundColor = Palette.background
         let searchButton = UIBarButtonItem(
