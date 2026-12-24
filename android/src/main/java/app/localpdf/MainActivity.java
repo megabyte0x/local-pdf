@@ -256,10 +256,6 @@ public class MainActivity extends Activity {
         return new HomeView(this, theme, premium.trialDaysLeft(),
                 analytics.available() && !analytics.decided(), new HomeView.Actions() {
                     @Override public void openTool(Tool tool) { open(tool); }
-                    @Override public void searchTools() {
-                        selectTab(NavBar.Tab.TOOLS);
-                        toolsView.focusSearch();
-                    }
                     @Override public void allTools() { selectTab(NavBar.Tab.TOOLS); }
                     @Override public void showPro() { showProScreen(); }
                     @Override public void decideAnalytics(boolean allow) {

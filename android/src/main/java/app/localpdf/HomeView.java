@@ -16,7 +16,6 @@ final class HomeView extends ScrollView {
     /** What Home asks its activity to do. */
     interface Actions {
         void openTool(Tool tool);
-        void searchTools();
         void allTools();
         void showPro();
         void decideAnalytics(boolean allow);
@@ -73,19 +72,6 @@ final class HomeView extends ScrollView {
         LinearLayout header = Ui.row(context);
         header.addView(Ui.title(context, theme, "Local PDF"), new LinearLayout.LayoutParams(
                 0, -2, 1));
-        FrameLayout search = new FrameLayout(context);
-        search.setBackground(Ui.background(context, theme.panel, theme.line,
-                Ui.MIN_TOUCH_DP / 2));
-        search.setContentDescription("Search tools");
-        Ui.setButtonRole(search);
-        Ui.pressable(search, theme);
-        search.setFocusable(true);
-        search.setOnClickListener(view -> actions.searchTools());
-        search.addView(new Icon(context, Icon.Glyph.SEARCH, theme.text),
-                new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
-        header.addView(search, new LinearLayout.LayoutParams(dp(Ui.MIN_TOUCH_DP),
-                dp(Ui.MIN_TOUCH_DP)));
-        assert search.hasOnClickListeners();
         return header;
     }
 

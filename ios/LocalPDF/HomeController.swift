@@ -22,12 +22,6 @@ final class HomeController: UIViewController {
         navigationItem.title = "Local PDF"
         navigationItem.largeTitleDisplayMode = .always
         view.backgroundColor = Palette.background
-        let searchButton = UIBarButtonItem(
-            image: UIImage(systemName: "magnifyingglass"), style: .plain, target: self,
-            action: #selector(searchTools)
-        )
-        searchButton.accessibilityLabel = "Search tools"
-        navigationItem.rightBarButtonItem = searchButton
         catalog = (try? Tool.catalog()) ?? []
         layout()
         buildContent()
@@ -192,7 +186,6 @@ final class HomeController: UIViewController {
         root?.open(tool, in: navigationController)
     }
 
-    @objc private func searchTools() { root?.showTools(focusSearch: true) }
 }
 
 /// The violet "Pro trial · N days left … See Pro ›" strip.
