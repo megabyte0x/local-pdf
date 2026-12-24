@@ -1,0 +1,107 @@
+/* The app's shared light and dark looks for every bundled tool page. BentoPDF uses
+   Tailwind v4, whose utilities read these color variables, so remapping them restyles the
+   pages without touching their markup. Unlayered rules here outrank Tailwind's layers. */
+:root, :root[data-theme="dark"] {
+    --lp-bg: #101614;
+    --lp-panel: #1a2220;
+    --lp-line: #2c3633;
+    --lp-text: #e8eeec;
+    --lp-muted: #a3b0ac;
+    --lp-accent: #5fc9b0;
+    --lp-button: #24806f;
+    --color-gray-900: #101614;
+    --color-gray-800: #1a2220;
+    --color-gray-700: #2c3633;
+    --color-gray-600: #3a4643;
+    --color-gray-500: #6b7874;
+    --color-gray-400: #a3b0ac;
+    --color-gray-300: #c4cfcb;
+    --color-indigo-900: #12352e;
+    --color-indigo-700: #1c6a5c;
+    --color-indigo-600: #24806f;
+    --color-indigo-500: #2e9580;
+    --color-indigo-400: #5fc9b0;
+    --color-indigo-300: #8fe0cc;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --lp-bg: #f6f7f5;
+    --lp-panel: #ffffff;
+    --lp-line: #dde3e0;
+    --lp-text: #14201d;
+    --lp-muted: #55625e;
+    --lp-accent: #0e6b5c;
+    --lp-button: #0e6b5c;
+    --color-gray-900: #f6f7f5;
+    --color-gray-800: #ffffff;
+    --color-gray-700: #e6eae8;
+    --color-gray-600: #c9d1ce;
+    --color-gray-500: #6b7874;
+    --color-gray-400: #55625e;
+    --color-gray-300: #3a4643;
+    --color-gray-200: #26302d;
+    --color-gray-100: #e9ecea;
+    --color-indigo-900: #e3f1ed;
+    --color-indigo-700: #0a5347;
+    --color-indigo-600: #0e6b5c;
+    --color-indigo-500: #0e6b5c;
+    --color-indigo-400: #0e6b5c;
+    --color-indigo-300: #0e6b5c;
+}
+
+/* Text that BentoPDF draws white on its dark panels turns dark on light panels, except on
+   filled buttons and badges, which keep white text. */
+:root[data-theme="light"] .text-white:not(:is([class*="bg-indigo-"], [class*="bg-red-"],
+        [class*="bg-green-"], [class*="bg-blue-"], [class*="bg-purple-"], [class*="bg-black"],
+        [class*="bg-yellow-"], [class*="bg-orange-"]) *):not(:is([class*="bg-indigo-"],
+        [class*="bg-red-"], [class*="bg-green-"], [class*="bg-blue-"], [class*="bg-purple-"],
+        [class*="bg-black"], [class*="bg-yellow-"], [class*="bg-orange-"])) {
+    color: var(--lp-text);
+}
+:root[data-theme="light"] :is(.text-gray-200, .text-gray-300):not(:is([class*="bg-indigo-"],
+        [class*="bg-black"]) *) {
+    color: var(--lp-text);
+}
+:root[data-theme="light"] :is(input, select, textarea)::placeholder {
+    color: #7a8783;
+}
+:root[data-theme="light"] body {
+    background-color: var(--lp-bg);
+    color: var(--lp-text);
+}
+
+/* The standalone Local PDF pages (local-tools.html, pdf-images.html) use their own
+   variables and a few fixed field and button colors. */
+:root[data-page][data-theme] {
+    background: var(--lp-bg);
+    color: var(--lp-text);
+    --accent: var(--lp-accent);
+    --panel: var(--lp-panel);
+    --line: var(--lp-line);
+    --muted: var(--lp-muted);
+    --background: var(--lp-bg);
+    --surface: var(--lp-panel);
+    --text: var(--lp-text);
+}
+:root[data-page][data-theme="light"] { --button-text: #ffffff; }
+:root[data-page][data-theme="dark"] { --button-text: #0b1f1a; }
+:root[data-page="local-tools"] :is(input, select, textarea) {
+    background: var(--lp-bg);
+}
+:root[data-page="local-tools"] :is(button, .download) {
+    color: var(--button-text);
+}
+
+/* BentoPDF's main action button and a few states hard-code indigo; give them the accent. */
+:root .btn-gradient {
+    background-image: none;
+    background-color: var(--lp-button);
+    color: #ffffff;
+}
+:root .btn-gradient:focus {
+    box-shadow: 0 0 0 2px var(--lp-bg), 0 0 0 4px var(--lp-accent);
+}
+:root .saved-signature.selected {
+    border-color: var(--lp-accent);
+}

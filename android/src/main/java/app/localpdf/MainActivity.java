@@ -3,13 +3,18 @@ package app.localpdf;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -29,56 +34,87 @@ public class MainActivity extends Activity {
     private static final int SHARE = 12;
     private static final int OPEN_PDF = 13;
     private static final int PHOTO_PERMISSION = 20;
+    private static final String STATE_TOOL = "tool";
+    private static final String STATE_SAVE = "save";
+    private static final String STATE_TAB = "tab";
     private static final Executor FILES = Executors.newSingleThreadExecutor();
-    private HomeView home;
+    private Theme theme;
     private PremiumAccess premium;
     private LocalWeb web;
-    private OnBackInvokedCallback toolBack;
     private String toolPath;
     private volatile File pendingSave;
     private LocalSpeech speech;
     private LocalWeb permissionSender;
     private Runnable afterPhotoPermission;
+    /** The PDF this window works on when the reader opened it, otherwise null. */
     private Uri readerPdf;
+    /** The one tool to open for readerPdf, or null to list the tools for it. */
+    private String readerTool;
+    private NavBar.Tab tab = NavBar.Tab.HOME;
+    private View screen;
+    private LinearLayout shell;
+    private FrameLayout tabContent;
+    private NavBar navBar;
+    /** Kept so the search and filters survive tab switches. */
+    private ToolsView toolsView;
+    private OnBackInvokedCallback backCallback;
+    private boolean backRegistered;
 
     @Override protected void onCreate(Bundle state) {
+        theme = Theme.applyTo(this);
         super.onCreate(state);
+        theme.styleBars(getWindow());
         premium = new PremiumAccess(this);
         speech = new LocalSpeech(this, FILES);
         readerPdf = readerSource();
-        home = new HomeView(this, this::open, this::about);
-        if (state != null && state.getString("save") != null) {
-            pendingSave = new File(getCacheDir(), state.getString("save"));
+        readerTool = readerPdf == null ? null : readerTool();
+        if (state != null && state.getString(STATE_SAVE) != null) {
+            pendingSave = new File(getCacheDir(), state.getString(STATE_SAVE));
         }
-        Tool tool = readerPdf != null ? Tool.find(Tool.PDF_IMAGES)
-                : state == null ? null : Tool.find(state.getString("tool"));
+        if (state != null) tab = parseTab(state.getString(STATE_TAB));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            backCallback = this::backFromCallback;
+        }
+        Tool tool = readerTool != null ? Tool.find(readerTool)
+                : state == null ? null : Tool.find(state.getString(STATE_TOOL));
         if (tool == null) showHome();
         else open(tool);
-        Analytics analytics = Analytics.get(this);
-        if (analytics.available() && !analytics.decided() && tool == null) {
-            new AlertDialog.Builder(this).setTitle("Share anonymous analytics?")
-                    .setMessage(Analytics.DISCLOSURE)
-                    .setNegativeButton("Decline", (dialog, which) -> analytics.setEnabled(false))
-                    .setPositiveButton("Allow", (dialog, which) -> {
-                        analytics.setEnabled(true);
-                        analytics.record(Analytics.Event.screen_view, "home");
-                    })
-                    .setOnCancelListener(dialog -> analytics.setEnabled(false))
-                    .show();
-        }
     }
 
+    /** The PDF passed in by the reader; subclasses override. */
     Uri readerSource() { return null; }
+
+    /** The tool to open for readerSource(), or null to list tools; subclasses override. */
+    String readerTool() { return null; }
+
+    private static NavBar.Tab parseTab(String name) {
+        for (NavBar.Tab candidate : NavBar.Tab.values()) {
+            if (candidate.name().equals(name)) return candidate;
+        }
+        return NavBar.Tab.HOME;
+    }
 
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
-        state.putString("tool", toolPath);
-        if (pendingSave != null) state.putString("save", pendingSave.getName());
+        state.putString(STATE_TOOL, toolPath);
+        state.putString(STATE_TAB, tab.name());
+        if (pendingSave != null) state.putString(STATE_SAVE, pendingSave.getName());
+    }
+
+    @Override protected void onRestart() {
+        super.onRestart();
+        if (Theme.resolve(this).dark != theme.dark) {
+            recreate();
+            return;
+        }
+        // The trial and the analytics choice can change while another screen is open.
+        if (screen == shell && shell != null && tab != NavBar.Tab.TOOLS) selectTab(tab);
     }
 
     private void open(Tool tool) {
+        assert tool != null;
         if (blockPremium(tool.path)) {
-            if (web == null) showHome();
+            if (screen == null) showHome();
             return;
         }
         if (tool.path.equals("scan")) {
@@ -86,97 +122,309 @@ public class MainActivity extends Activity {
             return;
         }
         if (tool.path.equals("open-pdf")) {
-            Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-            pick.setType("application/pdf");
-            pick.addCategory(Intent.CATEGORY_OPENABLE);
-            pick.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
-            startActivityForResult(pick, OPEN_PDF);
+            pickPdf(OPEN_PDF);
             return;
         }
         if (tool.path.equals("from-device")) {
             Analytics.get(this).record(Analytics.Event.tool_start, tool.path);
-            Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-            pick.setType("application/pdf");
-            pick.addCategory(Intent.CATEGORY_OPENABLE);
-            pick.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
-            startActivityForResult(pick, SHARE);
+            if (readerPdf != null) sharePdf(readerPdf);
+            else pickPdf(SHARE);
             return;
         }
         disposeWeb();
         toolPath = tool.path;
         LinearLayout frame = Ui.column(this);
-        frame.setBackgroundColor(Ui.BG);
-        LinearLayout header = new LinearLayout(this);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(dp(12), dp(5), dp(14), dp(7));
-        TextView back = Ui.button(this, readerPdf == null ? "‹  Tools" : "‹  Back", false);
-        back.setOnClickListener(v -> leaveTool());
-        header.addView(back);
-        TextView label = Ui.text(this, tool.title, 16, Ui.TEXT, true);
-        label.setPadding(dp(13), 0, 0, 0);
-        header.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
-        frame.addView(header, new LinearLayout.LayoutParams(-1, -2));
+        frame.setBackgroundColor(theme.bg);
+        Ui.fitSystemBars(frame, true, true);
+        frame.addView(topBar(tool.title, null, this::leaveTool),
+                new LinearLayout.LayoutParams(-1, -2));
         boolean convertImages = Tool.PDF_IMAGES.equals(toolPath);
-        Uri url = Uri.parse(LocalWeb.ORIGIN + "/" + tool.url());
-        if (convertImages) {
-            FILES.execute(() -> ImageExports.expire(getApplicationContext()));
-            if (readerPdf != null) {
-                url = url.buildUpon().appendQueryParameter("reader", "1").build();
+        if (convertImages) FILES.execute(() -> ImageExports.expire(getApplicationContext()));
+        web = new LocalWeb(this, theme, convertImages, convertImages ? readerPdf : null,
+                convertImages ? null : readerPdf);
+        frame.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
+        setScreen(frame);
+        web.loadUrl(toolUrl(tool).toString());
+    }
+
+    /** The tool page address with the theme, and the opened PDF when there is one. */
+    private Uri toolUrl(Tool tool) {
+        Uri.Builder url = Uri.parse(LocalWeb.ORIGIN + "/" + tool.url()).buildUpon();
+        if (readerPdf != null) {
+            if (Tool.PDF_IMAGES.equals(tool.path)) {
+                url.appendQueryParameter("reader", "1");
+            } else {
+                url.appendQueryParameter("preset", "1").appendQueryParameter("name",
+                        PdfContent.displayName(getContentResolver(), readerPdf));
             }
         }
-        web = new LocalWeb(this, convertImages, readerPdf);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            toolBack = this::leaveTool;
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, toolBack);
+        return LocalWeb.withTheme(url.build(), theme.queryValue());
+    }
+
+    private void pickPdf(int request) {
+        assert request == OPEN_PDF || request == SHARE;
+        Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        pick.setType("application/pdf");
+        pick.addCategory(Intent.CATEGORY_OPENABLE);
+        pick.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+        try {
+            startActivityForResult(pick, request);
+        } catch (ActivityNotFoundException error) {
+            Toast.makeText(this, "Android’s file picker is unavailable.",
+                    Toast.LENGTH_LONG).show();
         }
-        frame.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(frame);
-        web.loadUrl(url.toString());
     }
 
     boolean blockPremium(String path) {
         if (!premium.locked(path)) return false;
-        new AlertDialog.Builder(this).setTitle("Premium tool locked")
-                .setMessage("Your 7-day trial has ended. Purchases are not available in this "
-                        + "Android build. You can still open, share, and use free PDF tools.")
-                .setPositiveButton("Done", null).show();
+        Tool tool = Tool.find(path);
+        startActivity(ProActivity.intent(this, tool == null ? null : tool.title));
         return true;
     }
 
     private void leaveTool() {
-        if (readerPdf == null) showHome();
+        if (readerPdf == null) showTabs();
+        else if (readerTool == null) showFileTools();
         else finish();
     }
 
+    /** Shows Home; with a PDF from the reader, shows its tools or closes. */
     void showHome() {
+        if (readerPdf != null) {
+            if (readerTool == null) showFileTools();
+            else finish();
+            return;
+        }
+        tab = NavBar.Tab.HOME;
+        showTabs();
+    }
+
+    private void showTabs() {
+        assert readerPdf == null;
         disposeWeb();
         toolPath = null;
-        if (home.getParent() instanceof ViewGroup) ((ViewGroup) home.getParent()).removeView(home);
-        setContentView(home);
-        Analytics.get(this).record(Analytics.Event.screen_view, "home");
+        if (shell == null) buildShell();
+        setScreen(shell);
+        selectTab(tab);
+    }
+
+    private void buildShell() {
+        assert shell == null;
+        shell = Ui.column(this);
+        shell.setBackgroundColor(theme.bg);
+        tabContent = new FrameLayout(this);
+        shell.addView(tabContent, new LinearLayout.LayoutParams(-1, 0, 1));
+        navBar = new NavBar(this, theme, this::selectTab);
+        shell.addView(navBar, new LinearLayout.LayoutParams(-1, -2));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            shell.setOnApplyWindowInsetsListener((view, insets) -> {
+                Insets bars = Ui.systemBars(insets);
+                Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                // The bottom bar steps aside while the keyboard is up.
+                boolean typing = ime.bottom > bars.bottom;
+                view.setPadding(bars.left, 0, bars.right, 0);
+                tabContent.setPadding(0, bars.top, 0, typing ? ime.bottom : 0);
+                navBar.setPadding(0, 0, 0, bars.bottom);
+                navBar.setVisibility(typing ? View.GONE : View.VISIBLE);
+                return insets;
+            });
+        } else {
+            shell.setFitsSystemWindows(true);
+        }
+    }
+
+    private void selectTab(NavBar.Tab next) {
+        assert next != null && shell != null && readerPdf == null;
+        tab = next;
+        if (toolsView != null && next != NavBar.Tab.TOOLS) toolsView.hideKeyboard();
+        tabContent.removeAllViews();
+        View page = switch (next) {
+            case HOME -> homeView();
+            case TOOLS -> toolsView("Tools");
+            case SETTINGS -> settingsView();
+        };
+        tabContent.addView(page, new FrameLayout.LayoutParams(-1, -1));
+        navBar.select(next);
+        updateBack();
+        if (next == NavBar.Tab.HOME) {
+            Analytics.get(this).record(Analytics.Event.screen_view, "home");
+        }
+    }
+
+    private HomeView homeView() {
+        Analytics analytics = Analytics.get(this);
+        return new HomeView(this, theme, premium.trialDaysLeft(),
+                analytics.available() && !analytics.decided(), new HomeView.Actions() {
+                    @Override public void openTool(Tool tool) { open(tool); }
+                    @Override public void searchTools() {
+                        selectTab(NavBar.Tab.TOOLS);
+                        toolsView.focusSearch();
+                    }
+                    @Override public void allTools() { selectTab(NavBar.Tab.TOOLS); }
+                    @Override public void showPro() { showProScreen(); }
+                    @Override public void decideAnalytics(boolean allow) {
+                        analytics.setEnabled(allow);
+                        selectTab(NavBar.Tab.HOME);
+                    }
+                });
+    }
+
+    private ToolsView toolsView(String title) {
+        if (toolsView == null) toolsView = new ToolsView(this, theme, premium, title, this::open);
+        if (toolsView.getParent() instanceof ViewGroup) {
+            ((ViewGroup) toolsView.getParent()).removeView(toolsView);
+        }
+        return toolsView;
+    }
+
+    private SettingsView settingsView() {
+        return new SettingsView(this, theme, Theme.appearance(this), premium.trialDaysLeft(),
+                versionName(), new SettingsView.Actions() {
+                    @Override public void setAppearance(String appearance) {
+                        Theme.setAppearance(MainActivity.this, appearance);
+                        recreate();
+                    }
+                    @Override public void showPro() { showProScreen(); }
+                    @Override public void openPrivacyPolicy() { openPrivacy(); }
+                    @Override public void showLicenses() { about(); }
+                });
+    }
+
+    /** The tools for a PDF opened in the reader, under a bar that returns to it. */
+    private void showFileTools() {
+        assert readerPdf != null && readerTool == null;
+        disposeWeb();
+        toolPath = null;
+        LinearLayout frame = Ui.column(this);
+        frame.setBackgroundColor(theme.bg);
+        Ui.fitSystemBars(frame, true, true);
+        frame.addView(topBar("Tools for this PDF",
+                PdfContent.displayName(getContentResolver(), readerPdf), this::finish),
+                new LinearLayout.LayoutParams(-1, -2));
+        frame.addView(toolsView(null), new LinearLayout.LayoutParams(-1, 0, 1));
+        setScreen(frame);
+    }
+
+    private LinearLayout topBar(String title, String subtitle, Runnable back) {
+        assert title != null && back != null;
+        LinearLayout bar = Ui.row(this);
+        bar.setPadding(dp(4), dp(6), dp(16), dp(8));
+        FrameLayout backButton = new FrameLayout(this);
+        backButton.setContentDescription("Back");
+        backButton.setFocusable(true);
+        Ui.setButtonRole(backButton);
+        Ui.pressable(backButton, theme);
+        backButton.setOnClickListener(view -> back.run());
+        backButton.addView(new Icon(this, Icon.Glyph.BACK, theme.text),
+                new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
+        bar.addView(backButton, new LinearLayout.LayoutParams(dp(Ui.MIN_TOUCH_DP),
+                dp(Ui.MIN_TOUCH_DP)));
+        LinearLayout copy = Ui.column(this);
+        TextView label = Ui.heading(this, theme.text, title, 16);
+        label.setSingleLine(true);
+        label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        copy.addView(label);
+        if (subtitle != null) {
+            TextView detail = Ui.text(this, subtitle, 12, theme.muted, false);
+            detail.setSingleLine(true);
+            detail.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
+            copy.addView(detail);
+        }
+        LinearLayout.LayoutParams copySize = new LinearLayout.LayoutParams(0, -2, 1);
+        copySize.leftMargin = dp(4);
+        bar.addView(copy, copySize);
+        return bar;
+    }
+
+    private void setScreen(View next) {
+        assert next != null;
+        if (next.getParent() instanceof ViewGroup) ((ViewGroup) next.getParent()).removeView(next);
+        setContentView(next);
+        screen = next;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) next.requestApplyInsets();
+        updateBack();
+    }
+
+    private void showProScreen() {
+        startActivity(ProActivity.intent(this, null));
+    }
+
+    private void openPrivacy() {
+        Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(SettingsView.PRIVACY_URL))
+                .addCategory(Intent.CATEGORY_BROWSABLE);
+        try {
+            startActivity(view);
+        } catch (ActivityNotFoundException error) {
+            Toast.makeText(this, "No browser is available to open the privacy policy.",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private String versionName() {
+        try {
+            String name = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            return name == null ? "Unknown" : name;
+        } catch (PackageManager.NameNotFoundException error) {
+            return "Unknown";
+        }
+    }
+
+    /** Whether Back stays inside this window: closing a tool, or returning to Home. */
+    private boolean backStaysInside() {
+        return web != null || (readerPdf == null && screen == shell && shell != null
+                && tab != NavBar.Tab.HOME);
+    }
+
+    private boolean handleBack() {
+        if (web != null) {
+            leaveTool();
+            return true;
+        }
+        if (backStaysInside()) {
+            selectTab(NavBar.Tab.HOME);
+            return true;
+        }
+        return false;
+    }
+
+    private void backFromCallback() {
+        if (!handleBack()) finish();
+    }
+
+    /** Registers the Android 13+ back callback only while Back stays inside this window. */
+    private void updateBack() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || backCallback == null) return;
+        boolean needed = backStaysInside() && !isFinishing();
+        if (needed == backRegistered) return;
+        if (needed) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback);
+        } else {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+        }
+        backRegistered = needed;
     }
 
     private void disposeWeb() {
         if (web == null) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(toolBack);
-            toolBack = null;
-        }
         LocalWeb old = web;
         web = null;
         speech.stop();
         if (old.getParent() instanceof ViewGroup) ((ViewGroup) old.getParent()).removeView(old);
         old.close();
+        updateBack();
     }
 
     @Override public void onBackPressed() {
-        if (web != null) leaveTool();
-        else super.onBackPressed();
+        if (!handleBack()) super.onBackPressed();
     }
 
     @Override protected void onDestroy() {
         disposeWeb();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backRegistered) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backCallback);
+            backRegistered = false;
+        }
         speech.close();
         if (isFinishing() && pendingSave != null) pendingSave.delete();
         super.onDestroy();
@@ -280,6 +528,7 @@ public class MainActivity extends Activity {
         if (request == OPEN_PDF && result == RESULT_OK && data != null && data.getData() != null) {
             Intent read = new Intent(Intent.ACTION_VIEW).setClass(this, PdfReaderActivity.class)
                     .setDataAndType(data.getData(), "application/pdf")
+                    .putExtra(PdfReaderActivity.EXTRA_SHOW_ACTIONS, true)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(read);
         }
@@ -292,42 +541,34 @@ public class MainActivity extends Activity {
             } else file.delete();
         }
         if (request == SHARE && result == RESULT_OK && data != null && data.getData() != null) {
-            Uri uri = data.getData();
-            Intent share = new Intent(Intent.ACTION_SEND);
-            share.setType("application/pdf");
-            share.putExtra(Intent.EXTRA_STREAM, uri);
-            share.setClipData(android.content.ClipData.newRawUri("PDF", uri));
-            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            try {
-                startActivity(Intent.createChooser(share, "Share PDF"));
-                Analytics.get(this).record(Analytics.Event.tool_complete, "from-device");
-            } catch (android.content.ActivityNotFoundException error) {
-                Analytics.get(this).record(Analytics.Event.tool_fail, "from-device");
-                Toast.makeText(this, "Couldn’t share the PDF.", Toast.LENGTH_LONG).show();
-            }
+            sharePdf(data.getData());
         }
     }
 
+    private void sharePdf(Uri uri) {
+        assert uri != null;
+        Intent share = new Intent(Intent.ACTION_SEND);
+        share.setType("application/pdf");
+        share.putExtra(Intent.EXTRA_STREAM, uri);
+        share.setClipData(android.content.ClipData.newRawUri("PDF", uri));
+        share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        try {
+            startActivity(Intent.createChooser(share, "Share PDF"));
+            Analytics.get(this).record(Analytics.Event.tool_complete, "from-device");
+        } catch (android.content.ActivityNotFoundException error) {
+            Analytics.get(this).record(Analytics.Event.tool_fail, "from-device");
+            Toast.makeText(this, "Couldn’t share the PDF.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+
     private void about() {
-        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle("About Local PDF")
+        new AlertDialog.Builder(this).setTitle("Open-source licenses")
                 .setMessage("PDF tools and camera scanning run on this device. "
                         + "Files are saved to the location you select.\n\n"
                         + "PDF tools are built on BentoPDF 2.8.12 (AGPL-3.0). "
                         + "OCR is powered by Tesseract. "
                         + "License and corresponding source are included with the distribution.")
-                .setPositiveButton("Done", null);
-        if (Analytics.get(this).available()) {
-            dialog.setNeutralButton("Settings", (ignored, which) -> showSettings());
-        }
-        dialog.show();
-    }
-
-    private void showSettings() {
-        Analytics analytics = Analytics.get(this);
-        new AlertDialog.Builder(this).setTitle("Settings")
-                .setMultiChoiceItems(new String[]{"Share anonymous analytics"},
-                        new boolean[]{analytics.enabled()},
-                        (dialog, which, checked) -> analytics.setEnabled(checked))
                 .setPositiveButton("Done", null).show();
     }
 

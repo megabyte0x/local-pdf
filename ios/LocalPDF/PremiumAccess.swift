@@ -69,6 +69,27 @@ final class PremiumAccess {
         return first <= 0 || latest < first || latest - first >= 7 * 24 * 60 * 60
     }
 
+    /// Whole days left in the 7-day trial, rounded up; 0 once premium tools lock. It reads the
+    /// same defaults and applies the same rule as `locked(_:)`, but never writes them.
+    var trialDaysLeft: Int {
+        let first = defaults.double(forKey: "premium-trial-start")
+        let latest = max(defaults.double(forKey: "premium-latest-seen"),
+                         Date().timeIntervalSince1970)
+        guard first > 0, latest >= first else { return 0 }
+        let remaining = Self.trialSeconds - (latest - first)
+        guard remaining > 0 else { return 0 }
+        let days = Int((remaining / Self.daySeconds).rounded(.up))
+        assert((1...Self.trialDays).contains(days))
+        return days
+    }
+
+    /// Whether `path` is a premium tool, unlocked or not. Used only to mark tools as Pro.
+    func isPremium(_ path: String) -> Bool { config.premiumTools.contains(path) }
+
+    private static let trialDays = 7
+    private static let daySeconds: TimeInterval = 24 * 60 * 60
+    private static let trialSeconds = TimeInterval(trialDays) * daySeconds
+
     func start() {
         guard configured, updates == nil else { return }
         updates = Task {
