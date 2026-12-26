@@ -39,7 +39,10 @@ for (const node of document.querySelectorAll('[data-label]')) {
 const theme = byId('theme');
 const systemTheme = matchMedia('(prefers-color-scheme: light)');
 theme.setAttribute('aria-label', label('theme'));
-theme.value = localStorage.getItem(themeStorageKey) || 'dark';
+// The app passes its own appearance; the page's theme picker is only for other hosts.
+const appTheme = document.documentElement.dataset.appTheme;
+theme.hidden = appTheme === 'light' || appTheme === 'dark';
+theme.value = theme.hidden ? appTheme : localStorage.getItem(themeStorageKey) || 'dark';
 
 function setTheme() {
     const light = theme.value === 'light' || (theme.value === 'system' && systemTheme.matches);

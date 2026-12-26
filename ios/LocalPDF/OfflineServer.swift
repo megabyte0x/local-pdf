@@ -17,6 +17,9 @@ final class OfflineServer {
 
     private let token = UUID().uuidString
     private var server: HTTPServer?
+    /// The opened PDF (a `LocalFile` id) that the visible tool page receives at
+    /// `/preset-source.pdf`. Set by the tool that was opened with the file, cleared when it closes.
+    var presetSource: UUID?
     private var run: Task<Void, Never>?
 
     var cookie: HTTPCookie? {
@@ -57,6 +60,7 @@ final class OfflineServer {
 
 private struct ToolResources: HTTPHandler {
     private static let sourcePath = "/android-conversion-source.pdf"
+    private static let presetPath = "/preset-source.pdf"
     let root: URL
     let token: String
 
@@ -67,14 +71,20 @@ private struct ToolResources: HTTPHandler {
         }
 
         let segments = request.path.split(separator: "/").map(String.init)
-        let sourceRequest = request.path == Self.sourcePath
+        let presetRequest = request.path == Self.presetPath
+        let sourceRequest = request.path == Self.sourcePath || presetRequest
         let privateFile = sourceRequest || segments.first == "android-images"
         let resolved: URL?
         if privateFile {
             guard authorized(request) else {
                 return HTTPResponse(statusCode: .notFound)
             }
-            resolved = sourceRequest ? sourcePDF(for: request) : imageFile(segments)
+            if presetRequest {
+                let preset = await MainActor.run { OfflineServer.shared.presetSource }
+                resolved = preset.flatMap { openedPDF(id: $0) }
+            } else {
+                resolved = sourceRequest ? sourcePDF(for: request) : imageFile(segments)
+            }
         } else {
             resolved = bundledAsset(segments)
         }
@@ -93,8 +103,13 @@ private struct ToolResources: HTTPHandler {
     private func sourcePDF(for request: HTTPRequest) -> URL? {
         assert(request.path == Self.sourcePath)
         guard let value = request.query.first(where: { $0.name == "reader" })?.value,
-              let id = UUID(uuidString: value),
-              let source = ImageStore.file(in: FileManager.default.temporaryDirectory, id: id),
+              let id = UUID(uuidString: value) else { return nil }
+        return openedPDF(id: id)
+    }
+
+    /// The PDF that a reader opened, held by its `LocalFile` in the temporary directory.
+    private func openedPDF(id: UUID) -> URL? {
+        guard let source = ImageStore.file(in: FileManager.default.temporaryDirectory, id: id),
               source.pathExtension.lowercased() == "pdf" else { return nil }
         return source
     }

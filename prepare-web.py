@@ -23,6 +23,9 @@ compression_size_kb_template = 100
 compression_sizes_kb = (50, 300)
 
 head_injection = (
+    '<script src="/local-theme.js"></script>'
+    '<link rel="stylesheet" href="/local-theme.css">'
+    '<script src="/preset-file.js" defer></script>'
     '<script src="/android-webview-compat.js"></script>'
     '<script src="/analytics.js"></script>'
     '<script src="/android-export.js"></script>'
@@ -39,7 +42,8 @@ catalog_group = re.compile(r'group\("([^"]+)", """\n(.*?)"""\);', flags=re.DOTAL
 
 def copy_export_adapter(root):
     assert root.is_dir(), root
-    for asset in ("analytics.js", "android-export.js", "android-bento.css"):
+    for asset in ("analytics.js", "android-export.js", "android-bento.css", "local-theme.js",
+                  "local-theme.css", "preset-file.js"):
         source = wrapper / "web" / asset
         assert source.is_file(), source
         shutil.copy(source, root / asset)
@@ -107,15 +111,21 @@ def write_reader(root):
 
 
 def read_catalog(catalog_text):
-    """Parse Tool.java `group(name, text block)` calls: one `path|title|description` per row."""
+    """Parse Tool.java `group(name, text block)` calls: one `path|title|description` per row.
+
+    An optional fourth field, `hidden`, marks a search-only alias that browsing lists leave out.
+    """
     catalog = []
     for group, rows in catalog_group.findall(catalog_text):
         assert group, "A catalog group has no name"
         for row in rows.splitlines():
             if row.strip():
-                path, title, description = row.strip().split("|", 2)
-                catalog.append(dict(group=group, path=path, title=title,
-                                    description=description))
+                parts = row.strip().split("|", 3)
+                assert len(parts) == 3 or parts[3] == "hidden", row
+                tool = dict(group=group, path=parts[0], title=parts[1], description=parts[2])
+                if len(parts) == 4:
+                    tool["hidden"] = True
+                catalog.append(tool)
     if not catalog:
         raise ValueError("The mobile tool catalog is empty")
     assert len(catalog) <= catalog_tools_max, len(catalog)

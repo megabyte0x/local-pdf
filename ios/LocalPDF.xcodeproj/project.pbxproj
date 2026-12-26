@@ -22,6 +22,12 @@
 		D899786BE341CFBC1A76CBD8 /* PageEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CF77A9342D661C12C29216E /* PageEditor.swift */; };
 		ECEA0AD6EC6D394D9CF23DD8 /* FlyingFox in Frameworks */ = {isa = PBXBuildFile; productRef = DCAFFD81716156D536FA24B3 /* FlyingFox */; };
 		F1A1AB926DA52441974205CD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A8A4BB732DBA31409D456AB3 /* PrivacyInfo.xcprivacy */; };
+		1D63BAFE2D1DDE92CB6813E5 /* HomeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F418F9C44EA10DC14BB416 /* HomeController.swift */; };
+		2FE40F37FCAC9CAA4F22A307 /* ProController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D53F935440C67202315AFCD7 /* ProController.swift */; };
+		33B5A358D6403AE8881EBA79 /* ReaderController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 037172823AA851E0B49C5141 /* ReaderController.swift */; };
+		B028DF5D10E25C6144B02EFC /* SettingsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B68DE18A64BAFB3A7788D12 /* SettingsController.swift */; };
+		2183FFB455CD80469D1CFDD7 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C75E2183EA9850EB6255CFFF /* Theme.swift */; };
+		7F7E6813EC258F318234A5E2 /* ToolsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A98972A1289E407D9270E34 /* ToolsController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,6 +46,12 @@
 		C101EAFDBDB1E1634C06D429 /* OfflineServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineServer.swift; sourceTree = "<group>"; };
 		DC842C5797E362563FEFC657 /* tools */ = {isa = PBXFileReference; lastKnownFileType = folder; name = tools; path = "../build/ios-assets/tools"; sourceTree = SOURCE_ROOT; };
 		EE6B21189819D0F6AFF229B3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		09F418F9C44EA10DC14BB416 /* HomeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeController.swift; sourceTree = "<group>"; };
+		D53F935440C67202315AFCD7 /* ProController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProController.swift; sourceTree = "<group>"; };
+		037172823AA851E0B49C5141 /* ReaderController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderController.swift; sourceTree = "<group>"; };
+		4B68DE18A64BAFB3A7788D12 /* SettingsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsController.swift; sourceTree = "<group>"; };
+		C75E2183EA9850EB6255CFFF /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		6A98972A1289E407D9270E34 /* ToolsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +99,12 @@
 				A8A4BB732DBA31409D456AB3 /* PrivacyInfo.xcprivacy */,
 				0860A6A489FA3A95CC8A84C6 /* ScannerController.swift */,
 				AB1F5FAAED73419C910CA15A /* WebToolController.swift */,
+				09F418F9C44EA10DC14BB416 /* HomeController.swift */,
+				D53F935440C67202315AFCD7 /* ProController.swift */,
+				037172823AA851E0B49C5141 /* ReaderController.swift */,
+				4B68DE18A64BAFB3A7788D12 /* SettingsController.swift */,
+				C75E2183EA9850EB6255CFFF /* Theme.swift */,
+				6A98972A1289E407D9270E34 /* ToolsController.swift */,
 				5A543EC8629CBA10E0EC7200 /* ThirdParty */,
 			);
 			path = LocalPDF;
@@ -185,6 +203,12 @@
 				D899786BE341CFBC1A76CBD8 /* PageEditor.swift in Sources */,
 				1E9B35459A0D47B0DA93D8B9 /* ScannerController.swift in Sources */,
 				75D13D6F9AE594F40D1DA712 /* WebToolController.swift in Sources */,
+				1D63BAFE2D1DDE92CB6813E5 /* HomeController.swift in Sources */,
+				2FE40F37FCAC9CAA4F22A307 /* ProController.swift in Sources */,
+				33B5A358D6403AE8881EBA79 /* ReaderController.swift in Sources */,
+				B028DF5D10E25C6144B02EFC /* SettingsController.swift in Sources */,
+				2183FFB455CD80469D1CFDD7 /* Theme.swift in Sources */,
+				7F7E6813EC258F318234A5E2 /* ToolsController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

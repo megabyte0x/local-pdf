@@ -18,6 +18,7 @@
             android:exported="false" />
         <activity android:name=".ConvertFromReaderActivity" android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" android:exported="false" />
+        <activity android:name=".ProActivity" android:exported="false" />
         <provider android:name=".ImageShareProvider" android:authorities="app.localpdf.images"
             android:exported="false" android:grantUriPermissions="true" />
         <activity android:name=".PdfReaderActivity" android:exported="true">
