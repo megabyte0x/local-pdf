@@ -173,7 +173,8 @@ final class HomeView extends ScrollView {
         Tool tool = Tool.find(POPULAR[index][0]);
         assert tool != null : POPULAR[index][0];
         LinearLayout tile = Ui.column(context);
-        tile.setPadding(dp(14), dp(14), dp(14), dp(14));
+        // Same side padding as the start tiles above, so the text lines up down the screen.
+        tile.setPadding(dp(16), dp(14), dp(16), dp(14));
         tile.setBackground(Ui.glass(context, theme, Ui.CARD_RADIUS_DP));
         tile.addView(new Icon(context, POPULAR_GLYPHS[index], theme.accent),
                 new LinearLayout.LayoutParams(dp(22), dp(22)));

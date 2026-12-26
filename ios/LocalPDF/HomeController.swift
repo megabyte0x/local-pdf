@@ -8,7 +8,8 @@ final class HomeController: UIViewController {
         ("sign-pdf", "Sign", "signature"),
         ("pdf-images", "PDF to images", "photo")
     ]
-    private static let margin: CGFloat = 20
+    /// Matches the navigation bar's large-title inset, so the title, text and tiles share one edge.
+    private static let margin: CGFloat = 16
     private static let tileSpacing: CGFloat = 10
 
     private let scroll = UIScrollView()

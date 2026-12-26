@@ -327,6 +327,8 @@ final class TileButton: UIControl {
     private static let minimumSide: CGFloat = 48
     private static let prominentRadius: CGFloat = 26
     private static let cardRadius: CGFloat = 22
+    private static let tileInset: CGFloat = 16
+    private static let tileSpacing: CGFloat = 14
     private var content = UIView()
 
     init(symbol: String, title: String, subtitle: String? = nil, kind: Kind,
@@ -378,14 +380,15 @@ final class TileButton: UIControl {
             content = UIStackView(arrangedSubviews: [icon, labels])
             content.axis = .vertical
             content.alignment = .leading
-            content.spacing = kind == .prominent ? 22 : 10
+            // One spacing and inset for every tile, so tiles side by side line up.
+            content.spacing = Self.tileSpacing
             applySurface(prominent: kind == .prominent)
         }
         self.content = content
         content.isUserInteractionEnabled = false
         content.translatesAutoresizingMaskIntoConstraints = false
         addSubview(content)
-        let inset: CGFloat = kind == .row ? 6 : (kind == .prominent ? 18 : 14)
+        let inset: CGFloat = kind == .row ? 6 : Self.tileInset
         // Hug the content, but let a row of equal tiles stretch the shorter one.
         let hug = content.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -inset)
         hug.priority = .defaultHigh
