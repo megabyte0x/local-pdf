@@ -25,11 +25,66 @@ final class Theme {
     private static final Theme LIGHT_THEME = new Theme(false,
             0xffF6F7F5, 0xffFFFFFF, 0xffDDE3E0, 0xff14201D, 0xff55625E,
             0xff0E6B5C, 0xffFFFFFF, 0xffE3F1ED, 0xff3B2F99, 0xffEEEBFB,
-            0xffE6EAE8, 0xffEEF1EF, 0xffCFE9E2, 0xffE9ECEA);
+            0xffE6EAE8, 0xffEEF1EF, 0xffCFE9E2, 0xffE9ECEA,
+            new Glass(0xffDDEFE8, 0xffEDF2EF, 0xffE9E6F8, 0xc2FFFFFF, 0x14000000, 0xccFFFFFF,
+                    0xd9EEEBFB, 0xdbFFFFFF, 0xffE3F1ED, 0xf0FFFFFF, 0xff1A3A33));
     private static final Theme DARK_THEME = new Theme(true,
             0xff101614, 0xff1A2220, 0xff2C3633, 0xffE8EEEC, 0xffA3B0AC,
             0xff5FC9B0, 0xff0B1F1A, 0xff1E3A33, 0xffC2B9FF, 0xff2A2550,
-            0xff232C29, 0xff252F2C, 0xff1E4A40, 0xff0C1110);
+            0xff232C29, 0xff252F2C, 0xff1E4A40, 0xff0C1110,
+            new Glass(0xff14271F, 0xff101614, 0xff191830, 0xb31E2826, 0x40000000, 0x26FFFFFF,
+                    0xcc2A2550, 0xe31E2826, 0xff1E3A33, 0xf01A2220, 0xff000000));
+
+    /**
+     * Frosted-glass surfaces, Android's stand-in for iOS Liquid Glass: translucent fills over a
+     * soft backdrop gradient, a dark hairline edge and a light inner highlight. Every fill was
+     * checked against the backdrop under it: body text and muted text stay at WCAG AA (4.5:1)
+     * or better in both palettes, also where content scrolls under the floating tab bar.
+     */
+    static final class Glass {
+        /** The backdrop gradient, top-left to bottom-right. */
+        final int backdropTop;
+        final int backdropMid;
+        final int backdropBottom;
+        /** Cards, panels, fields and secondary buttons. */
+        final int fill;
+        /** Hairline just outside a glass surface. */
+        final int edge;
+        /** Light rim just inside a glass surface. */
+        final int highlight;
+        /** The Pro trial strip. */
+        final int proFill;
+        /** The floating tab bar. */
+        final int navFill;
+        /** Behind the selected tab. */
+        final int navSelected;
+        /** The actions sheet, over a dimmed and, on API 31+, blurred reader. */
+        final int sheetFill;
+        /** The floating tab bar's shadow. */
+        final int shadow;
+
+        Glass(int backdropTop, int backdropMid, int backdropBottom, int fill, int edge,
+                int highlight, int proFill, int navFill, int navSelected, int sheetFill,
+                int shadow) {
+            assert alpha(backdropTop) == 0xff && alpha(backdropMid) == 0xff
+                    && alpha(backdropBottom) == 0xff : "the backdrop is opaque";
+            assert alpha(fill) < 0xff && alpha(navFill) < 0xff : "glass is translucent";
+            assert alpha(navSelected) == 0xff && alpha(shadow) == 0xff;
+            this.backdropTop = backdropTop;
+            this.backdropMid = backdropMid;
+            this.backdropBottom = backdropBottom;
+            this.fill = fill;
+            this.edge = edge;
+            this.highlight = highlight;
+            this.proFill = proFill;
+            this.navFill = navFill;
+            this.navSelected = navSelected;
+            this.sheetFill = sheetFill;
+            this.shadow = shadow;
+        }
+
+        private static int alpha(int color) { return color >>> 24; }
+    }
 
     final boolean dark;
     final int bg;
@@ -52,10 +107,12 @@ final class Theme {
     final int reader;
     /** Touch feedback over any surface. */
     final int ripple;
+    final Glass glass;
 
     private Theme(boolean dark, int bg, int panel, int line, int text, int muted, int accent,
             int onAccent, int accentSoft, int pro, int proSoft, int track, int divider,
-            int onAccentMuted, int reader) {
+            int onAccentMuted, int reader, Glass glass) {
+        assert glass != null;
         this.dark = dark;
         this.bg = bg;
         this.panel = panel;
@@ -72,6 +129,7 @@ final class Theme {
         this.onAccentMuted = onAccentMuted;
         this.reader = reader;
         this.ripple = dark ? 0x33ffffff : 0x1f000000;
+        this.glass = glass;
     }
 
     static Theme resolve(Context context) {
@@ -125,11 +183,17 @@ final class Theme {
         return theme;
     }
 
+    void styleBars(Window window) { styleBars(window, false); }
+
+    /**
+     * With backdrop set, the bars take the backdrop gradient's end colors so a glass screen has
+     * no seam on releases that still color the bars (Android 15+ draws them transparent).
+     */
     @SuppressWarnings("deprecation")
-    void styleBars(Window window) {
+    void styleBars(Window window, boolean backdrop) {
         window.setBackgroundDrawable(new ColorDrawable(bg));
-        window.setStatusBarColor(bg);
-        window.setNavigationBarColor(bg);
+        window.setStatusBarColor(backdrop ? glass.backdropTop : bg);
+        window.setNavigationBarColor(backdrop ? glass.backdropBottom : bg);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             WindowInsetsController controller = window.getInsetsController();
             if (controller == null) return;

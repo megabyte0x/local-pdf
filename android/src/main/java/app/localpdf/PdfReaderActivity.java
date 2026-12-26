@@ -109,6 +109,7 @@ public class PdfReaderActivity extends Activity {
         button.setContentDescription(label);
         button.setFocusable(true);
         Ui.setButtonRole(button);
+        button.setBackground(Ui.glass(this, theme, Ui.PILL_RADIUS_DP));
         Ui.pressable(button, theme);
         button.setOnClickListener(view -> action.run());
         button.addView(new Icon(this, glyph, theme.text),

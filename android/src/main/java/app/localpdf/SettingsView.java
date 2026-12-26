@@ -38,7 +38,7 @@ final class SettingsView extends ScrollView {
         this.context = context;
         this.theme = theme;
         this.actions = actions;
-        setBackgroundColor(theme.bg);
+        // Transparent: the shell's backdrop shows through, and content scrolls under the bar.
         setFillViewport(true);
         FrameLayout wrapper = new FrameLayout(context);
         addView(wrapper, new LayoutParams(-1, -2));
@@ -81,7 +81,7 @@ final class SettingsView extends ScrollView {
 
     private LinearLayout panel(LinearLayout body) {
         LinearLayout panel = Ui.column(context);
-        panel.setBackground(Ui.background(context, theme.panel, theme.line, 16));
+        panel.setBackground(Ui.glass(context, theme, Ui.CARD_RADIUS_DP));
         panel.setClipToOutline(true);
         body.addView(panel, Ui.spaced(context, -1, -2, 8));
         return panel;
@@ -100,7 +100,7 @@ final class SettingsView extends ScrollView {
     private LinearLayout appearance(String selected) {
         LinearLayout track = new LinearLayout(context);
         track.setPadding(dp(4), dp(4), dp(4), dp(4));
-        track.setBackground(Ui.background(context, theme.track, 0, 12));
+        track.setBackground(Ui.glass(context, theme, 16));
         track.setContentDescription("Appearance");
         for (int index = 0; index < Theme.APPEARANCES.length; index++) {
             String value = Theme.APPEARANCES[index];
@@ -110,7 +110,9 @@ final class SettingsView extends ScrollView {
             segment.setMinHeight(dp(44));
             segment.setFocusable(true);
             segment.setClickable(true);
-            if (active) segment.setBackground(Ui.background(context, theme.panel, 0, 9));
+            if (active) {
+                segment.setBackground(Ui.background(context, theme.glass.navSelected, 0, 12));
+            }
             Ui.pressable(segment, theme);
             markRadio(segment, active);
             segment.setOnClickListener(view -> {

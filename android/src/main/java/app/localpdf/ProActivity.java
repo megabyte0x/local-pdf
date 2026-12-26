@@ -33,10 +33,10 @@ public class ProActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         theme = Theme.applyTo(this);
         super.onCreate(state);
-        theme.styleBars(getWindow());
+        theme.styleBars(getWindow(), true);
         int daysLeft = new PremiumAccess(this).trialDaysLeft();
         LinearLayout root = Ui.column(this);
-        root.setBackgroundColor(theme.bg);
+        root.setBackground(Ui.backdrop(theme));
         Ui.fitSystemBars(root, true, true);
         root.addView(closeRow(), new LinearLayout.LayoutParams(-1, -2));
         ScrollView scroll = new ScrollView(this);
@@ -62,7 +62,7 @@ public class ProActivity extends Activity {
         row.setGravity(Gravity.END);
         row.setPadding(dp(24), dp(12), dp(24), 0);
         FrameLayout close = new FrameLayout(this);
-        close.setBackground(Ui.background(this, theme.panel, theme.line, Ui.MIN_TOUCH_DP / 2));
+        close.setBackground(Ui.glass(this, theme, Ui.PILL_RADIUS_DP));
         close.setContentDescription("Close");
         close.setFocusable(true);
         Ui.setButtonRole(close);
@@ -96,10 +96,15 @@ public class ProActivity extends Activity {
                 15, theme.muted, false);
         intro.setLineSpacing(0, 1.3f);
         body.addView(intro, Ui.spaced(this, -1, -2, 14));
+        LinearLayout features = Ui.column(this);
+        features.setPadding(dp(18), dp(4), dp(18), dp(18));
+        features.setBackground(Ui.glass(this, theme, Ui.CARD_RADIUS_DP));
         for (int index = 0; index < FEATURES.length; index++) {
-            body.addView(feature(FEATURES[index][0], FEATURES[index][1]),
-                    Ui.spaced(this, -1, -2, index == 0 ? 22 : 14));
+            features.addView(feature(FEATURES[index][0], FEATURES[index][1]),
+                    Ui.spaced(this, -1, -2, 14));
         }
+        body.addView(features, Ui.spaced(this, -1, -2, 22));
+        assert features.getChildCount() == FEATURES.length;
         return body;
     }
 

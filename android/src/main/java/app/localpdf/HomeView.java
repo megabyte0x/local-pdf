@@ -42,7 +42,7 @@ final class HomeView extends ScrollView {
         this.context = context;
         this.theme = theme;
         this.actions = actions;
-        setBackgroundColor(theme.bg);
+        // Transparent: the shell's backdrop shows through, and content scrolls under the bar.
         setFillViewport(true);
         setVerticalScrollBarEnabled(false);
         FrameLayout wrapper = new FrameLayout(context);
@@ -92,8 +92,10 @@ final class HomeView extends ScrollView {
         LinearLayout tile = Ui.column(context);
         tile.setMinimumHeight(dp(120));
         tile.setPadding(dp(16), dp(18), dp(16), dp(18));
-        tile.setBackground(Ui.background(context, primary ? theme.accent : theme.panel,
-                primary ? 0 : theme.line, 20));
+        // The primary tile stays a solid accent fill, like a prominent glass button.
+        tile.setBackground(primary
+                ? Ui.background(context, theme.accent, 0, Ui.TILE_RADIUS_DP)
+                : Ui.glass(context, theme, Ui.TILE_RADIUS_DP));
         tile.addView(new Icon(context, glyph, primary ? theme.onAccent : theme.accent),
                 new LinearLayout.LayoutParams(dp(28), dp(28)));
         tile.addView(new View(context), new LinearLayout.LayoutParams(1, 0, 1));
@@ -110,7 +112,7 @@ final class HomeView extends ScrollView {
         LinearLayout row = Ui.row(context);
         row.setMinimumHeight(dp(Ui.MIN_TOUCH_DP));
         row.setPadding(dp(14), dp(10), dp(14), dp(10));
-        row.setBackground(Ui.background(context, theme.proSoft, 0, 14));
+        row.setBackground(Ui.glass(context, theme, theme.glass.proFill, Ui.CARD_RADIUS_DP));
         String lead = trialDaysLeft > 0 ? "Pro trial" : "Pro tools are locked";
         String status = trialDaysLeft > 0 ? lead + " · " + daysLeftLabel(trialDaysLeft) : lead;
         SpannableString styled = new SpannableString(status);
@@ -134,7 +136,7 @@ final class HomeView extends ScrollView {
     private View analyticsCard() {
         LinearLayout card = Ui.column(context);
         card.setPadding(dp(16), dp(14), dp(16), dp(14));
-        card.setBackground(Ui.background(context, theme.panel, theme.line, 16));
+        card.setBackground(Ui.glass(context, theme, Ui.CARD_RADIUS_DP));
         card.addView(Ui.heading(context, theme.text, "Share anonymous usage counts?", 15));
         TextView body = Ui.text(context, Analytics.DISCLOSURE, 13, theme.muted, false);
         body.setLineSpacing(0, 1.15f);
@@ -172,7 +174,7 @@ final class HomeView extends ScrollView {
         assert tool != null : POPULAR[index][0];
         LinearLayout tile = Ui.column(context);
         tile.setPadding(dp(14), dp(14), dp(14), dp(14));
-        tile.setBackground(Ui.background(context, theme.panel, theme.line, 16));
+        tile.setBackground(Ui.glass(context, theme, Ui.CARD_RADIUS_DP));
         tile.addView(new Icon(context, POPULAR_GLYPHS[index], theme.accent),
                 new LinearLayout.LayoutParams(dp(22), dp(22)));
         tile.addView(Ui.text(context, POPULAR[index][1], 15, theme.text, true),

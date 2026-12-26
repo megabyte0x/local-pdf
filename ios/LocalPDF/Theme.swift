@@ -32,9 +32,176 @@ enum Palette {
     /// Text on a filled `pro` button: white on the deep light-mode violet, near-black on the
     /// pale dark-mode violet, so the label keeps its contrast in both.
     static let onPro = pair(light: 0xFFFFFF, dark: 0x101614)
+    /// The soft backdrop gradient behind glass screens: a mint corner, the plain background,
+    /// a lavender corner. Muted text stays above 5:1 on every stop in both appearances.
+    static let backdropTop = pair(light: 0xDDEFE8, dark: 0x14271F)
+    static let backdropBottom = pair(light: 0xE9E6F8, dark: 0x191830)
+    /// Grouped list cells over the backdrop: the panel color, frosted to let the backdrop through.
+    static let panelGlass = UIColor(
+        light: UIColor(rgb: 0xFFFFFF).withAlphaComponent(0.76),
+        dark: UIColor(rgb: 0x1E2826).withAlphaComponent(0.7)
+    )
 
     private static func pair(light: UInt32, dark: UInt32) -> UIColor {
         UIColor(light: UIColor(rgb: light), dark: UIColor(rgb: dark))
+    }
+}
+
+/// Liquid Glass surfaces on iOS 26 and later; a system material blur with the same corners on
+/// iOS 17 and 18. Every surface here is decoration: it never takes touches or VoiceOver focus.
+enum Glass {
+    /// True where the system draws Liquid Glass, so callers can drop borders the glass replaces.
+    static var isLiquid: Bool {
+        if #available(iOS 26.0, *) { return true }
+        return false
+    }
+
+    /// A glass surface with continuous corners. `tint` colors the glass on iOS 26; on earlier
+    /// releases it is laid over the blur at `fallbackTintAlpha`.
+    static func surface(cornerRadius: CGFloat, tint: UIColor? = nil,
+                        fallbackMaterial: UIBlurEffect.Style = .systemMaterial,
+                        fallbackTintAlpha: CGFloat = 0.7) -> UIVisualEffectView {
+        assert(cornerRadius >= 0)
+        assert(fallbackTintAlpha >= 0 && fallbackTintAlpha <= 1)
+        let view: UIVisualEffectView
+        if #available(iOS 26.0, *) {
+            let glass = UIGlassEffect()
+            glass.tintColor = tint
+            view = UIVisualEffectView(effect: glass)
+        } else {
+            view = UIVisualEffectView(effect: UIBlurEffect(style: fallbackMaterial))
+            view.clipsToBounds = true
+            if let tint {
+                view.contentView.backgroundColor = tint.withAlphaComponent(fallbackTintAlpha)
+            }
+        }
+        view.layer.cornerRadius = cornerRadius
+        view.layer.cornerCurve = .continuous
+        view.isUserInteractionEnabled = false
+        view.isAccessibilityElement = false
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }
+}
+
+extension UIView {
+    /// Puts a glass surface behind every other subview, pinned to the edges, and rounds this
+    /// view's own corners to match so its press feedback and focus ring follow the shape.
+    @discardableResult
+    func addGlassBackground(cornerRadius: CGFloat, tint: UIColor? = nil,
+                            fallbackMaterial: UIBlurEffect.Style = .systemMaterial)
+        -> UIVisualEffectView {
+        let surface = Glass.surface(cornerRadius: cornerRadius, tint: tint,
+                                    fallbackMaterial: fallbackMaterial)
+        insertSubview(surface, at: 0)
+        NSLayoutConstraint.activate([
+            surface.topAnchor.constraint(equalTo: topAnchor),
+            surface.bottomAnchor.constraint(equalTo: bottomAnchor),
+            surface.leadingAnchor.constraint(equalTo: leadingAnchor),
+            surface.trailingAnchor.constraint(equalTo: trailingAnchor)
+        ])
+        layer.cornerRadius = cornerRadius
+        layer.cornerCurve = .continuous
+        assert(subviews.first === surface)
+        return surface
+    }
+
+    /// Puts the screen's backdrop gradient behind every other subview, pinned to the edges.
+    func addBackdrop() {
+        let backdrop = GradientBackdrop()
+        backdrop.translatesAutoresizingMaskIntoConstraints = false
+        insertSubview(backdrop, at: 0)
+        NSLayoutConstraint.activate([
+            backdrop.topAnchor.constraint(equalTo: topAnchor),
+            backdrop.bottomAnchor.constraint(equalTo: bottomAnchor),
+            backdrop.leadingAnchor.constraint(equalTo: leadingAnchor),
+            backdrop.trailingAnchor.constraint(equalTo: trailingAnchor)
+        ])
+    }
+}
+
+/// The soft diagonal gradient behind glass screens, so translucent surfaces read as glass.
+/// Its colors re-resolve when the appearance changes.
+final class GradientBackdrop: UIView {
+    override class var layerClass: AnyClass { CAGradientLayer.self }
+
+    init() {
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        isAccessibilityElement = false
+        guard let gradient = layer as? CAGradientLayer else {
+            assertionFailure("The backdrop layer is not a gradient.")
+            return
+        }
+        gradient.startPoint = CGPoint(x: 0, y: 0)
+        gradient.endPoint = CGPoint(x: 1, y: 1)
+        gradient.locations = [0, 0.45, 1]
+        resolveColors()
+        _ = registerForTraitChanges([UITraitUserInterfaceStyle.self]) {
+            (view: GradientBackdrop, _: UITraitCollection) in
+            view.resolveColors()
+        }
+    }
+    required init?(coder: NSCoder) { return nil }
+
+    private func resolveColors() {
+        guard let gradient = layer as? CAGradientLayer else { return }
+        let colors = [Palette.backdropTop, Palette.background, Palette.backdropBottom]
+        gradient.colors = colors.map { $0.resolvedColor(with: traitCollection).cgColor }
+        assert(gradient.colors?.count == colors.count)
+    }
+}
+
+extension UIButton.Configuration {
+    /// The main action: prominent Liquid Glass on iOS 26, tinted `tint`; a filled button before.
+    static func prominentAction(tint: UIColor = Palette.accent,
+                                foreground: UIColor = Palette.onAccent) -> UIButton.Configuration {
+        var configuration: UIButton.Configuration
+        if #available(iOS 26.0, *) {
+            configuration = .prominentGlass()
+        } else {
+            configuration = .filled()
+            configuration.cornerStyle = .large
+        }
+        configuration.baseBackgroundColor = tint
+        configuration.baseForegroundColor = foreground
+        return configuration
+    }
+
+    /// A secondary action: regular Liquid Glass on iOS 26; a plain button before.
+    static func secondaryAction(foreground: UIColor = Palette.text) -> UIButton.Configuration {
+        var configuration: UIButton.Configuration
+        if #available(iOS 26.0, *) {
+            configuration = .glass()
+        } else {
+            configuration = .plain()
+        }
+        configuration.baseForegroundColor = foreground
+        return configuration
+    }
+}
+
+extension UIBackgroundConfiguration {
+    /// A grouped list cell drawn as a frosted pane over the screen's backdrop. Rows are content,
+    /// not controls, so they stay frosted rather than each becoming its own piece of glass.
+    static func frostedCell() -> UIBackgroundConfiguration {
+        var background = UIBackgroundConfiguration.listGroupedCell()
+        background.backgroundColor = Palette.panelGlass
+        return background
+    }
+}
+
+extension UIControl {
+    /// Press feedback that keeps glass intact: a slight shrink (none with Reduce Motion) and
+    /// dimmed content. The control's own alpha never changes, because a translucent ancestor
+    /// breaks a visual effect view.
+    func showPress(_ pressed: Bool, content: UIView) {
+        let shrink = pressed && !UIAccessibility.isReduceMotionEnabled
+        UIView.animate(withDuration: 0.15, delay: 0,
+                       options: [.beginFromCurrentState, .allowUserInteraction]) {
+            self.transform = shrink ? CGAffineTransform(scaleX: 0.97, y: 0.97) : .identity
+            content.alpha = pressed ? 0.6 : 1
+        }
     }
 }
 
@@ -156,9 +323,11 @@ final class BadgeLabel: UILabel {
 final class TileButton: UIControl {
     enum Kind { case prominent, card, row }
 
-    private static let pressedAlpha: CGFloat = 0.6
     private static let rowIconSide: CGFloat = 36
     private static let minimumSide: CGFloat = 48
+    private static let prominentRadius: CGFloat = 26
+    private static let cardRadius: CGFloat = 22
+    private var content = UIView()
 
     init(symbol: String, title: String, subtitle: String? = nil, kind: Kind,
          tint: UIColor = Palette.accent, iconBackground: UIColor = Palette.accentSoft,
@@ -210,10 +379,9 @@ final class TileButton: UIControl {
             content.axis = .vertical
             content.alignment = .leading
             content.spacing = kind == .prominent ? 22 : 10
-            layer.cornerRadius = kind == .prominent ? 20 : 16
-            backgroundColor = kind == .prominent ? Palette.accent : Palette.panel
-            if kind == .card { setDynamicBorder(Palette.line) }
+            applySurface(prominent: kind == .prominent)
         }
+        self.content = content
         content.isUserInteractionEnabled = false
         content.translatesAutoresizingMaskIntoConstraints = false
         addSubview(content)
@@ -239,7 +407,26 @@ final class TileButton: UIControl {
     }
     required init?(coder: NSCoder) { return nil }
 
+    /// Liquid Glass on iOS 26: regular glass for a card, accent-tinted glass for the prominent tile.
+    /// Before iOS 26: a material blur with a hairline for a card, the solid accent fill for the
+    /// prominent tile, as before.
+    private func applySurface(prominent: Bool) {
+        let radius = prominent ? Self.prominentRadius : Self.cardRadius
+        if Glass.isLiquid {
+            addGlassBackground(cornerRadius: radius, tint: prominent ? Palette.accent : nil)
+            return
+        }
+        layer.cornerRadius = radius
+        layer.cornerCurve = .continuous
+        if prominent {
+            backgroundColor = Palette.accent
+        } else {
+            addGlassBackground(cornerRadius: radius)
+            setDynamicBorder(Palette.line)
+        }
+    }
+
     override var isHighlighted: Bool {
-        didSet { alpha = isHighlighted ? Self.pressedAlpha : 1 }
+        didSet { showPress(isHighlighted, content: content) }
     }
 }

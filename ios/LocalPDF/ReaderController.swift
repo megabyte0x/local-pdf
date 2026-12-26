@@ -191,7 +191,8 @@ final class ReaderActionsController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = Palette.panel
+        // On iOS 26 a sheet is Liquid Glass at the medium height, but only over a clear view.
+        view.backgroundColor = Glass.isLiquid ? .clear : Palette.panel
         let heading = UILabel.make("What do you want to do?", style: .headline, weight: .semibold)
         heading.accessibilityTraits = .header
         let caption = UILabel.make(summary, style: .footnote, color: Palette.muted)
@@ -247,13 +248,14 @@ final class ReaderActionsController: UIViewController {
     }
 
     private func moreToolsButton() -> UIButton {
-        var configuration = UIButton.Configuration.plain()
+        var configuration = UIButton.Configuration.secondaryAction(foreground: Palette.accent)
         configuration.title = "More tools for this PDF"
-        configuration.baseForegroundColor = Palette.accent
-        configuration.background.strokeColor = Palette.line
-        configuration.background.strokeWidth = 1
-        configuration.background.cornerRadius = 14
-        configuration.cornerStyle = .fixed
+        if !Glass.isLiquid {
+            configuration.background.strokeColor = Palette.line
+            configuration.background.strokeWidth = 1
+            configuration.background.cornerRadius = 14
+            configuration.cornerStyle = .fixed
+        }
         let button = UIButton(configuration: configuration)
         button.heightAnchor.constraint(greaterThanOrEqualToConstant: 48).isActive = true
         button.addAction(UIAction { [weak self] _ in self?.choose(.moreTools) },

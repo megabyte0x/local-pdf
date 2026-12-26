@@ -31,8 +31,10 @@ final class ActionsSheet {
     private static final Icon.Glyph[] GLYPHS = {
         Icon.Glyph.COMPRESS, Icon.Glyph.SIGN, Icon.Glyph.MERGE, Icon.Glyph.IMAGES, Icon.Glyph.OCR
     };
-    private static final int CORNER_DP = 24;
+    private static final int CORNER_DP = 28;
     private static final float DIM = 0.4f;
+    /** How far the reader behind the sheet is blurred, on API 31+ where blur is enabled. */
+    private static final int BLUR_DP = 24;
     private final Activity activity;
     private final Theme theme;
     private final Dialog dialog;
@@ -46,13 +48,19 @@ final class ActionsSheet {
                 : android.R.style.Theme_Material_Light_Dialog_NoActionBar);
         dialog.setTitle("What do you want to do?");
         dialog.setCanceledOnTouchOutside(true);
-        dialog.setContentView(content(premium, path -> {
+        Window window = dialog.getWindow();
+        assert window != null;
+        boolean blur = blurAvailable();
+        dialog.setContentView(content(premium, blur, path -> {
             dialog.dismiss();
             onPick.accept(path);
         }));
-        Window window = dialog.getWindow();
-        assert window != null;
-        window.setBackgroundDrawable(new ColorDrawable(0));
+        // With blur, the window itself carries the sheet's glass shape, so the blurred region
+        // matches the rounded corners; without it, the sheet draws its own shape.
+        window.setBackgroundDrawable(blur ? sheetShape() : new ColorDrawable(0));
+        if (blur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            window.setBackgroundBlurRadius(dp(BLUR_DP));
+        }
         window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         window.setGravity(Gravity.BOTTOM);
@@ -71,15 +79,28 @@ final class ActionsSheet {
         if (dialog.isShowing()) dialog.dismiss();
     }
 
-    private View content(PremiumAccess premium, Consumer<String> pick) {
+    /** Cross-window blur needs API 31 and can be off, for example in battery saver. */
+    private boolean blurAvailable() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false;
+        WindowManager windows = activity.getSystemService(WindowManager.class);
+        return windows != null && windows.isCrossWindowBlurEnabled();
+    }
+
+    /** Frosted glass, rounded at the top, with the light rim along its top edge. */
+    private GradientDrawable sheetShape() {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(theme.glass.sheetFill);
+        shape.setStroke(dp(1), theme.glass.highlight);
+        float corner = dp(CORNER_DP);
+        shape.setCornerRadii(new float[]{corner, corner, corner, corner, 0, 0, 0, 0});
+        return shape;
+    }
+
+    private View content(PremiumAccess premium, boolean blur, Consumer<String> pick) {
         LinearLayout sheet = Ui.column(activity);
         int padding = dp(20);
         sheet.setPadding(padding, dp(10), padding, dp(20));
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(theme.panel);
-        float corner = dp(CORNER_DP);
-        shape.setCornerRadii(new float[]{corner, corner, corner, corner, 0, 0, 0, 0});
-        sheet.setBackground(shape);
+        if (!blur) sheet.setBackground(sheetShape());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             int basePx = dp(20);
             sheet.setOnApplyWindowInsetsListener((view, insets) -> {

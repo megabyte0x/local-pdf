@@ -6,7 +6,9 @@ import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.view.Gravity;
@@ -20,6 +22,10 @@ import android.widget.TextView;
 final class Ui {
     static final int MIN_TOUCH_DP = 48;
     static final String MEDIUM = "sans-serif-medium";
+    /** Corner radii of glass surfaces: cards and panels, large tiles, pill buttons. */
+    static final int CARD_RADIUS_DP = 22;
+    static final int TILE_RADIUS_DP = 26;
+    static final int PILL_RADIUS_DP = MIN_TOUCH_DP / 2;
 
     static int dp(Context context, float dp) {
         return Math.round(context.getResources().getDisplayMetrics().density * dp);
@@ -70,14 +76,50 @@ final class Ui {
         return drawable;
     }
 
+    /**
+     * A frosted glass surface: a translucent fill with a hairline edge, and a light rim one dp
+     * inside it, the Android stand-in for a Liquid Glass panel.
+     */
+    static Drawable glass(Context context, Theme theme, int fill, int radiusDp) {
+        assert radiusDp > 0 && (fill >>> 24) > 0 : "glass needs a radius and a visible fill";
+        int inset = dp(context, 1);
+        GradientDrawable body = background(context, fill, theme.glass.edge, radiusDp);
+        GradientDrawable rim = new GradientDrawable();
+        rim.setColor(Color.TRANSPARENT);
+        rim.setCornerRadius(Math.max(0, dp(context, radiusDp) - inset));
+        rim.setStroke(inset, theme.glass.highlight);
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{body, rim});
+        layers.setLayerInset(1, inset, inset, inset, inset);
+        assert layers.getNumberOfLayers() == 2;
+        return layers;
+    }
+
+    /** A glass card, panel or field with the theme's standard glass fill. */
+    static Drawable glass(Context context, Theme theme, int radiusDp) {
+        return glass(context, theme, theme.glass.fill, radiusDp);
+    }
+
+    /** The soft gradient behind glass screens, so their translucent surfaces read as glass. */
+    static final class Backdrop extends GradientDrawable {
+        Backdrop(Theme theme) {
+            super(Orientation.TOP_BOTTOM, new int[]{
+                theme.glass.backdropTop, theme.glass.backdropMid, theme.glass.backdropBottom
+            });
+        }
+    }
+
+    static Drawable backdrop(Theme theme) { return new Backdrop(theme); }
+
+    static boolean hasBackdrop(View view) { return view.getBackground() instanceof Backdrop; }
+
     static TextView button(Context context, Theme theme, String label, boolean primary) {
         TextView view = text(context, label, 15, primary ? theme.onAccent : theme.text, true);
         view.setGravity(Gravity.CENTER);
         view.setMinHeight(dp(context, MIN_TOUCH_DP));
         view.setMinWidth(dp(context, MIN_TOUCH_DP));
-        view.setPadding(dp(context, 14), dp(context, 8), dp(context, 14), dp(context, 8));
-        view.setBackground(background(context, primary ? theme.accent : theme.panel,
-                primary ? 0 : theme.line, 14));
+        view.setPadding(dp(context, 18), dp(context, 8), dp(context, 18), dp(context, 8));
+        view.setBackground(primary ? background(context, theme.accent, 0, PILL_RADIUS_DP)
+                : glass(context, theme, PILL_RADIUS_DP));
         view.setFocusable(true);
         setButtonRole(view);
         pressable(view, theme);

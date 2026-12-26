@@ -21,6 +21,7 @@ final class SettingsController: UITableViewController {
         title = "Settings"
         navigationItem.largeTitleDisplayMode = .always
         tableView.backgroundColor = Palette.background
+        tableView.backgroundView = GradientBackdrop()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -68,7 +69,7 @@ final class SettingsController: UITableViewController {
     ) -> UITableViewCell {
         let row = sections[indexPath.section].rows[indexPath.row]
         let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
-        cell.backgroundColor = Palette.panel
+        cell.backgroundConfiguration = .frostedCell()
         cell.selectionStyle = .none
         switch row {
         case .appearance: configureAppearance(cell)
@@ -97,6 +98,17 @@ final class SettingsController: UITableViewController {
             cell.contentConfiguration = content
         }
         return cell
+    }
+
+    /// Only rows that do something on a tap light up; the frosted background would otherwise
+    /// highlight every row, whatever its selection style.
+    override func tableView(
+        _ tableView: UITableView, shouldHighlightRowAt indexPath: IndexPath
+    ) -> Bool {
+        switch sections[indexPath.section].rows[indexPath.row] {
+        case .proStatus, .restore: return true
+        case .appearance, .analytics, .notice, .version: return false
+        }
     }
 
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {

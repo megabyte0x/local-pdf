@@ -15,6 +15,8 @@ final class ProController: UIViewController {
     ]
     private static let primaryHeight: CGFloat = 54
     private static let horizontalMargin: CGFloat = 24
+    private static let featuresRadius: CGFloat = 24
+    private static let featuresInset: CGFloat = 18
 
     private let scroll = UIScrollView()
     private let content = UIStackView()
@@ -27,6 +29,7 @@ final class ProController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = Palette.background
+        view.addBackdrop()
         content.axis = .vertical
         content.spacing = 14
         content.alignment = .fill
@@ -56,6 +59,7 @@ final class ProController: UIViewController {
             actions.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -margin),
             actions.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -12)
         ])
+        primary.tintColor = Palette.pro
         primary.addAction(UIAction { [weak self] _ in self?.primaryTapped() }, for: .touchUpInside)
         primary.heightAnchor.constraint(greaterThanOrEqualToConstant: Self.primaryHeight)
             .isActive = true
@@ -164,12 +168,25 @@ final class ProController: UIViewController {
             row.accessibilityLabel = "\(feature.title), \(feature.detail)"
             list.addArrangedSubview(row)
         }
-        content.setCustomSpacing(22, after: content.arrangedSubviews.last ?? list)
-        content.addArrangedSubview(list)
+        list.translatesAutoresizingMaskIntoConstraints = false
+        let card = UIView()
+        card.addGlassBackground(cornerRadius: Self.featuresRadius)
+        if !Glass.isLiquid { card.setDynamicBorder(Palette.line) }
+        card.addSubview(list)
+        let inset = Self.featuresInset
+        NSLayoutConstraint.activate([
+            list.topAnchor.constraint(equalTo: card.topAnchor, constant: inset),
+            list.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -inset),
+            list.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: inset),
+            list.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -inset)
+        ])
+        content.setCustomSpacing(22, after: content.arrangedSubviews.last ?? card)
+        content.addArrangedSubview(card)
     }
 
     private func filledButton(_ title: String, action: @escaping () -> Void) -> UIButton {
         let button = UIButton(configuration: Self.primaryConfiguration(title))
+        button.tintColor = Palette.pro
         button.addAction(UIAction { _ in action() }, for: .touchUpInside)
         button.heightAnchor.constraint(greaterThanOrEqualToConstant: Self.primaryHeight)
             .isActive = true
@@ -190,13 +207,16 @@ final class ProController: UIViewController {
         return button
     }
 
+    /// Violet prominent glass on iOS 26 (a capsule, as system glass buttons are); the violet
+    /// filled button with 16pt corners before.
     private static func primaryConfiguration(_ title: String) -> UIButton.Configuration {
-        var configuration = UIButton.Configuration.filled()
+        var configuration = UIButton.Configuration.prominentAction(tint: Palette.pro,
+                                                                   foreground: Palette.onPro)
         configuration.title = title
-        configuration.baseBackgroundColor = Palette.pro
-        configuration.baseForegroundColor = Palette.onPro
-        configuration.cornerStyle = .fixed
-        configuration.background.cornerRadius = 16
+        if !Glass.isLiquid {
+            configuration.cornerStyle = .fixed
+            configuration.background.cornerRadius = 16
+        }
         configuration.titleTextAttributesTransformer = font(.headline, weight: .semibold)
         return configuration
     }

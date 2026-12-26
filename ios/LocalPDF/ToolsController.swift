@@ -16,6 +16,7 @@ final class ToolsController: UITableViewController, UISearchResultsUpdating {
         title = "Tools"
         navigationItem.largeTitleDisplayMode = .always
         tableView.backgroundColor = Palette.background
+        tableView.backgroundView = GradientBackdrop()
         search.searchResultsUpdater = self
         search.obscuresBackgroundDuringPresentation = false
         navigationItem.searchController = search
@@ -121,7 +122,7 @@ final class ToolsController: UITableViewController, UISearchResultsUpdating {
         content.secondaryText = tool.description
         content.secondaryTextProperties.color = Palette.muted
         cell.contentConfiguration = content
-        cell.backgroundColor = Palette.panel
+        cell.backgroundConfiguration = .frostedCell()
         let premium = PremiumAccess.shared
         if premium.isPremium(tool.path) && !premium.unlocked {
             let badge = BadgeLabel("Pro")

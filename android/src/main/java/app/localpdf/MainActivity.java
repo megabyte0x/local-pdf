@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.window.OnBackInvokedCallback;
@@ -52,7 +53,7 @@ public class MainActivity extends Activity {
     private String readerTool;
     private NavBar.Tab tab = NavBar.Tab.HOME;
     private View screen;
-    private LinearLayout shell;
+    private FrameLayout shell;
     private FrameLayout tabContent;
     private NavBar navBar;
     /** Kept so the search and filters survive tab switches. */
@@ -210,12 +211,22 @@ public class MainActivity extends Activity {
 
     private void buildShell() {
         assert shell == null;
-        shell = Ui.column(this);
-        shell.setBackgroundColor(theme.bg);
+        shell = new FrameLayout(this);
+        shell.setBackground(Ui.backdrop(theme));
         tabContent = new FrameLayout(this);
-        shell.addView(tabContent, new LinearLayout.LayoutParams(-1, 0, 1));
+        shell.addView(tabContent, new FrameLayout.LayoutParams(-1, -1));
         navBar = new NavBar(this, theme, this::selectTab);
-        shell.addView(navBar, new LinearLayout.LayoutParams(-1, -2));
+        // The bar floats over the tab, which scrolls beneath it.
+        FrameLayout.LayoutParams navSize = new FrameLayout.LayoutParams(-1, -2,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        navSize.leftMargin = dp(NavBar.SIDE_MARGIN_DP);
+        navSize.rightMargin = dp(NavBar.SIDE_MARGIN_DP);
+        navSize.bottomMargin = dp(NavBar.BOTTOM_MARGIN_DP);
+        shell.addView(navBar, navSize);
+        navBar.addOnLayoutChangeListener((view, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (bottom - top != oldBottom - oldTop) clearNavBar();
+        });
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             shell.setOnApplyWindowInsetsListener((view, insets) -> {
                 Insets bars = Ui.systemBars(insets);
@@ -224,12 +235,33 @@ public class MainActivity extends Activity {
                 boolean typing = ime.bottom > bars.bottom;
                 view.setPadding(bars.left, 0, bars.right, 0);
                 tabContent.setPadding(0, bars.top, 0, typing ? ime.bottom : 0);
-                navBar.setPadding(0, 0, 0, bars.bottom);
+                FrameLayout.LayoutParams size =
+                        (FrameLayout.LayoutParams) navBar.getLayoutParams();
+                size.bottomMargin = dp(NavBar.BOTTOM_MARGIN_DP) + bars.bottom;
+                navBar.setLayoutParams(size);
                 navBar.setVisibility(typing ? View.GONE : View.VISIBLE);
+                clearNavBar();
                 return insets;
             });
         } else {
             shell.setFitsSystemWindows(true);
+        }
+    }
+
+    /** Lets the current tab scroll under the floating bar while its last row still clears it. */
+    private void clearNavBar() {
+        if (tabContent == null || navBar == null || tabContent.getChildCount() == 0) return;
+        int clearancePx = navBar.getVisibility() == View.VISIBLE ? navBar.clearancePx() : 0;
+        View page = tabContent.getChildAt(0);
+        if (page instanceof ToolsView) {
+            ((ToolsView) page).clearBottom(clearancePx);
+        } else if (page instanceof ScrollView) {
+            ScrollView scroll = (ScrollView) page;
+            scroll.setClipToPadding(false);
+            scroll.setPadding(scroll.getPaddingLeft(), scroll.getPaddingTop(),
+                    scroll.getPaddingRight(), clearancePx);
+        } else {
+            assert false : "a tab page that cannot clear the bar";
         }
     }
 
@@ -244,6 +276,7 @@ public class MainActivity extends Activity {
             case SETTINGS -> settingsView();
         };
         tabContent.addView(page, new FrameLayout.LayoutParams(-1, -1));
+        clearNavBar();
         navBar.select(next);
         updateBack();
         if (next == NavBar.Tab.HOME) {
@@ -292,7 +325,7 @@ public class MainActivity extends Activity {
         disposeWeb();
         toolPath = null;
         LinearLayout frame = Ui.column(this);
-        frame.setBackgroundColor(theme.bg);
+        frame.setBackground(Ui.backdrop(theme));
         Ui.fitSystemBars(frame, true, true);
         frame.addView(topBar("Tools for this PDF",
                 PdfContent.displayName(getContentResolver(), readerPdf), this::finish),
@@ -309,6 +342,7 @@ public class MainActivity extends Activity {
         backButton.setContentDescription("Back");
         backButton.setFocusable(true);
         Ui.setButtonRole(backButton);
+        backButton.setBackground(Ui.glass(this, theme, Ui.PILL_RADIUS_DP));
         Ui.pressable(backButton, theme);
         backButton.setOnClickListener(view -> back.run());
         backButton.addView(new Icon(this, Icon.Glyph.BACK, theme.text),
@@ -337,6 +371,7 @@ public class MainActivity extends Activity {
         if (next.getParent() instanceof ViewGroup) ((ViewGroup) next.getParent()).removeView(next);
         setContentView(next);
         screen = next;
+        theme.styleBars(getWindow(), Ui.hasBackdrop(next));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) next.requestApplyInsets();
         updateBack();
     }

@@ -22,6 +22,7 @@ final class HomeController: UIViewController {
         navigationItem.title = "Local PDF"
         navigationItem.largeTitleDisplayMode = .always
         view.backgroundColor = Palette.background
+        view.addBackdrop()
         catalog = (try? Tool.catalog()) ?? []
         layout()
         buildContent()
@@ -188,12 +189,14 @@ final class HomeController: UIViewController {
 
 }
 
-/// The violet "Pro trial · N days left … See Pro ›" strip.
+/// The violet "Pro trial · N days left … See Pro ›" strip, on violet-tinted glass.
 private final class ProRow: UIControl {
+    private static let cornerRadius: CGFloat = 22
+    private var content = UIView()
+
     init(text: String, action: UIAction) {
         super.init(frame: .zero)
-        backgroundColor = Palette.proSoft
-        layer.cornerRadius = 14
+        addGlassBackground(cornerRadius: Self.cornerRadius, tint: Palette.proSoft)
         let label = UILabel.make(text, style: .subheadline, weight: .semibold, color: Palette.pro)
         let more = UILabel.make("See Pro ›", style: .subheadline, weight: .medium,
                                 color: Palette.pro)
@@ -207,9 +210,10 @@ private final class ProRow: UIControl {
         content.isUserInteractionEnabled = false
         content.translatesAutoresizingMaskIntoConstraints = false
         addSubview(content)
+        self.content = content
         NSLayoutConstraint.activate([
-            content.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 14),
-            content.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
+            content.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
+            content.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
             content.topAnchor.constraint(equalTo: topAnchor, constant: 12),
             content.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -12),
             heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
@@ -223,30 +227,28 @@ private final class ProRow: UIControl {
     required init?(coder: NSCoder) { return nil }
 
     override var isHighlighted: Bool {
-        didSet { alpha = isHighlighted ? 0.6 : 1 }
+        didSet { showPress(isHighlighted, content: content) }
     }
 }
 
-/// The one-time, non-blocking question about anonymous usage counts.
+/// The one-time, non-blocking question about anonymous usage counts, on a glass card.
 private final class ConsentCard: UIView {
+    private static let cornerRadius: CGFloat = 22
+
     init(decide: @escaping (Bool) -> Void) {
         super.init(frame: .zero)
-        backgroundColor = Palette.panel
-        layer.cornerRadius = 16
-        setDynamicBorder(Palette.line)
+        addGlassBackground(cornerRadius: Self.cornerRadius)
+        if !Glass.isLiquid { setDynamicBorder(Palette.line) }
         let title = UILabel.make("Share anonymous usage counts?", style: .headline,
                                  weight: .semibold)
         let body = UILabel.make(Analytics.disclosure, style: .footnote, color: Palette.muted)
-        var allowConfiguration = UIButton.Configuration.filled()
+        var allowConfiguration = UIButton.Configuration.prominentAction()
         allowConfiguration.title = "Allow"
-        allowConfiguration.baseBackgroundColor = Palette.accent
-        allowConfiguration.baseForegroundColor = Palette.onAccent
-        allowConfiguration.cornerStyle = .large
         let allow = UIButton(configuration: allowConfiguration)
+        allow.tintColor = Palette.accent
         allow.addAction(UIAction { _ in decide(true) }, for: .touchUpInside)
-        var declineConfiguration = UIButton.Configuration.plain()
+        var declineConfiguration = UIButton.Configuration.secondaryAction()
         declineConfiguration.title = "No thanks"
-        declineConfiguration.baseForegroundColor = Palette.text
         let decline = UIButton(configuration: declineConfiguration)
         decline.addAction(UIAction { _ in decide(false) }, for: .touchUpInside)
         for button in [allow, decline] {
@@ -263,10 +265,10 @@ private final class ConsentCard: UIView {
         content.translatesAutoresizingMaskIntoConstraints = false
         addSubview(content)
         NSLayoutConstraint.activate([
-            content.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 14),
-            content.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -14),
-            content.topAnchor.constraint(equalTo: topAnchor, constant: 14),
-            content.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -14)
+            content.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
+            content.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            content.topAnchor.constraint(equalTo: topAnchor, constant: 16),
+            content.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -16)
         ])
     }
     required init?(coder: NSCoder) { return nil }

@@ -44,7 +44,7 @@ final class ToolsView extends LinearLayout {
         this.premium = premium;
         this.onTool = onTool;
         setOrientation(VERTICAL);
-        setBackgroundColor(theme.bg);
+        // Transparent: the screen's backdrop shows through the glass search field and panels.
         LinearLayout top = Ui.column(context);
         top.setPadding(dp(20), dp(title == null ? 8 : 28), dp(20), 0);
         if (title != null) top.addView(Ui.title(context, theme, title));
@@ -72,6 +72,13 @@ final class ToolsView extends LinearLayout {
         refresh();
         watchSearch();
         assert results.getParent() == list && list.getParent() == scroll;
+    }
+
+    /** Lets the list scroll under a floating bar while its last row still clears it. */
+    void clearBottom(int px) {
+        assert px >= 0;
+        scroll.setPadding(scroll.getPaddingLeft(), scroll.getPaddingTop(),
+                scroll.getPaddingRight(), px);
     }
 
     /** Moves focus to the search field and shows the keyboard. */
@@ -119,7 +126,7 @@ final class ToolsView extends LinearLayout {
         LinearLayout field = Ui.row(context);
         field.setMinimumHeight(dp(Ui.MIN_TOUCH_DP));
         field.setPadding(dp(14), 0, dp(8), 0);
-        field.setBackground(Ui.background(context, theme.panel, theme.line, 14));
+        field.setBackground(Ui.glass(context, theme, Ui.PILL_RADIUS_DP));
         field.addView(new Icon(context, Icon.Glyph.SEARCH, theme.muted),
                 new LayoutParams(dp(18), dp(18)));
         field.addView(search, new LayoutParams(0, -2, 1));
@@ -183,9 +190,10 @@ final class ToolsView extends LinearLayout {
             boolean selected = category.contentEquals(chip.getText());
             chip.setSelected(selected);
             chip.setTextColor(selected ? theme.bg : theme.text);
-            chip.setBackground(new InsetDrawable(Ui.background(context,
-                    selected ? theme.text : theme.panel, selected ? 0 : theme.line,
-                    CHIP_VISUAL_HEIGHT_DP / 2), 0, insetPx, 0, insetPx));
+            chip.setBackground(new InsetDrawable(selected
+                    ? Ui.background(context, theme.text, 0, CHIP_VISUAL_HEIGHT_DP / 2)
+                    : Ui.glass(context, theme, CHIP_VISUAL_HEIGHT_DP / 2),
+                    0, insetPx, 0, insetPx));
             Ui.pressable(chip, theme);
         }
     }
@@ -216,7 +224,7 @@ final class ToolsView extends LinearLayout {
         results.addView(heading, Ui.spaced(context, -1, -2, results.getChildCount() == 0
                 ? 8 : 18));
         LinearLayout panel = Ui.column(context);
-        panel.setBackground(Ui.background(context, theme.panel, theme.line, 16));
+        panel.setBackground(Ui.glass(context, theme, Ui.CARD_RADIUS_DP));
         panel.setClipToOutline(true);
         for (int index = 0; index < tools.size(); index++) {
             if (index > 0) {
@@ -269,7 +277,7 @@ final class ToolsView extends LinearLayout {
     private LinearLayout createNoResults() {
         LinearLayout empty = Ui.column(context);
         empty.setPadding(dp(16), dp(16), dp(16), dp(16));
-        empty.setBackground(Ui.background(context, theme.panel, theme.line, 16));
+        empty.setBackground(Ui.glass(context, theme, Ui.CARD_RADIUS_DP));
         TextView title = Ui.heading(context, theme.text, "No matching tools", 16);
         title.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
         empty.addView(title);
