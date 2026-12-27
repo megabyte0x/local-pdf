@@ -77,9 +77,12 @@ public class ScanActivity extends Activity {
     private CropView crop;
     private OnBackInvokedCallback scanBack;
     private int rotationDegrees, filter;
+    private Theme theme;
 
     @Override protected void onCreate(Bundle state) {
+        theme = Theme.applyTo(this);
         super.onCreate(state);
+        theme.styleBars(getWindow());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             scanBack = this::backFromScan;
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -195,7 +198,7 @@ public class ScanActivity extends Activity {
         preview = new TextureView(this);
         cameraFrame.addView(preview, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         cameraFrame.addView(new Guide(), new FrameLayout.LayoutParams(-1, -1));
-        cameraMessage = Ui.text(this, "", 14, Ui.TEXT, false);
+        cameraMessage = Ui.text(this, "", 14, Theme.CAMERA_TEXT, false);
         cameraMessage.setGravity(Gravity.CENTER);
         cameraMessage.setPadding(dp(20), 0, dp(20), 0);
         cameraFrame.addView(cameraMessage, new FrameLayout.LayoutParams(-1, -1));
@@ -222,19 +225,19 @@ public class ScanActivity extends Activity {
 
     private void addCameraControls(LinearLayout root) {
         LinearLayout controls = controls(root);
-        flashButton = Ui.button(this, "Flash off", false);
+        flashButton = Ui.button(this, theme, "Flash off", false);
         flashButton.setVisibility(View.GONE);
         flashButton.setOnClickListener(v -> setFlash());
         slot(controls, flashButton);
-        capture = Ui.button(this, "Capture", true);
+        capture = Ui.button(this, theme, "Capture", true);
         setCaptureEnabled(false);
         capture.setOnClickListener(v -> takePhoto());
         slot(controls, capture);
-        TextView importPhoto = Ui.button(this, "Import", false);
+        TextView importPhoto = Ui.button(this, theme, "Import", false);
         importPhoto.setOnClickListener(v -> importPhoto());
         slot(controls, importPhoto);
         if (!pages.isEmpty()) {
-            TextView review = Ui.button(this, "Review " + pageCount(), false);
+            TextView review = Ui.button(this, theme, "Review " + pageCount(), false);
             review.setOnClickListener(v -> showReview());
             fullAction(root, review);
         }
@@ -493,13 +496,13 @@ public class ScanActivity extends Activity {
         crop = new CropView(this, bitmap, points);
         root.addView(crop, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout options = controls(root);
-        TextView rotate = Ui.button(this, "Rotate", false);
+        TextView rotate = Ui.button(this, theme, "Rotate", false);
         rotate.setOnClickListener(v -> rotateCrop());
         slot(options, rotate);
-        TextView reset = Ui.button(this, "Full frame", false);
+        TextView reset = Ui.button(this, theme, "Full frame", false);
         reset.setOnClickListener(v -> crop.setPoints(ScanImages.fullFrame()));
         slot(options, reset);
-        TextView chooseFilter = Ui.button(this, FILTERS[filter], false);
+        TextView chooseFilter = Ui.button(this, theme, FILTERS[filter], false);
         chooseFilter.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("Page filter")
                 .setSingleChoiceItems(FILTERS, filter, (dialog, which) -> {
                     filter = which;
@@ -507,7 +510,7 @@ public class ScanActivity extends Activity {
                     dialog.dismiss();
                 }).setNegativeButton("Cancel", null).show());
         slot(options, chooseFilter);
-        TextView keep = Ui.button(this, "Keep page", true);
+        TextView keep = Ui.button(this, theme, "Keep page", true);
         keep.setOnClickListener(v -> keepPage());
         fullAction(root, keep);
         showScreen(root);
@@ -593,10 +596,10 @@ public class ScanActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         for (int i = 0; i < pages.size(); i++) addPageRow(list, i);
         LinearLayout actions = controls(root);
-        TextView more = Ui.button(this, "Add page", false);
+        TextView more = Ui.button(this, theme, "Add page", false);
         more.setOnClickListener(v -> showCamera());
         slot(actions, more);
-        TextView save = Ui.button(this, "Save PDF", true);
+        TextView save = Ui.button(this, theme, "Save PDF", true);
         save.setEnabled(!pages.isEmpty() && pendingSave == null);
         save.setOnClickListener(v -> save());
         slot(actions, save);
@@ -608,7 +611,7 @@ public class ScanActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setPadding(dp(10), dp(9), dp(10), dp(9));
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(Ui.background(this, Ui.PANEL, Ui.LINE, 12));
+        row.setBackground(Ui.background(this, theme.panel, theme.line, 12));
         LinearLayout.LayoutParams rowSize = new LinearLayout.LayoutParams(-1, -2);
         rowSize.topMargin = dp(7);
         list.addView(row, rowSize);
@@ -617,7 +620,7 @@ public class ScanActivity extends Activity {
         row.addView(thumb, new LinearLayout.LayoutParams(dp(59), dp(74)));
         File page = pages.get(index);
         FILES.execute(() -> loadThumbnail(page, thumb));
-        TextView title = Ui.text(this, "Page " + (index + 1), 15, Ui.TEXT, true);
+        TextView title = Ui.text(this, "Page " + (index + 1), 15, theme.text, true);
         title.setPadding(dp(8), 0, 0, 0);
         row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         smallAction(row, "↑", "Move page up", index > 0, () -> reorder(index, index - 1));
@@ -801,9 +804,9 @@ public class ScanActivity extends Activity {
     }
 
     private void showLoading(String label) {
-        TextView status = Ui.text(this, label, 17, Ui.TEXT, true);
+        TextView status = Ui.text(this, label, 17, theme.text, true);
         status.setGravity(Gravity.CENTER);
-        status.setBackgroundColor(Ui.BG);
+        status.setBackgroundColor(theme.bg);
         showScreen(status);
     }
 
@@ -821,19 +824,19 @@ public class ScanActivity extends Activity {
 
     private LinearLayout shell(String title, String subtitle) {
         LinearLayout root = Ui.column(this);
-        root.setBackgroundColor(Ui.BG);
+        root.setBackgroundColor(theme.bg);
         LinearLayout heading = new LinearLayout(this);
         heading.setPadding(dp(13), dp(7), dp(12), dp(12));
         heading.setGravity(Gravity.CENTER_VERTICAL);
-        TextView back = Ui.button(this, "‹", false);
+        TextView back = Ui.button(this, theme, "‹", false);
         back.setTextSize(24);
         back.setContentDescription("Back");
         back.setOnClickListener(v -> backFromScan());
         heading.addView(back, new LinearLayout.LayoutParams(dp(48), -2));
         LinearLayout labels = Ui.column(this);
         labels.setPadding(dp(12), 0, 0, 0);
-        labels.addView(Ui.text(this, title, 20, Ui.TEXT, true));
-        labels.addView(Ui.text(this, subtitle, 13, Ui.MUTED, false));
+        labels.addView(Ui.text(this, title, 20, theme.text, true));
+        labels.addView(Ui.text(this, subtitle, 13, theme.muted, false));
         heading.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
         root.addView(heading);
         return root;
@@ -860,7 +863,7 @@ public class ScanActivity extends Activity {
 
     private void smallAction(LinearLayout row, String label, String hint, boolean enabled,
             Runnable action) {
-        TextView button = Ui.button(this, label, false);
+        TextView button = Ui.button(this, theme, label, false);
         button.setTextSize(18);
         button.setPadding(0, 0, 0, 0);
         button.setEnabled(enabled);
@@ -924,7 +927,7 @@ public class ScanActivity extends Activity {
             float topPx = (getHeight() - heightPx) / 2f + dp(20);
             float bottomPx = getHeight() - topPx;
             if (rightPx <= leftPx || bottomPx <= topPx) return;
-            paint.setColor(Ui.ACCENT);
+            paint.setColor(Theme.CAMERA_ACCENT);
             paint.setStrokeWidth(dp(2));
             paint.setStrokeCap(Paint.Cap.ROUND);
             int edgePx = dp(23);

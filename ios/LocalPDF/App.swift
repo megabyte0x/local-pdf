@@ -1,4 +1,3 @@
-import PDFKit
 import UIKit
 import UniformTypeIdentifiers
 
@@ -7,36 +6,31 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {}
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
-    private let home = HomeController()
+    private let root = MainTabController()
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
                options connectionOptions: UIScene.ConnectionOptions) {
         guard let scene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: scene)
         PremiumAccess.shared.start()
-        let navigation = UINavigationController(rootViewController: home)
-        navigation.navigationBar.prefersLargeTitles = true
-        window.rootViewController = navigation
+        window.rootViewController = root
+        Appearance.current.apply(to: window)
         window.makeKeyAndVisible()
         self.window = window
         if let url = connectionOptions.urlContexts.first?.url {
-            home.openPDF(url)
+            root.openExternalPDF(url)
         }
     }
 
     func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
         if let url = contexts.first?.url {
-            home.navigationController?.dismiss(animated: false)
-            home.navigationController?.popToRootViewController(animated: false)
-            home.openPDF(url)
+            root.openExternalPDF(url)
         }
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
         Task { await PremiumAccess.shared.refresh() }
-        let current = home.navigationController?.topViewController
-        guard let tool = current as? WebToolController else { return }
-        tool.resumeServer()
+        root.resumeVisibleTool()
     }
 }
 
@@ -52,6 +46,12 @@ extension UIViewController {
             title: "Local PDF", message: error.localizedDescription, preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+
+    func showNotice(_ message: String, title: String = "Local PDF Pro") {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Done", style: .default))
         present(alert, animated: true)
     }
 
@@ -131,6 +131,10 @@ struct Tool: Decodable {
     let path: String
     let title: String
     let description: String
+    /// A search-only alias: search finds it, browsing lists leave it out.
+    let hidden: Bool?
+
+    var isHidden: Bool { hidden == true }
 
     var page: String {
         let parts = path.split(separator: "?", maxSplits: 1)
@@ -156,207 +160,110 @@ struct Tool: Decodable {
                 .replacingOccurrences(of: "Android share sheet", with: "iOS share sheet")
                 .replacingOccurrences(of: "to Gallery", with: "to Photos")
             return Tool(
-                group: tool.group, path: tool.path, title: tool.title, description: description
+                group: tool.group, path: tool.path, title: tool.title, description: description,
+                hidden: tool.hidden
             )
         }
     }
 }
 
-final class HomeController: UITableViewController,
-    UISearchResultsUpdating, UIDocumentPickerDelegate {
-    private let open = Tool(
-        group: "Start here", path: "open-pdf", title: "Open PDF",
-        description: "Read a document from Files"
-    )
-    private let search = UISearchController(searchResultsController: nil)
-    private var catalog = [Tool]()
-    private var sections = [(title: String, tools: [Tool])]()
+/// The root: Home, Tools and Settings tabs, each with its own navigation stack. It also owns
+/// opening tools and PDFs, so every tab opens them the same way.
+final class MainTabController: UITabBarController, UIDocumentPickerDelegate {
+    private enum Tab: Int, CaseIterable { case home, tools, settings }
+
+    private let home = HomeController()
+    private let tools = ToolsController()
+    private let settings = SettingsController()
     private var shareSelectedFile = false
 
-    init() { super.init(style: .insetGrouped) }
+    init() {
+        super.init(nibName: nil, bundle: nil)
+        viewControllers = [
+            Self.navigation(home, title: "Home", symbol: "house"),
+            Self.navigation(tools, title: "Tools", symbol: "square.grid.2x2"),
+            Self.navigation(settings, title: "Settings", symbol: "gearshape")
+        ]
+        assert(viewControllers?.count == Tab.allCases.count)
+    }
     required init?(coder: NSCoder) { return nil }
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        title = "Local PDF"
-        var buttons: [UIBarButtonItem] = []
-        if PremiumAccess.shared.configured {
-            buttons.append(UIBarButtonItem(
-                title: "Premium", style: .plain, target: self, action: #selector(showPremium)
-            ))
-        }
-        if Analytics.shared.available {
-            buttons.append(UIBarButtonItem(
-                title: "Settings", style: .plain, target: self, action: #selector(showSettings)
-            ))
-        }
-        navigationItem.rightBarButtonItems = buttons
-        search.searchResultsUpdater = self
-        search.searchBar.placeholder = "Search PDF tools"
-        search.obscuresBackgroundDuringPresentation = false
-        navigationItem.searchController = search
-        navigationItem.hidesSearchBarWhenScrolling = false
-        definesPresentationContext = true
-        do { catalog = try Tool.catalog().filter { $0.path != open.path } }
-        catch {
-            let footer = UILabel(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: 64))
-            footer.text = error.localizedDescription
-            footer.textAlignment = .center
-            footer.numberOfLines = 0
-            tableView.tableFooterView = footer
-        }
-        updateSearchResults(for: search)
+    private static func navigation(_ root: UIViewController, title: String,
+                                   symbol: String) -> UINavigationController {
+        let navigation = UINavigationController(rootViewController: root)
+        navigation.tabBarItem = UITabBarItem(
+            title: title, image: UIImage(systemName: symbol),
+            selectedImage: UIImage(systemName: symbol + ".fill")
+        )
+        let bar = navigation.navigationBar
+        bar.prefersLargeTitles = true
+        let titleColor: [NSAttributedString.Key: Any] = [.foregroundColor: Palette.text]
+        let standard = UINavigationBarAppearance()
+        standard.configureWithDefaultBackground()
+        standard.titleTextAttributes = titleColor
+        standard.largeTitleTextAttributes = titleColor
+        let edge = UINavigationBarAppearance()
+        edge.configureWithTransparentBackground()
+        edge.titleTextAttributes = titleColor
+        edge.largeTitleTextAttributes = titleColor
+        bar.standardAppearance = standard
+        bar.compactAppearance = standard
+        bar.scrollEdgeAppearance = edge
+        return navigation
     }
 
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        let analytics = Analytics.shared
-        analytics.record(.screen_view, "home")
-        guard analytics.available, !analytics.decided, presentedViewController == nil else { return }
-        let alert = UIAlertController(title: "Share anonymous analytics?",
-                                      message: Analytics.disclosure, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Decline", style: .default) { _ in
-            analytics.setEnabled(false)
-        })
-        alert.addAction(UIAlertAction(title: "Allow", style: .default) { _ in
-            analytics.setEnabled(true)
-            analytics.record(.screen_view, "home")
-        })
-        present(alert, animated: true)
-    }
-
-    @objc private func showSettings() {
-        let settings = UIViewController()
-        settings.title = "Settings"
-        settings.view.backgroundColor = .systemBackground
-        let label = UILabel()
-        label.text = "Share anonymous analytics"
-        label.numberOfLines = 0
-        let toggle = UISwitch()
-        toggle.accessibilityLabel = label.text
-        toggle.isOn = Analytics.shared.enabled
-        toggle.addAction(UIAction { [weak toggle] _ in
-            if let toggle { Analytics.shared.setEnabled(toggle.isOn) }
-        }, for: .valueChanged)
-        let row = UIStackView(arrangedSubviews: [label, toggle])
-        row.spacing = 12
-        row.alignment = .center
-        row.translatesAutoresizingMaskIntoConstraints = false
-        settings.view.addSubview(row)
-        let margins = settings.view.layoutMarginsGuide
-        NSLayoutConstraint.activate([
-            row.leadingAnchor.constraint(equalTo: margins.leadingAnchor),
-            row.trailingAnchor.constraint(equalTo: margins.trailingAnchor),
-            row.topAnchor.constraint(equalTo: settings.view.safeAreaLayoutGuide.topAnchor,
-                                     constant: 20)
-        ])
-        navigationController?.pushViewController(settings, animated: true)
-    }
-
-    func updateSearchResults(for searchController: UISearchController) {
-        let words = (searchController.searchBar.text ?? "").split(whereSeparator: \.isWhitespace)
-        if words.isEmpty {
-            let scan = catalog.first { $0.path == "scan" }
-            let quick = ["merge-pdf", "compress-pdf", "pdf-images"].compactMap { path in
-                catalog.first { $0.path == path }
-            }
-            sections = [("Start here", [open] + [scan].compactMap { $0 })]
-            if !quick.isEmpty { sections.append(("Quick tools", quick)) }
-            let shortcutSections = sections.count
-            var groupIndices = [String: Int]()
-            for tool in catalog {
-                if let index = groupIndices[tool.group] {
-                    sections[index].tools.append(tool)
-                } else {
-                    groupIndices[tool.group] = sections.count
-                    sections.append((tool.group, [tool]))
-                }
-            }
-            assert(sections.count == groupIndices.count + shortcutSections)
-        } else {
-            let matches = ([open] + catalog).filter { tool in
-                let text = "\(tool.title) \(tool.description) \(tool.path)"
-                return words.allSatisfy { text.localizedCaseInsensitiveContains(String($0)) }
-            }
-            sections = matches.isEmpty ? [] : [("Search results", matches)]
+    private func navigation(for tab: Tab) -> UINavigationController? {
+        guard let controllers = viewControllers, controllers.indices.contains(tab.rawValue) else {
+            return nil
         }
-        if sections.isEmpty {
-            var empty = UIContentUnavailableConfiguration.search()
-            empty.secondaryText = "Try another search or clear the current search."
-            empty.button = .bordered()
-            empty.button.title = "Clear search"
-            empty.buttonProperties.primaryAction = UIAction { [weak self] _ in
-                guard let self else { return }
-                self.search.searchBar.text = nil
-                self.updateSearchResults(for: self.search)
-            }
-            contentUnavailableConfiguration = empty
-        } else {
-            contentUnavailableConfiguration = nil
-        }
-        tableView.reloadData()
+        return controllers[tab.rawValue] as? UINavigationController
     }
 
-    override func numberOfSections(in tableView: UITableView) -> Int { sections.count }
-    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        sections[section].tools.count
-    }
-    override func tableView(
-        _ tableView: UITableView, titleForHeaderInSection section: Int
-    ) -> String? {
-        sections[section].title
-    }
-    override func tableView(
-        _ tableView: UITableView, cellForRowAt indexPath: IndexPath
-    ) -> UITableViewCell {
-        let tool = sections[indexPath.section].tools[indexPath.row]
-        let cell = tableView.dequeueReusableCell(withIdentifier: "tool") ??
-            UITableViewCell(style: .default, reuseIdentifier: "tool")
-        var content = UIListContentConfiguration.subtitleCell()
-        content.text = tool.title
-        content.secondaryText = tool.description
-        cell.contentConfiguration = content
-        cell.accessoryType = .disclosureIndicator
-        return cell
+    func showTools(focusSearch: Bool) {
+        selectedIndex = Tab.tools.rawValue
+        navigation(for: .tools)?.popToRootViewController(animated: false)
+        if focusSearch { tools.focusSearch() }
     }
 
-    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let tool = sections[indexPath.section].tools[indexPath.row]
-        tableView.deselectRow(at: indexPath, animated: true)
-        if search.isActive {
-            search.dismiss(animated: true) { [weak self] in
-                self?.openTool(tool)
-            }
-        } else {
-            openTool(tool)
-        }
+    func resumeVisibleTool() {
+        let visible = (selectedViewController as? UINavigationController)?.topViewController
+        guard let tool = visible as? WebToolController else { return }
+        tool.resumeServer()
     }
 
-    private func openTool(_ tool: Tool) {
+    /// Opens a catalog tool on `navigation`, behind the premium gate like everywhere else.
+    func open(_ tool: Tool, in navigation: UINavigationController?) {
         if PremiumAccess.shared.locked(tool.path) {
-            showPremium()
+            presentPremium()
             return
         }
         switch tool.path {
         case "scan":
-            navigationController?.pushViewController(ScannerController(), animated: true)
+            push(ScannerController(), on: navigation)
         case "open-pdf", "from-device":
-            shareSelectedFile = tool.path == "from-device"
-            if shareSelectedFile { Analytics.shared.record(.tool_start, "from-device") }
-            let picker = UIDocumentPickerViewController(
-                forOpeningContentTypes: [.pdf], asCopy: true
-            )
-            picker.delegate = self
-            present(picker, animated: true)
+            pickPDF(share: tool.path == "from-device")
         default:
             let controller = WebToolController(
                 title: tool.title, page: tool.page, analyticsSurface: tool.path
             )
-            navigationController?.pushViewController(controller, animated: true)
+            push(controller, on: navigation)
         }
     }
 
-    @objc private func showPremium() { presentPremium() }
+    private func push(_ controller: UIViewController, on navigation: UINavigationController?) {
+        guard let navigation else { return }
+        controller.hidesBottomBarWhenPushed = true
+        navigation.pushViewController(controller, animated: true)
+    }
+
+    /// Lets the user choose a PDF in Files, then opens it in the reader (or shares it).
+    func pickPDF(share: Bool = false) {
+        shareSelectedFile = share
+        if share { Analytics.shared.record(.tool_start, "from-device") }
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.pdf], asCopy: true)
+        picker.delegate = self
+        present(picker, animated: true)
+    }
 
     func documentPicker(
         _ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]
@@ -376,12 +283,22 @@ final class HomeController: UITableViewController,
         }
     }
 
+    /// A PDF handed over by another app: back to Home, then into the reader.
+    func openExternalPDF(_ url: URL) {
+        dismiss(animated: false)
+        selectedIndex = Tab.home.rawValue
+        navigation(for: .home)?.popToRootViewController(animated: false)
+        openPDF(url)
+    }
+
+    /// Opens `url` in the reader on the Home tab, which then offers its actions once.
     func openPDF(_ url: URL) {
         Analytics.shared.record(.tool_start, "open-pdf")
         do {
             let file = try LocalFile.copyPDF(url)
-            let reader = try ReaderController(file: file)
-            navigationController?.pushViewController(reader, animated: true)
+            let reader = try ReaderController(file: file, offerActions: true)
+            selectedIndex = Tab.home.rawValue
+            push(reader, on: navigation(for: .home))
             Analytics.shared.record(.tool_complete, "open-pdf")
         } catch {
             Analytics.shared.record(.tool_fail, "open-pdf")
@@ -391,124 +308,13 @@ final class HomeController: UITableViewController,
 }
 
 extension UIViewController {
+    /// Shows the Local PDF Pro screen over whatever is on screen now.
     func presentPremium() {
-        let premium = PremiumAccess.shared
-        if premium.unlocked {
-            premiumMessage("Premium tools are already unlocked on this device.")
-            return
-        }
-        guard premium.configured else {
-            premiumMessage("Your 7-day trial has ended. Purchases are not available in this build. " +
-                           "You can still open, share, and use free PDF tools.")
-            return
-        }
-        Task {
-            let product = try? await premium.product()
-            let details = "Premium tools are free for 7 days. After the trial, unlock them with a " +
-                          "one-time purchase. No automatic charge. Free tools and saved files remain available."
-            let alert = UIAlertController(title: "Local PDF Premium",
-                message: details + (product == nil ? "\n\nThe price is unavailable. Try again when online." : ""),
-                preferredStyle: .alert)
-            if let product {
-                alert.addAction(UIAlertAction(title: "Unlock — \(product.displayPrice)", style: .default) { _ in
-                    Task {
-                        do { if let result = try await premium.purchase(product) { self.premiumMessage(result) } }
-                        catch { self.report(error) }
-                    }
-                })
-            }
-            alert.addAction(UIAlertAction(title: "Restore Purchases", style: .default) { _ in
-                Task {
-                    do {
-                        self.premiumMessage(try await premium.restore() ? "Premium purchases restored."
-                            : "No eligible purchase was found for this Apple Account.")
-                    } catch { self.report(error) }
-                }
-            })
-            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-            if viewIfLoaded?.window != nil, presentedViewController == nil { present(alert, animated: true) }
-        }
+        var top: UIViewController = self
+        while let next = top.presentedViewController { top = next }
+        if top is ProController || top.isBeingDismissed { return }
+        let pro = ProController()
+        pro.modalPresentationStyle = .fullScreen
+        top.present(pro, animated: true)
     }
-
-    private func premiumMessage(_ message: String) {
-        let alert = UIAlertController(title: "Local PDF Premium", message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Done", style: .default))
-        present(alert, animated: true)
-    }
-}
-
-final class ReaderController: UIViewController {
-    private let file: LocalFile
-    private let document: PDFDocument
-    private let pdfView = PDFView()
-
-    init(file: LocalFile) throws {
-        guard let document = PDFDocument(url: file.url) else {
-            throw AppError("This PDF could not be opened.")
-        }
-        self.file = file
-        self.document = document
-        super.init(nibName: nil, bundle: nil)
-    }
-    required init?(coder: NSCoder) { return nil }
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        navigationItem.largeTitleDisplayMode = .never
-        title = file.url.lastPathComponent
-        pdfView.autoScales = true
-        pdfView.document = document
-        pdfView.frame = view.bounds
-        pdfView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        view.addSubview(pdfView)
-        navigationItem.rightBarButtonItems = [
-            UIBarButtonItem(
-                title: "Convert", style: .plain, target: self, action: #selector(convert)
-            ),
-            UIBarButtonItem(
-                barButtonSystemItem: .action, target: self, action: #selector(shareCurrent)
-            )
-        ]
-    }
-
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        Analytics.shared.record(.screen_view, "reader")
-        if document.isLocked { unlock() }
-    }
-
-    private func unlock(incorrect: Bool = false) {
-        assert(document.isLocked)
-        let message = incorrect ? "That password was incorrect."
-            : "Enter the password to open this PDF."
-        let alert = UIAlertController(
-            title: "PDF password", message: message, preferredStyle: .alert
-        )
-        alert.addTextField { $0.isSecureTextEntry = true }
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { [weak self] _ in
-            self?.navigationController?.popViewController(animated: true)
-        })
-        alert.addAction(UIAlertAction(title: "Open", style: .default) { [weak self, weak alert] _ in
-            guard let self, let password = alert?.textFields?.first?.text else { return }
-            if self.document.unlock(withPassword: password) {
-                assert(!self.document.isLocked)
-                self.pdfView.document = nil
-                self.pdfView.document = self.document
-                self.pdfView.autoScales = true
-            } else {
-                self.unlock(incorrect: true)
-            }
-        })
-        present(alert, animated: true)
-    }
-
-    @objc private func convert() {
-        let page = "pdf-images.html?reader=\(file.id.uuidString)"
-        let controller = WebToolController(
-            title: "PDF to images", page: page, analyticsSurface: "pdf-images", source: file
-        )
-        navigationController?.pushViewController(controller, animated: true)
-    }
-
-    @objc private func shareCurrent() { share([file.url]) }
 }

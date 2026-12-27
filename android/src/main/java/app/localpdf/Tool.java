@@ -13,7 +13,7 @@ final class Tool {
 
     static {
         group("Open", """
-            open-pdf|Open a PDF|Read a PDF from your device
+            open-pdf|Open a PDF|Read a PDF from your device|hidden
             """);
         group("Organize", """
             merge-pdf|Merge PDFs|Combine files into one PDF
@@ -33,13 +33,13 @@ final class Tool {
             local-tools?tool=split-size|Split by size|Group pages into files under a size limit
             local-tools?tool=split-bookmarks|Split by bookmarks|Separate a PDF by top-level bookmarks
             local-tools?tool=split-text|Split by text|Start a new file when text matches
-            compress-pdf-to-50kb|Compress to 50 KB|Try to reach a target file size
-            compress-pdf-to-100kb|Compress to 100 KB|Try to reach a target file size
-            compress-pdf-to-200kb|Compress to 200 KB|Try to reach a target file size
-            compress-pdf-to-300kb|Compress to 300 KB|Try to reach a target file size
-            compress-pdf-to-500kb|Compress to 500 KB|Try to reach a target file size
-            compress-pdf-to-1mb|Compress to 1 MB|Try to reach a target file size
-            compress-pdf-to-2mb|Compress to 2 MB|Try to reach a target file size
+            compress-pdf-to-50kb|Compress to 50 KB|Try to reach a target file size|hidden
+            compress-pdf-to-100kb|Compress to 100 KB|Try to reach a target file size|hidden
+            compress-pdf-to-200kb|Compress to 200 KB|Try to reach a target file size|hidden
+            compress-pdf-to-300kb|Compress to 300 KB|Try to reach a target file size|hidden
+            compress-pdf-to-500kb|Compress to 500 KB|Try to reach a target file size|hidden
+            compress-pdf-to-1mb|Compress to 1 MB|Try to reach a target file size|hidden
+            compress-pdf-to-2mb|Compress to 2 MB|Try to reach a target file size|hidden
             """);
         group("Edit", """
             edit-pdf|Edit and annotate|Add text, highlight, draw, or add images
@@ -53,7 +53,7 @@ final class Tool {
             bates-numbering|Bates numbering|Apply document-wide identifiers
             edit-metadata|Edit metadata|Change title, author, or keywords
             form-filler|Fill PDF forms|Complete interactive fields
-            edit-pdf|Redact PDF|Apply permanent redactions in the editor
+            edit-pdf|Redact PDF|Apply permanent redactions in the editor|hidden
             pdf-workflow|PDF workflow|Chain PDF operations
             """);
         group("Convert", """
@@ -67,7 +67,7 @@ final class Tool {
             txt-to-pdf|Text to PDF|Convert plain text
             epub-to-pdf|EPUB to PDF|Convert an EPUB ebook
             mobi-to-pdf|MOBI to PDF|Convert a MOBI ebook
-            png-to-pdf|PNG to PDF|Convert PNG images
+            png-to-pdf|PNG to PDF|Convert PNG images|hidden
             local-tools?tool=jfif-pdf|JFIF to PDF|Convert JFIF images without recompression
             local-tools?tool=gif-pdf|GIF to PDF|Convert the first frame of each GIF
             webp-to-pdf|WebP to PDF|Convert WebP images
@@ -148,12 +148,15 @@ final class Tool {
     final String path;
     final String title;
     final String description;
+    /** A search-only alias: found by search, left out of browsing lists. */
+    final boolean hidden;
 
-    private Tool(String group, String path, String title, String description) {
+    private Tool(String group, String path, String title, String description, boolean hidden) {
         this.group = group;
         this.path = path;
         this.title = title;
         this.description = description;
+        this.hidden = hidden;
     }
 
     final boolean matches(String filter, String search) {
@@ -173,8 +176,9 @@ final class Tool {
 
     private static void group(String name, String definition) {
         for (String row : definition.trim().split("\\n")) {
-            String[] parts = row.trim().split("\\|", 3);
-            ALL.add(new Tool(name, parts[0], parts[1], parts[2]));
+            String[] parts = row.trim().split("\\|", 4);
+            assert parts.length == 3 || (parts.length == 4 && parts[3].equals("hidden")) : row;
+            ALL.add(new Tool(name, parts[0], parts[1], parts[2], parts.length == 4));
         }
     }
 }

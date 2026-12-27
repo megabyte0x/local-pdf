@@ -29,22 +29,29 @@ import java.util.Map;
 
 final class LocalWeb extends WebView {
     static final String ORIGIN = "https://appassets.androidplatform.net";
+    /** Serves the PDF a tool was opened with, only when one was given. */
+    static final String PRESET_PATH = "/preset-source.pdf";
+    static final String THEME_PARAMETER = "theme";
     private final MainActivity activity;
+    private final String themeValue;
     private final ImageExports images;
     private final ExportBridge bridge = new ExportBridge();
     private ValueCallback<Uri[]> chooser;
 
-    LocalWeb(MainActivity activity, boolean convertImages, Uri readerSource) {
+    LocalWeb(MainActivity activity, Theme theme, boolean convertImages, Uri readerSource,
+            Uri presetSource) {
         super(activity);
         this.activity = activity;
+        themeValue = theme.queryValue();
         images = convertImages ? new ImageExports(activity) : null;
-        setBackgroundColor(Ui.BG);
+        setBackgroundColor(theme.bg);
         assert readerSource == null || PdfContent.isContentUri(readerSource);
+        assert presetSource == null || PdfContent.isContentUri(presetSource);
         configureSettings(getSettings());
         configureServiceWorkers();
         // The bridge writes to an app-owned temporary file. The user selects the final path.
         addJavascriptInterface(bridge, "LocalPdfExport");
-        setWebViewClient(toolClient(readerSource));
+        setWebViewClient(toolClient(readerSource, presetSource));
         setWebChromeClient(fileChooserClient());
         setDownloadListener((url, agent, disposition, mime, length) -> {
             // The injected script handles blob and data downloads first.
@@ -81,13 +88,24 @@ final class LocalWeb extends WebView {
         });
     }
 
-    private WebViewClient toolClient(Uri readerSource) {
+    /** Adds the resolved theme to a tool page address, keeping any existing query. */
+    static Uri withTheme(Uri page, String theme) {
+        assert Theme.LIGHT.equals(theme) || Theme.DARK.equals(theme) : theme;
+        assert page.getQueryParameter(THEME_PARAMETER) == null : page;
+        return page.buildUpon().appendQueryParameter(THEME_PARAMETER, theme).build();
+    }
+
+    private WebViewClient toolClient(Uri readerSource, Uri presetSource) {
         return new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view,
                     WebResourceRequest request) {
                 Uri url = request.getUrl();
                 String path = url.getPath();
+                if (PRESET_PATH.equals(path) && isLocal(url) && "GET".equals(request.getMethod())) {
+                    return presetSource == null ? empty(404, "Not found")
+                            : PdfContent.open(activity.getContentResolver(), presetSource);
+                }
                 if (images != null
                         && path != null && isLocal(url) && "GET".equals(request.getMethod())) {
                     if (readerSource != null && path.equals("/android-conversion-source.pdf")) {
@@ -112,7 +130,13 @@ final class LocalWeb extends WebView {
                 String tool = path.substring(1).replaceFirst("\\.html$", "");
                 if (tool.equals("local-tools")) tool += "?tool=" + uri.getQueryParameter("tool");
                 if (activity.blockPremium(tool)) return true;
-                return !path.endsWith(".html") && !path.substring(1).matches("[a-z0-9-]+");
+                boolean page = path.endsWith(".html") || path.substring(1).matches("[a-z0-9-]+");
+                if (page && uri.getQueryParameter(THEME_PARAMETER) == null) {
+                    // In-page links to another tool keep the app's light or dark choice.
+                    view.loadUrl(withTheme(uri, themeValue).toString());
+                    return true;
+                }
+                return !page;
             }
 
             @Override

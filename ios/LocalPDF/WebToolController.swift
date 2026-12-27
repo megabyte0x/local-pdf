@@ -4,19 +4,29 @@ import WebKit
 final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDelegate {
     private static let shareImageCountMax = 100
     private static let imageExtensions: Set<String> = ["png", "jpg", "jpeg", "webp"]
+    /// RFC 3986 unreserved ASCII; everything else in a query value is percent-encoded as UTF-8.
+    private static let queryUnreserved = CharacterSet(
+        charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
+    )
     private let page: String
     private let analyticsSurface: String
     private let source: LocalFile?
+    private let presetSource: Bool
     private let images = ImageStore()
     private let voice = OfflineVoice()
     private var web: WKWebView?
     private var transfer: FileTransfer?
     private var performingImageAction = false
 
-    init(title: String, page: String, analyticsSurface: String, source: LocalFile? = nil) {
+    /// With `presetSource`, the page opens with `source` already loaded: the page URL gets
+    /// `preset=1&name=…` and the offline server answers `/preset-source.pdf` with its bytes.
+    init(title: String, page: String, analyticsSurface: String, source: LocalFile? = nil,
+         presetSource: Bool = false) {
+        assert(!presetSource || source != nil)
         self.page = page
         self.analyticsSurface = analyticsSurface
         self.source = source
+        self.presetSource = presetSource && source != nil
         super.init(nibName: nil, bundle: nil)
         self.title = title
         navigationItem.largeTitleDisplayMode = .never
@@ -25,8 +35,49 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = Palette.background
         Task { await loadTool() }
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if presetSource, let source { OfflineServer.shared.presetSource = source.id }
+    }
+
+    /// The light or dark theme the tool page should draw in, from this view's resolved traits.
+    private var pageTheme: String {
+        let windowStyle = view.window?.traitCollection.userInterfaceStyle ?? .unspecified
+        let style = windowStyle == .unspecified ? traitCollection.userInterfaceStyle : windowStyle
+        return style == .dark ? "dark" : "light"
+    }
+
+    /// The bundled page plus the query the web layer reads: `theme`, and for a preset file
+    /// `preset=1&name=<percent-encoded file name>`.
+    private func decoratedPage() -> String {
+        var parameters = ["theme=\(pageTheme)"]
+        if presetSource, let source {
+            let name = source.url.lastPathComponent
+            let encoded = name.addingPercentEncoding(withAllowedCharacters: Self.queryUnreserved)
+            parameters.append("preset=1")
+            parameters.append("name=\(encoded ?? "document.pdf")")
+        }
+        let separator = page.contains("?") ? "&" : "?"
+        return page + separator + parameters.joined(separator: "&")
+    }
+
+    /// `url` with `theme` added, when it is a tool page that does not carry one yet.
+    private func themedPage(_ url: URL) -> URL? {
+        let name = url.lastPathComponent
+        let page = url.pathExtension == "html" || (url.pathExtension.isEmpty && name != "/")
+        guard page, var components = URLComponents(url: url, resolvingAgainstBaseURL: true) else {
+            return nil
+        }
+        var items = components.queryItems ?? []
+        guard !items.contains(where: { $0.name == "theme" }) else { return nil }
+        items.append(URLQueryItem(name: "theme", value: pageTheme))
+        components.queryItems = items
+        guard let themed = components.url, Self.isLocal(themed) else { return nil }
+        return themed
     }
 
     private func loadTool() async {
@@ -55,11 +106,14 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
             if let cookie = OfflineServer.shared.cookie {
                 await configuration.websiteDataStore.httpCookieStore.setCookie(cookie)
             }
-            let relativeURL = URL(string: "/" + page, relativeTo: OfflineServer.origin)
+            if presetSource, let source { OfflineServer.shared.presetSource = source.id }
+            let relativeURL = URL(string: "/" + decoratedPage(), relativeTo: OfflineServer.origin)
             guard let url = relativeURL?.absoluteURL, Self.isLocal(url) else {
                 throw AppError("Could not open this tool.")
             }
             let web = WKWebView(frame: .zero, configuration: configuration)
+            web.isOpaque = false
+            web.backgroundColor = Palette.background
             web.navigationDelegate = self
             web.uiDelegate = self
             web.translatesAutoresizingMaskIntoConstraints = false
@@ -87,6 +141,9 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         if isMovingFromParent {
+            if presetSource, let source, OfflineServer.shared.presetSource == source.id {
+                OfflineServer.shared.presetSource = nil
+            }
             voice.stop()
             transfer = nil
             web?.stopLoading()
@@ -113,6 +170,12 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
             if PremiumAccess.shared.locked(path) {
                 decisionHandler(.cancel)
                 presentPremium()
+                return
+            }
+            if let themed = themedPage(url) {
+                // In-page links to another tool keep the app's light or dark choice.
+                decisionHandler(.cancel)
+                webView.load(URLRequest(url: themed))
                 return
             }
         }
