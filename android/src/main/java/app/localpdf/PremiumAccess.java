@@ -31,23 +31,38 @@ final class PremiumAccess {
         trialActive(preferences);
     }
 
-    static void startTrial(Context context) {
-        trialActive(context.getSharedPreferences("premium-access", Context.MODE_PRIVATE));
-    }
-
     boolean locked(String tool) {
         return premium.contains(tool) && !trialActive(preferences);
     }
 
+    boolean premium(String tool) {
+        return premium.contains(tool);
+    }
+
+    /** Whole days left in the free trial, rounded up; 0 once it has ended. */
+    int trialDaysLeft() {
+        long now = System.currentTimeMillis();
+        long latest = preferences.getLong("latest-seen", 0);
+        long first = recordTrial(preferences, now, latest);
+        return Trial.daysLeft(first, latest, now);
+    }
+
     private static boolean trialActive(SharedPreferences preferences) {
         long now = System.currentTimeMillis();
-        long first = preferences.getLong("trial-start", 0);
         long latest = preferences.getLong("latest-seen", 0);
+        long first = recordTrial(preferences, now, latest);
+        return Trial.active(first, latest, now);
+    }
+
+    /** Starts the trial on first use and remembers the latest time seen; returns the start. */
+    private static long recordTrial(SharedPreferences preferences, long now, long latest) {
+        long first = preferences.getLong("trial-start", 0);
         if (first == 0) {
             first = now;
             preferences.edit().putLong("trial-start", first).apply();
         }
         if (now > latest) preferences.edit().putLong("latest-seen", now).apply();
-        return Trial.active(first, latest, now);
+        assert first > 0;
+        return first;
     }
 }

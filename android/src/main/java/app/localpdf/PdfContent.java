@@ -40,6 +40,25 @@ final class PdfContent {
         return LocalWeb.empty(404, "PDF unavailable");
     }
 
+    /** The provider's display name, bounded in length, or document.pdf when it has none. */
+    static String displayName(ContentResolver resolver, Uri source) {
+        assert isContentUri(source);
+        return nameOf(resolver, source);
+    }
+
+    /** The provider's reported size in bytes, or -1 when unknown. */
+    static long sizeBytes(ContentResolver resolver, Uri source) {
+        assert isContentUri(source);
+        try (Cursor cursor = resolver.query(source,
+                new String[]{OpenableColumns.SIZE}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst() && !cursor.isNull(0)) {
+                long size = cursor.getLong(0);
+                return size >= 0 ? size : -1;
+            }
+        } catch (RuntimeException ignored) {}
+        return -1;
+    }
+
     private static String nameOf(ContentResolver resolver, Uri source) {
         try (Cursor cursor = resolver.query(source,
                 new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {

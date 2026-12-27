@@ -73,7 +73,7 @@ final class CropView extends View {
         paint.setColor(0x99000000);
         canvas.drawRect(display, paint);
         canvas.restore();
-        paint.setColor(Ui.ACCENT);
+        paint.setColor(Theme.CAMERA_ACCENT);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(Ui.dp(getContext(), 2));
         canvas.drawPath(path, paint);

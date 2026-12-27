@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Dark palette. Activities pick this or AppThemeLight from the appearance setting. -->
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
-        <item name="android:colorAccent">#9FDFD0</item>
-        <item name="android:statusBarColor">#12181F</item>
-        <item name="android:navigationBarColor">#12181F</item>
-        <item name="android:windowBackground">#12181F</item>
+        <item name="android:colorAccent">#5FC9B0</item>
+        <item name="android:statusBarColor">#101614</item>
+        <item name="android:navigationBarColor">#101614</item>
+        <item name="android:windowBackground">#101614</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="AppThemeLight" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#0E6B5C</item>
+        <item name="android:statusBarColor">#F6F7F5</item>
+        <item name="android:navigationBarColor">#F6F7F5</item>
+        <item name="android:windowBackground">#F6F7F5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowActionModeOverlay">true</item>
     </style>
 </resources>
