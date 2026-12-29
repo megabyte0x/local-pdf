@@ -434,7 +434,7 @@
               </h2>
               <p>
                 Meet <strong>pdf-common</strong>, our own open-source PDF engine. Small details.
-                Measurably faster moves.
+                Faster in most of our tests.
               </p>
               <a
                 class="contribute-link"
@@ -495,8 +495,7 @@
                 ><p>
                   Enable JavaScript to explore the charts, or
                   <a
-                    href="https://github.com/megabyte0x/pdf-common/blob/
-2d3032ec16d7e4d5c8508b2e77ff003256dc44ab/docs/BENCHMARKS.md"
+                    href="https://github.com/megabyte0x/pdf-common/blob/0.1.0/docs/benchmarks/RESULTS-x86.md"
                     >read the benchmark results</a
                   >.
                 </p></noscript
@@ -511,17 +510,25 @@
             </summary>
             <div>
               <p>
-                Selected library microbenchmarks, not phone timings or whole-app speed claims.
-                Median of 30 samples after a 1-second warmup, on a 4-core Intel Xeon at 2.3 GHz with
-                Rust 1.97, December 11, 2026. Bars use a shared zero baseline within each pair;
-                different tasks use their own scales.
+                Selected library microbenchmarks, not phone timings or whole-app speed claims. The
+                app runs pdf-common as WebAssembly; these tests time its native build. Median of up
+                to 30 samples after a 1-second warmup, on a 4-vCPU Intel Xeon cloud machine at 2.1
+                GHz with Rust 1.100.1, December 23 and 24, 2026. Bars use a shared zero baseline
+                within each pair; different tasks use their own scales.
               </p>
               <p>
-                Speed-up is reference time ÷ pdf-common time. The full suite also includes results
-                below target: CRC-32 (0.98×), SHA-256 (1.00×), and SHA-512 (0.93×).
+                Speed-up is reference time ÷ pdf-common time, so below 1× means pdf-common is
+                slower. It is slower in 12 of the 149 comparisons, including opening two of the
+                three text PDFs (0.83× and 0.63×), drawing pages of text (0.27× to 0.31×), and
+                SHA-512 (0.83×). It is also slower than libjpeg-turbo on
                 <a
-                  href="https://github.com/megabyte0x/pdf-common/blob/
-2d3032ec16d7e4d5c8508b2e77ff003256dc44ab/docs/BENCHMARKS.md"
+                  href="https://github.com/megabyte0x/pdf-common/blob/0.1.0/docs/benchmarks/UPSTREAM.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >very small JPEGs</a
+                >.
+                <a
+                  href="https://github.com/megabyte0x/pdf-common/blob/0.1.0/docs/benchmarks/RESULTS-x86.md"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Read every result and the setup ↗</a
