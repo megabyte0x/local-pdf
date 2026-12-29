@@ -1,0 +1,11 @@
+# Files in landing/ that are not part of the public site.
+.assetsignore
+.gitignore
+.wrangler
+node_modules
+__pycache__
+README.md
+build.py
+test_discovery.py
+wrangler.jsonc
+local-pdf.html

@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://megabyte0x.github.io/local-pdf/"
+SITE = "https://localpdf.megabyte.sh/"
 SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -48,6 +48,9 @@ class DiscoveryTest(unittest.TestCase):
         self.assertTrue(url.startswith(SITE), url)
         parts = urlsplit(url.removeprefix(SITE))
         target = ROOT / (unquote(parts.path) or "index.html")
+        if not target.suffix:
+            # The host serves pages without ".html", so page addresses omit it.
+            target = target.with_suffix(".html")
         self.assertTrue(target.is_file(), url)
         if parts.fragment and target.suffix == ".html":
             self.assertIn(unquote(parts.fragment), Page(target).ids, url)
@@ -62,7 +65,7 @@ class DiscoveryTest(unittest.TestCase):
 
         home = Page(ROOT / "index.html")
         home_links = {urljoin(SITE, href) for href in home.links}
-        self.assertEqual(set(urls) - {SITE}, {
+        self.assertEqual({f"{url}.html" for url in set(urls) - {SITE}}, {
             url for url in home_links if url.startswith(SITE) and url.endswith(".html")
         } - {urljoin(SITE, "privacy.html")})
         for url in urls:
