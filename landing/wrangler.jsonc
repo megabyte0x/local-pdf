@@ -1,0 +1,10 @@
+// Cloudflare Worker that serves this folder as the site at https://localpdf.megabyte.sh/.
+// Workers Builds runs `npx wrangler deploy` from landing/ when main changes; the custom
+// domain is attached to the Worker in Cloudflare, not here.
+{
+  "name": "local-pdf-site",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "."
+  }
+}

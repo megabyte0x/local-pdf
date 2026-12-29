@@ -19,18 +19,19 @@ python3 -m http.server 4173 --directory landing --bind 0.0.0.0
 
 ## Discovery and publishing
 
-The metadata targets the proposed GitHub Pages project URL, `https://megabyte0x.github.io/local-pdf/`.
-The site is not currently published there. When publishing is approved, serve `landing/` as
-the static site (use `index.html`, not the portable `local-pdf.html` bundle) and verify the public
-URLs before linking them from the repository or submitting `sitemap.xml` to Search Console.
-If the host changes, update the canonical, social and JSON-LD URLs, `sitemap.xml`, `llms.txt`, and
-`robots.txt` together.
+The site is served at `https://localpdf.megabyte.sh/` by the Cloudflare Worker `local-pdf-site`
+(static assets only, configured in `wrangler.jsonc`). Workers Builds deploys this folder with
+`npx wrangler deploy` when `landing/` changes on `main`; `.assetsignore` keeps this README, the
+bundler and the tests off the site. The custom domain is attached to the Worker in Cloudflare.
+The same files are also reachable through GitHub Pages at
+`https://megabyte0x.github.io/local-pdf/landing/`.
 
-Robots rules are only read at the origin root (`https://megabyte0x.github.io/robots.txt` on GitHub
-Pages), not under a project prefix. The supplied file permits crawling the project path; add its
-sitemap directive to the origin's existing robots file if you control it. Otherwise check that
-the origin doesn't block the project and submit the sitemap directly. `llms.txt` is an optional
-content index, not a crawler permission or an indexing guarantee.
+The canonical, social and JSON-LD URLs, `sitemap.xml`, `llms.txt` and `robots.txt` all name
+`https://localpdf.megabyte.sh/`. The Worker serves pages without the `.html` extension
+(`/merge-pdfs.html` redirects to `/merge-pdfs`), so those absolute URLs omit it, while links
+between pages keep `.html` so the folder still works from disk and on other static hosts.
+If the host changes, update all of them together. `llms.txt` is an optional content index, not a
+crawler permission or an indexing guarantee.
 
 Validate discovery files and draft store copy from the repository root:
 
