@@ -13,7 +13,7 @@ import android.widget.TextView;
 
 /** The Settings tab: appearance, Pro trial, privacy and about. */
 final class SettingsView extends ScrollView {
-    static final String PRIVACY_URL = "https://megabyte0x.github.io/local-pdf/privacy.html";
+    static final String PRIVACY_URL = "https://localpdf.megabyte.sh/privacy";
 
     /** What Settings asks its activity to do. */
     interface Actions {
