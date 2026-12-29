@@ -25,6 +25,14 @@ node --test web/test/pptx-wasm.test.js
 
 Use `RUSTUP_TOOLCHAIN=stable` if the pinned compiler is unavailable. The web suite builds all three modules and generates encrypted fixtures. The PowerPoint tests use fflate to inspect the generated WASM archives. They verify slide geometry, editable text styling, page order, JPEG identity and rejection of malformed packets.
 
+## Right-angle rotation candidate
+
+`local_pdf_page_operations` contains only page-level rotations in multiples of 90 degrees. Non-right-angle deltas are rejected by both the Rust API and its JavaScript adapter. The implementation updates page rotation metadata and preserves existing page objects and annotations. Encrypted PDFs, incremental updates, repaired cross-reference data, and linearized PDFs with multiple cross-reference sections are unsupported. Callers must provide decrypted, non-recovered input bytes.
+
+This candidate is not enabled by default or included in shipping assets. The app's normal path remains BentoPDF's existing pdf-lib rotation. `npm test --prefix web` runs the candidate WASM checks and `npm run render:pdf-operations --prefix web` performs the host right-angle rendering comparison. These are host checks, not Android WebView evidence.
+
+Build only the standalone candidate with `npm run build:rust-page-operations-candidate --prefix web` (requires `wasm-bindgen-cli` 0.2.130). Its generated WASM and glue stay in ignored test build directories.
+
 ## Historical analyzer and merger experiments
 
 The following measurements, toolchain instructions, asset names and rollout decisions describe earlier candidates. They predate the current pdf-common module and do not measure the current app.
