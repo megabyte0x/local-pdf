@@ -3,9 +3,9 @@ import {
     archiveSections,
     asBlob,
     excerpts,
+    fileText,
     flip,
     openPdf,
-    pdfText,
     renderPage,
 } from './pdf-operations.js';
 import { loadPdfWasmTools } from './pdf-wasm-loader.js';
@@ -525,14 +525,9 @@ function update(value, error = false) {
 
 async function getText(pdfFile) {
     assert(pdfFile != null, 'getText requires a File');
-    const pdf = await openPdf(pdfFile);
-    try {
-        const pages = await pdfText(pdf, update);
-        assert(Array.isArray(pages), 'pdfText must return an array of pages');
-        return pages;
-    } finally {
-        await pdf.destroy();
-    }
+    const pages = await fileText(pdfFile, update);
+    assert(Array.isArray(pages), 'fileText must return an array of pages');
+    return pages;
 }
 
 function download(blob, name) {

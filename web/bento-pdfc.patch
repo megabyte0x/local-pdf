@@ -1,0 +1,217 @@
+--- a/src/js/logic/extract-pages-page.ts
++++ b/src/js/logic/extract-pages-page.ts
+@@ -10,4 +10,5 @@
+ import JSZip from 'jszip';
+ import { loadPdfDocument } from '../utils/load-pdf-document.js';
++import { extractWithLocalPdf } from '../utils/local-pdf-engine.js';
+ 
+ import { trText, onPageReady } from '../i18n/i18n.js';
+@@ -183,5 +184,10 @@
+     const baseName = extractState.file?.name.replace('.pdf', '') || 'document';
+ 
+-    for (const pageNum of pagesToExtract) {
++    const sourceBytes = await extractState.file!.arrayBuffer();
++    const localFiles = await extractWithLocalPdf(
++      new Uint8Array(sourceBytes),
++      pagesToExtract.map((pageNum) => [pageNum - 1])
++    );
++    const extractOnePage = async (pageNum: number): Promise<Uint8Array> => {
+       const newPdf = await PDFDocument.create();
+       const [copiedPage] = await newPdf.copyPages(extractState.pdfDoc, [
+@@ -189,5 +195,9 @@
+       ]);
+       newPdf.addPage(copiedPage);
+-      const pdfBytes = await newPdf.save();
++      return newPdf.save();
++    };
++
++    for (const [index, pageNum] of pagesToExtract.entries()) {
++      const pdfBytes = localFiles?.[index] ?? (await extractOnePage(pageNum));
+       zip.file(`${baseName}_page_${pageNum}.pdf`, pdfBytes);
+     }
+--- a/src/js/logic/organize-pdf-page.ts
++++ b/src/js/logic/organize-pdf-page.ts
+@@ -8,4 +8,5 @@
+ import Sortable from 'sortablejs';
+ import { loadPdfDocument } from '../utils/load-pdf-document.js';
++import { extractWithLocalPdf } from '../utils/local-pdf-engine.js';
+ import '../utils/setup-pdf-worker.js';
+ 
+@@ -373,12 +374,19 @@
+     }
+ 
+-    const newPdf = await PDFDocument.create();
+-    const copiedPages = await newPdf.copyPages(
+-      organizeState.pdfDoc,
+-      finalIndices
+-    );
+-    copiedPages.forEach((page) => newPdf.addPage(page));
+-
+-    const pdfBytes = await newPdf.save();
++    const copyWithPdfLib = async (): Promise<Uint8Array> => {
++      const newPdf = await PDFDocument.create();
++      const copiedPages = await newPdf.copyPages(
++        organizeState.pdfDoc,
++        finalIndices
++      );
++      copiedPages.forEach((page) => newPdf.addPage(page));
++      return newPdf.save();
++    };
++
++    const sourceBytes = await organizeState.file!.arrayBuffer();
++    const organized = await extractWithLocalPdf(new Uint8Array(sourceBytes), [
++      finalIndices,
++    ]);
++    const pdfBytes = organized?.[0] ?? (await copyWithPdfLib());
+     downloadFile(
+       new Blob([pdfBytes as BlobPart], { type: 'application/pdf' }),
+--- a/src/js/logic/reverse-pages-page.ts
++++ b/src/js/logic/reverse-pages-page.ts
+@@ -7,4 +7,5 @@
+ import { batchDecryptIfNeeded } from '../utils/password-prompt.js';
+ import { loadPdfDocument } from '../utils/load-pdf-document.js';
++import { tryLocalPdf } from '../utils/local-pdf-engine.js';
+ 
+ import { trText, onPageReady } from '../i18n/i18n.js';
+@@ -83,4 +84,12 @@
+ async function reverseSingleFile(file: File): Promise<Uint8Array> {
+   const arrayBuffer = await file.arrayBuffer();
++  const bytes = new Uint8Array(arrayBuffer);
++  const reversed = await tryLocalPdf((engine) => {
++    const count = engine.pageCount(bytes);
++    const group = Array.from({ length: count }, (_, i) => count - 1 - i);
++    return engine.extractPages(bytes, [group])[0];
++  });
++  if (reversed) return reversed;
++
+   const pdfDoc = await loadPdfDocument(arrayBuffer);
+ 
+--- a/src/js/logic/split-pdf-page.ts
++++ b/src/js/logic/split-pdf-page.ts
+@@ -22,4 +22,5 @@
+ import type { QpdfInstanceExtended } from '@/types';
+ import '../utils/setup-pdf-worker.js';
++import { extractWithLocalPdf } from '../utils/local-pdf-engine.js';
+ import {
+   parseRangeGroups,
+@@ -346,4 +347,17 @@
+       };
+ 
++      const extractGroups = async (
++        groups: number[][]
++      ): Promise<Uint8Array[]> => {
++        const bytes = new Uint8Array(await state.files[0].arrayBuffer());
++        const local = await extractWithLocalPdf(bytes, groups, {
++          keepDocument: true,
++        });
++        if (local) return local;
++        const files: Uint8Array[] = [];
++        for (const group of groups) files.push(await extractPages(group));
++        return files;
++      };
++
+       switch (splitMode) {
+         case 'range': {
+@@ -425,7 +439,7 @@
+           const bookmarkGroups = bookmarkSplitGroups(splitPages, totalPages);
+ 
++          const bookmarkFiles = await extractGroups(bookmarkGroups);
+           for (let i = 0; i < bookmarkGroups.length; i++) {
+-            const pdfBytes2 = await extractPages(bookmarkGroups[i]);
+-            zip.file(`split-${i + 1}.pdf`, pdfBytes2);
++            zip.file(`split-${i + 1}.pdf`, bookmarkFiles[i]);
+           }
+ 
+@@ -449,7 +463,7 @@
+           const chunks = nTimesGroups(nValue, totalPages);
+ 
++          const chunkFiles = await extractGroups(chunks);
+           for (let i = 0; i < chunks.length; i++) {
+-            const pdfBytes3 = await extractPages(chunks[i]);
+-            zip2.file(`split-${i + 1}.pdf`, pdfBytes3);
++            zip2.file(`split-${i + 1}.pdf`, chunkFiles[i]);
+           }
+ 
+@@ -475,5 +489,5 @@
+       if (outputGroups && outputGroups.length > 0) {
+         if (outputGroups.length === 1) {
+-          const pdfBytes = await extractPages(outputGroups[0]);
++          const [pdfBytes] = await extractGroups(outputGroups);
+           downloadFile(
+             new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' }),
+@@ -484,7 +498,8 @@
+           const zip = new JSZip();
+           const usedNames = new Map<string, number>();
+-          for (const group of outputGroups) {
+-            const pdfBytes = await extractPages(group);
+-            zip.file(uniqueZipName(groupFilename(group), usedNames), pdfBytes);
++          const groupFiles = await extractGroups(outputGroups);
++          for (const [i, group] of outputGroups.entries()) {
++            const name = uniqueZipName(groupFilename(group), usedNames);
++            zip.file(name, groupFiles[i]);
+           }
+           const zipBlob = await zip.generateAsync({ type: 'blob' });
+@@ -492,5 +507,5 @@
+         }
+       } else {
+-        const pdfBytes = await extractPages(uniqueIndices);
++        const [pdfBytes] = await extractGroups([uniqueIndices]);
+         downloadFile(
+           new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' }),
+--- a/src/js/utils/merge-cpdf.ts
++++ b/src/js/utils/merge-cpdf.ts
+@@ -27,5 +27,5 @@
+   return new Promise<Uint8Array>((resolve, reject) => {
+     const worker = new Worker(
+-      import.meta.env.BASE_URL + 'workers/merge.worker.js'
++      import.meta.env.BASE_URL + 'workers/local-pdf-merge.worker.js'
+     );
+ 
+--- a/src/js/utils/pdf-operations.ts
++++ b/src/js/utils/pdf-operations.ts
+@@ -1,4 +1,5 @@
+ import { PDFDocument, degrees, rgb, StandardFonts, PageSizes } from 'pdf-lib';
+ import { loadPdfDocument } from './load-pdf-document.js';
++import { extractWithLocalPdf, tryLocalPdf } from './local-pdf-engine.js';
+ 
+ import { trText } from '../i18n/i18n.js';
+@@ -23,4 +24,6 @@
+   pageIndices: number[]
+ ): Promise<Uint8Array> {
++  const extracted = await extractWithLocalPdf(pdfBytes, [pageIndices]);
++  if (extracted) return extracted[0];
+   const srcDoc = await loadPdfDocument(pdfBytes);
+   const newPdf = await PDFDocument.create();
+@@ -34,4 +37,9 @@
+   angle: number
+ ): Promise<Uint8Array> {
++  const rotated = await tryLocalPdf((engine) => {
++    const turns = new Array<number>(engine.pageCount(pdfBytes)).fill(angle);
++    return engine.rotatePages(pdfBytes, turns);
++  });
++  if (rotated) return rotated;
+   const srcDoc = await loadPdfDocument(pdfBytes);
+   const newPdfDoc = await PDFDocument.create();
+@@ -79,4 +87,10 @@
+   rotations: number[]
+ ): Promise<Uint8Array> {
++  const rotated = await tryLocalPdf((engine) => {
++    const count = engine.pageCount(pdfBytes);
++    const turns = Array.from({ length: count }, (_, i) => rotations[i] || 0);
++    return engine.rotatePages(pdfBytes, turns);
++  });
++  if (rotated) return rotated;
+   const srcDoc = await loadPdfDocument(pdfBytes);
+   const newPdfDoc = await PDFDocument.create();
+@@ -125,4 +139,11 @@
+   pagesToDelete: Set<number>
+ ): Promise<Uint8Array> {
++  const kept = await tryLocalPdf((engine) => {
++    const count = engine.pageCount(pdfBytes);
++    const indices = Array.from({ length: count }, (_, i) => i);
++    const group = indices.filter((i) => !pagesToDelete.has(i + 1));
++    return engine.extractPages(pdfBytes, [group])[0];
++  });
++  if (kept) return kept;
+   const srcDoc = await loadPdfDocument(pdfBytes);
+   const totalPages = srcDoc.getPageCount();

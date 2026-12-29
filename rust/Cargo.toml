@@ -3,16 +3,21 @@ members = ["pdf-size-analyzer", "pdf-merge", "pdf-wasm"]
 resolver = "3"
 
 [workspace.dependencies]
-pdfc-crypto = { git = "https://github.com/megabyte0x/pdf-common-archive.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
-pdfc-jpeg = { git = "https://github.com/megabyte0x/pdf-common-archive.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
-pdfc-ops = { git = "https://github.com/megabyte0x/pdf-common-archive.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
-pdfc-wasm = { git = "https://github.com/megabyte0x/pdf-common-archive.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
-pdfc-zip = { git = "https://github.com/megabyte0x/pdf-common-archive.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
-pdfc-pptx = { git = "https://github.com/megabyte0x/pdf-common-archive.git", rev = "5259673563851c8dc40bb487a4dcdd199d4a0a97" }
+pdfc-build = "=0.1.0"
+pdfc-core = "=0.1.0"
+pdfc-crypto = "=0.1.0"
+pdfc-jpeg = "=0.1.0"
+pdfc-ops = "=0.1.0"
+pdfc-wasm = "=0.1.0"
+pdfc-zip = "=0.1.0"
+pdfc-png = "=0.1.0"
+pdfc-pptx = "=0.1.0"
+pdfc-text = "=0.1.0"
+pdfc-webp = "=0.1.0"
 
 [profile.release]
 codegen-units = 1
 lto = true
-opt-level = "s"
+opt-level = 3
 panic = "abort"
 strip = "symbols"

@@ -19,8 +19,6 @@ import {
 import { createSizeAnalyzerFixture } from './size-analyzer-fixtures.js';
 
 const wasmBgUrl = new URL('../.rust-candidate-build/local_pdf_wasm.wasm', import.meta.url);
-const standaloneSizeUrl = new URL('../.rust-candidate-build/local_pdf_size_analyzer.wasm', import.meta.url);
-const standaloneMergeUrl = new URL('../.rust-candidate-build/local_pdf_merge.wasm', import.meta.url);
 const gsJsUrl = new URL('../../build/bentopdf-2.8.12/public/engines/ghostscript/assets/gs.js', import.meta.url);
 const gsAssetsDir = fileURLToPath(new URL('../../build/bentopdf-2.8.12/public/engines/ghostscript/assets/', import.meta.url));
 const encryptedRc4Path = fileURLToPath(new URL('../../build/encrypted-size-analyzer.pdf', import.meta.url));
@@ -214,24 +212,11 @@ async function renderPngs(pdfBytes) {
   return pngs;
 }
 
-test('consolidated local_pdf_wasm binary saves raw and gzip bytes vs standalone modules', () => {
-  const sizeRaw = readFileSync(standaloneSizeUrl);
-  const mergeRaw = readFileSync(standaloneMergeUrl);
-  const consolidatedRaw = readFileSync(wasmBgUrl);
-
-  const combinedStandaloneRaw = sizeRaw.length + mergeRaw.length;
-  const combinedStandaloneGz = zlib.gzipSync(sizeRaw, { level: 9 }).length
-    + zlib.gzipSync(mergeRaw, { level: 9 }).length;
-  const consolidatedGz = zlib.gzipSync(consolidatedRaw, { level: 9 }).length;
-
-  assert.ok(
-    consolidatedRaw.length < combinedStandaloneRaw,
-    `expected consolidated raw (${consolidatedRaw.length}) < standalone sum (${combinedStandaloneRaw})`,
-  );
-  assert.ok(
-    consolidatedGz < combinedStandaloneGz,
-    `expected consolidated gzip (${consolidatedGz}) < standalone sum (${combinedStandaloneGz})`,
-  );
+test('the shared engine stays inside its size budget', () => {
+  const engine = readFileSync(wasmBgUrl);
+  const zipped = zlib.gzipSync(engine, { level: 9 });
+  assert.ok(engine.length < 3_000_000, `the engine takes ${engine.length} bytes`);
+  assert.ok(zipped.length < 1_750_000, `the engine takes ${zipped.length} bytes zipped`);
 });
 
 test('consolidated WASM binary runs size analysis, merge, and right-angle rotation from one instance', async () => {

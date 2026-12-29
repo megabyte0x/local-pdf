@@ -1,6 +1,6 @@
 import { PDFDocument } from 'pdf-lib';
 import { analyzeSizeJavaScript, formatSizeAnalysis } from './pdf-size-js.js';
-import { loadPdfWasmTools } from './pdf-wasm-loader.js';
+import { loadPdfWasmTools, tryPdfEngine } from './pdf-wasm-loader.js';
 
 const PDF_MIME = 'application/pdf';
 const ZIP_MIME = 'application/zip';
@@ -8,6 +8,8 @@ const PDFJS_BASE_PATH = '/pdfjs-viewer/';
 
 const BYTES_PER_KIB = 1024;
 const BYTES_PER_MIB = 1024 * 1024;
+// The engine takes the limit as an unsigned 32-bit number.
+const SPLIT_LIMIT_BYTES_MAX = 0xffff_ffff;
 const RENDER_EDGE_PX_DEFAULT = 1500;
 const RENDER_SCALE_MAX = 2.5;
 const PIECE_CHARS_MIN = 12;
@@ -134,6 +136,24 @@ export async function pdfText(pdf, update = () => {}) {
     return pages;
 }
 
+// The selectable text of every page of a file. PDF.js reads what the engine refuses:
+// right-to-left text, fonts without Unicode values, and damaged or encrypted files.
+export async function fileText(file, update = () => {}) {
+    assert(file != null && typeof file.arrayBuffer === 'function', 'fileText requires a File');
+    assert(typeof update === 'function', 'fileText update callback must be a function');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const pages = await tryPdfEngine(engine => engine.readText(bytes));
+    if (pages) {
+        return pages;
+    }
+    const pdf = await openPdf(file);
+    try {
+        return await pdfText(pdf, update);
+    } finally {
+        await pdf.destroy();
+    }
+}
+
 export async function renderPage(page, max = RENDER_EDGE_PX_DEFAULT) {
     assert(page != null, 'renderPage requires a PDF page');
     assert(Number.isFinite(max) && max > 0, 'renderPage max edge must be positive');
@@ -158,7 +178,12 @@ export async function flip(file, direction) {
         direction === 'horizontal' || direction === 'vertical',
         'flip direction must be horizontal or vertical',
     );
-    const input = await PDFDocument.load(await file.arrayBuffer());
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const flipped = await tryPdfEngine(engine => engine.flipPages(bytes, direction === 'vertical'));
+    if (flipped) {
+        return pdfBlob(flipped);
+    }
+    const input = await PDFDocument.load(bytes);
     const output = await PDFDocument.create();
     const pageCount = input.getPageCount();
     const horizontal = direction !== 'vertical';
@@ -228,13 +253,46 @@ async function findSizeSectionEnd(source, firstIndex, pageCount, limitBytes, ini
     return { end, payload };
 }
 
-async function archiveBySize(source, pageCount, option, update) {
-    assert(pageCount >= 0, 'pageCount must be non-negative');
-    assert(typeof update === 'function', 'update callback must be a function');
-    const limitBytes = Number(option) * BYTES_PER_KIB;
+function oversizeWarning(pageNumber, sizeBytes) {
+    assert(Number.isInteger(pageNumber) && pageNumber >= 1, 'pageNumber must be positive');
+    return `Page ${pageNumber} exceeds the limit by itself (${size(sizeBytes)}).`;
+}
+
+function withWarnings(entries, warnings) {
+    assert(Array.isArray(entries) && Array.isArray(warnings), 'entries and warnings are lists');
+    if (warnings.length > 0) {
+        entries.push({ name: 'oversize-pages.txt', data: warnings.join('\n') });
+    }
+    return entries;
+}
+
+function splitLimitBytes(option) {
+    const limitBytes = Math.floor(Number(option) * BYTES_PER_KIB);
     if (!(limitBytes > 0)) {
         throw new Error('Enter a positive part size.');
     }
+    return Math.min(limitBytes, SPLIT_LIMIT_BYTES_MAX);
+}
+
+function nameSizeParts(parts, limitBytes) {
+    assert(parts.length > 0, 'a split PDF has at least one part');
+    const entries = [];
+    const warnings = [];
+    let start = 0;
+    for (const { end, data } of parts) {
+        assert(end > start, 'parts must advance');
+        if (data.byteLength > limitBytes) {
+            warnings.push(oversizeWarning(start + 1, data.byteLength));
+        }
+        entries.push({ name: `pages-${start + 1}-${end}.pdf`, data });
+        start = end;
+    }
+    return withWarnings(entries, warnings);
+}
+
+async function archiveBySize(source, pageCount, limitBytes, update) {
+    assert(pageCount >= 0, 'pageCount must be non-negative');
+    assert(typeof update === 'function', 'update callback must be a function');
     const entries = [];
     const warnings = [];
     for (let firstIndex = 0; firstIndex < pageCount;) {
@@ -242,8 +300,7 @@ async function archiveBySize(source, pageCount, option, update) {
         let end = firstIndex + 1;
         let payload = await section(source, firstIndex, end);
         if (payload.byteLength > limitBytes) {
-            const label = size(payload.byteLength);
-            warnings.push(`Page ${firstIndex + 1} exceeds the limit by itself (${label}).`);
+            warnings.push(oversizeWarning(firstIndex + 1, payload.byteLength));
         } else {
             const fitted = await findSizeSectionEnd(
                 source,
@@ -259,10 +316,7 @@ async function archiveBySize(source, pageCount, option, update) {
         entries.push({ name: `pages-${firstIndex + 1}-${end}.pdf`, data: payload });
         firstIndex = end;
     }
-    if (warnings.length > 0) {
-        entries.push({ name: 'oversize-pages.txt', data: warnings.join('\n') });
-    }
-    return entries;
+    return withWarnings(entries, warnings);
 }
 
 async function collectBookmarkBoundaries(pdf) {
@@ -291,25 +345,25 @@ async function collectBookmarkBoundaries(pdf) {
 async function collectSectionBoundaries(file, mode, option, update) {
     assert(mode === 'text' || mode === 'bookmarks', 'boundary mode must be text or bookmarks');
     assert(typeof update === 'function', 'update callback must be a function');
+    if (mode === 'text') {
+        const query = String(option).trim().toLocaleLowerCase();
+        if (!query) {
+            throw new Error('Enter text to find.');
+        }
+        const content = await fileText(file, update);
+        return content.flatMap(
+            (pageText, index) => (pageText.toLocaleLowerCase().includes(query) ? [index] : []),
+        );
+    }
     const pdf = await openPdf(file);
     try {
-        if (mode === 'text') {
-            const query = String(option).trim().toLocaleLowerCase();
-            if (!query) {
-                throw new Error('Enter text to find.');
-            }
-            const content = await pdfText(pdf, update);
-            return content.flatMap(
-                (pageText, index) => (pageText.toLocaleLowerCase().includes(query) ? [index] : []),
-            );
-        }
         return await collectBookmarkBoundaries(pdf);
     } finally {
         await pdf.destroy();
     }
 }
 
-async function archiveByBoundaries(source, pageCount, file, mode, option, update) {
+async function boundarySections(pageCount, file, mode, option, update) {
     assert(pageCount >= 0, 'pageCount must be non-negative');
     const rawBoundaries = await collectSectionBoundaries(file, mode, option, update);
     if (rawBoundaries.length === 0) {
@@ -322,15 +376,37 @@ async function archiveByBoundaries(source, pageCount, file, mode, option, update
         .filter((index) => index >= 0 && index <= pageCount)
         .sort((a, b) => a - b);
     assert(boundaries.length >= 2, 'split boundaries must span at least one section');
-    const entries = [];
-    for (let index = 1; index < boundaries.length; index++) {
-        const start = boundaries[index - 1];
-        const end = boundaries[index];
-        assert(start < end, 'sorted unique boundaries must be strictly increasing');
-        const data = await section(source, start, end);
-        entries.push({ name: `pages-${start + 1}-${end}.pdf`, data });
+    return boundaries.slice(1).map((end, index) => {
+        assert(boundaries[index] < end, 'sorted unique boundaries must be strictly increasing');
+        return { start: boundaries[index], end };
+    });
+}
+
+async function sectionFiles(sections, bytes, loadSource) {
+    assert(sections.length > 0, 'sectionFiles requires at least one section');
+    const groups = sections.map(({ start, end }) => (
+        Array.from({ length: end - start }, (_, offset) => start + offset)
+    ));
+    const files = await tryPdfEngine(engine => engine.extractPages(bytes, groups));
+    if (files) {
+        return files;
     }
-    return entries;
+    const source = await loadSource();
+    const fallback = [];
+    for (const { start, end } of sections) {
+        fallback.push(await section(source, start, end));
+    }
+    return fallback;
+}
+
+async function sizeEntries(bytes, option, update, loadSource) {
+    const limitBytes = splitLimitBytes(option);
+    const parts = await tryPdfEngine(engine => engine.splitBySize(bytes, limitBytes));
+    if (parts) {
+        return nameSizeParts(parts, limitBytes);
+    }
+    const source = await loadSource();
+    return archiveBySize(source, source.getPageCount(), limitBytes, update);
 }
 
 export async function archiveSections(file, mode, option, update) {
@@ -339,11 +415,21 @@ export async function archiveSections(file, mode, option, update) {
         mode === 'size' || mode === 'text' || mode === 'bookmarks',
         'archiveSections mode must be size, text, or bookmarks',
     );
-    const source = await PDFDocument.load(await file.arrayBuffer());
-    const pageCount = source.getPageCount();
-    const entries = mode === 'size'
-        ? await archiveBySize(source, pageCount, option, update)
-        : await archiveByBoundaries(source, pageCount, file, mode, option, update);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let source = null;
+    const loadSource = async () => (source ??= await PDFDocument.load(bytes));
+    let entries;
+    if (mode === 'size') {
+        entries = await sizeEntries(bytes, option, update, loadSource);
+    } else {
+        const pageCount = await tryPdfEngine(engine => engine.pageCount(bytes)) ??
+            (await loadSource()).getPageCount();
+        const sections = await boundarySections(pageCount, file, mode, option, update);
+        const files = await sectionFiles(sections, bytes, loadSource);
+        entries = sections.map(({ start, end }, index) => (
+            { name: `pages-${start + 1}-${end}.pdf`, data: files[index] }
+        ));
+    }
     const { buildZip } = await loadPdfWasmTools();
     return new Blob([buildZip(entries)], { type: ZIP_MIME });
 }

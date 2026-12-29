@@ -2,9 +2,48 @@
 
 ## Shipping module
 
-`build-web.sh` stages `local_pdf_wasm.wasm` for both mobile platforms. The runtime in `web/pdf-wasm-runtime.js` shares one instance across analysis, merge, rotation, JPEG, ZIP, MD5 and PowerPoint. The standalone analyzer and merger are comparison builds. No wasm-bindgen step is needed for the current module.
+`build-web.sh` stages `local_pdf_wasm.wasm` for both mobile platforms. The runtime in `web/pdf-wasm-runtime.js` shares one instance across every operation below. The standalone analyzer and merger are comparison builds. No wasm-bindgen step is needed for the current module.
 
-The manifest and lockfile pin all pdf-common crates to the same Git revision. Update these pins together. Clean builds require Git read access to pdf-common.
+The manifest pins every `pdfc-*` crate to one exact crates.io version. Update them together.
+
+## What runs in pdfc, and what doesn't
+
+Each operation tries the engine first. `tryPdfEngine` in `web/pdf-wasm-loader.js` returns `null` when the engine declines a file, and the caller then uses the library in the second column. BentoPDF's page tools reach the engine through `web/bento-pdfc.patch` and `web/local-pdf-engine.ts`.
+
+Medians in Chromium 158 on a 4-vCPU cloud Linux machine, both sides as WebAssembly or JavaScript on the main thread. These are not phone timings.
+
+| Job | Before (still the fallback) | Test file | Before | pdfc | Speed-up |
+| --- | --- | --- | ---: | ---: | ---: |
+| Split by size | pdf-lib | 200 text pages | 322 ms | 46 ms | 7.0× |
+| | | 20 scanned pages | 245 ms | 143 ms | 1.7× |
+| Flip pages | pdf-lib | 200 text pages | 228 ms | 11 ms | 21× |
+| | | 20 scanned pages | 66 ms | 38 ms | 1.7× |
+| Label and join annexures | pdf-lib | 2 × 200 text pages | 252 ms | 36 ms | 7.1× |
+| | | 2 × 20 scanned pages | 115 ms | 118 ms | 1.0× |
+| Delete, extract, reorder, reverse | pdf-lib | 200 text pages | 84 ms | 17 ms | 5.1× |
+| | | 20 scanned pages | 31 ms | 37 ms | 0.9× |
+| Rotate | pdf-lib | 200 text pages | 93 ms | 11 ms | 8.3× |
+| | | 20 scanned pages | 33 ms | 32 ms | 1.0× |
+| Split into single pages | qpdf | 200 text pages (Node.js) | 2,312 ms | 24 ms | 95× |
+| Read page text | PDF.js | 200 text pages | 363 ms | 24 ms | 15× |
+| Text to PDF | pdf-lib, fontkit | 200 paragraphs | 4,233 ms | 9 ms | 455× |
+| Image to PDF | pdf-lib | 9 PNG and WebP pictures | 6 to 469 ms | 3 to 267 ms | 1.5 to 2.6× |
+| WebP encoding | libwebp (removed) | Screenshots | | | 1.25 to 1.5× |
+
+These stay where they were:
+
+| Job | Library | Why |
+| --- | --- | --- |
+| Text recognition | Tesseract | pdfc-ocr took 4.8 to 6.2 s on a page that Tesseract read in 3.0 to 3.2 s, both without errors. |
+| Drawing pages | PDF.js | pdfc-render took about twice as long on two of the test pages and refused one PDF. |
+| Cleaning HTML | DOMPurify | pdfc-sanitize drops `<style>`, which changes HTML to PDF. Not timed. |
+| Embedding JFIF photos | pdf-lib | It copies the photo's bytes unchanged. |
+| Text in scripts that need shaping or run right to left | pdf-lib, PDF.js | The engine declines them. |
+| HTML layout, speech, compression, office files | jsPDF, Whisper, Ghostscript, PyMuPDF, LibreOffice | No pdfc crate does the same job. |
+
+Splitting keeps qpdf for PDFs with bookmarks, forms, tags or layers, and for pages that list fonts or images they don't draw, because qpdf drops the unused ones. Images are stored with whichever PNG row filtering is smaller; across the test pictures the PDFs came out between 42% smaller and 8% larger than before. WebP uses quality + 3, which matches libwebp's detail at sizes from 8% smaller to 11% larger.
+
+The release profile uses `opt-level = 3`. The larger engine replaces the separate WebP encoders; `pdf-wasm-consolidated.test.js` holds its size budget.
 
 ## PowerPoint export
 
@@ -27,7 +66,7 @@ Use `RUSTUP_TOOLCHAIN=stable` if the pinned compiler is unavailable. The web sui
 
 ## Historical analyzer and merger experiments
 
-The following measurements, toolchain instructions, asset names and rollout decisions describe earlier candidates. They predate the current pdf-common module and do not measure the current app.
+The following measurements, toolchain instructions, asset names and rollout decisions describe earlier candidates. They predate the current module and do not measure the current app.
 
 ### Analyzer measurements
 

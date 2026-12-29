@@ -1,4 +1,5 @@
 import { encodeJpeg } from './jpeg-encoding.js';
+import { loadPdfWasmTools } from './pdf-wasm-loader.js';
 
 export const formats = {
     jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
@@ -23,6 +24,9 @@ const imageEdgePixelsMax = 8192;
 const pointsPerInch = 72;
 const dpiDefault = 300;
 const rgbaBytesPerPixel = 4;
+// At the same number the engine writes smaller, slightly softer files than libwebp and browsers;
+// three points more matches their detail.
+const webpQualityOffset = 3;
 
 function assert(condition, message) {
     if (!condition) throw new Error(`assertion failed: ${message}`);
@@ -141,9 +145,10 @@ async function encode(canvas, format, encoding, dpi) {
     if (blob?.type === mime) return blob;
     if (format !== 'webp') throw new Error('encode');
     // toBlob falls back to PNG when WebP is unsupported; use the bundled offline encoder.
-    const { default: encodeWebP } = await import('@jsquash/webp/encode.js');
     const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
-    const bytes = await encodeWebP(pixels, { quality: Math.round(encoding * 100) });
+    const engineQuality = Math.min(100, Math.round(encoding * 100) + webpQualityOffset);
+    const { encodeWebp } = await loadPdfWasmTools();
+    const bytes = encodeWebp(pixels, engineQuality);
     return new Blob([bytes], { type: mime });
 }
 

@@ -3,8 +3,8 @@ import fontkit from '@pdf-lib/fontkit';
 import DOMPurify from 'dompurify';
 import { jsPDF } from 'jspdf';
 import { encodeJpeg } from './jpeg-encoding.js';
-import { loadPdfWasmTools } from './pdf-wasm-loader.js';
-import { escapeXml, openPdf, pdfBlob, pdfText, renderPage } from './pdf-operations.js';
+import { loadPdfWasmTools, tryPdfEngine } from './pdf-wasm-loader.js';
+import { escapeXml, fileText, openPdf, pdfBlob, renderPage } from './pdf-operations.js';
 
 const CANVAS_QUALITY_DEFAULT = 0.9;
 const IMAGE_SCALE_MAX = 0.75;
@@ -72,13 +72,9 @@ function canvasToBlob(canvas, mimeType) {
     });
 }
 
-async function embedImageFile(pdf, file, format) {
-    assert(pdf != null && file != null, 'embedImageFile requires a PDFDocument and File');
-    if (format === 'jfif') {
-        const image = await pdf.embedJpg(await file.arrayBuffer());
-        assert(image.width > 0 && image.height > 0, 'embedded JPEG must have positive dimensions');
-        return image;
-    }
+async function withImageCanvas(file, useCanvas) {
+    assert(file != null, 'withImageCanvas requires a File');
+    assert(typeof useCanvas === 'function', 'withImageCanvas requires a callback');
     const frame = await createImageBitmap(file);
     const canvas = document.createElement('canvas');
     canvas.width = frame.width;
@@ -87,28 +83,59 @@ async function embedImageFile(pdf, file, format) {
         const context = canvas.getContext('2d');
         assert(context != null, '2D canvas context must be available');
         context.drawImage(frame, 0, 0);
-        const pngBlob = await canvasToBlob(canvas, 'image/png');
-        const image = await pdf.embedPng(await pngBlob.arrayBuffer());
-        assert(image.width > 0 && image.height > 0, 'embedded PNG must have positive dimensions');
-        return image;
+        return await useCanvas(canvas, context);
     } finally {
         frame.close();
         canvas.width = 0;
     }
 }
 
-export async function imagesToPdf(files, format, update) {
-    assert(Array.isArray(files) && files.length > 0, 'imagesToPdf requires at least one file');
-    assert(typeof update === 'function', 'imagesToPdf update callback must be a function');
+async function embedImageFile(pdf, file, format) {
+    assert(pdf != null && file != null, 'embedImageFile requires a PDFDocument and File');
+    const image = format === 'jfif'
+        ? await pdf.embedJpg(await file.arrayBuffer())
+        : await withImageCanvas(file, async (canvas) => {
+            const pngBlob = await canvasToBlob(canvas, 'image/png');
+            return pdf.embedPng(await pngBlob.arrayBuffer());
+        });
+    assert(image.width > 0 && image.height > 0, 'embedded image must have positive dimensions');
+    return image;
+}
+
+function imagePageSize({ width, height }) {
+    assert(width > 0 && height > 0, 'image dimensions must be positive');
+    const scale = Math.min(IMAGE_SCALE_MAX, PDF_PAGE_EDGE_PT_MAX / Math.max(width, height));
+    const size = { widthPt: width * scale, heightPt: height * scale };
+    assert(size.widthPt > 0 && size.heightPt > 0, 'PDF page dimensions must be positive');
+    return size;
+}
+
+// One PDF per image, joined by the engine; null when it can't take one of the images.
+async function imagesWithEngine(files, update) {
+    assert(files.length > 0, 'imagesWithEngine requires at least one file');
+    const pages = [];
+    for (const [index, file] of files.entries()) {
+        update(`Adding image ${index + 1} of ${files.length}…`);
+        const page = await withImageCanvas(file, (canvas, context) => tryPdfEngine((engine) => {
+            const { widthPt, heightPt } = imagePageSize(canvas);
+            const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+            return engine.imagePage(pixels, widthPt, heightPt);
+        }));
+        if (!page) {
+            return null;
+        }
+        pages.push(page);
+    }
+    return pages.length === 1 ? pages[0] : tryPdfEngine((engine) => engine.mergePdfs(pages));
+}
+
+async function imagesWithPdfLib(files, format, update) {
+    assert(files.length > 0, 'imagesWithPdfLib requires at least one file');
     const pdf = await PDFDocument.create();
     for (const [index, file] of files.entries()) {
         update(`Adding image ${index + 1} of ${files.length}…`);
         const image = await embedImageFile(pdf, file, format);
-        const longestEdgePx = Math.max(image.width, image.height);
-        const scale = Math.min(IMAGE_SCALE_MAX, PDF_PAGE_EDGE_PT_MAX / longestEdgePx);
-        const widthPt = image.width * scale;
-        const heightPt = image.height * scale;
-        assert(widthPt > 0 && heightPt > 0, 'PDF page dimensions must be positive');
+        const { widthPt, heightPt } = imagePageSize(image);
         pdf.addPage([widthPt, heightPt]).drawImage(image, {
             x: 0,
             y: 0,
@@ -117,7 +144,15 @@ export async function imagesToPdf(files, format, update) {
         });
     }
     assert(pdf.getPageCount() === files.length, 'output PDF must contain one page per image');
-    return pdfBlob(await pdf.save());
+    return pdf.save();
+}
+
+export async function imagesToPdf(files, format, update) {
+    assert(Array.isArray(files) && files.length > 0, 'imagesToPdf requires at least one file');
+    assert(typeof update === 'function', 'imagesToPdf update callback must be a function');
+    // pdf-lib copies a JFIF file into the PDF without decoding it, which nothing here beats.
+    const bytes = format === 'jfif' ? null : await imagesWithEngine(files, update);
+    return pdfBlob(bytes ?? await imagesWithPdfLib(files, format, update));
 }
 
 function drawRuledPaper(page, topLineY) {
@@ -173,14 +208,31 @@ export async function textToPdf(text, options = {}) {
         throw new Error('Enter some text first.');
     }
     const { title = '', handwriting = false, ink = 'blue' } = options;
-    const pdf = await PDFDocument.create();
-    pdf.registerFontkit(fontkit);
     const fontFile = handwriting ? 'Kalam-Regular.ttf' : 'NotoSans-Regular.ttf';
     const fontResponse = await fetch(`/local-fonts/${fontFile}`);
     if (!fontResponse.ok) {
         throw new Error(`Could not load local font (${fontResponse.status}).`);
     }
-    const font = await pdf.embedFont(await fontResponse.arrayBuffer(), { subset: true });
+    const fontBytes = new Uint8Array(await fontResponse.arrayBuffer());
+    const inkStyle = ink === 'blue' ? 'handwritingBlue' : 'handwriting';
+    const drawn = await tryPdfEngine((engine) => engine.textPages(
+        fontBytes,
+        title,
+        String(text).replace(/\r/g, ''),
+        handwriting ? inkStyle : 'body',
+    ));
+    if (drawn) {
+        return pdfBlob(drawn);
+    }
+    return shapedTextToPdf(text, fontBytes, { title, handwriting, ink });
+}
+
+// Handles scripts that need shaping, and characters the bundled fonts lack.
+async function shapedTextToPdf(text, fontBytes, { title, handwriting, ink }) {
+    assert(fontBytes.byteLength > 0, 'shapedTextToPdf requires font bytes');
+    const pdf = await PDFDocument.create();
+    pdf.registerFontkit(fontkit);
+    const font = await pdf.embedFont(fontBytes, { subset: true });
     const color = handwriting && ink === 'blue' ? rgb(0.11, 0.24, 0.5) : rgb(0.09, 0.11, 0.14);
     const fontSizePt = handwriting ? HANDWRITING_FONT_SIZE_PT : BODY_FONT_SIZE_PT;
     const stepPt = handwriting ? HANDWRITING_LINE_STEP_PT : BODY_LINE_STEP_PT;
@@ -479,59 +531,54 @@ function buildEpubPackageOpf(id, escapedTitle, manifest, spine) {
 export async function pdfEpub(file, update) {
     assert(file != null && typeof file.name === 'string', 'pdfEpub requires a File');
     assert(typeof update === 'function', 'pdfEpub update callback must be a function');
-    const pdf = await openPdf(file);
-    try {
-        const pages = await pdfText(pdf, update);
-        if (!pages.some(Boolean)) {
-            throw new Error('No selectable text found. Run OCR first.');
-        }
-        const id = crypto.randomUUID();
-        const title = escapeXml(file.name.replace(/\.pdf$/i, ''));
-        const containerXml = [
-            '<?xml version="1.0"?>',
-            '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">',
-            '<rootfiles>',
-            '<rootfile full-path="EPUB/book.opf" media-type="application/oebps-package+xml"/>',
-            '</rootfiles></container>',
-        ].join('');
-        const entries = [
-            { name: 'mimetype', data: 'application/epub+zip', compression: 0 },
-            { name: 'META-INF/container.xml', data: containerXml },
-        ];
-        const manifest = [];
-        const spine = [];
-        const links = [];
-        for (let index = 0; index < pages.length; index++) {
-            const pageNumber = index + 1;
-            const key = `p${pageNumber}`;
-            manifest.push(
-                `<item id="${key}" href="${key}.xhtml" media-type="application/xhtml+xml"/>`,
-            );
-            spine.push(`<itemref idref="${key}"/>`);
-            links.push(`<li><a href="${key}.xhtml">Page ${pageNumber}</a></li>`);
-            entries.push({
-                name: `EPUB/${key}.xhtml`,
-                data: buildEpubPageXhtml(pageNumber, pages[index]),
-            });
-        }
-        const navXhtml = [
-            '<?xml version="1.0"?>',
-            '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">',
-            `<head><title>${title}</title></head>`,
-            `<body><nav epub:type="toc"><h1>Contents</h1><ol>${links.join('')}</ol></nav>`,
-            '</body></html>',
-        ].join('');
-        entries.push({ name: 'EPUB/nav.xhtml', data: navXhtml });
-        entries.push({
-            name: 'EPUB/book.opf',
-            data: buildEpubPackageOpf(id, title, manifest, spine),
-        });
-        assert(entries.length === pages.length + 4, 'EPUB zip must contain all expected entries');
-        const { buildZip } = await loadPdfWasmTools();
-        return new Blob([buildZip(entries)], { type: 'application/epub+zip' });
-    } finally {
-        await pdf.destroy();
+    const pages = await fileText(file, update);
+    if (!pages.some(Boolean)) {
+        throw new Error('No selectable text found. Run OCR first.');
     }
+    const id = crypto.randomUUID();
+    const title = escapeXml(file.name.replace(/\.pdf$/i, ''));
+    const containerXml = [
+        '<?xml version="1.0"?>',
+        '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">',
+        '<rootfiles>',
+        '<rootfile full-path="EPUB/book.opf" media-type="application/oebps-package+xml"/>',
+        '</rootfiles></container>',
+    ].join('');
+    const entries = [
+        { name: 'mimetype', data: 'application/epub+zip', compression: 0 },
+        { name: 'META-INF/container.xml', data: containerXml },
+    ];
+    const manifest = [];
+    const spine = [];
+    const links = [];
+    for (let index = 0; index < pages.length; index++) {
+        const pageNumber = index + 1;
+        const key = `p${pageNumber}`;
+        manifest.push(
+            `<item id="${key}" href="${key}.xhtml" media-type="application/xhtml+xml"/>`,
+        );
+        spine.push(`<itemref idref="${key}"/>`);
+        links.push(`<li><a href="${key}.xhtml">Page ${pageNumber}</a></li>`);
+        entries.push({
+            name: `EPUB/${key}.xhtml`,
+            data: buildEpubPageXhtml(pageNumber, pages[index]),
+        });
+    }
+    const navXhtml = [
+        '<?xml version="1.0"?>',
+        '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">',
+        `<head><title>${title}</title></head>`,
+        `<body><nav epub:type="toc"><h1>Contents</h1><ol>${links.join('')}</ol></nav>`,
+        '</body></html>',
+    ].join('');
+    entries.push({ name: 'EPUB/nav.xhtml', data: navXhtml });
+    entries.push({
+        name: 'EPUB/book.opf',
+        data: buildEpubPackageOpf(id, title, manifest, spine),
+    });
+    assert(entries.length === pages.length + 4, 'EPUB zip must contain all expected entries');
+    const { buildZip } = await loadPdfWasmTools();
+    return new Blob([buildZip(entries)], { type: 'application/epub+zip' });
 }
 
 function computeThumbprintIntensity(r, g, b, ink) {

@@ -8,9 +8,14 @@ license = "AGPL-3.0-only"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+pdfc-build = { workspace = true }
+pdfc-core = { workspace = true }
 pdfc-crypto = { workspace = true }
 pdfc-jpeg = { workspace = true }
 pdfc-ops = { workspace = true }
 pdfc-wasm = { workspace = true }
 pdfc-zip = { workspace = true }
 pdfc-pptx = { workspace = true }
+pdfc-png = { workspace = true }
+pdfc-text = { workspace = true }
+pdfc-webp = { workspace = true }

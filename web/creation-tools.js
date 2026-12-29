@@ -1,5 +1,6 @@
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { asBlob, pdfBlob } from './pdf-operations.js';
+import { tryPdfEngine } from './pdf-wasm-loader.js';
 import { textToPdf } from './conversions.js';
 
 const GSTIN_PATTERN = /^(?:0[1-9]|[1-3]\d|97|99)[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
@@ -173,10 +174,8 @@ function totalsText(items, interstate) {
     return { total: totalPaise, lines };
 }
 
-export async function gstAnnexures(files, update) {
-    const fileList = [...files];
-    assert(fileList.length > 0, 'gstAnnexures requires at least one file');
-    assert(typeof update === 'function', 'gstAnnexures update callback must be a function');
+async function bundleAnnexuresWithPdfLib(fileList, update) {
+    assert(fileList.length > 0, 'an annexure bundle needs at least one file');
     const output = await PDFDocument.create();
     const font = await output.embedFont(StandardFonts.Helvetica);
     for (const [index, file] of fileList.entries()) {
@@ -203,7 +202,21 @@ export async function gstAnnexures(files, update) {
             });
         }
     }
-    const blob = pdfBlob(await output.save({ useObjectStreams: true }));
+    return output.save({ useObjectStreams: true });
+}
+
+export async function gstAnnexures(files, update) {
+    const fileList = [...files];
+    assert(fileList.length > 0, 'gstAnnexures requires at least one file');
+    assert(typeof update === 'function', 'gstAnnexures update callback must be a function');
+    const inputs = [];
+    for (const file of fileList) {
+        inputs.push(new Uint8Array(await file.arrayBuffer()));
+    }
+    const bundle = await tryPdfEngine(engine => engine.mergePdfs(
+        inputs.map((bytes, index) => engine.labelAnnexure(bytes, index + 1)),
+    )) ?? await bundleAnnexuresWithPdfLib(fileList, update);
+    const blob = pdfBlob(bundle);
     const message = blob.size > ANNEXURE_WARNING_BYTES_MAX
         ? 'This bundle is over 5 MB. Use Compress PDF before filing.'
         : 'This bundle is under 5 MB.';
