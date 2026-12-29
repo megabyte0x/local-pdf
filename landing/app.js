@@ -2,94 +2,94 @@
  * honest coming-soon dialog; it must never link to an unrelated app. */
 const STORE_URLS = { android: null, ios: null };
 
-// From pdf-common/docs/BENCHMARKS.md at 2d3032ec16d7e4d5c8508b2e77ff003256dc44ab.
+// From pdf-common/docs/benchmarks/RESULTS-x86.md at tag 0.1.0.
 // Values within a pair use the same units. These are library/desktop results,
 // not mobile app measurements. Keep the source link and methodology with them.
 const BENCHMARKS = {
     pdf: [
         {
-            title: 'Open a 40-page PDF',
-            ours: 24.07,
-            reference: 67.03,
-            unit: 'µs',
-            library: 'lopdf',
-            speedup: '2.78',
-            key: 'load/text-40p',
-        },
-        {
             title: 'Merge two 40-page PDFs',
-            ours: 270.3,
-            reference: 613.1,
+            ours: 369.4,
+            reference: 1285,
             unit: 'µs',
-            library: 'lopdf',
-            speedup: '2.27',
+            library: 'qpdf',
+            speedup: '3.48',
             key: 'merge-2x/text-40p',
         },
         {
             title: 'Rotate a 40-page PDF',
-            ours: 77.80,
-            reference: 193.5,
+            ours: 106.4,
+            reference: 461.1,
             unit: 'µs',
-            library: 'lopdf',
-            speedup: '2.49',
+            library: 'qpdf',
+            speedup: '4.33',
             key: 'rotate-90/text-40p',
+        },
+        {
+            title: 'Open a 40-page PDF',
+            ours: 42.08,
+            reference: 34.91,
+            unit: 'µs',
+            library: 'qpdf',
+            speedup: '0.83',
+            key: 'load/text-40p',
         },
     ],
     compression: [
         {
             title: 'Compress PDF content · 2 MB, level 6',
-            ours: 16.52,
-            reference: 29.98,
+            ours: 21.42,
+            reference: 32.13,
             unit: 'ms',
-            library: 'flate2',
-            speedup: '1.81',
+            library: 'zlib',
+            speedup: '1.5',
             key: 'zlib-compress/content-stream-2MB/6',
         },
         {
             title: 'Compress text · 4 MB, level 6',
-            ours: 78.46,
-            reference: 208.4,
+            ours: 100.5,
+            reference: 237.4,
             unit: 'ms',
-            library: 'flate2',
-            speedup: '2.66',
+            library: 'zlib',
+            speedup: '2.36',
             key: 'zlib-compress/text-4MB/6',
         },
         {
             title: 'Decompress text · 4 MB',
-            ours: 2.24,
-            reference: 6.65,
+            ours: 2.746,
+            reference: 11.01,
             unit: 'ms',
-            library: 'flate2',
-            speedup: '2.96',
+            library: 'zlib',
+            speedup: '4.01',
             key: 'zlib-decompress/text-4MB',
         },
     ],
     images: [
         {
             title: 'Encode a JPEG · 200 dpi, quality 85',
-            ours: 25.94,
-            reference: 72.47,
+            ours: 22.1,
+            reference: 35.87,
             unit: 'ms',
-            library: 'jpeg-encoder',
-            speedup: '2.79',
+            library: 'libjpeg-turbo',
+            speedup: '1.62',
             key: 'jpeg-encode-letter-200dpi/85',
         },
         {
             title: 'Create a ZIP · level 6',
-            ours: 81.34,
-            reference: 221.4,
+            ours: 103.9,
+            reference: 186.7,
             unit: 'ms',
             library: 'zip',
-            speedup: '2.72',
+            speedup: '1.8',
             key: 'zip-write-level6',
         },
         {
             title: 'Read a ZIP archive',
-            ours: 2.57,
-            reference: 7.79,
+            ours: 3.021,
+            reference: 6.315,
             unit: 'ms',
             library: 'zip',
-            speedup: '3.03',
+            speedup: '2.09',
             key: 'zip-read-all',
         },
     ],
@@ -97,6 +97,8 @@ const BENCHMARKS = {
 
 // Keep each category to three pairs so the comparison panel stays scannable.
 const BENCHMARK_COUNT_MAX = 3;
+// Published times and ratios are rounded separately.
+const SPEEDUP_ERROR_MAX = 0.01;
 
 function assert(condition, message) {
     if (!condition) throw new Error(message);
@@ -120,20 +122,28 @@ function renderCharts(category) {
             Number.isFinite(item.reference) && item.reference > 0,
             `Invalid reference time: ${item.key}`,
         );
+        // The published ratio must agree with the times, so the badge can't claim the wrong winner.
+        assert(
+            Math.abs(item.reference / item.ours - Number(item.speedup)) < SPEEDUP_ERROR_MAX,
+            `Speed-up does not match the times: ${item.key}`,
+        );
+        const isSlower = item.ours > item.reference;
         const chart = document.createElement('div');
         chart.className = 'benchmark-chart';
         chart.setAttribute('role', 'img');
         chart.setAttribute(
             'aria-label',
             `${item.title}: pdf-common ${item.ours} ${item.unit}, ` +
-                `${item.library} ${item.reference} ${item.unit}. ${item.speedup} times as fast.`,
+                `${item.library} ${item.reference} ${item.unit}. ` +
+                `${item.speedup} times as fast${isSlower ? ', so pdf-common is slower' : ''}.`,
         );
         const title = document.createElement('div');
         title.className = 'chart-title';
         const label = document.createElement('span');
         label.textContent = item.title;
         const badge = document.createElement('strong');
-        badge.textContent = `${item.speedup}× faster`;
+        badge.textContent = `${item.speedup}× ${isSlower ? '· slower' : 'faster'}`;
+        badge.classList.toggle('slower', isSlower);
         title.append(label, badge);
         chart.append(title);
         const timeMax = Math.max(item.ours, item.reference);
