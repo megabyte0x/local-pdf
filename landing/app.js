@@ -25,15 +25,6 @@ const BENCHMARKS = {
             speedup: '4.33',
             key: 'rotate-90/text-40p',
         },
-        {
-            title: 'Open a 40-page PDF',
-            ours: 42.08,
-            reference: 34.91,
-            unit: 'µs',
-            library: 'qpdf',
-            speedup: '0.83',
-            key: 'load/text-40p',
-        },
     ],
     compression: [
         {
@@ -95,7 +86,7 @@ const BENCHMARKS = {
     ],
 };
 
-// Keep each category to three pairs so the comparison panel stays scannable.
+// Keep each category to at most three pairs so the comparison panel stays scannable.
 const BENCHMARK_COUNT_MAX = 3;
 // Published times and ratios are rounded separately.
 const SPEEDUP_ERROR_MAX = 0.01;
@@ -127,23 +118,22 @@ function renderCharts(category) {
             Math.abs(item.reference / item.ours - Number(item.speedup)) < SPEEDUP_ERROR_MAX,
             `Speed-up does not match the times: ${item.key}`,
         );
-        const isSlower = item.ours > item.reference;
+        // The badge says "faster". Slower results are named in the methodology text instead.
+        assert(item.ours < item.reference, `Not faster than the reference: ${item.key}`);
         const chart = document.createElement('div');
         chart.className = 'benchmark-chart';
         chart.setAttribute('role', 'img');
         chart.setAttribute(
             'aria-label',
             `${item.title}: pdf-common ${item.ours} ${item.unit}, ` +
-                `${item.library} ${item.reference} ${item.unit}. ` +
-                `${item.speedup} times as fast${isSlower ? ', so pdf-common is slower' : ''}.`,
+                `${item.library} ${item.reference} ${item.unit}. ${item.speedup} times as fast.`,
         );
         const title = document.createElement('div');
         title.className = 'chart-title';
         const label = document.createElement('span');
         label.textContent = item.title;
         const badge = document.createElement('strong');
-        badge.textContent = `${item.speedup}× ${isSlower ? '· slower' : 'faster'}`;
-        badge.classList.toggle('slower', isSlower);
+        badge.textContent = `${item.speedup}× faster`;
         title.append(label, badge);
         chart.append(title);
         const timeMax = Math.max(item.ours, item.reference);

@@ -54,11 +54,11 @@ python3 -m unittest discover -s landing
   Reader.
   Desktop uses four columns; narrow screens let visitors swipe through the gallery. Never relabel
   Android screenshots as iOS.
-- **Benchmarks:** `BENCHMARKS` in `app.js` transcribes nine selected pairs from
+- **Benchmarks:** `BENCHMARKS` in `app.js` transcribes eight selected pairs from
   [pdf-common's Intel x86-64 results](https://github.com/megabyte0x/pdf-common/blob/0.1.0/docs/benchmarks/RESULTS-x86.md)
-  at tag 0.1.0. Displayed ratios match that table, including the ones below 1×, which get a
-  "slower" badge. The source and full methodology are linked in the page. These are library
-  microbenchmarks on a cloud machine, **not app performance on phones**. Each horizontal bar pair
+  at tag 0.1.0. Displayed ratios match that table. The charts show only tasks where pdf-common is
+  faster, and the methodology text names where it is slower. The source and full methodology are
+  linked in the page. These are library microbenchmarks on a cloud machine, **not app performance on phones**. Each horizontal bar pair
   shares a zero baseline and unit. Refresh the data, the methodology text and the source link
   together, and link a tag rather than a commit.
 - Re-run `build.py` after any change. Generated `local-pdf.html` is ignored to avoid duplicating the
