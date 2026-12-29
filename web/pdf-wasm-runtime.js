@@ -8,6 +8,7 @@ const MD5_DIGEST_SIZE_BYTES = 16;
 const STATUS_OK = 0;
 const STATUS_UNSUPPORTED = 2;
 const utf8Encoder = new TextEncoder();
+const utf8Decoder = new TextDecoder();
 
 function allocateBytes(allocate, lengthBytes) {
     if (lengthBytes > WASM32_LENGTH_MAX_BYTES) {
@@ -268,7 +269,158 @@ export function createPdfToolsFromExports(exports) {
     if (exports.pptx_build_run) {
         tools.createPresentation = count => createPresentation(exports, count);
     }
+    if (PACKED_OPERATIONS.every(name => exports[name])) {
+        Object.assign(tools, createPageTools(exports), createDrawingTools(exports));
+    }
     return tools;
+}
+
+const PACKED_OPERATIONS = [
+    'pages_extract_run', 'pages_split_size_run', 'pages_flip_run', 'pages_rotate_run',
+    'pages_annexure_run', 'pages_count_run', 'pages_text_run',
+    'image_page_run', 'webp_encode_run', 'text_pages_run',
+];
+
+function packedOperationError(name, status) {
+    const error = new Error(`The local PDF engine could not run ${name}.`);
+    error.status = status;
+    if (status === STATUS_UNSUPPORTED) error.code = 'UNSUPPORTED_PDF';
+    return error;
+}
+
+// Joins the parts of one request: numbers become little-endian u32, byte arrays are copied.
+function packParts(parts) {
+    let lengthBytes = 0;
+    for (const part of parts) {
+        lengthBytes += typeof part === 'number' ? U32_SIZE_BYTES : part.byteLength;
+    }
+    if (lengthBytes > WASM32_LENGTH_MAX_BYTES) {
+        throw new RangeError('WASM memory allocation failed.');
+    }
+    const packed = new Uint8Array(lengthBytes);
+    const view = new DataView(packed.buffer);
+    let offsetBytes = 0;
+    for (const part of parts) {
+        if (typeof part === 'number') {
+            view.setUint32(offsetBytes, part, true);
+            offsetBytes += U32_SIZE_BYTES;
+        } else {
+            packed.set(part, offsetBytes);
+            offsetBytes += part.byteLength;
+        }
+    }
+    return packed;
+}
+
+function runPacked(exports, name, parts) {
+    const { memory, zip_build_alloc: allocate, zip_build_dealloc: deallocate } = exports;
+    return withWasmBuffers(
+        { memory, allocate, deallocate }, packParts(parts), OUTPUT_DESCRIPTOR_SIZE_BYTES,
+        (pointer, length, descriptor) => {
+            const status = exports[name](pointer, length, descriptor);
+            if (status !== STATUS_OK) throw packedOperationError(name, status);
+            return copyOwnedOutput(memory, descriptor, deallocate);
+        },
+    );
+}
+
+// Reads `[header fields] u32 length, bytes` records until the buffer ends.
+function readParts(packed, headerFields) {
+    const view = new DataView(packed.buffer, packed.byteOffset, packed.byteLength);
+    const records = [];
+    let offsetBytes = 0;
+    while (offsetBytes < packed.byteLength) {
+        const header = [];
+        for (let field = 0; field <= headerFields; field++) {
+            header.push(view.getUint32(offsetBytes, true));
+            offsetBytes += U32_SIZE_BYTES;
+        }
+        const lengthBytes = header.pop();
+        if (offsetBytes + lengthBytes > packed.byteLength) {
+            throw new Error('The local PDF engine returned a truncated result.');
+        }
+        records.push({ header, data: packed.slice(offsetBytes, offsetBytes + lengthBytes) });
+        offsetBytes += lengthBytes;
+    }
+    return records;
+}
+
+function asBytes(input) {
+    return input instanceof Uint8Array ? input : new Uint8Array(input);
+}
+
+function rgbaBytes({ data }) {
+    return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+}
+
+function createPageTools(exports) {
+    return {
+        pageCount(input) {
+            const count = runPacked(exports, 'pages_count_run', [asBytes(input)]);
+            return new DataView(count.buffer).getUint32(0, true);
+        },
+        // The selectable text of each page. Refuses right-to-left text and unmapped fonts.
+        readText(input) {
+            const pages = readParts(runPacked(exports, 'pages_text_run', [asBytes(input)]), 0);
+            return pages.map(page => utf8Decoder.decode(page.data)
+                .replace(/[\uFB00-\uFB06]/g, ligature => ligature.normalize('NFKC')).trim());
+        },
+        // One new PDF per group of zero-based page indices. With keepDocument, title and other
+        // document information is kept, and a PDF with bookmarks, forms or tags is refused.
+        extractPages(input, groups, { keepDocument = false } = {}) {
+            const selections = groups.flatMap(group => [group.length, ...group]);
+            const parts = [keepDocument ? 1 : 0, groups.length, ...selections, asBytes(input)];
+            return readParts(runPacked(exports, 'pages_extract_run', parts), 0)
+                .map(record => record.data);
+        },
+        // Consecutive parts of at most limitBytes; `end` is the exclusive last page index.
+        splitBySize(input, limitBytes) {
+            const parts = [limitBytes, asBytes(input)];
+            return readParts(runPacked(exports, 'pages_split_size_run', parts), 1)
+                .map(record => ({ end: record.header[0], data: record.data }));
+        },
+        flipPages(input, vertical) {
+            return runPacked(exports, 'pages_flip_run', [vertical ? 1 : 0, asBytes(input)]);
+        },
+        // One clockwise turn in degrees per page.
+        rotatePages(input, turns) {
+            const parts = [turns.length, ...turns.map(turn => turn >>> 0), asBytes(input)];
+            return runPacked(exports, 'pages_rotate_run', parts);
+        },
+        labelAnnexure(input, number) {
+            return runPacked(exports, 'pages_annexure_run', [number, asBytes(input)]);
+        },
+    };
+}
+
+const TEXT_STYLES = { body: 0, handwriting: 1, handwritingBlue: 2 };
+
+function createDrawingTools(exports) {
+    return {
+        // A one-page PDF showing the canvas pixels edge to edge.
+        imagePage(pixels, widthPt, heightPt) {
+            const size = new Uint8Array(2 * Float64Array.BYTES_PER_ELEMENT);
+            const view = new DataView(size.buffer);
+            view.setFloat64(0, widthPt, true);
+            view.setFloat64(Float64Array.BYTES_PER_ELEMENT, heightPt, true);
+            const parts = [pixels.width, pixels.height, size, rgbaBytes(pixels)];
+            return runPacked(exports, 'image_page_run', parts);
+        },
+        encodeWebp(pixels, quality) {
+            const parts = [pixels.width, pixels.height, quality, rgbaBytes(pixels)];
+            return runPacked(exports, 'webp_encode_run', parts);
+        },
+        textPages(fontBytes, title, text, style) {
+            if (!(style in TEXT_STYLES)) throw new RangeError('Unknown text style.');
+            const font = asBytes(fontBytes);
+            const titleBytes = utf8Encoder.encode(title);
+            const textBytes = utf8Encoder.encode(text);
+            return runPacked(exports, 'text_pages_run', [
+                U32_SIZE_BYTES, TEXT_STYLES[style], font.byteLength, font,
+                titleBytes.byteLength, titleBytes, textBytes.byteLength, textBytes,
+            ]);
+        },
+    };
 }
 
 function buildPptx(exports, input) {

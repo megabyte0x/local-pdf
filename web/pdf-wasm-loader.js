@@ -65,3 +65,18 @@ export function loadPdfWasmTools(source) {
     }
     return toolsPromise;
 }
+
+// Runs one operation in the local PDF engine. Returns null when the engine refuses the input
+// or can't load, so the caller can use its JavaScript path.
+export async function tryPdfEngine(operation) {
+    try {
+        return operation(await loadPdfWasmTools());
+    } catch (error) {
+        if (error instanceof WebAssembly.RuntimeError) {
+            // A trapped instance may hold half-written state; the next call loads a fresh one.
+            exportsPromise = null;
+            toolsPromise = null;
+        }
+        return null;
+    }
+}

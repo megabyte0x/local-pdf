@@ -148,27 +148,37 @@ stage_pdf_engines() {
     [[ -s "$public/cpdf/coherentpdf.browser.min.js" ]] || fail "CoherentPDF was not staged."
 }
 
-# The merge-worker patch is applied to the staged BentoPDF tree only for the build and is
+apply_bento_patch() {
+    if patch --batch --forward --dry-run -p1 < "$1" >/dev/null; then
+        patch --batch --forward -p1 < "$1"
+    else
+        patch --batch --dry-run -R -p1 < "$1" >/dev/null
+        echo "Already applied: $1"
+    fi
+}
+
+# Undo in reverse order, because a later patch may touch the same files.
+reverse_bento_patches() {
+    local index
+    rm -f src/js/utils/local-pdf-engine.ts
+    for (( index = ${#applied_patches[@]} - 1; index >= 0; index-- )); do
+        patch --batch -R -p1 < "${applied_patches[index]}"
+    done
+}
+
+# The Local PDF patches are applied to the staged BentoPDF tree only for the build and are
 # reversed on exit. A tree left patched by an interrupted build is built as it is.
 build_bento() {
-    local origin="$1"
+    local origin="$1" name
     cd "$bento"
-    local merge_patch="$root/web/bento-merge-worker.patch"
-    local analytics_patch="$root/web/bento-analytics.patch"
-    if patch --batch --forward --dry-run -p1 < "$merge_patch" >/dev/null; then
-        patch --batch --forward -p1 < "$merge_patch"
-    else
-        patch --batch --dry-run -R -p1 < "$merge_patch" >/dev/null
-        echo "The BentoPDF merge-worker patch is already applied."
-    fi
-    # Expand the path now: the trap runs when the phase subshell exits, after this returns.
-    trap "patch --batch -R -p1 < $(printf '%q' "$merge_patch")" EXIT
-    if patch --batch --forward --dry-run -p1 < "$analytics_patch" >/dev/null; then
-        patch --batch --forward -p1 < "$analytics_patch"
-    else
-        patch --batch --dry-run -R -p1 < "$analytics_patch" >/dev/null
-    fi
-    trap "patch --batch -R -p1 < $(printf '%q' "$analytics_patch"); patch --batch -R -p1 < $(printf '%q' "$merge_patch")" EXIT
+    # The trap runs when the phase subshell exits, after this function's locals are gone.
+    applied_patches=()
+    trap reverse_bento_patches EXIT
+    for name in merge-worker analytics pdfc; do
+        apply_bento_patch "$root/web/bento-$name.patch"
+        applied_patches+=("$root/web/bento-$name.patch")
+    done
+    cp "$root/web/local-pdf-engine.ts" src/js/utils/
     node scripts/generate-blog.mjs
     node scripts/generate-static-tool-links.mjs
     SIMPLE_MODE=true DISABLE_GITHUB_STARS=true VITE_BRAND_NAME='Local PDF' VITE_USE_CDN=false \
@@ -225,9 +235,8 @@ stage_models_and_licenses() {
     cp "$build/local-fonts/"* "$dist/local-fonts/"
     cp "$bento/LICENSE" "$dist/licenses/BentoPDF-AGPL-3.0.txt"
     cp "$web_modules/core-js/LICENSE" "$dist/licenses/core-js-MIT.txt"
-    cp "$web_modules/@jsquash/webp/LICENSE" "$dist/licenses/jsquash-webp-Apache-2.0.txt"
-    cp "$root/web/libwebp-LICENSE.txt" "$dist/licenses/libwebp-BSD-3-Clause.txt"
     cp "$root/THIRD_PARTY.md" "$dist/licenses/NOTICE.txt"
+    cp "$root/rust/pdf-common-NOTICES.txt" "$dist/licenses/pdf-common-Apache-2.0.txt"
 }
 
 assemble_dist() {

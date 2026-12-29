@@ -1,4 +1,7 @@
+mod images;
+mod pages;
 mod pptx;
+mod text;
 
 use std::alloc::{Layout, alloc_zeroed, dealloc};
 use std::ptr::{self, NonNull};
@@ -245,6 +248,18 @@ pub unsafe extern "C" fn zip_build_dealloc(pointer: *mut u8, length: usize) {
     unsafe { release_bytes(pointer, length) };
 }
 
+/// The packed input of one exported operation; `None` when a pointer is null or it is empty.
+///
+/// # Safety
+/// A non-null `input` must be valid for `length` bytes for as long as the result is used.
+unsafe fn input_bytes<'a>(input: *const u8, length: usize, result: *mut u8) -> Option<&'a [u8]> {
+    if input.is_null() || result.is_null() || length == 0 {
+        return None;
+    }
+    // SAFETY: Forwarded from this function's contract.
+    Some(unsafe { slice::from_raw_parts(input, length) })
+}
+
 fn read_u8(bytes: &[u8], offset_bytes: &mut usize) -> Option<u8> {
     assert!(*offset_bytes <= bytes.len());
     let start_offset = *offset_bytes;
@@ -271,6 +286,12 @@ fn read_u32_le(bytes: &[u8], offset_bytes: &mut usize) -> Option<u32> {
     assert!(*offset_bytes == start_offset + U32_FIELD_BYTES);
     assert!(*offset_bytes <= bytes.len());
     Some(u32::from_le_bytes(raw))
+}
+
+fn read_f64_le(bytes: &[u8], offset_bytes: &mut usize) -> Option<f64> {
+    let raw = read_slice(bytes, offset_bytes, size_of::<f64>())?;
+    let value = f64::from_le_bytes(raw.try_into().ok()?);
+    value.is_finite().then_some(value)
 }
 
 fn read_slice<'a>(
