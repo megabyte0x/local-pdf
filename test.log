@@ -1,0 +1,429 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=4C1DBCFD-7BF3-42D3-B57A-2E8DE7C92FCC -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testFilmOpen" -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:4C1DBCFD-7BF3-42D3-B57A-2E8DE7C92FCC, OS:26.5, name:store }
+{ platform:iOS Simulator, arch:x86_64, id:4C1DBCFD-7BF3-42D3-B57A-2E8DE7C92FCC, OS:26.5, name:store }
+2026-12-31 08:18:55.576146+0000 StoreMedia-Runner[8014:30695] [Default] Running tests...
+objc[8014]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10773c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1076a0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 08:19:02.956.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 08:19:02.957.
+Test Suite 'StoreMedia' started at 2026-12-31 08:19:02.958.
+Test Case '-[StoreMedia.StoreMedia testFilmOpen]' started.
+    t =     0.00s Start Test at 2026-12-31 08:19:02.961
+    t =     0.32s Set Up
+    t =     0.32s Open com.megabyte0x.localpdf
+    t =     0.33s     Launch com.megabyte0x.localpdf
+2026-12-31 08:19:05.080 xcodebuild[6724:25483] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 08:19:05.081 xcodebuild[6724:25483] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.36s         Setting up automation session
+    t =    11.55s         Wait for com.megabyte0x.localpdf to idle
+2026-12-31 08:19:21.233077+0000 StoreMedia-Runner[8014:30695] CUT home
+    t =    21.29s Waiting 8.0s for Any (First Match) to exist
+    t =    22.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.37s         Checking existence of `Any (First Match)`
+    t =    24.32s Tap Any (First Match)[0.50, 0.50]
+    t =    24.32s     Wait for com.megabyte0x.localpdf to idle
+    t =    24.33s     Find the Any (First Match)
+    t =    24.50s     Check for interrupting elements affecting "Open PDF, From Files" Button
+    t =    63.64s     Synthesize event
+    t =    63.64s         Find the "Open PDF, From Files" Button
+    t =    65.24s         Find the "Open PDF, From Files" Button
+    t =    65.84s         Find the "Open PDF, From Files" Button
+    t =    66.69s     Wait for com.megabyte0x.localpdf to idle
+2026-12-31 08:20:10.688618+0000 StoreMedia-Runner[8014:30695] CUT picker
+    t =    67.73s Waiting 8.0s for "Balcony garden guide, pdf" Cell to exist
+    t =    68.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    68.74s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    68.85s         Capturing element debug description
+    t =    69.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    69.77s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    69.84s         Capturing element debug description
+    t =    70.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    70.76s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    70.82s         Capturing element debug description
+    t =    71.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    71.76s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    71.83s         Capturing element debug description
+    t =    72.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    72.74s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    72.79s         Capturing element debug description
+    t =    73.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    73.74s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    73.80s         Capturing element debug description
+    t =    74.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    74.74s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    74.82s         Capturing element debug description
+    t =    75.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    75.73s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    75.78s         Capturing element debug description
+    t =    75.79s     Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    75.84s Collecting debug information to assist test failure triage
+    t =    75.84s     Requesting snapshot of accessibility hierarchy for app with pid 8851
+    t =    77.07s Waiting 20.0s for "Browse" Button to exist
+    t =    78.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    78.09s         Checking existence of `"Browse" Button`
+    t =    78.29s         Capturing element debug description
+    t =    79.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    79.09s         Checking existence of `"Browse" Button`
+    t =    79.22s         Capturing element debug description
+    t =    80.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    80.14s         Checking existence of `"Browse" Button`
+    t =    80.24s         Capturing element debug description
+    t =    81.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    81.17s         Checking existence of `"Browse" Button`
+    t =    81.25s         Capturing element debug description
+    t =    82.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    82.09s         Checking existence of `"Browse" Button`
+    t =    82.17s         Capturing element debug description
+    t =    83.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    83.09s         Checking existence of `"Browse" Button`
+    t =    83.18s         Capturing element debug description
+    t =    84.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    84.13s         Checking existence of `"Browse" Button`
+    t =    84.20s         Capturing element debug description
+    t =    85.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    85.14s         Checking existence of `"Browse" Button`
+    t =    85.26s         Capturing element debug description
+    t =    86.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    86.09s         Checking existence of `"Browse" Button`
+    t =    86.16s         Capturing element debug description
+    t =    87.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    87.09s         Checking existence of `"Browse" Button`
+    t =    87.17s         Capturing element debug description
+    t =    88.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    88.09s         Checking existence of `"Browse" Button`
+    t =    88.19s         Capturing element debug description
+    t =    89.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    89.15s         Checking existence of `"Browse" Button`
+    t =    89.27s         Capturing element debug description
+    t =    90.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    90.09s         Checking existence of `"Browse" Button`
+    t =    90.18s         Capturing element debug description
+    t =    91.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    91.12s         Checking existence of `"Browse" Button`
+    t =    91.22s         Capturing element debug description
+    t =    92.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    92.08s         Checking existence of `"Browse" Button`
+    t =    92.28s         Capturing element debug description
+    t =    93.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    93.08s         Checking existence of `"Browse" Button`
+    t =    93.17s         Capturing element debug description
+    t =    94.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    94.10s         Checking existence of `"Browse" Button`
+    t =    94.24s         Capturing element debug description
+    t =    95.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    95.08s         Checking existence of `"Browse" Button`
+    t =    95.23s         Capturing element debug description
+    t =    96.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    96.13s         Checking existence of `"Browse" Button`
+    t =    96.24s         Capturing element debug description
+    t =    97.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    97.08s         Checking existence of `"Browse" Button`
+    t =    97.23s         Capturing element debug description
+    t =    97.23s     Checking existence of `"Browse" Button`
+    t =    97.42s Collecting debug information to assist test failure triage
+    t =    97.42s     Requesting snapshot of accessibility hierarchy for app with pid 8851
+    t =    97.46s Waiting 6.0s for "Balcony garden guide, pdf" Cell to exist
+    t =    98.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    98.47s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    98.60s         Capturing element debug description
+    t =    99.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    99.46s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    99.62s         Capturing element debug description
+    t =   100.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   100.47s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   100.72s         Capturing element debug description
+    t =   101.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   101.47s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   101.79s         Capturing element debug description
+    t =   102.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   102.54s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   102.71s         Capturing element debug description
+    t =   103.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   103.47s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   103.74s         Capturing element debug description
+    t =   103.74s     Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   103.89s Collecting debug information to assist test failure triage
+    t =   103.89s     Requesting snapshot of accessibility hierarchy for app with pid 8851
+    t =   103.96s Waiting 4.0s for Any (First Match) to exist
+    t =   105.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.00s         Checking existence of `Any (First Match)`
+    t =   105.21s         Capturing element debug description
+    t =   105.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.97s         Checking existence of `Any (First Match)`
+    t =   106.29s         Capturing element debug description
+    t =   107.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   107.02s         Checking existence of `Any (First Match)`
+    t =   107.22s         Capturing element debug description
+    t =   107.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   107.97s         Checking existence of `Any (First Match)`
+    t =   108.12s         Capturing element debug description
+    t =   108.12s     Checking existence of `Any (First Match)`
+    t =   108.22s Collecting debug information to assist test failure triage
+    t =   108.22s     Requesting snapshot of accessibility hierarchy for app with pid 8851
+2026-12-31 08:20:51.235193+0000 StoreMedia-Runner[8014:30695] MISSING On My iP
+    t =   108.28s Waiting 25.0s for "Balcony garden guide, pdf" Cell to exist
+    t =   109.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   109.30s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   109.41s         Capturing element debug description
+    t =   110.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   110.35s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   110.46s         Capturing element debug description
+    t =   111.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   111.30s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   111.43s         Capturing element debug description
+    t =   112.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   112.32s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   113.15s         Capturing element debug description
+    t =   113.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   113.35s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   113.68s         Capturing element debug description
+    t =   114.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   114.29s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   114.48s         Capturing element debug description
+    t =   115.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   115.30s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   115.41s         Capturing element debug description
+    t =   116.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   116.35s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   116.70s         Capturing element debug description
+    t =   117.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   117.32s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   117.50s         Capturing element debug description
+    t =   118.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   118.36s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   118.45s         Capturing element debug description
+    t =   119.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   119.28s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   119.38s         Capturing element debug description
+    t =   120.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   120.32s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   120.39s         Capturing element debug description
+    t =   121.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   121.30s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   121.36s         Capturing element debug description
+    t =   122.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   122.32s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   122.41s         Capturing element debug description
+    t =   123.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   123.36s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   123.55s         Capturing element debug description
+    t =   124.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   124.29s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   124.41s         Capturing element debug description
+    t =   125.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   125.36s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   125.45s         Capturing element debug description
+    t =   126.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   126.29s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   126.36s         Capturing element debug description
+    t =   127.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   127.29s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   127.43s         Capturing element debug description
+    t =   128.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   128.28s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   128.39s         Capturing element debug description
+    t =   129.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   129.34s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   129.42s         Capturing element debug description
+    t =   130.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   130.35s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   130.53s         Capturing element debug description
+    t =   131.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   131.36s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   131.54s         Capturing element debug description
+    t =   132.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   132.35s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   132.61s         Capturing element debug description
+    t =   133.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =   133.29s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   133.54s         Capturing element debug description
+    t =   133.54s     Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =   133.82s Collecting debug information to assist test failure triage
+    t =   133.82s     Requesting snapshot of accessibility hierarchy for app with pid 8851
+2026-12-31 08:21:16.853210+0000 StoreMedia-Runner[8014:30695] MISSING picker film
+    t =   136.18s Requesting snapshot of accessibility hierarchy for app with pid 8851
+    t =   136.64s Requesting snapshot of accessibility hierarchy for app with pid 8851
+2026-12-31 08:21:19.832661+0000 StoreMedia-Runner[8014:30695] CUT actions
+    t =   140.89s Waiting 8.0s for Any (First Match) to exist
+    t =   141.95s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   141.95s         Checking existence of `Any (First Match)`
+    t =   142.05s         Capturing element debug description
+    t =   142.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   142.93s         Checking existence of `Any (First Match)`
+    t =   143.01s         Capturing element debug description
+    t =   143.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   143.96s         Checking existence of `Any (First Match)`
+    t =   144.04s         Capturing element debug description
+    t =   144.90s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   144.90s         Checking existence of `Any (First Match)`
+    t =   145.32s         Capturing element debug description
+    t =   145.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   145.94s         Checking existence of `Any (First Match)`
+    t =   146.14s         Capturing element debug description
+    t =   146.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   146.96s         Checking existence of `Any (First Match)`
+    t =   147.12s         Capturing element debug description
+    t =   147.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   147.94s         Checking existence of `Any (First Match)`
+    t =   148.06s         Capturing element debug description
+    t =   148.90s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   148.90s         Checking existence of `Any (First Match)`
+    t =   148.98s         Capturing element debug description
+    t =   148.99s     Checking existence of `Any (First Match)`
+    t =   149.08s Collecting debug information to assist test failure triage
+    t =   149.08s     Requesting snapshot of accessibility hierarchy for app with pid 8851
+2026-12-31 08:21:32.098934+0000 StoreMedia-Runner[8014:30695] MISSING Convert to images
+    t =   149.14s Waiting 45.0s for Any (First Match) to exist
+    t =   150.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   150.17s         Checking existence of `Any (First Match)`
+    t =   150.55s         Capturing element debug description
+    t =   151.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   151.15s         Checking existence of `Any (First Match)`
+    t =   151.32s         Capturing element debug description
+    t =   152.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   152.15s         Checking existence of `Any (First Match)`
+    t =   152.47s         Capturing element debug description
+    t =   153.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   153.20s         Checking existence of `Any (First Match)`
+    t =   153.45s         Capturing element debug description
+    t =   154.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   154.15s         Checking existence of `Any (First Match)`
+    t =   154.29s         Capturing element debug description
+    t =   155.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   155.22s         Checking existence of `Any (First Match)`
+    t =   155.36s         Capturing element debug description
+    t =   156.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   156.16s         Checking existence of `Any (First Match)`
+    t =   156.43s         Capturing element debug description
+    t =   157.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   157.15s         Checking existence of `Any (First Match)`
+    t =   157.27s         Capturing element debug description
+    t =   158.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   158.20s         Checking existence of `Any (First Match)`
+    t =   158.30s         Capturing element debug description
+    t =   159.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   159.23s         Checking existence of `Any (First Match)`
+    t =   159.44s         Capturing element debug description
+    t =   160.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   160.15s         Checking existence of `Any (First Match)`
+    t =   160.25s         Capturing element debug description
+    t =   161.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   161.21s         Checking existence of `Any (First Match)`
+    t =   161.60s         Capturing element debug description
+    t =   162.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   162.15s         Checking existence of `Any (First Match)`
+    t =   162.23s         Capturing element debug description
+    t =   163.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   163.21s         Checking existence of `Any (First Match)`
+    t =   163.32s         Capturing element debug description
+    t =   164.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   164.15s         Checking existence of `Any (First Match)`
+    t =   164.20s         Capturing element debug description
+    t =   165.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   165.15s         Checking existence of `Any (First Match)`
+    t =   165.68s         Capturing element debug description
+    t =   166.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   166.21s         Checking existence of `Any (First Match)`
+    t =   166.45s         Capturing element debug description
+    t =   167.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   167.15s         Checking existence of `Any (First Match)`
+    t =   167.49s         Capturing element debug description
+    t =   168.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   168.15s         Checking existence of `Any (First Match)`
+    t =   168.59s         Capturing element debug description
+    t =   169.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   169.21s         Checking existence of `Any (First Match)`
+    t =   173.71s         Capturing element debug description
+    t =   174.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   174.16s         Checking existence of `Any (First Match)`
+    t =   176.91s         Capturing element debug description
+    t =   177.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   177.22s         Checking existence of `Any (First Match)`
+    t =   177.88s         Capturing element debug description
+    t =   178.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   178.18s         Checking existence of `Any (First Match)`
+    t =   178.55s         Capturing element debug description
+    t =   179.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   179.15s         Checking existence of `Any (First Match)`
+    t =   179.53s         Capturing element debug description
+    t =   180.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   180.15s         Checking existence of `Any (First Match)`
+    t =   180.52s         Capturing element debug description
+    t =   181.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   181.17s         Checking existence of `Any (First Match)`
+    t =   183.38s         Capturing element debug description
+    t =   184.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   184.22s         Checking existence of `Any (First Match)`
+    t =   184.37s         Capturing element debug description
+    t =   185.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   185.20s         Checking existence of `Any (First Match)`
+    t =   185.45s         Capturing element debug description
+    t =   186.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   186.15s         Checking existence of `Any (First Match)`
+    t =   186.29s         Capturing element debug description
+    t =   187.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   187.15s         Checking existence of `Any (First Match)`
+    t =   187.56s         Capturing element debug description
+    t =   188.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   188.17s         Checking existence of `Any (First Match)`
+    t =   188.50s         Capturing element debug description
+    t =   189.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   189.16s         Checking existence of `Any (First Match)`
+    t =   189.33s         Capturing element debug description
+    t =   190.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   190.20s         Checking existence of `Any (First Match)`
+    t =   190.32s         Capturing element debug description
+    t =   191.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   191.16s         Checking existence of `Any (First Match)`
+    t =   191.26s         Capturing element debug description
+    t =   192.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   192.21s         Checking existence of `Any (First Match)`
+    t =   192.34s         Capturing element debug description
+    t =   193.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   193.15s         Checking existence of `Any (First Match)`
+    t =   193.42s         Capturing element debug description
+    t =   194.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   194.15s         Checking existence of `Any (First Match)`
+    t =   194.34s         Capturing element debug description
+    t =   194.34s     Checking existence of `Any (First Match)`
+    t =   194.45s Collecting debug information to assist test failure triage
+    t =   194.45s     Requesting snapshot of accessibility hierarchy for app with pid 8851
+2026-12-31 08:22:17.470605+0000 StoreMedia-Runner[8014:30695] MISSING convert
+2026-12-31 08:22:17.471279+0000 StoreMedia-Runner[8014:30695] CUT convert
+    t =   197.53s Waiting 45.0s for Button (First Match) to exist
+    t =   198.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   198.58s         Checking existence of `Button (First Match)`
+    t =   198.83s         Capturing element debug description
+    t =   199.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   199.53s         Checking existence of `Button (First Match)`
+    t =   199.78s         Capturing element debug description
+    t =   200.63s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   200.63s         Checking existence of `Button (First Match)`
+    t =   201.27s         Capturing element debug description
+    t =   201.60s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   201.60s         Checking existence of `Button (First Match)`
+    t =   201.73s         Capturing element debug description
+    t =   202.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   202.53s         Checking existence of `Button (First Match)`
+    t =   202.69s         Capturing element debug description
+    t =   203.54s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   203.54s         Checking existence of `Button (First Match)`
+    t =   203.87s         Capturing element debug description
+    t =   204.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   204.53s         Checking existence of `Button (First Match)`
+    t =   204.71s         Capturing element debug description
+    t =   205.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   205.56s         Checking existence of `Button (First Match)`
+    t =   205.72s         Capturing element debug description
+    t =   206.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   206.56s         Checking existence of `Button (First Match)`
+    t =   206.73s         Capturing element debug description
