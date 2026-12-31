@@ -1,0 +1,562 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=25026DB6-C3B8-411C-924B-0512F9E8D718 -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testSign" "-only-testing:StoreMedia/StoreMedia/testMerge" "-only-testing:StoreMedia/StoreMedia/testImages" -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 240
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:25026DB6-C3B8-411C-924B-0512F9E8D718, OS:26.5, name:store }
+{ platform:iOS Simulator, arch:x86_64, id:25026DB6-C3B8-411C-924B-0512F9E8D718, OS:26.5, name:store }
+2026-12-31 07:59:39.312056+0000 StoreMedia-Runner[8677:31115] [Default] Running tests...
+objc[8677]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1094ac310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10840c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 07:59:46.806.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 07:59:46.807.
+Test Suite 'StoreMedia' started at 2026-12-31 07:59:46.807.
+Test Case '-[StoreMedia.StoreMedia testImages]' started.
+    t =     0.00s Start Test at 2026-12-31 07:59:46.810
+    t =     1.36s Set Up
+    t =     1.37s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =     1.37s     Launch com.megabyte0x.localpdf
+2026-12-31 07:59:50.311 xcodebuild[7148:26947] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 07:59:50.311 xcodebuild[7148:26947] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     8.74s         Setting up automation session
+    t =     8.78s         Wait for com.megabyte0x.localpdf to idle
+    t =    14.58s Waiting 8.0s for Any (First Match) to exist
+    t =    15.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.63s         Checking existence of `Any (First Match)`
+    t =    16.53s Tap Any (First Match)
+    t =    16.53s     Wait for com.megabyte0x.localpdf to idle
+    t =    16.54s     Find the Any (First Match)
+    t =    16.92s     Check for interrupting elements affecting "Convert to images" Button
+    t =    17.53s     Synthesize event
+    t =    18.07s     Wait for com.megabyte0x.localpdf to idle
+    t =    19.17s Waiting 45.0s for Any (First Match) to exist
+    t =    20.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.24s         Checking existence of `Any (First Match)`
+    t =    21.29s         Capturing element debug description
+    t =    22.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.25s         Checking existence of `Any (First Match)`
+    t =    26.02s         Capturing element debug description
+    t =    26.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.23s         Checking existence of `Any (First Match)`
+    t =    28.13s Find the Any (First Match)
+    t =    28.93s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    31.33s Requesting snapshot of accessibility hierarchy for app with pid 9063
+    t =    32.04s Requesting snapshot of accessibility hierarchy for app with pid 9063
+    t =    32.19s Waiting 45.0s for Button (First Match) to exist
+    t =    33.24s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    33.25s         Checking existence of `Button (First Match)`
+    t =    33.80s Find the Button (First Match)
+    t =    34.02s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    34.51s Tap "Convert to images" Button[0.50, 0.50]
+    t =    34.51s     Wait for com.megabyte0x.localpdf to idle
+    t =    34.52s     Find the "Convert to images" Button
+    t =    35.24s     Check for interrupting elements affecting "Convert to images" Button
+    t =    35.40s     Synthesize event
+    t =    35.47s         Find the "Convert to images" Button
+    t =    35.66s         Find the "Convert to images" Button
+    t =    35.92s         Find the "Convert to images" Button
+    t =    36.57s     Wait for com.megabyte0x.localpdf to idle
+    t =    37.77s Waiting 45.0s for Any (First Match) to exist
+    t =    38.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.83s         Checking existence of `Any (First Match)`
+    t =    41.63s         Capturing element debug description
+    t =    42.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.82s         Checking existence of `Any (First Match)`
+    t =    44.60s         Capturing element debug description
+    t =    44.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.82s         Checking existence of `Any (First Match)`
+    t =    46.62s         Capturing element debug description
+    t =    46.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.84s         Checking existence of `Any (First Match)`
+    t =    47.34s         Capturing element debug description
+    t =    47.81s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.81s         Checking existence of `Any (First Match)`
+    t =    48.02s Find the Any (First Match)
+    t =    48.45s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    52.84s Requesting snapshot of accessibility hierarchy for app with pid 9063
+    t =    54.09s Requesting snapshot of accessibility hierarchy for app with pid 9063
+    t =    54.33s Tear Down
+Test Case '-[StoreMedia.StoreMedia testImages]' passed (56.097 seconds).
+Test Case '-[StoreMedia.StoreMedia testMerge]' started.
+    t =     0.00s Start Test at 2026-12-31 08:00:42.910
+    t =     0.11s Set Up
+    t =     0.11s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =     0.11s     Launch com.megabyte0x.localpdf
+2026-12-31 08:00:43.785 xcodebuild[7148:26947] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 08:00:43.788 xcodebuild[7148:26947] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.88s         Setting up automation session
+    t =     6.16s         Wait for com.megabyte0x.localpdf to idle
+    t =    12.75s Waiting 8.0s for Any (First Match) to exist
+    t =    13.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.79s         Checking existence of `Any (First Match)`
+    t =    14.52s Tap Any (First Match)
+    t =    14.52s     Wait for com.megabyte0x.localpdf to idle
+    t =    14.53s     Find the Any (First Match)
+    t =    15.31s     Check for interrupting elements affecting "Merge with another PDF" Button
+    t =    15.96s     Synthesize event
+    t =    16.30s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.53s Waiting 45.0s for Any (First Match) to exist
+    t =    18.56s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.57s         Checking existence of `Any (First Match)`
+    t =    19.65s         Capturing element debug description
+    t =    20.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.58s         Checking existence of `Any (First Match)`
+    t =    21.60s         Capturing element debug description
+    t =    22.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.54s         Checking existence of `Any (First Match)`
+    t =    22.92s Find the Any (First Match)
+    t =    23.17s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    25.41s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =    26.14s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =    26.30s Waiting 45.0s for Button (First Match) to exist
+    t =    27.35s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    27.35s         Checking existence of `Button (First Match)`
+    t =    27.51s Find the Button (First Match)
+    t =    27.68s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    28.14s Tap "Add More Files" Button[0.50, 0.50]
+    t =    28.14s     Wait for com.megabyte0x.localpdf to idle
+    t =    28.14s     Find the "Add More Files" Button
+    t =    28.45s     Check for interrupting elements affecting "Add More Files" Button
+    t =    41.99s     Synthesize event
+    t =    42.00s         Find the "Add More Files" Button
+    t =    42.18s         Find the "Add More Files" Button
+    t =    42.38s         Find the "Add More Files" Button
+    t =    42.81s     Wait for com.megabyte0x.localpdf to idle
+    t =    67.44s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =    68.54s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =    68.95s Waiting 3.0s for Any (First Match) to exist
+    t =    70.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    70.00s         Checking existence of `Any (First Match)`
+    t =    72.20s         Capturing element debug description
+    t =    72.20s     Checking existence of `Any (First Match)`
+    t =    72.51s Collecting debug information to assist test failure triage
+    t =    72.51s     Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =    72.73s Waiting 2.0s for Any (First Match) to exist
+    t =    73.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    73.73s         Checking existence of `Any (First Match)`
+    t =    74.13s Tap Any (First Match)
+    t =    74.13s     Wait for com.megabyte0x.localpdf to idle
+    t =    74.13s     Find the Any (First Match)
+    t =    74.46s     Check for interrupting elements affecting "Browse" Button
+    t =    74.81s     Synthesize event
+    t =    75.22s     Wait for com.megabyte0x.localpdf to idle
+    t =    78.99s Waiting 3.0s for Any (First Match) to exist
+    t =    80.06s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    80.06s         Checking existence of `Any (First Match)`
+    t =    80.37s Tap Any (First Match)[0.50, 0.50]
+    t =    80.37s     Wait for com.megabyte0x.localpdf to idle
+    t =    80.37s     Find the Any (First Match)
+    t =    80.65s     Check for interrupting elements affecting "On My iPhone" StaticText
+    t =    80.91s     Synthesize event
+    t =    80.94s         Find the "On My iPhone" StaticText
+    t =    81.24s         Find the "On My iPhone" StaticText
+    t =    81.50s         Find the "On My iPhone" StaticText
+    t =    82.08s     Wait for com.megabyte0x.localpdf to idle
+    t =    84.33s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =    85.53s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =    85.74s Waiting 4.0s for Any (First Match) to exist
+    t =    86.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.79s         Checking existence of `Any (First Match)`
+    t =    87.02s Tap Any (First Match)[0.50, 0.50]
+    t =    87.02s     Wait for com.megabyte0x.localpdf to idle
+    t =    87.02s     Find the Any (First Match)
+    t =    87.37s     Check for interrupting elements affecting "Bakery report, pdf" Cell
+    t =    87.60s     Synthesize event
+    t =    87.63s         Find the "Bakery report, pdf" Cell
+    t =    87.94s         Find the "Bakery report, pdf" Cell
+    t =    88.25s         Find the "Bakery report, pdf" Cell
+    t =    88.83s     Wait for com.megabyte0x.localpdf to idle
+    t =    89.54s Checking existence of `"Open" Button`
+    t =    97.43s Waiting 3.0s for Any (First Match) to exist
+    t =    98.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    98.46s         Checking existence of `Any (First Match)`
+    t =    98.75s Tap Any (First Match)
+    t =    98.75s     Wait for com.megabyte0x.localpdf to idle
+    t =    98.76s     Find the Any (First Match)
+    t =    99.06s     Check for interrupting elements affecting "Open" Button
+    t =    99.30s     Synthesize event
+    t =    99.66s     Wait for com.megabyte0x.localpdf to idle
+    t =   103.91s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =   105.16s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =   105.39s Waiting 45.0s for Button (First Match) to exist
+    t =   106.41s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   106.41s         Checking existence of `Button (First Match)`
+    t =   106.55s Find the Button (First Match)
+    t =   106.71s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   107.24s Tap "Page Mode" Button[0.50, 0.50]
+    t =   107.24s     Wait for com.megabyte0x.localpdf to idle
+    t =   107.25s     Find the "Page Mode" Button
+    t =   107.42s     Check for interrupting elements affecting "Page Mode" Button
+    t =   107.61s     Synthesize event
+    t =   107.63s         Find the "Page Mode" Button
+    t =   107.88s         Find the "Page Mode" Button
+    t =   108.03s         Find the "Page Mode" Button
+    t =   108.51s     Wait for com.megabyte0x.localpdf to idle
+    t =   114.78s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =   115.76s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =   116.02s Waiting 45.0s for Button (First Match) to exist
+    t =   117.07s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   117.07s         Checking existence of `Button (First Match)`
+    t =   117.45s Find the Button (First Match)
+    t =   117.73s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   117.98s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   118.13s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   118.13s     Wait for com.megabyte0x.localpdf to idle
+    t =   118.13s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   118.26s     Check for interrupting elements affecting "Local PDF" Application
+    t =   118.42s     Synthesize event
+    t =   118.45s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   118.68s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   118.93s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   119.08s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   119.34s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   120.66s     Wait for com.megabyte0x.localpdf to idle
+    t =   120.73s Find the "Merge PDFs" Button
+    t =   121.42s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   121.53s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   121.63s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   121.63s     Wait for com.megabyte0x.localpdf to idle
+    t =   121.64s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   121.79s     Check for interrupting elements affecting "Local PDF" Application
+    t =   121.96s     Synthesize event
+    t =   121.99s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   122.12s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   122.25s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   122.37s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   122.55s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   123.88s     Wait for com.megabyte0x.localpdf to idle
+    t =   123.89s Find the "Merge PDFs" Button
+    t =   124.64s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   124.76s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   124.88s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   124.88s     Wait for com.megabyte0x.localpdf to idle
+    t =   124.89s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   125.02s     Check for interrupting elements affecting "Local PDF" Application
+    t =   125.14s     Synthesize event
+    t =   125.16s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   125.27s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   125.39s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   125.51s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   125.65s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   126.95s     Wait for com.megabyte0x.localpdf to idle
+    t =   126.96s Find the "Merge PDFs" Button
+    t =   127.81s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   127.92s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   128.06s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   128.06s     Wait for com.megabyte0x.localpdf to idle
+    t =   128.08s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   128.20s     Check for interrupting elements affecting "Local PDF" Application
+    t =   128.33s     Synthesize event
+    t =   128.35s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   128.49s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   128.65s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   128.79s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   129.03s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   130.35s     Wait for com.megabyte0x.localpdf to idle
+    t =   130.36s Find the "Merge PDFs" Button
+    t =   131.21s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   131.33s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   131.47s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   131.47s     Wait for com.megabyte0x.localpdf to idle
+    t =   131.48s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   131.60s     Check for interrupting elements affecting "Local PDF" Application
+    t =   131.73s     Synthesize event
+    t =   131.75s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   131.85s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   131.95s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   132.04s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   132.17s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   133.47s     Wait for com.megabyte0x.localpdf to idle
+    t =   133.49s Find the "Merge PDFs" Button
+    t =   134.24s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   134.46s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   134.82s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   134.82s     Wait for com.megabyte0x.localpdf to idle
+    t =   134.83s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   135.00s     Check for interrupting elements affecting "Local PDF" Application
+    t =   135.13s     Synthesize event
+    t =   135.14s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   135.27s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   135.43s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   135.55s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   135.66s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   136.95s     Wait for com.megabyte0x.localpdf to idle
+    t =   136.97s Find the "Merge PDFs" Button
+    t =   137.63s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   137.84s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   138.01s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   138.01s     Wait for com.megabyte0x.localpdf to idle
+    t =   138.03s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   138.20s     Check for interrupting elements affecting "Local PDF" Application
+    t =   138.35s     Synthesize event
+    t =   138.36s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   138.49s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   138.63s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   138.74s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   138.89s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   140.18s     Wait for com.megabyte0x.localpdf to idle
+    t =   140.20s Find the "Merge PDFs" Button
+    t =   141.52s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   141.65s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   141.80s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   141.80s     Wait for com.megabyte0x.localpdf to idle
+    t =   141.81s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   141.99s     Check for interrupting elements affecting "Local PDF" Application
+    t =   142.15s     Synthesize event
+    t =   142.17s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   142.29s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   142.46s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   142.58s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   142.71s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   144.04s     Wait for com.megabyte0x.localpdf to idle
+    t =   144.06s Find the "Merge PDFs" Button
+    t =   145.12s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   145.23s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   145.33s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   145.33s     Wait for com.megabyte0x.localpdf to idle
+    t =   145.34s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   145.45s     Check for interrupting elements affecting "Local PDF" Application
+    t =   145.58s     Synthesize event
+    t =   145.59s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   145.70s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   145.83s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   145.94s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   146.08s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   147.38s     Wait for com.megabyte0x.localpdf to idle
+    t =   147.40s Find the "Merge PDFs" Button
+    t =   147.87s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   148.16s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   148.40s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   148.40s     Wait for com.megabyte0x.localpdf to idle
+    t =   148.41s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   148.63s     Check for interrupting elements affecting "Local PDF" Application
+    t =   148.76s     Synthesize event
+    t =   148.77s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   148.88s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   149.02s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   149.14s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   149.25s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   150.57s     Wait for com.megabyte0x.localpdf to idle
+    t =   150.59s Find the "Merge PDFs" Button
+    t =   151.14s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   151.41s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   151.61s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   151.61s     Wait for com.megabyte0x.localpdf to idle
+    t =   151.61s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   151.73s     Check for interrupting elements affecting "Local PDF" Application
+    t =   151.85s     Synthesize event
+    t =   151.86s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   151.96s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   152.08s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   152.18s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   152.28s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   153.62s     Wait for com.megabyte0x.localpdf to idle
+    t =   153.64s Find the "Merge PDFs" Button
+    t =   154.17s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   154.44s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   154.63s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   154.63s     Wait for com.megabyte0x.localpdf to idle
+    t =   154.67s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   154.82s     Check for interrupting elements affecting "Local PDF" Application
+    t =   154.94s     Synthesize event
+    t =   154.96s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   155.07s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   155.17s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   155.29s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   155.43s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   156.78s     Wait for com.megabyte0x.localpdf to idle
+    t =   157.22s Tap "Merge PDFs" Button[0.50, 0.50]
+    t =   157.22s     Wait for com.megabyte0x.localpdf to idle
+    t =   157.24s     Find the "Merge PDFs" Button
+    t =   157.87s     Check for interrupting elements affecting "Merge PDFs" Button
+    t =   158.04s     Synthesize event
+    t =   158.05s         Find the "Merge PDFs" Button
+    t =   158.34s         Find the "Merge PDFs" Button
+    t =   158.66s         Find the "Merge PDFs" Button
+    t =   159.26s     Wait for com.megabyte0x.localpdf to idle
+    t =   159.26s Waiting 40.0s for "Save" Button to exist
+    t =   160.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   160.28s         Checking existence of `"Save" Button`
+    t =   160.54s         Capturing element debug description
+    t =   161.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   161.26s         Checking existence of `"Save" Button`
+    t =   161.54s         Capturing element debug description
+    t =   162.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   162.26s         Checking existence of `"Save" Button`
+    t =   162.55s         Capturing element debug description
+    t =   163.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   163.26s         Checking existence of `"Save" Button`
+    t =   163.50s         Capturing element debug description
+    t =   164.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   164.31s         Checking existence of `"Save" Button`
+    t =   164.56s         Capturing element debug description
+    t =   165.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   165.26s         Checking existence of `"Save" Button`
+    t =   165.57s         Capturing element debug description
+    t =   166.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   166.26s         Checking existence of `"Save" Button`
+    t =   166.48s         Capturing element debug description
+    t =   167.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   167.31s         Checking existence of `"Save" Button`
+    t =   167.59s         Capturing element debug description
+    t =   168.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   168.32s         Checking existence of `"Save" Button`
+    t =   168.57s         Capturing element debug description
+    t =   169.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   169.28s         Checking existence of `"Save" Button`
+    t =   169.54s         Capturing element debug description
+    t =   170.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   170.29s         Checking existence of `"Save" Button`
+    t =   170.70s         Capturing element debug description
+    t =   171.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   171.31s         Checking existence of `"Save" Button`
+    t =   171.50s         Capturing element debug description
+    t =   172.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   172.32s         Checking existence of `"Save" Button`
+    t =   172.51s         Capturing element debug description
+    t =   173.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   173.31s         Checking existence of `"Save" Button`
+    t =   173.54s         Capturing element debug description
+    t =   174.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   174.26s         Checking existence of `"Save" Button`
+    t =   174.44s         Capturing element debug description
+    t =   175.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   175.26s         Checking existence of `"Save" Button`
+    t =   175.48s         Capturing element debug description
+    t =   176.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   176.31s         Checking existence of `"Save" Button`
+    t =   176.49s         Capturing element debug description
+    t =   177.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   177.31s         Checking existence of `"Save" Button`
+    t =   177.47s         Capturing element debug description
+    t =   178.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   178.27s         Checking existence of `"Save" Button`
+    t =   178.43s         Capturing element debug description
+    t =   179.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   179.35s         Checking existence of `"Save" Button`
+    t =   179.55s         Capturing element debug description
+    t =   180.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   180.28s         Checking existence of `"Save" Button`
+    t =   180.65s         Capturing element debug description
+    t =   181.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   181.27s         Checking existence of `"Save" Button`
+    t =   181.78s         Capturing element debug description
+    t =   182.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   182.27s         Checking existence of `"Save" Button`
+    t =   182.47s         Capturing element debug description
+    t =   183.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   183.27s         Checking existence of `"Save" Button`
+    t =   183.54s         Capturing element debug description
+    t =   184.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   184.35s         Checking existence of `"Save" Button`
+    t =   184.54s         Capturing element debug description
+    t =   185.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   185.26s         Checking existence of `"Save" Button`
+    t =   185.49s         Capturing element debug description
+    t =   186.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   186.33s         Checking existence of `"Save" Button`
+    t =   186.77s         Capturing element debug description
+    t =   187.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   187.27s         Checking existence of `"Save" Button`
+    t =   187.41s         Capturing element debug description
+    t =   188.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   188.33s         Checking existence of `"Save" Button`
+    t =   188.53s         Capturing element debug description
+    t =   189.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   189.28s         Checking existence of `"Save" Button`
+    t =   189.43s         Capturing element debug description
+    t =   190.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   190.27s         Checking existence of `"Save" Button`
+    t =   190.44s         Capturing element debug description
+    t =   191.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   191.26s         Checking existence of `"Save" Button`
+    t =   191.39s         Capturing element debug description
+    t =   192.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   192.34s         Checking existence of `"Save" Button`
+    t =   192.77s         Capturing element debug description
+    t =   193.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   193.28s         Checking existence of `"Save" Button`
+    t =   193.45s         Capturing element debug description
+    t =   194.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   194.29s         Checking existence of `"Save" Button`
+    t =   194.52s         Capturing element debug description
+    t =   195.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   195.34s         Checking existence of `"Save" Button`
+    t =   195.57s         Capturing element debug description
+    t =   196.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   196.30s         Checking existence of `"Save" Button`
+    t =   196.65s         Capturing element debug description
+    t =   197.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   197.27s         Checking existence of `"Save" Button`
+    t =   197.59s         Capturing element debug description
+    t =   198.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   198.34s         Checking existence of `"Save" Button`
+    t =   198.54s         Capturing element debug description
+    t =   199.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   199.27s         Checking existence of `"Save" Button`
+    t =   199.52s         Capturing element debug description
+    t =   199.52s     Checking existence of `"Save" Button`
+    t =   199.77s Collecting debug information to assist test failure triage
+    t =   199.77s     Requesting snapshot of accessibility hierarchy for app with pid 9939
+2026-12-31 08:04:04.451893+0000 StoreMedia-Runner[8677:31115] SAVE merge NONE
+    t =   201.76s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =   202.86s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =   203.11s Checking existence of `"Replace" Button`
+    t =   203.46s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =   204.68s Requesting snapshot of accessibility hierarchy for app with pid 9939
+    t =   204.92s Tear Down
+Test Case '-[StoreMedia.StoreMedia testMerge]' passed (205.399 seconds).
+Test Case '-[StoreMedia.StoreMedia testSign]' started.
+    t =     0.00s Start Test at 2026-12-31 08:04:08.311
+    t =     0.09s Set Up
+    t =     0.09s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =     0.09s     Launch com.megabyte0x.localpdf
+2026-12-31 08:04:08.777 xcodebuild[7148:26947] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 08:04:08.777 xcodebuild[7148:26947] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.68s         Setting up automation session
+    t =     7.97s         Wait for com.megabyte0x.localpdf to idle
+    t =    14.97s Waiting 8.0s for Any (First Match) to exist
+    t =    16.00s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.00s         Checking existence of `Any (First Match)`
+    t =    16.75s Tap Any (First Match)
+    t =    16.75s     Wait for com.megabyte0x.localpdf to idle
+    t =    16.76s     Find the Any (First Match)
+    t =    16.84s     Check for interrupting elements affecting "Sign" Button
+    t =    17.03s     Synthesize event
+    t =    17.58s     Wait for com.megabyte0x.localpdf to idle
+    t =    18.66s Waiting 45.0s for Any (First Match) to exist
+    t =    19.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.74s         Checking existence of `Any (First Match)`
+    t =    19.90s         Capturing element debug description
+    t =    20.72s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.73s         Checking existence of `Any (First Match)`
+    t =    21.01s         Capturing element debug description
+    t =    21.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.75s         Checking existence of `Any (First Match)`
+    t =    22.03s Find the Any (First Match)
+    t =    22.43s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    36.83s Requesting snapshot of accessibility hierarchy for app with pid 16629
+    t =    37.06s Requesting snapshot of accessibility hierarchy for app with pid 16629
+    t =    37.14s Tear Down
+Test Case '-[StoreMedia.StoreMedia testSign]' passed (37.463 seconds).
+Test Suite 'StoreMedia' passed at 2026-12-31 08:04:45.773.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 298.959 (298.966) seconds
+Test Suite 'StoreMedia.xctest' passed at 2026-12-31 08:04:45.775.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 298.959 (298.968) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 08:04:45.775.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 298.959 (298.969) seconds
+2026-12-31 08:04:47.325 xcodebuild[7148:26947] [MT] IDETestOperationsObserverDebug: 345.826 elapsed -- Testing started completed.
+2026-12-31 08:04:47.325 xcodebuild[7148:26947] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 08:04:47.325 xcodebuild[7148:26947] [MT] IDETestOperationsObserverDebug: 345.826 sec, +345.826 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_07-58-54-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
