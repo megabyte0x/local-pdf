@@ -143,15 +143,38 @@ final class StoreMedia: XCTestCase {
         let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.75))
         from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -min(330, bar.midY - 170))), withVelocity: 500, thenHoldForDuration: 0.3)
         pause(1); press(web("Add signature")); pause(2.5); shot("sign-1", tree: true)
-        if web("Add new signature").exists { press(web("Add new signature")); pause(2.5); shot("sign-2", tree: true) }
+        NSLog("CUT sign menu"); if web("Add new signature").exists { press(web("Add new signature")); pause(2.5); shot("sign-2", tree: true) }
         let field = app.webViews.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS[c] 'signature' OR label CONTAINS[c] 'signature'")).firstMatch
         if field.waitForExistence(timeout: 10) { press(field); pause(1.5); app.typeText("Mira Lane"); pause(1) } else { NSLog("MISSING signature field") }
         shot("sign-3", tree: true)
         if app.toolbars.buttons["Done"].exists { app.toolbars.buttons["Done"].tap(); pause(1.5) }
-        press(web("Add", .button)); pause(3); shot("sign-4", tree: true)
-        app.swipeUp(velocity: 300); pause(2); shot("sign-5", tree: true)
+        NSLog("CUT sign typed"); press(web("Add", .button)); pause(3); shot("sign-4", tree: true)
+        // Drags the signature from the middle of the page onto the line above the printed word.
+        let remove = web("Remove signature"), word = web("Signature", .staticText)
+        if remove.exists && word.exists {
+            let k = word.frame.height / 11, zero = app.coordinate(withNormalizedOffset: .zero)
+            let start = zero.withOffset(CGVector(dx: app.frame.width / 2, dy: remove.frame.midY - 24 - 10 * k))
+            let end = zero.withOffset(CGVector(dx: word.frame.minX + 50 * k, dy: word.frame.minY - 14 * k))
+            NSLog("CUT sign drag"); start.press(forDuration: 0.4, thenDragTo: end, withVelocity: 260, thenHoldForDuration: 0.4)
+        } else { NSLog("MISSING signature on page") }
+        pause(1.5); shot("sign-drag", tree: true)
+        let left = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.5))
+        left.press(forDuration: 0.05, thenDragTo: left.withOffset(CGVector(dx: 0, dy: 70)), withVelocity: 400, thenHoldForDuration: 0.3)
+        pause(1); press(web("Add signature")); pause(2); shot("sign-5", tree: true); NSLog("CUT sign end")
         tapWeb("Save & Download Signed PDF"); save("sign")
     }
+    func testFilmSign() { testSign() }
+    /// These tools save from the viewer frame inside the page.
+    func frameSave(_ title: String, _ name: String) {
+        file(title, "Studio rental agreement", name); pause(15); shot(name + "-late", tree: true)
+        let save = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Save' OR label CONTAINS[c] 'Download'"))
+        for i in 0..<save.count { NSLog("BUTTON %@ %@", name, save.element(boundBy: i).label) }
+        let wide = (0..<save.count).map { save.element(boundBy: $0) }.max { $0.frame.width < $1.frame.width }
+        if let wide, reveal(wide, "save button") { press(wide) }
+        self.save(name)
+    }
+    func testForms() { frameSave("Fill PDF forms", "forms") }
+    func testStamps() { frameSave("Add stamps", "stamps") }
     func testDark() {
         app.launch(); tap("Settings"); pause(1); tap("Dark"); pause(1.5); shot("dark-settings")
         tap("Home"); pause(1.5); shot("dark-home"); tap("Tools"); pause(1.5); shot("dark-tools")
