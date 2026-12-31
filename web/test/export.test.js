@@ -6,7 +6,7 @@ import { createContext, runInContext } from 'node:vm';
 const source = readFileSync(new URL('../android-export.js', import.meta.url), 'utf8');
 
 /** One page or frame. `bridge` is the app's side, which iOS gives to the top page only. */
-function page({ bridge, top } = {}) {
+function page({ bridge, top, fileName } = {}) {
     const alerts = [];
     class Anchor {
         constructor(href, download) {
@@ -32,6 +32,7 @@ function page({ bridge, top } = {}) {
     if (bridge) window.LocalPdfExport = bridge;
     window.window = window;
     window.top = top ?? window;
+    window.frameElement = top ? { dataset: { fileName } } : null;
     runInContext(source, createContext(window));
     return { window, alerts, Anchor };
 }
@@ -94,4 +95,14 @@ test('a bundled FileSaver saves through the app from a frame too', async () => {
     await settle();
     assert.deepEqual(bridge.files.map(({ name, data }) => [name, data]),
         [['stamped.pdf', 'stamped']]);
+});
+
+test('a PDF saved from a frame keeps the opened file\'s name', async () => {
+    const bridge = app();
+    const frame = page({ top: page({ bridge }).window, fileName: 'Lease.pdf' });
+    download(frame, 'signed', 'document.pdf');
+    await settle();
+    frame.window.saveAs(new Blob(['notes']), 'comments.xlsx');
+    await settle();
+    assert.deepEqual(bridge.files.map(({ name }) => name), ['Lease.pdf', 'comments.xlsx']);
 });

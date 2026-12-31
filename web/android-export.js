@@ -74,7 +74,14 @@
     async function saveFile(source, name) {
         if (window === window.top) return save(source, name);
         const blob = typeof source === 'string' ? await (await fetch(source)).blob() : source;
-        return window.top.saveLocalPdfFile(blob, name);
+        return window.top.saveLocalPdfFile(blob, openedName(name));
+    }
+
+    // The viewers make up a name for the PDF they save. The page notes the opened file's name on
+    // the frame, so the saved PDF keeps it.
+    function openedName(name) {
+        const opened = window.frameElement?.dataset.fileName;
+        return opened && /\.pdf$/i.test(name) ? opened : name;
     }
 
     const reportFailure = (error) => alert(error.message || 'Could not export this file.');
