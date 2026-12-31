@@ -103,9 +103,6 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
             controller.addUserScript(WKUserScript(
                 source: Self.adapter, injectionTime: .atDocumentStart, forMainFrameOnly: true
             ))
-            controller.addUserScript(WKUserScript(
-                source: Self.frameAdapter, injectionTime: .atDocumentStart, forMainFrameOnly: false
-            ))
             if let cookie = OfflineServer.shared.cookie {
                 await configuration.websiteDataStore.httpCookieStore.setCookie(cookie)
             }
@@ -339,19 +336,6 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
                              'savedImages', 'imageAction', 'voice', 'stopVoice', 'analytics'];
             window.LocalPdfExport = Object.freeze(Object.fromEntries(
                 methods.map(method => [method, (...args) => send(method, ...args)])));
-        })();
-        """
-
-    /// Sign, forms and stamps save from a viewer frame inside the tool page. The frame borrows the
-    /// page's functions, so every message still comes from the main frame. Analytics stay with the
-    /// page, which already counts the visit.
-    private static let frameAdapter = """
-        (() => {
-            if (window === window.top) return;
-            try {
-                const { analytics, ...exports } = window.top.LocalPdfExport;
-                window.LocalPdfExport = Object.freeze(exports);
-            } catch {}
         })();
         """
 }
