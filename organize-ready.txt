@@ -1,0 +1,106 @@
+Attributes: Application, 0x106b98000, pid: 34005, label: 'Local PDF'
+Element subtree:
+ →Application, 0x106b98000, pid: 34005, label: 'Local PDF'
+    Window (Main), 0x106b99180, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106b98500, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106b9b0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x106b9b480, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x106b9b840, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x106b99400, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x106b9aa80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x106b9bc00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x106b98780, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Organize pages'
+                    Button, 0x106b997c0, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x106b99cc0, {{453.5, 97.5}, {124.5, 21.0}}, label: 'Organize pages'
+                  Other, 0x106b98a00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x106b9a1c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x106b9ae40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x106b99b80, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x106b99900, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x106b98c80, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x106b983c0, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x106b98640, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x106b99040, {{0.0, 140.0}, {1032.0, 1216.0}}
+                                    Other, 0x106b98140, {{0.0, 140.0}, {1032.0, 1216.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x106b98b40, {{49.0, 183.0}, {934.0, 32.0}}, label: 'Duplicate & Organize', value: 1, Focused
+                                        StaticText, 0x106b9b5c0, {{49.0, 182.0}, {248.0, 33.0}}, label: 'Duplicate & Organize', value: Duplicate & Organize, Focused
+                                      Other, 0x106b9a080, {{49.0, 222.0}, {934.0, 25.0}}, Focused
+                                        StaticText, 0x106b99540, {{49.0, 224.0}, {270.0, 22.0}}, label: 'Duplicate, reorder, and delete pages.', value: Duplicate, reorder..., Focused
+                                      StaticText, 0x106b98280, {{497.0, 342.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x106b9a300, {{393.0, 391.0}, {245.0, 20.0}}, Focused
+                                        StaticText, 0x106b9a940, {{393.0, 391.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x106b992c0, {{471.0, 419.0}, {90.0, 16.0}}, Focused
+                                        StaticText, 0x106b9b700, {{471.0, 418.0}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents, Focused
+                                      Other, 0x106b9b980, {{423.0, 434.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x106b9af80, {{423.0, 434.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x106b988c0, {{51.0, 272.0}, {930.0, 253.0}}, label: 'Choose File', value: Balcony garden gui..., Focused
+                                      Other, 0x106b9a6c0, {{61.0, 554.0}, {878.0, 21.0}}, Focused
+                                        StaticText, 0x106b9be80, {{61.0, 555.0}, {168.0, 20.0}}, label: 'Balcony garden guide.pdf', value: Balcony garden gui..., Focused
+                                      Other, 0x106b9bd40, {{61.0, 578.0}, {878.0, 17.0}}, Focused
+                                        StaticText, 0x106b99a40, {{61.0, 578.0}, {97.0, 17.0}}, label: '55.8 KB • 5 pages', value: 55.8 KB • 5 pages, Focused
+                                      Button, 0x106b9b340, {{955.0, 566.0}, {16.0, 17.0}}, Focused
+                                      Image, 0x106b9a580, {{59.0, 640.0}, {123.0, 174.0}}, Focused
+                                      Other, 0x106b9b200, {{63.0, 644.0}, {20.0, 25.0}}, Focused
+                                        StaticText, 0x106b9a800, {{71.0, 648.0}, {5.0, 17.0}}, label: '1', value: 1, Focused
+                                      Button, 0x106b98f00, {{80.0, 818.0}, {33.0, 33.0}}, label: 'Duplicate Page', Focused
+                                      Button, 0x106b9abc0, {{128.0, 818.0}, {33.0, 33.0}}, label: 'Delete Page', Focused
+                                      Button, 0x106b98dc0, {{157.0, 826.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x106b9ad00, {{217.0, 640.0}, {123.0, 174.0}}, Focused
+                                      Other, 0x106b99680, {{221.0, 644.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x106b99e00, {{229.0, 648.0}, {8.0, 17.0}}, label: '2', value: 2, Focused
+                                      Button, 0x106b9a440, {{238.0, 818.0}, {33.0, 33.0}}, label: 'Duplicate Page', Focused
+                                      Button, 0x106b9bac0, {{286.0, 818.0}, {33.0, 33.0}}, label: 'Delete Page', Focused
+                                      Button, 0x10f00fe80, {{315.0, 826.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10f00e580, {{375.0, 640.0}, {124.0, 174.0}}, Focused
+                                      Other, 0x10f00ea80, {{379.0, 644.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x10f00ebc0, {{387.0, 648.0}, {8.0, 17.0}}, label: '3', value: 3, Focused
+                                      Button, 0x10f00ed00, {{396.0, 818.0}, {33.0, 33.0}}, label: 'Duplicate Page', Focused
+                                      Button, 0x10f00fd40, {{444.0, 818.0}, {33.0, 33.0}}, label: 'Delete Page', Focused
+                                      Button, 0x10f00fc00, {{474.0, 826.0}, {28.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10f00f980, {{534.0, 640.0}, {123.0, 174.0}}, Focused
+                                      Other, 0x10f00fac0, {{538.0, 644.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x10f00f700, {{546.0, 648.0}, {8.0, 17.0}}, label: '4', value: 4, Focused
+                                      Button, 0x10f00f840, {{555.0, 818.0}, {33.0, 33.0}}, label: 'Duplicate Page', Focused
+                                      Button, 0x10f00cb40, {{603.0, 818.0}, {33.0, 33.0}}, label: 'Delete Page', Focused
+                                      Button, 0x10f00cc80, {{632.0, 826.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10f00cdc0, {{692.0, 640.0}, {123.0, 174.0}}, Focused
+                                      Other, 0x10f00e440, {{696.0, 644.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x10f00e300, {{704.0, 648.0}, {8.0, 17.0}}, label: '5', value: 5, Focused
+                                      Button, 0x10f00e080, {{713.0, 818.0}, {33.0, 33.0}}, label: 'Duplicate Page', Focused
+                                      Button, 0x10f00e1c0, {{761.0, 818.0}, {33.0, 33.0}}, label: 'Delete Page', Focused
+                                      Button, 0x10f00f480, {{790.0, 826.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Other, 0x10f00f5c0, {{49.0, 884.0}, {934.0, 29.0}}, label: 'Advanced Settings', value: 3, Focused
+                                        StaticText, 0x10f00e940, {{49.0, 886.0}, {164.0, 25.0}}, label: 'Advanced Settings', value: Advanced Settings, Focused
+                                      Other, 0x10f00da40, {{66.0, 941.0}, {900.0, 21.0}}, label: 'Page Order (comma-separated)', Focused
+                                        StaticText, 0x10f00ef80, {{66.0, 941.0}, {213.0, 20.0}}, label: 'Page Order (comma-separated)', value: Page Order (comma-..., Focused
+                                      TextField, 0x10f00e800, {{66.0, 969.0}, {766.0, 43.0}}, label: 'Page Order (comma-separated)', placeholderValue: 'e.g., 3,1,4,2', value: e.g., 3,1,4,2, Focused
+                                      Button, 0x10f00e6c0, {{843.0, 969.0}, {124.0, 43.0}}, label: 'Apply Order', Focused
+                                      Button, 0x10f00ee40, {{49.0, 1052.0}, {934.0, 49.0}}, label: 'Save Changes', Focused
+                            Other, 0x10f00f200, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10f00f340, {{1026.0, 143.0}, {3.0, 1200.0}}
+                            Other, 0x10f00f0c0, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10f00d7c0, {{13.0, 1350.0}, {1006.0, 3.0}}
+                            Other, 0x10f00d900, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10f00d680, {{1026.0, 143.0}, {3.0, 1200.0}}
+                            Other, 0x10f00d400, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10f00d540, {{13.0, 1350.0}, {1006.0, 3.0}}
+                  Toolbar, 0x10f00d180, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10f00d2c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10f00ca00, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10f00d040, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x10f00c8c0, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home'
+                  Button, 0x10f00db80, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home'
+                Button, 0x10f00dcc0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools', Selected
+                  Button, 0x10f00de00, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools', Selected
+                Button, 0x10f00df40, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x10f00cf00, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x102a83c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x102a83e80, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x102a81540, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x106b98000, pid: 34005, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10f00c500, pid: 34005, label: 'Local PDF'
+  }

@@ -1,0 +1,63 @@
+Attributes: Application, 0x10f04c000, pid: 47199, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10f04c000, pid: 47199, label: 'Local PDF'
+    Window (Main), 0x10f04c140, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10f04c500, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x102a81540, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x102a83c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10f09ef80, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10f09d900, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10f09db80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10f09d540, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x10f09d680, {{0.0, 32.0}, {1032.0, 106.0}}, identifier: 'Local PDF'
+                    StaticText, 0x10f09cf00, {{20.0, 89.5}, {157.0, 41.0}}, label: 'Local PDF'
+                  Other, 0x10f09d040, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10f09d180, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10f09d2c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x10f09d400, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        ScrollView, 0x10f09f700, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x10f09f200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            Other, 0x10f09f0c0, {{0.0, 0.0}, {1032.0, 116.0}}
+                          Other, 0x10f09f980, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x10f09c280, {{16.0, 142.0}, {1000.0, 462.5}}
+                            StaticText, 0x10f09c8c0, {{16.0, 142.0}, {1000.0, 18.0}}, label: 'Everything stays on this phone.'
+                            Other, 0x10f070140, {{16.0, 178.0}, {1000.0, 120.0}}
+                              Button, 0x10f071540, {{16.0, 178.0}, {495.0, 120.0}}, label: 'Open PDF, From Files'
+                              Button, 0x10f073840, {{521.0, 178.0}, {495.0, 120.0}}, label: 'Scan, Paper to PDF'
+                            StaticText, 0x10f072e40, {{16.0, 316.0}, {1000.0, 20.5}}, label: 'Popular'
+                            Other, 0x10f073200, {{16.0, 346.5}, {1000.0, 93.0}}
+                              Button, 0x10f071b80, {{16.0, 346.5}, {495.0, 93.0}}, label: 'Merge'
+                              Button, 0x10f072bc0, {{521.0, 346.5}, {495.0, 93.0}}, label: 'Compress'
+                            Other, 0x10f071180, {{16.0, 449.5}, {1000.0, 93.0}}
+                              Button, 0x10f072d00, {{16.0, 449.5}, {495.0, 93.0}}, label: 'Sign'
+                              Button, 0x10f072f80, {{521.0, 449.5}, {495.0, 93.0}}, label: 'PDF to images'
+                            Button, 0x10f073d40, {{16.0, 560.5}, {1000.0, 44.0}}, label: 'See all tools'
+                              StaticText, 0x10f070a00, {{16.0, 572.0}, {92.0, 20.5}}, label: 'See all tools'
+                          Other, 0x10f071680, {{999.0, 138.0}, {30.0, 1208.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x10f0730c0, {{1026.0, 1340.5}, {3.0, 7.0}}
+                          Other, 0x10f071cc0, {{30.0, 1343.0}, {972.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                            Other, 0x10f073340, {{996.5, 1370.0}, {7.0, 3.0}}
+                          Other, 0x10f071e00, {{999.0, 138.0}, {30.0, 1208.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                            Other, 0x10f072800, {{1026.0, 1340.5}, {3.0, 7.0}}
+                          Other, 0x10f070280, {{30.0, 1343.0}, {972.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                            Other, 0x10f0717c0, {{996.5, 1370.0}, {7.0, 3.0}}
+                  Toolbar, 0x10f070c80, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10f0721c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10f070640, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10f070780, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x10f070500, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x10f073ac0, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x10f072300, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x10f073480, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x106bbb200, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x106bba1c0, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x106bb9680, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x106bba300, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x106bbbd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10f04c000, pid: 47199, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x106bb9400, pid: 47199, label: 'Local PDF'
+  }

@@ -1,0 +1,752 @@
+Attributes: Application, 0x1067c9b80, pid: 47199, label: 'Local PDF'
+Element subtree:
+ →Application, 0x1067c9b80, pid: 47199, label: 'Local PDF'
+    Window (Main), 0x1067c9400, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1067c97c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1067c8dc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1067ca080, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x1067c88c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x1067cb0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1067c9180, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1067ca6c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x1067cabc0, {{0.0, 32.0}, {1032.0, 106.0}}, identifier: 'Tools'
+                    SearchField, 0x1067c9a40, {{782.0, 32.0}, {240.0, 44.0}}, label: 'Search 99 tools', placeholderValue: 'Search 99 tools'
+                      Image, 0x1067c92c0, {{794.0, 43.5}, {20.5, 20.0}}, identifier: 'magnifyingglass', label: 'Search'
+                    StaticText, 0x1067c9680, {{20.0, 89.5}, {83.5, 41.0}}, label: 'Tools'
+                  Other, 0x1067cb840, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x1067cae40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Table, 0x1067caf80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x1067cb480, {{0.0, 138.0}, {1032.0, 38.0}}
+                          StaticText, 0x1067c8500, {{0.0, 138.0}, {1032.0, 38.0}}, label: 'Organize'
+                        Cell, 0x1067c9900, {{20.0, 176.0}, {992.0, 69.5}}
+                          Other, 0x1067c9540, {{20.0, 176.0}, {992.0, 69.5}}
+                            Other, 0x1067c8640, {{20.0, 176.0}, {992.0, 69.5}}
+                          StaticText, 0x1067cbd40, {{40.0, 191.5}, {93.5, 20.5}}, label: 'Merge PDFs'
+                          StaticText, 0x1067c8280, {{40.0, 212.0}, {185.0, 18.0}}, label: 'Combine files into one PDF'
+                          Other, 0x1067c8b40, {{40.0, 244.5}, {952.0, 1.0}}
+                          Button, 0x106b9b480, {{981.5, 203.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x106b98c80, {{20.0, 245.5}, {992.0, 69.5}}
+                          Other, 0x106b997c0, {{20.0, 245.5}, {992.0, 69.5}}
+                            Other, 0x106b98780, {{20.0, 245.5}, {992.0, 69.5}}
+                          StaticText, 0x106b99540, {{40.0, 261.0}, {70.0, 20.5}}, label: 'Split PDF'
+                          StaticText, 0x106b9bac0, {{40.0, 281.5}, {226.5, 18.0}}, label: 'Separate a PDF into multiple files'
+                          Other, 0x106b99cc0, {{40.0, 314.0}, {952.0, 1.0}}
+                          Button, 0x106b98000, {{981.5, 273.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x106b99b80, {{20.0, 315.0}, {992.0, 69.5}}
+                          Other, 0x106b98140, {{20.0, 315.0}, {992.0, 69.5}}
+                            Other, 0x106b98500, {{20.0, 315.0}, {992.0, 69.5}}
+                          StaticText, 0x106b99040, {{40.0, 330.5}, {113.5, 20.5}}, label: 'Compress PDF'
+                          StaticText, 0x106b99400, {{40.0, 351.0}, {133.5, 18.0}}, label: 'Reduce the file size'
+                          Other, 0x106b9b5c0, {{40.0, 383.5}, {952.0, 1.0}}
+                          Button, 0x106b98640, {{981.5, 342.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x106b99900, {{20.0, 384.5}, {992.0, 69.5}}
+                          Other, 0x106b9ae40, {{20.0, 384.5}, {992.0, 69.5}}
+                            Other, 0x106b983c0, {{20.0, 384.5}, {992.0, 69.5}}
+                          StaticText, 0x106b99180, {{40.0, 400.0}, {119.5, 20.5}}, label: 'Organize pages'
+                          StaticText, 0x106b9a1c0, {{40.0, 420.5}, {197.0, 18.0}}, label: 'Reorder and duplicate pages'
+                          Other, 0x106b9b840, {{40.0, 453.0}, {952.0, 1.0}}
+                          Button, 0x106b9b0c0, {{981.5, 412.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x106bb9400, {{20.0, 454.0}, {992.0, 69.5}}
+                          Other, 0x106bba940, {{20.0, 454.0}, {992.0, 69.5}}
+                            Other, 0x106bba440, {{20.0, 454.0}, {992.0, 69.5}}
+                          StaticText, 0x106bbb840, {{40.0, 469.5}, {101.0, 20.5}}, label: 'Rotate pages'
+                          StaticText, 0x106bb9540, {{40.0, 490.0}, {139.5, 18.0}}, label: 'Turn selected pages'
+                          Other, 0x106bb9e00, {{40.0, 522.5}, {952.0, 1.0}}
+                          Button, 0x106bb9180, {{981.5, 481.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x106bbbe80, {{20.0, 523.5}, {992.0, 69.5}}
+                          Other, 0x106bb97c0, {{20.0, 523.5}, {992.0, 69.5}}
+                            Other, 0x106bbabc0, {{20.0, 523.5}, {992.0, 69.5}}
+                          StaticText, 0x106bbad00, {{40.0, 539.0}, {73.5, 20.5}}, label: 'Crop PDF'
+                          StaticText, 0x106bbb340, {{40.0, 559.5}, {127.0, 18.0}}, label: 'Trim page margins'
+                          Other, 0x106bbaf80, {{40.0, 592.0}, {952.0, 1.0}}
+                          Button, 0x106bba080, {{981.5, 551.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x106bbb980, {{20.0, 593.0}, {992.0, 69.5}}
+                          Other, 0x106bba6c0, {{20.0, 593.0}, {992.0, 69.5}}
+                            Other, 0x106bb9cc0, {{20.0, 593.0}, {992.0, 69.5}}
+                          StaticText, 0x106bbae40, {{40.0, 608.5}, {86.0, 20.5}}, label: 'Resize PDF'
+                          StaticText, 0x106bbaa80, {{40.0, 629.0}, {110.0, 18.0}}, label: 'Set a paper size'
+                          Other, 0x106bb9040, {{40.0, 661.5}, {952.0, 1.0}}
+                          Button, 0x106bb9f40, {{981.5, 620.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x106bbb0c0, {{20.0, 662.5}, {992.0, 69.5}}
+                          Other, 0x106bb9a40, {{20.0, 662.5}, {992.0, 69.5}}
+                            Other, 0x106bbbc00, {{20.0, 662.5}, {992.0, 69.5}}
+                          StaticText, 0x106bba800, {{40.0, 678.0}, {105.0, 20.5}}, label: 'Extract pages'
+                          StaticText, 0x106bbbac0, {{40.0, 698.5}, {217.0, 18.0}}, label: 'Save selected pages separately'
+                          Other, 0x106bb9b80, {{40.0, 731.0}, {952.0, 1.0}}
+                          Button, 0x1067fe800, {{981.5, 690.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x1067ff980, {{20.0, 732.0}, {992.0, 69.5}}
+                          Other, 0x1067ff5c0, {{20.0, 732.0}, {992.0, 69.5}}
+                            Other, 0x1067fde00, {{20.0, 732.0}, {992.0, 69.5}}
+                          StaticText, 0x1067fda40, {{40.0, 747.5}, {100.5, 20.5}}, label: 'Delete pages'
+                          StaticText, 0x1067ffc00, {{40.0, 768.0}, {171.5, 18.0}}, label: 'Remove unwanted pages'
+                          Other, 0x1067fea80, {{40.0, 800.5}, {952.0, 1.0}}
+                          Button, 0x1067ff480, {{981.5, 759.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x1067fdcc0, {{20.0, 801.5}, {992.0, 69.5}}
+                          Other, 0x1067fed00, {{20.0, 801.5}, {992.0, 69.5}}
+                            Other, 0x1067ff700, {{20.0, 801.5}, {992.0, 69.5}}
+                          StaticText, 0x1067fdf40, {{40.0, 817.0}, {81.0, 20.5}}, label: 'PDF to ZIP'
+                          StaticText, 0x1067ffac0, {{40.0, 837.5}, {228.0, 18.0}}, label: 'Put individual pages in an archive'
+                          Other, 0x1067fe440, {{40.0, 870.0}, {952.0, 1.0}}
+                          Button, 0x1067fef80, {{981.5, 829.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x1067fe940, {{20.0, 871.0}, {992.0, 69.5}}
+                          Other, 0x1067fe300, {{20.0, 871.0}, {992.0, 69.5}}
+                            Other, 0x1067fe080, {{20.0, 871.0}, {992.0, 69.5}}
+                          StaticText, 0x1067ffe80, {{40.0, 886.5}, {123.0, 20.5}}, label: 'Pages per sheet'
+                          StaticText, 0x1067ff200, {{40.0, 907.0}, {252.0, 18.0}}, label: 'Arrange multiple pages on one sheet'
+                          Other, 0x1067fe580, {{40.0, 939.5}, {952.0, 1.0}}
+                          Button, 0x1067fdb80, {{981.5, 898.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x1067ffd40, {{20.0, 940.5}, {992.0, 69.5}}
+                          Other, 0x1067fe6c0, {{20.0, 940.5}, {992.0, 69.5}}
+                            Other, 0x1067ff340, {{20.0, 940.5}, {992.0, 69.5}}
+                          StaticText, 0x1067ff0c0, {{40.0, 956.0}, {63.0, 20.5}}, label: 'Flip PDF'
+                          StaticText, 0x1067ff840, {{40.0, 976.5}, {254.0, 18.0}}, label: 'Mirror pages horizontally or vertically'
+                          Other, 0x1067fee40, {{40.0, 1009.0}, {952.0, 1.0}}
+                          Button, 0x1067febc0, {{981.5, 968.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x10f078000, {{20.0, 1010.0}, {992.0, 69.5}}
+                          Other, 0x10f078140, {{20.0, 1010.0}, {992.0, 69.5}}
+                            Other, 0x10f078280, {{20.0, 1010.0}, {992.0, 69.5}}
+                          StaticText, 0x10f0783c0, {{40.0, 1025.5}, {100.5, 20.5}}, label: 'Alternate mix'
+                          StaticText, 0x10f078500, {{40.0, 1046.0}, {283.0, 18.0}}, label: 'Merge pages from two documents in turn'
+                          Other, 0x10f078640, {{40.0, 1078.5}, {952.0, 1.0}}
+                          Button, 0x10f078780, {{981.5, 1037.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x10f0788c0, {{20.0, 1079.5}, {992.0, 69.5}}
+                          Other, 0x10f078a00, {{20.0, 1079.5}, {992.0, 69.5}}
+                            Other, 0x10f078b40, {{20.0, 1079.5}, {992.0, 69.5}}
+                          StaticText, 0x10f078c80, {{40.0, 1095.0}, {135.0, 20.5}}, label: 'Split pages in half'
+                          StaticText, 0x10f078dc0, {{40.0, 1115.5}, {158.5, 18.0}}, label: 'Cut each page into two'
+                          Other, 0x10f078f00, {{40.0, 1148.0}, {952.0, 1.0}}
+                          Button, 0x10f079040, {{981.5, 1107.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x10f079180, {{20.0, 1149.0}, {992.0, 69.5}}
+                          Other, 0x10f0792c0, {{20.0, 1149.0}, {992.0, 69.5}}
+                            Other, 0x10f079400, {{20.0, 1149.0}, {992.0, 69.5}}
+                          StaticText, 0x10f079540, {{40.0, 1164.5}, {91.0, 20.5}}, label: 'Split by size'
+                          StaticText, 0x10f079680, {{40.0, 1185.0}, {269.5, 18.0}}, label: 'Group pages into files under a size limit'
+                          Other, 0x10f0797c0, {{40.0, 1217.5}, {952.0, 1.0}}
+                          Button, 0x10f079900, {{981.5, 1176.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x10f079a40, {{20.0, 1218.5}, {992.0, 69.5}}
+                          Other, 0x10f079b80, {{20.0, 1218.5}, {992.0, 69.5}}
+                            Other, 0x10f079cc0, {{20.0, 1218.5}, {992.0, 69.5}}
+                          StaticText, 0x10f079e00, {{40.0, 1234.0}, {145.5, 20.5}}, label: 'Split by bookmarks'
+                          StaticText, 0x10f079f40, {{40.0, 1254.5}, {271.0, 18.0}}, label: 'Separate a PDF by top-level bookmarks'
+                          Other, 0x10f07a080, {{40.0, 1287.0}, {952.0, 1.0}}
+                          Button, 0x10f07a1c0, {{981.5, 1246.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x10f07a300, {{20.0, 1288.0}, {992.0, 69.5}}
+                          Other, 0x10f07a440, {{20.0, 1288.0}, {992.0, 69.5}}
+                            Other, 0x10f07a580, {{20.0, 1288.0}, {992.0, 69.5}}
+                          StaticText, 0x10f07a6c0, {{40.0, 1303.5}, {90.0, 20.5}}, label: 'Split by text'
+                          StaticText, 0x10f07a800, {{40.0, 1324.0}, {236.0, 18.0}}, label: 'Start a new file when text matches'
+                          Other, 0x10f07a940, {{20.0, 1356.5}, {992.0, 1.0}}
+                          Button, 0x10f07aa80, {{981.5, 1315.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Other, 0x10f07abc0, {{0.0, 1375.0}, {1032.0, 38.0}}
+                          StaticText, 0x10f07ad00, {{0.0, 1375.0}, {1032.0, 38.0}}, label: 'Edit'
+                        Cell, 0x10f07ae40, {{20.0, 1413.0}, {992.0, 69.5}}
+                          Other, 0x10f07af80, {{20.0, 1413.0}, {992.0, 69.5}}
+                            Other, 0x10f07b0c0, {{20.0, 1413.0}, {992.0, 69.5}}
+                          StaticText, 0x10f07b200, {{40.0, 1428.5}, {133.5, 20.5}}, label: 'Edit and annotate'
+                          StaticText, 0x10f07b340, {{40.0, 1449.0}, {271.0, 18.0}}, label: 'Add text, highlight, draw, or add images'
+                          Other, 0x10f07b480, {{40.0, 1481.5}, {952.0, 1.0}}
+                          Button, 0x10f07b5c0, {{981.5, 1440.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x10f07b700, {{20.0, 1482.5}, {992.0, 69.5}}
+                          Other, 0x10f07b840, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f07b980, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f07bac0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f07bc00, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f07bd40, {{0.0, 138.0}, {98.5, 20.5}}, label: 'Edit PDF text'
+                          StaticText, 0x10f07be80, {{0.0, 138.0}, {140.0, 18.0}}, label: 'Change existing text'
+                        Cell, 0x1067c0000, {{20.0, 1552.0}, {992.0, 69.5}}
+                          Other, 0x1067c0140, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c0280, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c03c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c0500, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c0640, {{0.0, 138.0}, {70.0, 20.5}}, label: 'Sign PDF'
+                          StaticText, 0x1067c0780, {{0.0, 138.0}, {224.0, 18.0}}, label: 'Draw, type, or import a signature'
+                        Cell, 0x1067c08c0, {{20.0, 1621.5}, {992.0, 69.5}}
+                          Other, 0x1067c0a00, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c0b40, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c0c80, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c0dc0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c0f00, {{0.0, 138.0}, {116.0, 20.5}}, label: 'Add watermark'
+                          StaticText, 0x1067c1040, {{0.0, 138.0}, {225.5, 18.0}}, label: 'Stamp text or an image on pages'
+                        Cell, 0x1067c1180, {{20.0, 1691.0}, {992.0, 69.5}}
+                          Other, 0x1067c12c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c1400, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c1540, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c1680, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c17c0, {{0.0, 138.0}, {110.0, 20.5}}, label: 'Page numbers'
+                          StaticText, 0x1067c1900, {{0.0, 138.0}, {166.0, 18.0}}, label: 'Add sequential numbers'
+                        Cell, 0x1067c1a40, {{20.0, 1760.5}, {992.0, 69.5}}
+                          Other, 0x1067c1b80, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c1cc0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c1e00, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c1f40, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c2080, {{0.0, 138.0}, {155.5, 20.5}}, label: 'Headers and footers'
+                          StaticText, 0x1067c21c0, {{0.0, 138.0}, {211.5, 18.0}}, label: 'Add text above or below pages'
+                        Cell, 0x1067c2300, {{20.0, 1830.0}, {992.0, 69.5}}
+                          Other, 0x1067c2440, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c2580, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c26c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c2800, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c2940, {{0.0, 138.0}, {88.5, 20.5}}, label: 'Flatten PDF'
+                          StaticText, 0x1067c2a80, {{0.0, 138.0}, {205.0, 18.0}}, label: 'Flatten forms and annotations'
+                        Cell, 0x1067c2bc0, {{20.0, 1899.5}, {992.0, 69.5}}
+                          Other, 0x1067c2d00, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c2e40, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c2f80, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c30c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c3200, {{0.0, 138.0}, {94.0, 20.5}}, label: 'Invert colors'
+                          StaticText, 0x1067c3340, {{0.0, 138.0}, {165.0, 18.0}}, label: 'Reverse the page colors'
+                        Cell, 0x1067c3480, {{20.0, 1969.0}, {992.0, 69.5}}
+                          Other, 0x1067c35c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c3700, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c3840, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c3980, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c3ac0, {{0.0, 138.0}, {129.5, 20.5}}, label: 'Bates numbering'
+                          StaticText, 0x1067c3c00, {{0.0, 138.0}, {223.0, 18.0}}, label: 'Apply document-wide identifiers'
+                        Cell, 0x1067c3d40, {{20.0, 2038.5}, {992.0, 69.5}}
+                          Other, 0x1067c3e80, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110720000, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110720140, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110720280, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1107203c0, {{0.0, 138.0}, {106.0, 20.5}}, label: 'Edit metadata'
+                          StaticText, 0x110720500, {{0.0, 138.0}, {226.0, 18.0}}, label: 'Change title, author, or keywords'
+                        Cell, 0x110720640, {{20.0, 2108.0}, {992.0, 69.5}}
+                          Other, 0x110720780, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1107208c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110720a00, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110720b40, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110720c80, {{0.0, 138.0}, {105.5, 20.5}}, label: 'Fill PDF forms'
+                          StaticText, 0x110720dc0, {{0.0, 138.0}, {183.5, 18.0}}, label: 'Complete interactive fields'
+                        Cell, 0x110720f00, {{20.0, 2177.5}, {992.0, 69.5}}, value: Pro
+                          Other, 0x110721040, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110721180, {{0.0, 138.0}, {992.0, 69.5}}
+                          StaticText, 0x1107212c0, {{0.0, 138.0}, {36.5, 20.5}}, label: 'Pro'
+                          Other, 0x110721400, {{0.0, 138.0}, {992.0, 1.0}}
+                          StaticText, 0x110721540, {{0.0, 138.0}, {104.5, 20.5}}, label: 'PDF workflow'
+                          StaticText, 0x110721680, {{0.0, 138.0}, {148.5, 18.0}}, label: 'Chain PDF operations'
+                        Other, 0x1107217c0, {{0.0, 2264.5}, {1032.0, 38.0}}
+                          StaticText, 0x110721900, {{0.0, 2264.5}, {1032.0, 38.0}}, label: 'Convert'
+                        Cell, 0x110721a40, {{20.0, 2302.5}, {992.0, 69.5}}
+                          Other, 0x110721b80, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110721cc0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110721e00, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110721f40, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110722080, {{0.0, 138.0}, {111.0, 20.5}}, label: 'Images to PDF'
+                          StaticText, 0x1107221c0, {{0.0, 138.0}, {253.0, 18.0}}, label: 'Convert JPG, PNG, and other images'
+                        Cell, 0x110722300, {{20.0, 2372.0}, {992.0, 69.5}}
+                          Other, 0x110722440, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110722580, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1107226c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110722800, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110722940, {{0.0, 138.0}, {96.5, 20.5}}, label: 'Word to PDF'
+                          StaticText, 0x110722a80, {{0.0, 138.0}, {175.5, 18.0}}, label: 'Convert Word documents'
+                        Cell, 0x110722bc0, {{20.0, 2441.5}, {992.0, 69.5}}
+                          Other, 0x110722d00, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110722e40, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110722f80, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1107230c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110723200, {{0.0, 138.0}, {96.0, 20.5}}, label: 'Excel to PDF'
+                          StaticText, 0x110723340, {{0.0, 138.0}, {151.0, 18.0}}, label: 'Convert spreadsheets'
+                        Cell, 0x110723480, {{20.0, 2511.0}, {992.0, 69.5}}
+                          Other, 0x1107235c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110723700, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110723840, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110723980, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110723ac0, {{0.0, 138.0}, {141.5, 20.5}}, label: 'PowerPoint to PDF'
+                          StaticText, 0x110723c00, {{0.0, 138.0}, {152.0, 18.0}}, label: 'Convert presentations'
+                        Cell, 0x110723d40, {{20.0, 2580.5}, {992.0, 69.5}}
+                          Other, 0x110723e80, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110724000, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110724140, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110724280, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1107243c0, {{0.0, 138.0}, {102.0, 20.5}}, label: 'HTML to PDF'
+                          StaticText, 0x110724500, {{0.0, 138.0}, {260.5, 18.0}}, label: 'Convert an HTML file or paste markup'
+                        Cell, 0x110724640, {{20.0, 2650.0}, {992.0, 69.5}}
+                          Other, 0x110724780, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1107248c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110724a00, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110724b40, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110724c80, {{0.0, 138.0}, {135.0, 20.5}}, label: 'Markdown to PDF'
+                          StaticText, 0x110724dc0, {{0.0, 138.0}, {161.0, 18.0}}, label: 'Render a Markdown file'
+                        Cell, 0x110724f00, {{20.0, 2719.5}, {992.0, 69.5}}
+                          Other, 0x110725040, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110725180, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1107252c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110725400, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110725540, {{0.0, 138.0}, {89.0, 20.5}}, label: 'CSV to PDF'
+                          StaticText, 0x110725680, {{0.0, 138.0}, {135.5, 18.0}}, label: 'Render tabular data'
+                        Cell, 0x1107257c0, {{20.0, 2789.0}, {992.0, 69.5}}
+                          Other, 0x110725900, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110725a40, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110725b80, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110725cc0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110725e00, {{0.0, 138.0}, {87.5, 20.5}}, label: 'Text to PDF'
+                          StaticText, 0x110725f40, {{0.0, 138.0}, {121.0, 18.0}}, label: 'Convert plain text'
+                        Cell, 0x110726080, {{20.0, 2858.5}, {992.0, 69.5}}
+                          Other, 0x1107261c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110726300, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110726440, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110726580, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1107266c0, {{0.0, 138.0}, {98.5, 20.5}}, label: 'EPUB to PDF'
+                          StaticText, 0x110726800, {{0.0, 138.0}, {164.0, 18.0}}, label: 'Convert an EPUB ebook'
+                        Cell, 0x110726940, {{20.0, 2928.0}, {992.0, 69.5}}
+                          Other, 0x110726a80, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110726bc0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110726d00, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110726e40, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110726f80, {{0.0, 138.0}, {97.5, 20.5}}, label: 'MOBI to PDF'
+                          StaticText, 0x1107270c0, {{0.0, 138.0}, {154.5, 18.0}}, label: 'Convert a MOBI ebook'
+                        Cell, 0x110727200, {{20.0, 2997.5}, {992.0, 69.5}}
+                          Other, 0x110727340, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110727480, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1107275c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x110727700, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x110727840, {{0.0, 138.0}, {87.0, 20.5}}, label: 'JFIF to PDF'
+                          StaticText, 0x110727980, {{0.0, 138.0}, {300.5, 18.0}}, label: 'Convert JFIF images without recompression'
+                        Cell, 0x110727ac0, {{20.0, 3067.0}, {992.0, 69.5}}
+                          Other, 0x110727c00, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x110727d40, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x110727e80, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x106050000, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x106050140, {{0.0, 138.0}, {81.5, 20.5}}, label: 'GIF to PDF'
+                          StaticText, 0x106050280, {{0.0, 138.0}, {237.0, 18.0}}, label: 'Convert the first frame of each GIF'
+                        Cell, 0x1060503c0, {{20.0, 3136.5}, {992.0, 69.5}}
+                          Other, 0x106050500, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106050640, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x106050780, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1060508c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x106050a00, {{0.0, 138.0}, {100.5, 20.5}}, label: 'WebP to PDF'
+                          StaticText, 0x106050b40, {{0.0, 138.0}, {151.5, 18.0}}, label: 'Convert WebP images'
+                        Cell, 0x106050c80, {{20.0, 3206.0}, {992.0, 69.5}}
+                          Other, 0x106050dc0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106050f00, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x106051040, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x106051180, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1060512c0, {{0.0, 138.0}, {89.0, 20.5}}, label: 'TIFF to PDF'
+                          StaticText, 0x106051400, {{0.0, 138.0}, {141.5, 18.0}}, label: 'Convert TIFF images'
+                        Cell, 0x106051540, {{20.0, 3275.5}, {992.0, 69.5}}
+                          Other, 0x106051680, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1060517c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x106051900, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x106051a40, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x106051b80, {{0.0, 138.0}, {91.5, 20.5}}, label: 'BMP to PDF'
+                          StaticText, 0x106051cc0, {{0.0, 138.0}, {143.5, 18.0}}, label: 'Convert BMP images'
+                        Cell, 0x106051e00, {{20.0, 3345.0}, {992.0, 69.5}}
+                          Other, 0x106051f40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106052080, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1060521c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x106052300, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x106052440, {{0.0, 138.0}, {89.0, 20.5}}, label: 'SVG to PDF'
+                          StaticText, 0x106052580, {{0.0, 138.0}, {154.0, 18.0}}, label: 'Convert SVG drawings'
+                        Cell, 0x1060526c0, {{20.0, 3414.5}, {992.0, 69.5}}
+                          Other, 0x106052800, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106052940, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x106052a80, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x106052bc0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x106052d00, {{0.0, 138.0}, {96.5, 20.5}}, label: 'PDF to Word'
+                          StaticText, 0x106052e40, {{0.0, 138.0}, {170.5, 18.0}}, label: 'Export a Word document'
+                        Cell, 0x106052f80, {{20.0, 3484.0}, {992.0, 69.5}}
+                          Other, 0x1060530c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106053200, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x106053340, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x106053480, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1060535c0, {{0.0, 138.0}, {96.0, 20.5}}, label: 'PDF to Excel'
+                          StaticText, 0x106053700, {{0.0, 138.0}, {131.0, 18.0}}, label: 'Export tabular data'
+                        Cell, 0x106053840, {{20.0, 3553.5}, {992.0, 69.5}}, value: Pro
+                          Other, 0x106053980, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106053ac0, {{0.0, 138.0}, {992.0, 69.5}}
+                          StaticText, 0x106053c00, {{0.0, 138.0}, {36.5, 20.5}}, label: 'Pro'
+                          Other, 0x106053d40, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x106053e80, {{0.0, 138.0}, {141.5, 20.5}}, label: 'PDF to PowerPoint'
+                          StaticText, 0x10f060000, {{0.0, 138.0}, {154.0, 18.0}}, label: 'Export pages as slides'
+                        Cell, 0x10f060140, {{20.0, 3623.0}, {992.0, 69.5}}
+                          Other, 0x10f060280, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f0603c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f060500, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f060640, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f060780, {{0.0, 138.0}, {102.0, 20.5}}, label: 'PDF to HTML'
+                          StaticText, 0x10f0608c0, {{0.0, 138.0}, {249.5, 18.0}}, label: 'Export pages as an HTML document'
+                        Cell, 0x10f060a00, {{20.0, 3692.5}, {992.0, 69.5}}
+                          Other, 0x10f060b40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f060c80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f060dc0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f060f00, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f061040, {{0.0, 138.0}, {98.5, 20.5}}, label: 'PDF to EPUB'
+                          StaticText, 0x10f061180, {{0.0, 138.0}, {174.0, 18.0}}, label: 'Make a text-based ebook'
+                        Cell, 0x10f0612c0, {{20.0, 3762.0}, {992.0, 69.5}}
+                          Other, 0x10f061400, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f061540, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f061680, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f0617c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f061900, {{0.0, 138.0}, {97.5, 20.5}}, label: 'PDF to audio'
+                          StaticText, 0x10f061a40, {{0.0, 138.0}, {247.5, 18.0}}, label: 'Read a PDF with an offline iOS voice'
+                        Cell, 0x10f061b80, {{20.0, 3831.5}, {992.0, 69.5}}, value: Pro
+                          Other, 0x10f061cc0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f061e00, {{0.0, 138.0}, {992.0, 69.5}}
+                          StaticText, 0x10f061f40, {{0.0, 138.0}, {36.5, 20.5}}, label: 'Pro'
+                          Other, 0x10f062080, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f0621c0, {{0.0, 138.0}, {99.5, 20.5}}, label: 'Audio to PDF'
+                          StaticText, 0x10f062300, {{0.0, 138.0}, {277.0, 18.0}}, label: 'Transcribe an audio recording on-device'
+                        Cell, 0x10f062440, {{20.0, 3901.0}, {992.0, 69.5}}
+                          Other, 0x10f062580, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f0626c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f062800, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f062940, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f062a80, {{0.0, 138.0}, {110.5, 20.5}}, label: 'PDF to images'
+                          StaticText, 0x10f062bc0, {{0.0, 138.0}, {340.5, 18.0}}, label: 'Batch export JPG, JPEG, PNG, or WebP to Photos'
+                        Cell, 0x10f062d00, {{20.0, 3970.5}, {992.0, 69.5}}
+                          Other, 0x10f062e40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f062f80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f0630c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f063200, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f063340, {{0.0, 138.0}, {89.0, 20.5}}, label: 'PDF to TIFF'
+                          StaticText, 0x10f063480, {{0.0, 138.0}, {185.5, 18.0}}, label: 'Save pages as TIFF images'
+                        Cell, 0x10f0635c0, {{20.0, 4040.0}, {992.0, 69.5}}
+                          Other, 0x10f063700, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f063840, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f063980, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f063ac0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f063c00, {{0.0, 138.0}, {89.0, 20.5}}, label: 'PDF to CSV'
+                          StaticText, 0x10f063d40, {{0.0, 138.0}, {203.5, 18.0}}, label: 'Export structured text as CSV'
+                        Cell, 0x10f063e80, {{20.0, 4109.5}, {992.0, 69.5}}
+                          Other, 0x10f000000, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f000140, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f000280, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f0003c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f000500, {{0.0, 138.0}, {87.5, 20.5}}, label: 'Extract text'
+                          StaticText, 0x10f000640, {{0.0, 138.0}, {217.5, 18.0}}, label: 'Save selectable text from a PDF'
+                        Cell, 0x10f000780, {{20.0, 4179.0}, {992.0, 69.5}}
+                          Other, 0x10f0008c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f000a00, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f000b40, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f000c80, {{0.0, 138.0}, {992.0, 1.0}}
+                          StaticText, 0x10f000dc0, {{0.0, 138.0}, {113.5, 20.5}}, label: 'Extract images'
+                          StaticText, 0x10f000f00, {{0.0, 138.0}, {164.0, 18.0}}, label: 'Save embedded images'
+                        Other, 0x10f001040, {{0.0, 4266.0}, {1032.0, 38.0}}
+                          StaticText, 0x10f001180, {{0.0, 4266.0}, {1032.0, 38.0}}, label: 'Protect'
+                        Cell, 0x10f0012c0, {{20.0, 4304.0}, {992.0, 69.5}}
+                          Other, 0x10f001400, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f001540, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f001680, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f0017c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f001900, {{0.0, 138.0}, {133.0, 20.5}}, label: 'Password protect'
+                          StaticText, 0x10f001a40, {{0.0, 138.0}, {212.0, 18.0}}, label: 'Encrypt a PDF with a password'
+                        Cell, 0x10f001b80, {{20.0, 4373.5}, {992.0, 69.5}}
+                          Other, 0x10f001cc0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f001e00, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f001f40, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f002080, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f0021c0, {{0.0, 138.0}, {139.0, 20.5}}, label: 'Remove password'
+                          StaticText, 0x10f002300, {{0.0, 138.0}, {314.5, 18.0}}, label: 'Open and decrypt using the current password'
+                        Cell, 0x10f002440, {{20.0, 4443.0}, {992.0, 69.5}}
+                          Other, 0x10f002580, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f0026c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f002800, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f002940, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f002a80, {{0.0, 138.0}, {151.0, 20.5}}, label: 'Remove restrictions'
+                          StaticText, 0x10f002bc0, {{0.0, 138.0}, {298.5, 18.0}}, label: 'Clear permissions from a PDF you can open'
+                        Cell, 0x10f002d00, {{20.0, 4512.5}, {992.0, 69.5}}
+                          Other, 0x10f002e40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f002f80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f0030c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f003200, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f003340, {{0.0, 138.0}, {121.0, 20.5}}, label: 'Privacy scanner'
+                          StaticText, 0x10f003480, {{0.0, 138.0}, {270.5, 18.0}}, label: 'Inspect embedded document metadata'
+                        Cell, 0x10f0035c0, {{20.0, 4582.0}, {992.0, 69.5}}
+                          Other, 0x10f003700, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f003840, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f003980, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f003ac0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f003c00, {{0.0, 138.0}, {96.0, 20.5}}, label: 'Sanitize PDF'
+                          StaticText, 0x10f003d40, {{0.0, 138.0}, {294.0, 18.0}}, label: 'Remove hidden data and unwanted actions'
+                        Cell, 0x10f003e80, {{20.0, 4651.5}, {992.0, 69.5}}
+                          Other, 0x106748000, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106748140, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x106748280, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067483c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x106748500, {{0.0, 138.0}, {119.0, 20.5}}, label: 'Fingerprint PDF'
+                          StaticText, 0x106748640, {{0.0, 138.0}, {244.0, 18.0}}, label: 'Calculate a SHA-256 file fingerprint'
+                        Cell, 0x106748780, {{20.0, 4721.0}, {992.0, 69.5}}, value: Pro
+                          Other, 0x1067488c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106748a00, {{0.0, 138.0}, {992.0, 69.5}}
+                          StaticText, 0x106748b40, {{0.0, 138.0}, {36.5, 20.5}}, label: 'Pro'
+                          Other, 0x106748c80, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x106748dc0, {{0.0, 138.0}, {200.0, 20.5}}, label: 'Auto-redact personal data'
+                          StaticText, 0x106748f00, {{0.0, 138.0}, {320.5, 18.0}}, label: 'Mask matches for common personal identifiers'
+                        Cell, 0x106749040, {{20.0, 4790.5}, {992.0, 69.5}}
+                          Other, 0x106749180, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067492c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x106749400, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x106749540, {{0.0, 138.0}, {992.0, 1.0}}
+                          StaticText, 0x106749680, {{0.0, 138.0}, {142.0, 20.5}}, label: 'Redaction checker'
+                          StaticText, 0x1067497c0, {{0.0, 138.0}, {231.5, 18.0}}, label: 'Check for text or unapplied marks'
+                        Other, 0x106749900, {{0.0, 4877.5}, {1032.0, 38.0}}
+                          StaticText, 0x106749a40, {{0.0, 4877.5}, {1032.0, 38.0}}, label: 'Analyze'
+                        Cell, 0x106749b80, {{20.0, 4915.5}, {992.0, 69.5}}, value: Pro
+                          Other, 0x106749cc0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x106749e00, {{0.0, 138.0}, {992.0, 69.5}}
+                          StaticText, 0x106749f40, {{0.0, 138.0}, {36.5, 20.5}}, label: 'Pro'
+                          Other, 0x10674a080, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10674a1c0, {{0.0, 138.0}, {71.5, 20.5}}, label: 'OCR PDF'
+                          StaticText, 0x10674a300, {{0.0, 138.0}, {277.5, 18.0}}, label: 'Turn scanned pages into searchable text'
+                        Cell, 0x10674a440, {{20.0, 4985.0}, {992.0, 69.5}}
+                          Other, 0x10674a580, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10674a6c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10674a800, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10674a940, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10674aa80, {{0.0, 138.0}, {114.5, 20.5}}, label: 'Compare PDFs'
+                          StaticText, 0x10674abc0, {{0.0, 138.0}, {231.0, 18.0}}, label: 'See differences between two files'
+                        Cell, 0x10674ad00, {{20.0, 5054.5}, {992.0, 69.5}}
+                          Other, 0x10674ae40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10674af80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10674b0c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10674b200, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10674b340, {{0.0, 138.0}, {84.5, 20.5}}, label: 'Repair PDF'
+                          StaticText, 0x10674b480, {{0.0, 138.0}, {312.0, 18.0}}, label: 'Try to open and rewrite a damaged document'
+                        Cell, 0x10674b5c0, {{20.0, 5124.0}, {992.0, 69.5}}
+                          Other, 0x10674b700, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10674b840, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10674b980, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10674bac0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10674bc00, {{0.0, 138.0}, {134.5, 20.5}}, label: 'PDF size analyzer'
+                          StaticText, 0x10674bd40, {{0.0, 138.0}, {194.0, 18.0}}, label: 'See the size and page count'
+                        Cell, 0x10674be80, {{20.0, 5193.5}, {992.0, 69.5}}
+                          Other, 0x10f004000, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f004140, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f004280, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f0043c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f004500, {{0.0, 138.0}, {166.5, 20.5}}, label: 'Find answers in a PDF'
+                          StaticText, 0x10f004640, {{0.0, 138.0}, {305.0, 18.0}}, label: 'Find relevant passages with page references'
+                        Cell, 0x10f004780, {{20.0, 5263.0}, {992.0, 69.5}}, value: Pro
+                          Other, 0x10f0048c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f004a00, {{0.0, 138.0}, {992.0, 69.5}}
+                          StaticText, 0x10f004b40, {{0.0, 138.0}, {36.5, 20.5}}, label: 'Pro'
+                          Other, 0x10f004c80, {{0.0, 138.0}, {992.0, 1.0}}
+                          StaticText, 0x10f004dc0, {{0.0, 138.0}, {121.5, 20.5}}, label: 'Summarize PDF'
+                          StaticText, 0x10f004f00, {{0.0, 138.0}, {224.0, 18.0}}, label: 'Extract key sentences on-device'
+                        Other, 0x10f005040, {{0.0, 5350.0}, {1032.0, 38.0}}
+                          StaticText, 0x10f005180, {{0.0, 5350.0}, {1032.0, 38.0}}, label: 'Create'
+                        Cell, 0x10f0052c0, {{20.0, 5388.0}, {992.0, 69.5}}
+                          Other, 0x10f005400, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f005540, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f005680, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f0057c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f005900, {{0.0, 138.0}, {119.5, 20.5}}, label: 'Scan document'
+                          StaticText, 0x10f005a40, {{0.0, 138.0}, {220.5, 18.0}}, label: 'Capture paper with your camera'
+                        Cell, 0x10f005b80, {{20.0, 5457.5}, {992.0, 69.5}}
+                          Other, 0x10f005cc0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f005e00, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f005f40, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f006080, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f0061c0, {{0.0, 138.0}, {87.0, 20.5}}, label: 'Create PDF'
+                          StaticText, 0x10f006300, {{0.0, 138.0}, {216.5, 18.0}}, label: 'Write and save a text document'
+                        Cell, 0x10f006440, {{20.0, 5527.0}, {992.0, 69.5}}
+                          Other, 0x10f006580, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f0066c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f006800, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f006940, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f006a80, {{0.0, 138.0}, {145.5, 20.5}}, label: 'Text to handwriting'
+                          StaticText, 0x10f006bc0, {{0.0, 138.0}, {257.0, 18.0}}, label: 'Create a PDF with a handwritten style'
+                        Cell, 0x10f006d00, {{20.0, 5596.5}, {992.0, 69.5}}
+                          Other, 0x10f006e40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f006f80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f0070c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f007200, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f007340, {{0.0, 138.0}, {145.5, 20.5}}, label: 'PDF to handwriting'
+                          StaticText, 0x10f007480, {{0.0, 138.0}, {217.5, 18.0}}, label: 'Copy PDF text onto ruled pages'
+                        Cell, 0x10f0075c0, {{20.0, 5666.0}, {992.0, 69.5}}, value: Pro
+                          Other, 0x10f007700, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f007840, {{0.0, 138.0}, {992.0, 69.5}}
+                          StaticText, 0x10f007980, {{0.0, 138.0}, {36.5, 20.5}}, label: 'Pro'
+                          Other, 0x10f007ac0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f007c00, {{0.0, 138.0}, {149.0, 20.5}}, label: 'Notes to typed PDF'
+                          StaticText, 0x10f007d40, {{0.0, 138.0}, {281.5, 18.0}}, label: 'Recognize and review text from an image'
+                        Cell, 0x10f007e80, {{20.0, 5735.5}, {992.0, 69.5}}
+                          Other, 0x1067c4000, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c4140, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c4280, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c43c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c4500, {{0.0, 138.0}, {140.5, 20.5}}, label: 'Thumbprint maker'
+                          StaticText, 0x1067c4640, {{0.0, 138.0}, {292.0, 18.0}}, label: 'Create a transparent PNG from an ink print'
+                        Cell, 0x1067c4780, {{20.0, 5805.0}, {992.0, 69.5}}
+                          Other, 0x1067c48c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c4a00, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c4b40, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c4c80, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c4dc0, {{0.0, 138.0}, {118.5, 20.5}}, label: 'Resume builder'
+                          StaticText, 0x1067c4f00, {{0.0, 138.0}, {177.0, 18.0}}, label: 'Export a PDF or LaTeX file'
+                        Cell, 0x1067c5040, {{20.0, 5874.5}, {992.0, 69.5}}
+                          Other, 0x1067c5180, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c52c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c5400, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c5540, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c5680, {{0.0, 138.0}, {89.0, 20.5}}, label: 'Whiteboard'
+                          StaticText, 0x1067c57c0, {{0.0, 138.0}, {265.5, 18.0}}, label: 'Draw and save an image on this device'
+                        Cell, 0x1067c5900, {{20.0, 5944.0}, {992.0, 69.5}}
+                          Other, 0x1067c5a40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c5b80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c5cc0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c5e00, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c5f40, {{0.0, 138.0}, {140.0, 20.5}}, label: 'Create a PDF form'
+                          StaticText, 0x1067c6080, {{0.0, 138.0}, {156.5, 18.0}}, label: 'Build fillable PDF fields'
+                        Cell, 0x1067c61c0, {{20.0, 6013.5}, {992.0, 69.5}}
+                          Other, 0x1067c6300, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c6440, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c6580, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c66c0, {{0.0, 138.0}, {992.0, 1.0}}
+                          StaticText, 0x1067c6800, {{0.0, 138.0}, {127.0, 20.5}}, label: 'Add blank pages'
+                          StaticText, 0x1067c6940, {{0.0, 138.0}, {231.5, 18.0}}, label: 'Insert a blank page in a document'
+                        Other, 0x1067c6a80, {{0.0, 6100.5}, {1032.0, 38.0}}
+                          StaticText, 0x1067c6bc0, {{0.0, 6100.5}, {1032.0, 38.0}}, label: 'More'
+                        Cell, 0x1067c6d00, {{20.0, 6138.5}, {992.0, 69.5}}
+                          Other, 0x1067c6e40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c6f80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c70c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c7200, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c7340, {{0.0, 138.0}, {89.0, 20.5}}, label: 'PDF to SVG'
+                          StaticText, 0x1067c7480, {{0.0, 138.0}, {138.0, 18.0}}, label: 'Export vector pages'
+                        Cell, 0x1067c75c0, {{20.0, 6208.0}, {992.0, 69.5}}
+                          Other, 0x1067c7700, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x1067c7840, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x1067c7980, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x1067c7ac0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x1067c7c00, {{0.0, 138.0}, {102.0, 20.5}}, label: 'PDF to PDF/A'
+                          StaticText, 0x1067c7d40, {{0.0, 138.0}, {179.5, 18.0}}, label: 'Prepare a file for archiving'
+                        Cell, 0x1067c7e80, {{20.0, 6277.5}, {992.0, 69.5}}
+                          Other, 0x10f00c000, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f00c140, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f00c280, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f00c3c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f00c500, {{0.0, 138.0}, {93.5, 20.5}}, label: 'HEIC to PDF'
+                          StaticText, 0x10f00c640, {{0.0, 138.0}, {143.5, 18.0}}, label: 'Convert HEIC photos'
+                        Cell, 0x10f00c780, {{20.0, 6347.0}, {992.0, 69.5}}
+                          Other, 0x10f00c8c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f00ca00, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f00cb40, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f00cc80, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f00cdc0, {{0.0, 138.0}, {96.5, 20.5}}, label: 'Email to PDF'
+                          StaticText, 0x10f00cf00, {{0.0, 138.0}, {175.5, 18.0}}, label: 'Convert EML or MSG files'
+                        Cell, 0x10f00d040, {{20.0, 6416.5}, {992.0, 69.5}}
+                          Other, 0x10f00d180, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f00d2c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f00d400, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f00d540, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f00d680, {{0.0, 138.0}, {86.0, 20.5}}, label: 'RTF to PDF'
+                          StaticText, 0x10f00d7c0, {{0.0, 138.0}, {149.0, 18.0}}, label: 'Convert rich-text files'
+                        Cell, 0x10f00d900, {{20.0, 6486.0}, {992.0, 69.5}}
+                          Other, 0x10f00da40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f00db80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f00dcc0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f00de00, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f00df40, {{0.0, 138.0}, {90.0, 20.5}}, label: 'ODT to PDF'
+                          StaticText, 0x10f00e080, {{0.0, 138.0}, {228.5, 18.0}}, label: 'Convert OpenDocument text files'
+                        Cell, 0x10f00e1c0, {{20.0, 6555.5}, {992.0, 69.5}}
+                          Other, 0x10f00e300, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f00e440, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f00e580, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f00e6c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f00e800, {{0.0, 138.0}, {112.0, 20.5}}, label: 'Reverse pages'
+                          StaticText, 0x10f00e940, {{0.0, 138.0}, {160.0, 18.0}}, label: 'Reverse the page order'
+                        Cell, 0x10f00ea80, {{20.0, 6625.0}, {992.0, 69.5}}
+                          Other, 0x10f00ebc0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f00ed00, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f00ee40, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f00ef80, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f00f0c0, {{0.0, 138.0}, {157.5, 20.5}}, label: 'Remove blank pages'
+                          StaticText, 0x10f00f200, {{0.0, 138.0}, {170.0, 18.0}}, label: 'Keep pages with content'
+                        Cell, 0x10f00f340, {{20.0, 6694.5}, {992.0, 69.5}}
+                          Other, 0x10f00f480, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f00f5c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f00f700, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f00f840, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f00f980, {{0.0, 138.0}, {155.0, 20.5}}, label: 'Remove annotations'
+                          StaticText, 0x10f00fac0, {{0.0, 138.0}, {124.0, 18.0}}, label: 'Clear PDF markup'
+                        Cell, 0x10f00fc00, {{20.0, 6764.0}, {992.0, 69.5}}
+                          Other, 0x10f00fd40, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f00fe80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f048000, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f048140, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f048280, {{0.0, 138.0}, {130.5, 20.5}}, label: 'Add attachments'
+                          StaticText, 0x10f0483c0, {{0.0, 138.0}, {140.5, 18.0}}, label: 'Embed files in a PDF'
+                        Cell, 0x10f048500, {{20.0, 6833.5}, {992.0, 69.5}}
+                          Other, 0x10f048640, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f048780, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f0488c0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f048a00, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f048b40, {{0.0, 138.0}, {153.5, 20.5}}, label: 'Extract attachments'
+                          StaticText, 0x10f048c80, {{0.0, 138.0}, {203.5, 18.0}}, label: 'Save files embedded in a PDF'
+                        Cell, 0x10f048dc0, {{20.0, 6903.0}, {992.0, 69.5}}
+                          Other, 0x10f048f00, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f049040, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f049180, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f0492c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f049400, {{0.0, 138.0}, {91.0, 20.5}}, label: 'Add stamps'
+                          StaticText, 0x10f049540, {{0.0, 138.0}, {232.5, 18.0}}, label: 'Place approval and review stamps'
+                        Cell, 0x10f049680, {{20.0, 6972.5}, {992.0, 69.5}}
+                          Other, 0x10f0497c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f049900, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f049a40, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f049b80, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f049cc0, {{0.0, 138.0}, {118.0, 20.5}}, label: 'Edit bookmarks'
+                          StaticText, 0x10f049e00, {{0.0, 138.0}, {156.5, 18.0}}, label: 'Organize a PDF outline'
+                        Cell, 0x10f049f40, {{20.0, 7042.0}, {992.0, 69.5}}
+                          Other, 0x10f04a080, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f04a1c0, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f04a300, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f04a440, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f04a580, {{0.0, 138.0}, {129.5, 20.5}}, label: 'Page dimensions'
+                          StaticText, 0x10f04a6c0, {{0.0, 138.0}, {201.0, 18.0}}, label: 'Inspect the size of each page'
+                        Cell, 0x10f04a800, {{20.0, 7111.5}, {992.0, 69.5}}
+                          Other, 0x10f04a940, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f04aa80, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f04abc0, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f04ad00, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f04ae40, {{0.0, 138.0}, {90.5, 20.5}}, label: 'GST invoice'
+                          StaticText, 0x10f04af80, {{0.0, 138.0}, {167.0, 18.0}}, label: 'Create a tax invoice PDF'
+                        Cell, 0x10f04b0c0, {{20.0, 7181.0}, {992.0, 69.5}}
+                          Other, 0x10f04b200, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f04b340, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f04b480, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f04b5c0, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f04b700, {{0.0, 138.0}, {113.5, 20.5}}, label: 'GST filing prep'
+                          StaticText, 0x10f04b840, {{0.0, 138.0}, {221.5, 18.0}}, label: 'Label and merge PDF annexures'
+                        Cell, 0x10f04b980, {{20.0, 7250.5}, {992.0, 69.5}}
+                          Other, 0x10f04bac0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f04bc00, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f04bd40, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f04be80, {{0.0, 138.0}, {952.0, 1.0}}
+                          StaticText, 0x10f050000, {{0.0, 138.0}, {83.0, 20.5}}, label: 'POS billing'
+                          StaticText, 0x10f050140, {{0.0, 138.0}, {276.5, 18.0}}, label: 'Manage products and save PDF receipts'
+                        Cell, 0x10f050280, {{20.0, 7320.0}, {992.0, 69.5}}
+                          Other, 0x10f0503c0, {{0.0, 138.0}, {992.0, 69.5}}
+                            Other, 0x10f050500, {{0.0, 138.0}, {992.0, 69.5}}
+                          Button, 0x10f050640, {{0.0, 138.0}, {10.5, 14.0}}, label: 'chevron', Disabled
+                          Other, 0x10f050780, {{0.0, 138.0}, {992.0, 1.0}}
+                          StaticText, 0x10f0508c0, {{0.0, 138.0}, {93.5, 20.5}}, label: 'Share a PDF'
+                          StaticText, 0x10f050a00, {{0.0, 138.0}, {244.5, 18.0}}, label: 'Open the iOS share sheet with a file'
+                        Other, 0x10f050b40, {{999.0, 86.0}, {30.0, 1260.0}}, label: 'Vertical scroll bar, 6 pages', value: 0%
+                          Other, 0x10f050c80, {{1026.0, 89.0}, {3.0, 291.0}}
+                        Other, 0x10f050dc0, {{30.0, 1343.0}, {972.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                          Other, 0x10f050f00, {{33.0, 1370.0}, {966.0, 3.0}}
+                        Other, 0x10f051040, {{20.0, 138.0}, {992.0, 38.0}}, label: 'Organize'
+                        Other, 0x10f051180, {{20.0, 1375.0}, {992.0, 38.0}}, label: 'Edit'
+                        StaticText, 0x10f0512c0, {{20.0, 89.5}, {83.5, 41.0}}, label: 'Tools'
+                  Toolbar, 0x10f051400, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10f051540, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10f051680, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10f0517c0, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x10f051900, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home'
+                  Button, 0x10f051a40, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home'
+                Button, 0x10f051b80, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools', Selected
+                  Button, 0x10f051cc0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools', Selected
+                Button, 0x10f051e00, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x10f051f40, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x10f052080, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10f0521c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10f052300, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x1067c9b80, pid: 47199, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10f052440, pid: 47199, label: 'Local PDF'
+  }
