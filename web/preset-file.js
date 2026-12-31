@@ -3,12 +3,26 @@
 (() => {
     const params = new URLSearchParams(location.search);
     if (params.get('preset') !== '1') return;
-    const waitMs = 15000;
+    // Once the page has loaded, a tool that hides its listener still gets the file after this.
+    const waitMs = 5000;
     const nameCharsMax = 200;
     const raw = (params.get('name') || 'document.pdf').replace(/[\\/\u0000-\u001f]/g, '_');
     const trimmed = raw.slice(0, nameCharsMax).trim() || 'document.pdf';
     const name = /\.pdf$/i.test(trimmed) ? trimmed : trimmed + '.pdf';
     let filled = false;
+
+    // A tool sees the file only if its own script already listens, and on a slow device that can be
+    // well after the input appears. So note which inputs have a listener.
+    const heard = new WeakSet();
+    const addListener = EventTarget.prototype.addEventListener;
+    let onHeard = () => {};
+    EventTarget.prototype.addEventListener = function (type, ...rest) {
+        addListener.call(this, type, ...rest);
+        if (type === 'change' && this instanceof HTMLInputElement && this.type === 'file') {
+            heard.add(this);
+            onHeard();
+        }
+    };
 
     function acceptsPdf(input) {
         const accept = (input.getAttribute('accept') || '').toLowerCase();
@@ -26,8 +40,6 @@
     }
 
     async function fill(input) {
-        console.assert(!filled, 'The opened PDF was already added');
-        filled = true;
         const response = await fetch('/preset-source.pdf', { credentials: 'same-origin' });
         if (!response.ok) throw new Error('The opened PDF is unavailable: ' + response.status);
         const blob = await response.blob();
@@ -41,21 +53,26 @@
     }
 
     function start() {
-        const deadline = Date.now() + waitMs;
         const observer = new MutationObserver(attempt);
-        function attempt() {
+        function stop() {
+            observer.disconnect();
+            EventTarget.prototype.addEventListener = addListener;
+        }
+        function attempt(last) {
             if (filled) return;
             const input = findInput();
-            if (input) {
-                observer.disconnect();
-                // Give the tool's own scripts a moment to attach their listeners.
-                setTimeout(() => fill(input).catch((error) => console.warn(error)), 300);
-            } else if (Date.now() > deadline) {
-                observer.disconnect();
-            }
+            if (!input || (last !== true && !heard.has(input))) return;
+            filled = true;
+            stop();
+            // Let the script that added the listener finish its own set-up first.
+            setTimeout(() => fill(input).catch((error) => console.warn(error)), 0);
         }
+        window.addEventListener('load', () => setTimeout(() => {
+            attempt(true);
+            stop();
+        }, waitMs), { once: true });
+        onHeard = attempt;
         observer.observe(document.documentElement, { childList: true, subtree: true });
-        setTimeout(() => observer.disconnect(), waitMs);
         attempt();
     }
 

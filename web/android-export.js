@@ -77,6 +77,14 @@
         return window.top.saveLocalPdfFile(blob, name);
     }
 
+    const reportFailure = (error) => alert(error.message || 'Could not export this file.');
+
+    // FileSaver, which Add stamps bundles, uses a saveAs that is already there. Its own way clicks
+    // a link outside the document, or opens a window, and neither reaches the app.
+    window.saveAs = (source, name) => {
+        saveFile(source, name || source.name || 'document').catch(reportFailure);
+    };
+
     function isLocalHref(href) {
         return href.startsWith('blob:')
             || href.startsWith('data:')
@@ -88,8 +96,7 @@
         const href = anchor.href;
         if (!isLocalHref(href)) return false;
         const name = anchor.download || new URL(href).pathname.split('/').pop() || 'document';
-        saveFile(urls.get(href) ?? href, name)
-            .catch((error) => alert(error.message || 'Could not export this file.'));
+        saveFile(urls.get(href) ?? href, name).catch(reportFailure);
         return true;
     }
 

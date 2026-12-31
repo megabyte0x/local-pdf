@@ -65,7 +65,8 @@ final class HomeController: UIViewController {
 
     private func buildContent() {
         assert(stack.arrangedSubviews.isEmpty)
-        stack.addArrangedSubview(UILabel.make("Everything stays on this phone.",
+        let device = traitCollection.userInterfaceIdiom == .pad ? "iPad" : "phone"
+        stack.addArrangedSubview(UILabel.make("Everything stays on this \(device).",
                                               style: .subheadline, color: Palette.muted))
         consentSlot.axis = .vertical
         proSlot.axis = .vertical

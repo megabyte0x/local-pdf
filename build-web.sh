@@ -174,7 +174,7 @@ build_bento() {
     # The trap runs when the phase subshell exits, after this function's locals are gone.
     applied_patches=()
     trap reverse_bento_patches EXIT
-    for name in merge-worker analytics pdfc sign-save; do
+    for name in merge-worker analytics pdfc sign-save stamps-save; do
         apply_bento_patch "$root/web/bento-$name.patch"
         applied_patches+=("$root/web/bento-$name.patch")
     done

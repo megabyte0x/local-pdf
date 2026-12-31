@@ -86,3 +86,12 @@ test('a frame reports a save that the app refuses', async () => {
     assert.deepEqual(bridge.files, []);
     assert.equal(frame.alerts.length, 1);
 });
+
+test('a bundled FileSaver saves through the app from a frame too', async () => {
+    const bridge = app();
+    const frame = page({ top: page({ bridge }).window });
+    frame.window.saveAs(new Blob(['stamped']), 'stamped.pdf');
+    await settle();
+    assert.deepEqual(bridge.files.map(({ name, data }) => [name, data]),
+        [['stamped.pdf', 'stamped']]);
+});
