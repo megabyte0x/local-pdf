@@ -70,6 +70,7 @@ private struct ToolResources: HTTPHandler {
             return HTTPResponse(statusCode: .notFound)
         }
 
+        if request.path.hasSuffix("/viewer.css") { try await Task.sleep(for: .seconds(2)) }
         let segments = request.path.split(separator: "/").map(String.init)
         let presetRequest = request.path == Self.presetPath
         let sourceRequest = request.path == Self.sourcePath || presetRequest

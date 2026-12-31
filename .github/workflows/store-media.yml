@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: store-media-c1
+  group: store-media-c2
   cancel-in-progress: true
 jobs:
   web:
@@ -48,8 +48,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { key: w-a, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testManyForms' }
-          - { key: w-b, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testManyForms' }
+          - { key: x-a, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testManyForms' }
+          - { key: x-b, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testManyForms' }
+          - { key: x-old, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testManyForms' }
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
@@ -62,6 +63,8 @@ jobs:
         run: |
           ls /Applications | grep Xcode; xcodebuild -version; xcrun simctl list runtimes | grep iOS
           tar -xzf build/ios-assets.tar.gz -C build
+          V=$(grep -rl 'viewerContainer { position: absolute; }</style>' build/ios-assets --include=viewer.html); echo "$V"
+          if [[ '${{ matrix.key }}' == x-old ]]; then sed -i '' 's|<style>#viewerContainer { position: absolute; }</style>||' $V; fi
           gem list xcodeproj | grep xcodeproj
           ruby store-media/add-tests.rb
           xcodebuild build-for-testing -project ios/LocalPDF.xcodeproj -scheme StoreMedia \
