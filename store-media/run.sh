@@ -58,5 +58,5 @@ xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMe
 if [[ -n "${rec:-}" ]]; then kill -INT "$rec"; wait "$rec" || true; cat /tmp/rec.log; ls -la /tmp/film.mov; mv /tmp/film.mov $out/film.mov; fi
 kill $pusher || true; wait $pusher 2>/dev/null || true
 say done
-grep -E 'MISSING|CUT|EMPTY|PICKED|KEPT|OPENED |BUTTON|SAVE |SAVED|Test Case.*(passed|failed)|error:' $out/test.log | cut -c1-240 > $out/summary.txt || true
+grep -E 'MISSING|CUT|EMPTY|PICKED|DRAG|KEPT|OPENED |BUTTON|SAVE |SAVED|Test Case.*(passed|failed)|error:' $out/test.log | cut -c1-240 > $out/summary.txt || true
 cat $out/summary.txt; publish

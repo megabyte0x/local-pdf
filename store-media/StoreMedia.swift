@@ -182,7 +182,14 @@ final class StoreMedia: XCTestCase {
             let k = word.frame.height / 11, zero = app.coordinate(withNormalizedOffset: .zero)
             let start = zero.withOffset(CGVector(dx: app.frame.width / 2, dy: remove.frame.midY - 24 - 10 * k))
             let end = zero.withOffset(CGVector(dx: word.frame.minX + 50 * k, dy: word.frame.minY - 14 * k))
-            NSLog("CUT sign drag"); start.press(forDuration: 0.4, thenDragTo: end, withVelocity: 260, thenHoldForDuration: 0.4)
+            let before = remove.frame.midY; NSLog("CUT sign drag")
+            // The iPad ignores some drags, so try a few kinds until the signature moves.
+            for (hold, speed) in [(0.4, 260.0), (0.05, 260), (0.12, 120), (1.0, 200)] {
+                start.press(forDuration: hold, thenDragTo: end, withVelocity: XCUIGestureVelocity(speed), thenHoldForDuration: 0.4)
+                pause(1); let moved = remove.exists && abs(remove.frame.midY - before) > 40
+                NSLog("DRAG %.2f %@", hold, moved ? "moved" : "still"); if moved { break }
+                if !remove.exists { start.tap(); pause(1) }
+            }
         } else { NSLog("MISSING signature on page") }
         pause(1.5); shot("sign-drag", tree: true)
         let left = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.5))
