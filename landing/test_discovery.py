@@ -125,26 +125,27 @@ class DiscoveryTest(unittest.TestCase):
                 urls = re.findall(r"https://apps\.apple\.com/[^\s\"')<]+", text)
                 self.assertEqual(set(urls), {APP_STORE})
 
-    def test_store_listing_character_limits(self):
+    def test_app_store_text_limits(self):
+        config = json.loads((ROOT.parent / "store.config.json").read_text(encoding="utf-8"))
+        listing = config["apple"]["info"]["en-US"]
+        limits = {"title": 30, "subtitle": 30, "promoText": 170, "description": 4000, "releaseNotes": 4000}
+        for name, limit in limits.items():
+            with self.subTest(field=name):
+                self.assertTrue(listing[name])
+                self.assertLessEqual(len(listing[name]), limit)
+        keywords = listing["keywords"]
+        self.assertLessEqual(len(",".join(keywords).encode()), 100)
+        self.assertEqual(len(keywords), len(set(keywords)))
+        for word in keywords:
+            self.assertRegex(word, r"^[a-z0-9]+$")
+
+    def test_google_play_text_limits(self):
         copy = (ROOT.parent / "docs" / "store-listing.md").read_text(encoding="utf-8")
         platforms = dict(re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", copy, re.M | re.S))
-        limits_by_platform = {
-            "Apple App Store": {
-                "App name": 30,
-                "Subtitle": 30,
-                "Keywords": 100,
-                "Promotional text": 170,
-                "Description": 4000,
-            },
-            "Google Play": {"App name": 30, "Short description": 80, "Full description": 4000},
-        }
-        for platform, limits in limits_by_platform.items():
-            fields = dict(re.findall(r"^### ([^\n]+)\n(.*?)(?=^### |\Z)", platforms[platform], re.M | re.S))
-            for name, limit in limits.items():
-                with self.subTest(platform=platform, field=name):
-                    value = fields[name].strip()
-                    self.assertTrue(value)
-                    self.assertLessEqual(len(value), limit)
-                    if name == "Keywords":
-                        self.assertRegex(value, r"^[a-z0-9]+(?:,[a-z0-9]+)+$")
-                        self.assertEqual(len(value.split(",")), len(set(value.split(","))))
+        limits = {"App name": 30, "Short description": 80, "Full description": 4000}
+        fields = dict(re.findall(r"^### ([^\n]+)\n(.*?)(?=^### |\Z)", platforms["Google Play"], re.M | re.S))
+        for name, limit in limits.items():
+            with self.subTest(field=name):
+                value = fields[name].strip()
+                self.assertTrue(value)
+                self.assertLessEqual(len(value), limit)
