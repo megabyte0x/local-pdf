@@ -1,0 +1,153 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=2D6F4448-5C7F-49A2-9FF8-8B96B7A1E7E3 -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testLookLight" "-only-testing:StoreMedia/StoreMedia/testLookDark" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 15:49:18.875325+0000 StoreMedia-Runner[16190:52711] [Default] Running tests...
+2026-12-31 15:49:18.983614+0000 StoreMedia-Runner[16190:52711] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 15:49:32.009.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 15:49:32.016.
+Test Suite 'StoreMedia' started at 2026-12-31 15:49:32.016.
+Test Case '-[StoreMedia.StoreMedia testLookDark]' started.
+    t =     0.01s Start Test at 2026-12-31 15:49:32.028
+objc[16190]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.ADNtE2/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10ad08310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.ADNtE2/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ad3c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.71s Set Up
+    t =     0.71s Open com.megabyte0x.localpdf
+    t =     0.71s     Launch com.megabyte0x.localpdf
+2026-12-31 15:49:33.915 xcodebuild[14457:48194] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:49:33.915 xcodebuild[14457:48194] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.48s         Setting up automation session
+    t =    12.24s         Wait for com.megabyte0x.localpdf to idle
+    t =    15.21s Waiting 8.0s for Any (First Match) to exist
+    t =    16.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.27s         Checking existence of `Any (First Match)`
+    t =    16.34s Tap Any (First Match)
+    t =    16.34s     Wait for com.megabyte0x.localpdf to idle
+    t =    16.34s     Find the Any (First Match)
+    t =    16.42s     Check for interrupting elements affecting "Settings" Button
+    t =    16.78s         Wait for com.apple.springboard to idle
+    t =    17.00s     Synthesize event
+    t =    17.48s     Wait for com.megabyte0x.localpdf to idle
+    t =    20.00s Waiting 8.0s for Any (First Match) to exist
+    t =    21.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.03s         Checking existence of `Any (First Match)`
+    t =    21.19s Tap Any (First Match)
+    t =    21.19s     Wait for com.megabyte0x.localpdf to idle
+    t =    21.24s     Find the Any (First Match)
+    t =    21.36s     Check for interrupting elements affecting "Dark" Button
+    t =    21.45s         Wait for com.apple.springboard to idle
+    t =    21.52s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    21.52s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    21.59s     Synthesize event
+    t =    21.92s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.29s Requesting snapshot of accessibility hierarchy for app with pid 16879
+    t =    26.63s Requesting snapshot of accessibility hierarchy for app with pid 16879
+    t =    26.69s Checking existence of `Any (First Match)`
+    t =    26.77s Tap Any (First Match)[0.50, 0.50]
+    t =    26.77s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.77s     Find the Any (First Match)
+    t =    26.90s     Check for interrupting elements affecting "7 days left" StaticText
+    t =    26.96s         Wait for com.apple.springboard to idle
+    t =    27.00s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    27.01s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    27.08s     Synthesize event
+    t =    27.10s         Find the "7 days left" StaticText
+    t =    27.23s         Find the "7 days left" StaticText
+    t =    27.36s         Find the "7 days left" StaticText
+    t =    27.78s     Wait for com.megabyte0x.localpdf to idle
+    t =    32.53s Requesting snapshot of accessibility hierarchy for app with pid 16879
+    t =    32.63s Requesting snapshot of accessibility hierarchy for app with pid 16879
+    t =    32.67s Tap Button (First Match)
+    t =    32.67s     Wait for com.megabyte0x.localpdf to idle
+    t =    32.67s     Find the Button (First Match)
+    t =    33.74s         Find the Button (First Match) (retry 1)
+    t =    34.82s         Find the Button (First Match) (retry 2)
+    t =    34.87s Requesting snapshot of accessibility hierarchy for app with pid 16879
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:42: error: -[StoreMedia.StoreMedia testLookDark] : Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type NavigationBar` -> `Descendants matching type Button`, given input App element pid: 16879
+    t =    35.38s Tear Down
+Test Case '-[StoreMedia.StoreMedia testLookDark]' failed (35.709 seconds).
+Test Case '-[StoreMedia.StoreMedia testLookLight]' started.
+    t =     0.00s Start Test at 2026-12-31 15:50:07.737
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf
+    t =     0.04s     Launch com.megabyte0x.localpdf
+    t =     0.04s         Terminate com.megabyte0x.localpdf:16879
+2026-12-31 15:50:08.864 xcodebuild[14457:48194] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:50:08.865 xcodebuild[14457:48194] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     3.23s         Setting up automation session
+    t =    10.87s         Wait for com.megabyte0x.localpdf to idle
+    t =    13.48s Waiting 8.0s for Any (First Match) to exist
+    t =    14.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.52s         Checking existence of `Any (First Match)`
+    t =    14.70s Tap Any (First Match)
+    t =    14.70s     Wait for com.megabyte0x.localpdf to idle
+    t =    14.71s     Find the Any (First Match)
+    t =    14.89s     Check for interrupting elements affecting "Settings" Button
+    t =    14.99s         Wait for com.apple.springboard to idle
+    t =    15.04s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    15.05s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    15.08s     Synthesize event
+    t =    15.40s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.93s Waiting 8.0s for Any (First Match) to exist
+    t =    18.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.93s         Checking existence of `Any (First Match)`
+    t =    19.15s Tap Any (First Match)
+    t =    19.15s     Wait for com.megabyte0x.localpdf to idle
+    t =    19.18s     Find the Any (First Match)
+    t =    19.40s     Check for interrupting elements affecting "Light" Button
+    t =    19.51s         Wait for com.apple.springboard to idle
+    t =    19.56s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    19.56s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    19.66s     Synthesize event
+    t =    19.97s     Wait for com.megabyte0x.localpdf to idle
+    t =    24.03s Requesting snapshot of accessibility hierarchy for app with pid 18485
+    t =    24.30s Requesting snapshot of accessibility hierarchy for app with pid 18485
+    t =    24.37s Checking existence of `Any (First Match)`
+    t =    24.46s Tap Any (First Match)[0.50, 0.50]
+    t =    24.46s     Wait for com.megabyte0x.localpdf to idle
+    t =    24.47s     Find the Any (First Match)
+    t =    24.57s     Check for interrupting elements affecting "7 days left" StaticText
+    t =    24.62s         Wait for com.apple.springboard to idle
+    t =    24.67s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    24.67s Ignoring failure to get hierarchy for remote element in process 17327 (Error getting main window kAXErrorServerNotFound)
+    t =    24.73s     Synthesize event
+    t =    24.74s         Find the "7 days left" StaticText
+    t =    24.84s         Find the "7 days left" StaticText
+    t =    24.94s         Find the "7 days left" StaticText
+    t =    25.33s     Wait for com.megabyte0x.localpdf to idle
+    t =    29.89s Requesting snapshot of accessibility hierarchy for app with pid 18485
+    t =    29.97s Requesting snapshot of accessibility hierarchy for app with pid 18485
+    t =    29.99s Tap Button (First Match)
+    t =    29.99s     Wait for com.megabyte0x.localpdf to idle
+    t =    30.00s     Find the Button (First Match)
+    t =    31.04s         Find the Button (First Match) (retry 1)
+    t =    32.09s         Find the Button (First Match) (retry 2)
+    t =    32.14s Requesting snapshot of accessibility hierarchy for app with pid 18485
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:42: error: -[StoreMedia.StoreMedia testLookLight] : Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type NavigationBar` -> `Descendants matching type Button`, given input App element pid: 18485
+    t =    32.17s Tear Down
+Test Case '-[StoreMedia.StoreMedia testLookLight]' failed (32.423 seconds).
+Test Suite 'StoreMedia' failed at 2026-12-31 15:50:40.160.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 68.132 (68.144) seconds
+Test Suite 'StoreMedia.xctest' failed at 2026-12-31 15:50:40.161.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 68.132 (68.145) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 15:50:40.161.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 68.132 (68.153) seconds
+2026-12-31 15:51:15.306 xcodebuild[14457:48194] [MT] IDETestOperationsObserverDebug: 137.734 elapsed -- Testing started completed.
+2026-12-31 15:51:15.307 xcodebuild[14457:48194] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 15:51:15.307 xcodebuild[14457:48194] [MT] IDETestOperationsObserverDebug: 137.734 sec, +137.734 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_15-48-57-+0000.xcresult
+
+Failing tests:
+	StoreMedia.testLookDark()
+	StoreMedia.testLookLight()
+
+** TEST EXECUTE FAILED **
+
+Testing started

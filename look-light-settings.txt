@@ -1,0 +1,80 @@
+Attributes: Application, 0x10ab16300, pid: 18485, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10ab16300, pid: 18485, label: 'Local PDF'
+    Window (Main), 0x10ab16440, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10ab15f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10ab16080, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10ab161c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10ab15540, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10ab15680, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10ab15cc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10ab15e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x10ab15a40, {{0.0, 32.0}, {1032.0, 106.0}}, identifier: 'Settings'
+                    StaticText, 0x10ab15b80, {{20.0, 89.5}, {133.0, 41.0}}, label: 'Settings'
+                  Other, 0x10ab157c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10ab15900, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Table, 0x10ab152c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x10ab15400, {{0.0, 138.0}, {1032.0, 38.0}}
+                          StaticText, 0x10ab15040, {{0.0, 138.0}, {1032.0, 38.0}}, label: 'Appearance'
+                        Cell, 0x10ab15180, {{20.0, 176.0}, {992.0, 75.0}}
+                          Other, 0x10ab14f00, {{20.0, 176.0}, {992.0, 75.0}}
+                            Other, 0x10ab14dc0, {{20.0, 176.0}, {992.0, 75.0}}
+                          Other, 0x10ab14c80, {{20.0, 250.0}, {992.0, 1.0}}
+                          SegmentedControl, 0x10ab14a00, {{40.0, 195.0}, {952.0, 38.0}}, label: 'Appearance'
+                            Button, 0x10ab14b40, {{40.0, 195.0}, {317.3, 38.0}}, label: 'System'
+                            Button, 0x10ab14780, {{357.3, 195.0}, {317.3, 38.0}}, label: 'Light', Selected
+                            Button, 0x10ab148c0, {{674.7, 195.0}, {317.3, 38.0}}, label: 'Dark'
+                        Other, 0x10ab14000, {{0.0, 251.0}, {1032.0, 30.0}}
+                          StaticText, 0x10ab14640, {{0.0, 251.0}, {1032.0, 30.0}}, label: 'Tool pages follow the same choice.'
+                        Other, 0x10ab14500, {{0.0, 281.0}, {1032.0, 38.0}}
+                          StaticText, 0x10ab143c0, {{0.0, 281.0}, {1032.0, 38.0}}, label: 'Local PDF Pro'
+                        Cell, 0x10ab14140, {{20.0, 319.0}, {992.0, 53.0}}
+                          Other, 0x10ab14280, {{20.0, 319.0}, {992.0, 53.0}}
+                            Other, 0x113dc70c0, {{20.0, 319.0}, {992.0, 53.0}}
+                          Other, 0x113dc6f80, {{20.0, 371.0}, {992.0, 1.0}}
+                          StaticText, 0x113dc7c00, {{40.0, 335.5}, {32.0, 20.5}}, label: 'Trial'
+                          StaticText, 0x113dc7d40, {{895.0, 335.5}, {78.5, 20.5}}, label: '7 days left'
+                          Button, 0x113dc7e80, {{981.5, 338.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Other, 0x113dc7200, {{0.0, 389.5}, {1032.0, 38.0}}
+                          StaticText, 0x113dc7340, {{0.0, 389.5}, {1032.0, 38.0}}, label: 'About'
+                        Cell, 0x113dc7480, {{20.0, 427.5}, {992.0, 69.5}}
+                          Other, 0x113dc75c0, {{20.0, 427.5}, {992.0, 69.5}}
+                            Other, 0x113dc7700, {{20.0, 427.5}, {992.0, 69.5}}
+                          StaticText, 0x113dc7840, {{40.0, 443.0}, {152.5, 20.5}}, label: 'Open-source notice'
+                          StaticText, 0x113dc7980, {{40.0, 463.5}, {557.0, 18.0}}, label: 'PDF tools are built on BentoPDF 2.8.12 (AGPL-3.0). OCR is powered by Tesseract.'
+                          Other, 0x113dc7ac0, {{40.0, 496.0}, {952.0, 1.0}}
+                        Cell, 0x113dc6800, {{20.0, 497.0}, {992.0, 53.0}}
+                          Other, 0x113dc6940, {{20.0, 497.0}, {992.0, 53.0}}
+                            Other, 0x113dc6a80, {{20.0, 497.0}, {992.0, 53.0}}
+                          Other, 0x113dc6bc0, {{20.0, 549.0}, {992.0, 1.0}}
+                          StaticText, 0x113dc6d00, {{40.0, 513.5}, {57.0, 20.5}}, label: 'Version'
+                          StaticText, 0x113dc6e40, {{959.5, 513.5}, {32.5, 20.5}}, label: '1.1.0'
+                        Other, 0x10767d040, {{999.0, 86.0}, {30.0, 1260.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x10767f480, {{1026.0, 857.5}, {3.0, 485.5}}
+                        Other, 0x10767f840, {{30.0, 1343.0}, {972.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                          Other, 0x10767fac0, {{33.0, 1370.0}, {966.0, 3.0}}
+                        Other, 0x10767f980, {{20.0, 138.0}, {992.0, 38.0}}, label: 'Appearance'
+                        Other, 0x10767f5c0, {{20.0, 251.0}, {992.0, 30.0}}, label: 'Tool pages follow the same choice.'
+                        Other, 0x10767f700, {{20.0, 281.0}, {992.0, 38.0}}, label: 'Local PDF Pro'
+                        Other, 0x10767ee40, {{20.0, 389.5}, {992.0, 38.0}}, label: 'About'
+                        StaticText, 0x10767f200, {{20.0, 89.5}, {133.0, 41.0}}, label: 'Settings'
+                  Toolbar, 0x1077de940, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x1077de6c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x1077ded00, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1077dee40, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x1077debc0, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home'
+                  Button, 0x1077def80, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home'
+                Button, 0x1077df200, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x1077df340, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x1077df5c0, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings', Selected
+                  Button, 0x1077df840, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings', Selected
+    Window, 0x1077df700, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1077df980, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1077dc8c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10ab16300, pid: 18485, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x1077dcf00, pid: 18485, label: 'Local PDF'
+  }
