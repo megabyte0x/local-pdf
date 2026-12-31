@@ -1,0 +1,192 @@
+Attributes: Application, 0x1066a35c0, pid: 17382, label: 'Local PDF'
+Element subtree:
+ →Application, 0x1066a35c0, pid: 17382, label: 'Local PDF'
+    Window (Main), 0x1066a21c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1066a0500, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1066a2080, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1066a03c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1066a3700, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1066a0140, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1066a0280, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x1066a1a40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Fill PDF forms'
+                    Button, 0x1066a3d40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x1066a3980, {{146.0, 73.7}, {109.7, 20.7}}, label: 'Fill PDF forms'
+                  Other, 0x1066a1b80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1066a1e00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1066a2300, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x1066a1f40, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x1066a2580, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x1066a2f80, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x1066a3480, {{0.0, 0.0}, {772.0, 1391.0}}
+                                Other, 0x1066a2e40, {{0.0, 0.0}, {772.0, 1391.0}}
+                                  Other, 0x1066a3340, {{0.0, -1371.0}, {772.0, 1391.0}}
+                                    Other, 0x1066a3200, {{0.0, -1371.0}, {772.0, 2787.0}}, label: 'Local PDF - PDF Tools'
+                                      Other, 0x1066a2d00, {{63.0, -1291.0}, {646.0, 63.0}}, label: 'PDF Form Filler', value: 1
+                                        StaticText, 0x1066a2bc0, {{63.0, -1291.0}, {335.0, 63.0}}, label: 'PDF Form Filler', value: PDF Form Filler
+                                      Other, 0x1066a2a80, {{63.0, -1214.0}, {646.0, 186.0}}
+                                        StaticText, 0x1066a30c0, {{63.0, -1212.0}, {631.0, 180.0}}, label: 'Upload a PDF with form fields. Fill them directly in the viewer below, then click the button to save and download the filled form. Also supports XFA forms.', value: Upload a PDF with ...
+                                      Other, 0x1066a2940, {{88.0, -974.0}, {596.0, 309.0}}
+                                        StaticText, 0x1066a3ac0, {{88.0, -974.0}, {254.0, 38.0}}, label: 'Note on XFA Forms:', value: Note on XFA Forms:
+                                        StaticText, 0x1066a1cc0, {{88.0, -974.0}, {596.0, 307.0}}, label: 'XFA (XML Forms Architecture) is a legacy format that's only supported by certain PDF viewers like BentoPDF and Firefox. If you open an XFA PDF in other software and see blank pages or no form fields, it means that viewer doesn't support XFA. To view and fill XFA forms properly, use Firefox or BentoPDF's Form Filler.', value: XFA (XML Forms Arc...
+                                      StaticText, 0x1066a1680, {{349.0, -519.0}, {72.0, 73.0}}, label: ''
+                                      Other, 0x1066a1900, {{149.0, -424.0}, {474.0, 39.0}}
+                                        StaticText, 0x1066a17c0, {{149.0, -424.0}, {257.0, 37.0}}, label: 'Click to select a file', value: Click to select a ...
+                                        StaticText, 0x1066a1040, {{409.0, -424.0}, {214.0, 37.0}}, label: 'or drag and drop', value: or drag and drop
+                                      Other, 0x1066a1540, {{259.0, -373.0}, {254.0, 32.0}}
+                                        StaticText, 0x1066a1400, {{259.0, -373.0}, {254.0, 32.0}}, label: 'PDF file with form fields', value: PDF file with form...
+                                      Other, 0x1066a2440, {{207.0, -344.0}, {360.0, 32.0}}
+                                        StaticText, 0x1066a12c0, {{207.0, -344.0}, {358.0, 32.0}}, label: 'Your files never leave your device.', value: Your files never l...
+                                      Button, 0x1066a0f00, {{67.0, -591.0}, {638.0, 362.0}}, label: 'Choose File', value: Market stall form....
+                                      Other, 0x1066a1180, {{88.0, -171.0}, {519.0, 47.0}}
+                                        StaticText, 0x1066a2800, {{88.0, -169.0}, {300.0, 41.0}}, label: 'Market stall form.pdf', value: Market stall form....
+                                      Other, 0x1066a0b40, {{88.0, -125.0}, {519.0, 40.0}}
+                                        StaticText, 0x1066a26c0, {{88.0, -125.0}, {85.0, 38.0}}, label: '26.1 KB', value: 26.1 KB
+                                      Button, 0x1066a3e80, {{622.0, -159.0}, {62.0, 62.0}}, label: 'Remove file'
+                                      Other, 0x1066a0dc0, {{65.0, -13.0}, {642.0, 1149.0}}
+                                        Other, 0x1066a3c00, {{65.0, -13.0}, {642.0, 1149.0}}
+                                          Other, 0x1066a3840, {{65.0, -13.0}, {690.0, 1149.0}}
+                                            Other, 0x1066db840, {{65.0, -13.0}, {642.0, 20.0}}, label: 'alert'
+                                            Other, 0x1066dbe80, {{65.0, -13.0}, {692.0, 62.0}}
+                                              Other, 0x1066d88c0, {{67.0, -10.0}, {54.0, 55.0}}, label: 'Toggle Sidebar'
+                                              Button, 0x1066dbd40, {{124.0, -10.0}, {55.0, 55.0}}, label: 'Find'
+                                              TextField, 0x1066d8780, {{180.0, -10.0}, {109.0, 55.0}}, label: 'Page', value: 1
+                                              StaticText, 0x1066d9040, {{299.0, 2.0}, {41.0, 30.0}}, label: 'of ⁨1⁩', value: of ⁨1⁩
+                                              Button, 0x1066db5c0, {{351.0, -10.0}, {57.0, 55.0}}, label: 'Zoom Out'
+                                              Button, 0x1066d8a00, {{410.0, -10.0}, {57.0, 55.0}}, label: 'Zoom In'
+                                              Other, 0x1066dbac0, {{466.0, -10.0}, {224.0, 55.0}}
+                                                Other, 0x10668fc00, {{466.0, -10.0}, {57.0, 55.0}}, label: 'Highlight', value: 0
+                                                Other, 0x10668f700, {{522.0, -10.0}, {57.0, 55.0}}, label: 'Text', value: 0
+                                                Other, 0x10668fe80, {{578.0, -10.0}, {56.0, 55.0}}, label: 'Draw', value: 0
+                                                Other, 0x10668c500, {{633.0, -10.0}, {57.0, 55.0}}, label: 'Add or edit images', value: 0
+                                              Other, 0x10668c640, {{700.0, -10.0}, {57.0, 55.0}}, label: 'Tools'
+                                            Other, 0x10668d680, {{65.0, 48.0}, {673.0, 1088.0}}
+                                              Other, 0x10668da40, {{86.0, 50.0}, {631.0, 877.0}}, label: 'Page ⁨1⁩, region'
+                                                Other, 0x10668d900, {{103.0, 67.0}, {597.0, 842.0}}
+                                                  StaticText, 0x10668f5c0, {{159.0, 117.0}, {231.0, 55.0}}, label: 'Market stall', value: Market stall
+                                                  StaticText, 0x10668db80, {{159.0, 163.0}, {95.0, 55.0}}, label: 'form', value: form
+                                                  Other, 0x10668fac0, {{159.0, 250.0}, {41.0, 22.0}}
+                                                    StaticText, 0x10668fd40, {{159.0, 250.0}, {41.0, 22.0}}, label: 'Name', value: Name
+                                                    TextField, 0x10668f980, {{161.0, 277.0}, {481.0, 31.0}}, value: Honey and jam, Keyboard Focused, Focused
+                                                  Other, 0x1067ca940, {{159.0, 338.0}, {93.0, 22.0}}
+                                                    StaticText, 0x1067c83c0, {{159.0, 338.0}, {93.0, 22.0}}, label: 'What you sell', value: What you sell
+                                                    TextField, 0x1067c88c0, {{161.0, 367.0}, {481.0, 32.0}}
+                                                  Other, 0x1067c8500, {{159.0, 428.0}, {28.0, 22.0}}
+                                                    StaticText, 0x1067c8280, {{159.0, 428.0}, {28.0, 22.0}}, label: 'Day', value: Day
+                                                    TextField, 0x1067c8140, {{161.0, 455.0}, {481.0, 34.0}}
+                                                  Other, 0x1067ca6c0, {{103.0, 67.0}, {597.0, 20.0}}
+                                                Other, 0x1067cad00, {{159.0, 275.0}, {485.0, 35.0}}
+                                                Other, 0x1067c8dc0, {{159.0, 365.0}, {485.0, 35.0}}
+                                                Other, 0x1067ca1c0, {{159.0, 453.0}, {485.0, 38.0}}
+                                      Button, 0x1067ca300, {{63.0, 1168.0}, {646.0, 93.0}}, label: 'Save & Download Filled Form'
+                            Other, 0x1067caa80, {{369.0, 127.0}, {30.0, 344.0}}, label: 'Vertical scroll bar, 8 pages', value: 61%
+                              Other, 0x1067cae40, {{396.0, 289.3}, {3.0, 77.7}}
+                            Other, 0x1067cb0c0, {{28.0, 438.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 2 pages', value: 0%
+                              Other, 0x1067cb200, {{31.0, 465.0}, {177.0, 3.0}}
+                            Other, 0x1067cb340, {{369.0, 127.0}, {30.0, 344.0}}, label: 'Vertical scroll bar, 8 pages', value: 61%
+                              Other, 0x1067caf80, {{396.0, 289.3}, {3.0, 77.7}}
+                            Other, 0x1067cb480, {{28.0, 438.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 2 pages', value: 0%
+                              Other, 0x1067cb700, {{31.0, 465.0}, {177.0, 3.0}}
+                  Other, 0x1067cbe80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1067ca080, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1067cbc00, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x1067c9e00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1067c9040, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1067c9cc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1067c9b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1067c9900, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1067c9680, {{0.0, 471.0}, {402.0, 403.0}}
+          Other, 0x1067c97c0, {{0.0, 471.0}, {402.0, 68.0}}
+            Other, 0x1067c9540, {{0.0, 471.0}, {402.0, 68.0}}
+              Toolbar, 0x1067c9a40, {{0.0, 481.0}, {402.0, 48.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                Other, 0x1067c9400, {{0.0, 481.0}, {402.0, 48.0}}
+                  Other, 0x1067c9180, {{16.0, 481.0}, {370.0, 48.0}}
+                    Other, 0x1067cb980, {{16.0, 481.0}, {370.0, 48.0}}
+                      Other, 0x1067c92c0, {{16.0, 481.0}, {0.0, 0.0}}
+                        Other, 0x1067c8f00, {{16.0, 481.0}, {370.0, 48.0}}
+                          Other, 0x1067cbd40, {{16.0, 481.0}, {50.0, 48.0}}
+                            Other, 0x1067cbac0, {{21.0, 486.0}, {40.0, 38.0}}
+                              Other, 0x1067cb840, {{21.0, 486.0}, {40.0, 38.0}}
+                                Button, 0x1067cb5c0, {{21.0, 486.0}, {40.0, 38.0}}, label: 'Previous'
+                          Other, 0x1067ca440, {{70.0, 481.0}, {50.0, 48.0}}
+                            Other, 0x102e375c0, {{75.0, 486.0}, {40.0, 38.0}}
+                              Other, 0x102e37700, {{75.0, 486.0}, {40.0, 38.0}}
+                                Button, 0x102e37340, {{75.0, 486.0}, {40.0, 38.0}}, label: 'Next'
+                          Other, 0x102e37c00, {{336.0, 481.0}, {50.0, 48.0}}
+                            Other, 0x102e37d40, {{341.0, 486.0}, {40.0, 38.0}}
+                              Other, 0x102e37980, {{341.0, 486.0}, {40.0, 38.0}}
+                                Button, 0x102e37840, {{341.0, 486.0}, {40.0, 38.0}}, label: 'Done'
+          Other, 0x102e37ac0, {{0.0, 539.0}, {402.0, 335.0}}, identifier: 'inputView'
+    Window, 0x1065b4a00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1065b5e00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1065b7e80, {{0.0, 471.0}, {402.0, 403.0}}
+          Other, 0x1065b6080, {{0.0, 471.0}, {402.0, 68.0}}
+          Other, 0x1065b5a40, {{0.0, 539.0}, {402.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x1065b5f40, {{0.0, 539.0}, {402.0, 44.0}}
+              Other, 0x1065b5900, {{0.0, 539.0}, {402.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x1065b5b80, {{0.0, -61.0}, {402.0, 1244.0}}
+                  ScrollView, 0x1065b7340, {{0.0, 539.0}, {402.0, 44.0}}
+                Other, 0x1065b4000, {{0.0, 539.0}, {402.0, 44.0}}
+                  Other, 0x1065b4140, {{0.0, 539.0}, {402.0, 44.0}}, label: 'Typing Predictions'
+                    Other, 0x1065b4640, {{0.0, 539.0}, {402.0, 44.0}}
+                      Other, 0x1065b4280, {{0.0, 539.0}, {402.0, 44.0}}
+                        Other, 0x1065b4500, {{0.0, 539.0}, {134.0, 44.0}}, label: '“H”'
+                        Other, 0x1065b43c0, {{134.0, 539.0}, {134.0, 44.0}}, label: 'Hey'
+                        Other, 0x1065b4780, {{268.0, 539.0}, {134.0, 44.0}}, label: 'How'
+          Other, 0x1065b48c0, {{0.0, 539.0}, {402.0, 335.0}}
+            Other, 0x1065b7d40, {{0.0, 539.0}, {402.0, 335.0}}
+              Other, 0x1065b7480, {{0.0, 539.0}, {402.0, 335.0}}
+          Other, 0x1065b61c0, {{0.0, 583.0}, {402.0, 233.0}}
+            Keyboard, 0x1065b70c0, {{0.0, 583.0}, {402.0, 233.0}}
+              Other, 0x1065b52c0, {{0.0, 583.0}, {402.0, 233.0}}
+                Other, 0x1067b4000, {{0.0, 583.0}, {402.0, 233.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x1067b4140, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1067b4280, {{4.7, 590.0}, {39.3, 54.0}}, label: 'Q'
+                  Key, 0x1067b43c0, {{44.0, 590.0}, {39.7, 54.0}}, label: 'W'
+                  Key, 0x1067b4500, {{83.7, 590.0}, {39.3, 54.0}}, label: 'E'
+                  Key, 0x1067b4640, {{123.0, 590.0}, {39.7, 54.0}}, label: 'R'
+                  Key, 0x1067b4780, {{162.7, 590.0}, {39.3, 54.0}}, label: 'T'
+                  Key, 0x1067b48c0, {{202.0, 590.0}, {39.7, 54.0}}, label: 'Y'
+                  Key, 0x1067b4a00, {{241.7, 590.0}, {39.3, 54.0}}, label: 'U'
+                  Key, 0x1067b4b40, {{281.0, 590.0}, {39.7, 54.0}}, label: 'I'
+                  Key, 0x1067b4c80, {{320.7, 590.0}, {39.3, 54.0}}, label: 'O'
+                  Key, 0x1067b4dc0, {{360.0, 590.0}, {39.7, 54.0}}, label: 'P'
+                  Key, 0x1067b4f00, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1067b5040, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1067b5180, {{24.3, 644.0}, {39.3, 54.0}}, label: 'A'
+                  Key, 0x1067b52c0, {{63.7, 644.0}, {39.7, 54.0}}, label: 'S'
+                  Key, 0x1067b5400, {{103.3, 644.0}, {39.3, 54.0}}, label: 'D'
+                  Key, 0x1067b5540, {{142.7, 644.0}, {39.7, 54.0}}, label: 'F'
+                  Key, 0x1067b5680, {{182.3, 644.0}, {39.3, 54.0}}, label: 'G'
+                  Key, 0x1067b57c0, {{221.7, 644.0}, {39.7, 54.0}}, label: 'H'
+                  Key, 0x1067b5900, {{261.3, 644.0}, {39.3, 54.0}}, label: 'J'
+                  Key, 0x1067b5a40, {{300.7, 644.0}, {39.7, 54.0}}, label: 'K'
+                  Key, 0x1067b5b80, {{340.3, 644.0}, {39.3, 54.0}}, label: 'L'
+                  Key, 0x1067b5cc0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Button, 0x1067b5e00, {{4.7, 698.0}, {51.3, 54.0}}, identifier: 'shift', label: 'shift', Selected
+                  Key, 0x1067b5f40, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x1067b6080, {{63.7, 698.0}, {39.7, 54.0}}, label: 'Z'
+                  Key, 0x1067b61c0, {{103.3, 698.0}, {39.3, 54.0}}, label: 'X'
+                  Key, 0x1067b6300, {{142.7, 698.0}, {39.7, 54.0}}, label: 'C'
+                  Key, 0x1067b6440, {{182.3, 698.0}, {39.3, 54.0}}, label: 'V'
+                  Key, 0x1067b6580, {{221.7, 698.0}, {39.7, 54.0}}, label: 'B'
+                  Key, 0x1067b66c0, {{261.3, 698.0}, {39.3, 54.0}}, label: 'N'
+                  Key, 0x1067b6800, {{300.7, 698.0}, {39.7, 54.0}}, label: 'M'
+                  Key, 0x1067b6940, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x1067b6a80, {{348.0, 698.0}, {51.7, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x1067b6bc0, {{4.7, 752.0}, {98.7, 54.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x1067b6d00, {{103.3, 752.0}, {197.3, 54.0}}, identifier: 'space', label: ' '
+                  Button, 0x1067b6e40, {{300.7, 752.0}, {99.0, 54.0}}, identifier: 'Return', label: 'return'
+          Other, 0x1067b6f80, {{0.0, 583.0}, {402.0, 291.0}}
+            Button, 0x1067b70c0, {{8.5, 805.7}, {68.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x1067b7200, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x1067b7340, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1067b7480, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x1067b75c0, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x1067b7700, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1066a35c0, pid: 17382, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x1067b7840, pid: 17382, label: 'Local PDF'
+  }
