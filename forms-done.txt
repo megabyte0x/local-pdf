@@ -1,0 +1,103 @@
+Attributes: Application, 0x106216940, pid: 16290, label: 'Local PDF'
+Element subtree:
+ →Application, 0x106216940, pid: 16290, label: 'Local PDF'
+    Window (Main), 0x106178c80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10617b480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106222300, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106222440, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106222580, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1062226c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x106222800, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x106222940, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x106222a80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Fill PDF forms'
+                    Button, 0x106222bc0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x106222d00, {{146.0, 73.7}, {109.7, 20.7}}, label: 'Fill PDF forms'
+                  Other, 0x106223c00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x106223d40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x106223ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x106221f40, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x106222080, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x106223200, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x106223340, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x106223480, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x1062235c0, {{0.0, -1828.0}, {402.0, 724.0}}
+                                    Other, 0x106223700, {{0.0, -1828.0}, {772.2, 2789.3}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x106223840, {{63.4, -1745.4}, {645.5, 61.5}}, label: 'PDF Form Filler', value: 1, Focused
+                                        StaticText, 0x106223980, {{63.4, -1747.3}, {334.3, 63.4}}, label: 'PDF Form Filler', value: PDF Form Filler, Focused
+                                      Other, 0x106222f80, {{63.4, -1670.5}, {645.5, 186.3}}, Focused
+                                        StaticText, 0x1062221c0, {{63.4, -1666.6}, {630.1, 180.6}}, label: 'Upload a PDF with form fields. Fill them directly in the viewer below, then click the button to save and download the filled form. Also supports XFA forms.', value: Upload a PDF with ..., Focused
+                                      Other, 0x1062230c0, {{88.4, -1430.4}, {595.5, 309.3}}, Focused
+                                        StaticText, 0x106222e40, {{88.4, -1428.4}, {595.5, 307.4}}, label: 'Note on XFA Forms: XFA (XML Forms Architecture) is a legacy format that's only supported by certain PDF viewers like BentoPDF and Firefox. If you open an XFA PDF in other software and see blank pages or no form fields, it means that viewer doesn't support XFA. To view and fill XFA forms properly, use Firefox or BentoPDF's Form Filler.', value: Note on XFA Forms:..., Focused
+                                      StaticText, 0x106223e80, {{349.6, -975.1}, {71.1, 73.0}}, label: '', Focused
+                                      Other, 0x10ff34000, {{149.8, -880.9}, {472.6, 38.4}}, Focused
+                                        StaticText, 0x10ff34140, {{149.8, -880.9}, {472.6, 38.4}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x10ff34280, {{259.3, -827.2}, {253.6, 30.7}}, Focused
+                                        StaticText, 0x10ff343c0, {{259.3, -829.1}, {253.6, 32.7}}, label: 'PDF file with form fields', value: PDF file with form..., Focused
+                                      Other, 0x10ff34500, {{207.5, -798.3}, {359.2, 32.7}}, Focused
+                                        StaticText, 0x10ff34640, {{207.5, -798.3}, {357.3, 32.7}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x10ff34780, {{67.2, -1048.1}, {637.8, 363.1}}, label: 'Choose File', value: Market stall form...., Focused
+                                      Other, 0x10ff348c0, {{88.4, -627.4}, {518.7, 48.0}}, Focused
+                                        StaticText, 0x10ff34a00, {{88.4, -623.5}, {299.7, 42.3}}, label: 'Market stall form.pdf', value: Market stall form...., Focused
+                                      Other, 0x10ff34b40, {{88.4, -581.3}, {518.7, 40.3}}, Focused
+                                        StaticText, 0x10ff34c80, {{88.4, -579.3}, {84.5, 38.4}}, label: '26.1 KB', value: 26.1 KB, Focused
+                                      Button, 0x10ff34dc0, {{622.4, -615.8}, {61.5, 63.4}}, label: 'Remove file', Focused
+                                      Other, 0x10ff34f00, {{65.3, -469.9}, {641.6, 1150.7}}, Focused
+                                        Other, 0x10ff35040, {{65.0, -470.0}, {334.0, 598.0}}, Focused
+                                          Other, 0x10ff35180, {{65.0, -470.0}, {689.6, 1150.0}}, Focused
+                                            Other, 0x10ff352c0, {{65.0, -470.0}, {641.6, 19.2}}, label: 'alert', Focused
+                                            Other, 0x10ff35400, {{65.0, -470.0}, {691.6, 61.5}}, Focused
+                                              Other, 0x10ff35540, {{66.9, -466.2}, {53.8, 53.8}}, label: 'Toggle Sidebar', Focused
+                                              Button, 0x10ff35680, {{124.6, -466.2}, {53.8, 53.8}}, label: 'Find', Focused
+                                              TextField, 0x10ff357c0, {{180.3, -466.2}, {107.6, 53.8}}, label: 'Page', value: 1, Focused
+                                              StaticText, 0x10ff35900, {{299.4, -454.6}, {40.3, 30.8}}, label: 'of ⁨1⁩', value: of ⁨1⁩, Focused
+                                              Button, 0x10ff35a40, {{351.2, -466.2}, {55.7, 53.8}}, label: 'Zoom Out', Focused
+                                              Button, 0x10ff35b80, {{410.8, -466.2}, {55.7, 53.8}}, label: 'Zoom In', Focused
+                                              Other, 0x10ff35cc0, {{466.5, -466.2}, {222.8, 53.8}}, Focused
+                                                Other, 0x10ff35e00, {{466.5, -466.2}, {55.7, 53.8}}, label: 'Highlight', value: 0, Focused
+                                                Other, 0x10ff35f40, {{522.2, -466.2}, {55.7, 53.8}}, label: 'Text', value: 0, Focused
+                                                Other, 0x10ff36080, {{577.9, -466.2}, {55.7, 53.8}}, label: 'Draw', value: 0, Focused
+                                                Other, 0x10ff361c0, {{633.6, -466.2}, {55.7, 53.8}}, label: 'Add or edit images', value: 0, Focused
+                                              Other, 0x10ff36300, {{700.9, -466.2}, {55.7, 53.8}}, label: 'Tools', Focused
+                                            Other, 0x10ff36440, {{65.0, -408.5}, {672.3, 1088.4}}, Focused
+                                              Other, 0x10ff36580, {{86.1, -406.5}, {630.1, 876.9}}, label: 'Page ⁨1⁩, region', Focused
+                                                Other, 0x10ff366c0, {{103.4, -389.2}, {595.5, 842.3}}, Focused
+                                                  StaticText, 0x10ff36800, {{159.1, -339.2}, {230.5, 53.8}}, label: 'Market stall', value: Market stall, Focused
+                                                  StaticText, 0x10ff36940, {{159.1, -293.1}, {94.1, 53.8}}, label: 'form', value: form, Focused
+                                                  Other, 0x10ff36a80, {{159.1, -206.5}, {40.3, 21.2}}, Focused
+                                                    StaticText, 0x10ff36bc0, {{159.1, -206.5}, {40.3, 21.2}}, label: 'Name', value: Name, Focused
+                                                    TextField, 0x10ff36d00, {{161.1, -179.6}, {480.2, 30.8}}, value: Honey and jam, Focused
+                                                  Other, 0x10ff36e40, {{159.1, -116.2}, {92.2, 21.2}}, Focused
+                                                    StaticText, 0x10ff36f80, {{159.1, -116.2}, {92.2, 21.2}}, label: 'What you sell', value: What you sell, Focused
+                                                    TextField, 0x10ff370c0, {{161.1, -89.2}, {480.2, 30.8}}, Focused
+                                                  Other, 0x10ff37200, {{159.1, -25.8}, {26.9, 21.2}}, Focused
+                                                    StaticText, 0x10ff37340, {{159.1, -25.8}, {26.9, 21.2}}, label: 'Day', value: Day, Focused
+                                                    TextField, 0x10ff37480, {{161.1, -0.8}, {480.2, 32.7}}, Focused
+                                                  Other, 0x10ff375c0, {{103.4, -389.2}, {595.5, 19.2}}, Focused
+                                                Other, 0x10ff37700, {{159.1, -181.6}, {484.1, 34.6}}, Focused
+                                                Other, 0x10ff37840, {{159.1, -91.2}, {484.1, 34.6}}, Focused
+                                                Other, 0x10ff37980, {{159.1, -2.7}, {484.1, 36.5}}, Focused
+                                      Button, 0x10ff37ac0, {{63.4, 711.6}, {645.5, 94.1}}, label: 'Save & Download Filled Form', Focused
+                            Other, 0x10ff37c00, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 4 pages', value: 94%
+                              Other, 0x10ff37d40, {{396.0, 600.0}, {3.0, 179.0}}
+                            Other, 0x10ff37e80, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 2 pages', value: 0%
+                              Other, 0x10ff3c000, {{31.0, 834.0}, {177.0, 3.0}}
+                            Other, 0x10ff3c140, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 4 pages', value: 94%
+                              Other, 0x10ff3c280, {{396.0, 600.0}, {3.0, 179.0}}
+                            Other, 0x10ff3c3c0, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 2 pages', value: 0%
+                              Other, 0x10ff3c500, {{31.0, 834.0}, {177.0, 3.0}}
+                  Toolbar, 0x10ff3c640, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10ff3c780, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10ff3c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10ff3ca00, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x10ff3cb40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10ff3cc80, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x10ff3cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ff3cf00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ff3d040, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x106216940, pid: 16290, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10ff3d180, pid: 16290, label: 'Local PDF'
+  }
