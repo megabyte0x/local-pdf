@@ -116,14 +116,34 @@ class DiscoveryTest(unittest.TestCase):
 
     def test_app_store_link_is_the_same_everywhere(self):
         home = Page(ROOT / "index.html")
-        self.assertEqual(home.links.count(APP_STORE), 2, "Expected the badge and the FAQ to link it")
+        self.assertEqual(home.links.count(APP_STORE), 3, "Expected both buttons and the FAQ to link it")
         app = home.schemas[0]["@graph"][0]
         self.assertIn(APP_STORE, [offer["url"] for offer in app["offers"]])
-        for name in ("index.html", "app.js", "llms.txt"):
+        for name in ("app.js", "llms.txt", *sorted(path.name for path in ROOT.glob("*.html") if path.name != "local-pdf.html")):
             with self.subTest(file=name):
                 text = (ROOT / name).read_text(encoding="utf-8")
                 urls = re.findall(r"https://apps\.apple\.com/[^\s\"')<]+", text)
                 self.assertEqual(set(urls), {APP_STORE})
+
+    def test_faq_matches_its_search_data(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        visible = re.sub(r"<[^>]+>", "", html[html.index('<div class="faq-list">'):])
+        faq = Page(ROOT / "index.html").schemas[0]["@graph"][1]["mainEntity"]
+        self.assertGreater(len(faq), 1)
+        for question in faq:
+            with self.subTest(question=question["name"]):
+                self.assertIn(question["name"], visible)
+                self.assertIn(question["acceptedAnswer"]["text"], visible)
+
+    def test_no_third_party_requests(self):
+        for path in ROOT.glob("*.html"):
+            html = path.read_text(encoding="utf-8")
+            loaded = re.findall(r'<(?:script|img|iframe|source|video)\b[^>]*\bsrc="([^"]+)"', html)
+            loaded += re.findall(r'<link\b[^>]*rel="(?:stylesheet|preload|icon)"[^>]*href="([^"]+)"', html)
+            for url in loaded:
+                with self.subTest(page=path.name, url=url[:60]):
+                    self.assertFalse(urlsplit(url).netloc)
+        self.assertNotIn("http", (ROOT / "styles.css").read_text(encoding="utf-8"))
 
     def test_app_store_text_limits(self):
         config = json.loads((ROOT.parent / "store.config.json").read_text(encoding="utf-8"))

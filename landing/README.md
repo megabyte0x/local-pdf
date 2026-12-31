@@ -4,7 +4,7 @@ Standalone static website, separate from the bundled mobile app. No npm packages
 remote fonts, or build dependencies. Serve this folder from any static host, or open `index.html`
 directly.
 
-To create a **single HTML file** with styles, JavaScript, and screenshots embedded:
+To create a **single HTML file** with styles, JavaScript, the typeface, and images embedded:
 
 ```sh
 python3 landing/build.py
@@ -47,16 +47,17 @@ python3 -m unittest discover -s landing
   “Coming soon” and opens an explanation, linking to the project source. When it is, set
   `STORE_URLS.android` and update the same places. No store IDs are guessed, and no APK download is
   promised: no GitHub releases existed when this page was created.
-- **Android screenshots:** `assets/android-{home,reader,merge}.png` are unmodified, real Android
-  emulator captures supplied by the project owner, Local PDF 1.0.3. Their original names were
-  `localpdf-home.png`, `candidate-ordinary-reopen.png`, and `candidate-advanced-reopen.png`.
-  They show the app home and two reader outputs; no scanner/converter UI is fabricated.
-- **iOS screenshots:** `assets/ios-{home,merge,pdf-to-images,reader}.png` are unmodified, real
-  iOS 27 Simulator captures supplied by the project owner from Local PDF running the merged
-  pdf-common build. The iOS tab shows all four: Home, Merge PDFs, PDF to images and the native
-  Reader.
-  Desktop uses four columns; narrow screens let visitors swipe through the gallery. Never relabel
-  Android screenshots as iOS.
+- **App screens:** `assets/screen-*.webp` are real iPhone simulator captures of version 1.1, scaled to
+  780 px wide and otherwise unmodified. The page doesn’t name the version. The old Android 1.0.3 and first iOS captures
+  are gone from the page because the app no longer looks like that.
+- **Sample pages:** `assets/page-*.jpg` are pages of the sample PDFs made for the store pictures. Nobody's
+  real documents are shown. They must stay baseline or progressive RGB JPEGs of 640 × 906 px: the
+  demo puts the same bytes into the PDF that it builds.
+- **Share picture:** `assets/social-card.png`, 1200 × 630 px, repeats the opening of the page.
+- **Typeface:** Schibsted Grotesk, SIL Open Font License 1.1 (`assets/schibsted-grotesk-OFL.txt`),
+  subset to Latin and served from this folder.
+- **Pro tools:** the FAQ says that seven tools need a one-time purchase after 7 days. The list is
+  `payments/premium-tools.json`; change the answer and its copy in the JSON-LD together.
 - **Benchmarks:** `BENCHMARKS` in `app.js` transcribes eight selected pairs from
   [pdf-common's Intel x86-64 results](https://github.com/megabyte0x/pdf-common/blob/0.1.0/docs/benchmarks/RESULTS-x86.md)
   at tag 0.1.0. Displayed ratios match that table. The charts show only tasks where pdf-common is
@@ -67,6 +68,22 @@ python3 -m unittest discover -s landing
 - Re-run `build.py` after any change. Generated `local-pdf.html` is ignored to avoid duplicating the
   source/assets in git.
 
-The page supports narrow screens, horizontal screenshot swiping, keyboard tab selection (arrow
-keys/Home/End), native modal focus handling and Escape, reduced motion, and accessible textual
+## Design and motion
+
+One typeface, one green (the app's own accent), and the sample pages as the only decoration. Sizes,
+spaces and easings are tokens at the top of `styles.css`; the guide and privacy pages share them.
+
+Motion has a job each time, and all of it is plain CSS and JavaScript in this folder:
+
+- **Hero:** the pages fan out from behind the phone, follow a sideways drag, and fold back into the
+  phone on scroll. Each page is a small spring, so a drag can interrupt it.
+- **Demo:** pages make room while one is dragged, then gather into one pile when they are saved. The
+  saved file is a real PDF, built in the tab by `pdfFromJpegs`.
+- **Five jobs:** one phone stays put while the next screen wipes in. Narrow screens and visitors
+  without JavaScript get each screen under its own text.
+- **Charts:** every bar grows at the same speed, so the shorter time stops first.
+- **Close:** the pages settle into a tidy pile, in browsers with scroll-driven animations.
+
+Reduced motion shows the end state of each. The page supports narrow screens, light and dark, keyboard
+use (arrow keys in the demo and the chart tabs), native modal focus handling and Escape, and textual
 chart descriptions.

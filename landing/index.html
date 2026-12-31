@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4ee" />
+    <meta name="theme-color" content="#0e6b5c" />
     <meta
       name="description"
       content="Local PDF is an open-source PDF app for Android and iOS. Scan documents, merge PDFs, and convert PDF pages to images offline, without uploading files."
@@ -15,13 +15,16 @@
     <meta property="og:title" content="Local PDF – Offline PDF Tools &amp; Scanner for Android and iOS" />
     <meta property="og:description" content="Scan, merge, read, and convert PDFs on your phone without uploading files." />
     <meta property="og:url" content="https://localpdf.megabyte.sh/" />
-    <meta property="og:image" content="https://localpdf.megabyte.sh/assets/ios-home.png" />
-    <meta property="og:image:alt" content="Local PDF's home screen on iPhone" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://localpdf.megabyte.sh/assets/social-card.png" />
+    <meta property="og:image:alt" content="Local PDF on an iPhone in front of a fan of PDF pages, with the words: Big PDF energy. Zero uploads." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Local PDF – Offline PDF Tools &amp; Scanner for Android and iOS" />
     <meta name="twitter:description" content="Scan, merge, read, and convert PDFs on your phone without uploading files." />
-    <meta name="twitter:image" content="https://localpdf.megabyte.sh/assets/ios-home.png" />
-    <meta name="twitter:image:alt" content="Local PDF's home screen on iPhone" />
+    <meta name="twitter:image" content="https://localpdf.megabyte.sh/assets/social-card.png" />
+    <meta name="twitter:image:alt" content="Local PDF on an iPhone in front of a fan of PDF pages, with the words: Big PDF energy. Zero uploads." />
+    <link rel="icon" type="image/png" href="assets/app-icon.png" />
+    <link rel="apple-touch-icon" href="assets/app-icon.png" />
+    <link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
       {
@@ -80,6 +83,14 @@
               },
               {
                 "@type": "Question",
+                "name": "Is Local PDF free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Local PDF is free to download, and most tools stay free. Seven Pro tools, including searchable scans, summaries, and PDF to PowerPoint, are open for 7 days on iPhone and iPad, then need a one-time purchase. There is no subscription."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Where can I get Local PDF?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -92,26 +103,13 @@
       }
     </script>
   </head>
-  <body>
+  <body class="home">
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
     <a class="skip-link" href="#main">Skip to content</a>
     <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
-        <symbol id="icon-logo" viewBox="0 0 32 32">
-          <path
-            d="M9 4H4v6m19-6h5v6M4 22v6h5m14 0h5v-6M11 9h7l5 5v10H11zM18 9v6h5M14 18h6m-6 3h6"
-          />
-        </symbol>
-        <symbol id="icon-arrow" viewBox="0 0 24 24">
-          <path d="M5 12h14m-6-6 6 6-6 6" />
-        </symbol>
-        <symbol id="icon-external" viewBox="0 0 24 24">
-          <path d="M6 18 18 6M6 6h12v12" />
-        </symbol>
-        <symbol id="icon-lock" viewBox="0 0 24 24">
-          <rect x="5" y="10" width="14" height="11" rx="3" />
-          <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
-        </symbol>
-        <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
         <symbol id="icon-github" viewBox="0 0 24 24">
           <path
             fill="currentColor"
@@ -123,15 +121,6 @@
                c-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.4 1.3a11.7 11.7 0 0 1 6.2 0
                C17.6 4 18.6 4.3 18.6 4.3c.6 1.6.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.3
                c0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2V22c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"
-          />
-        </symbol>
-        <symbol id="icon-play" viewBox="0 0 32 32">
-          <path
-            fill="currentColor"
-            stroke="none"
-            d="M4 3.5v25L19 16 4 3.5Zm2.7-1L22 14l5-4-20.3-7.5ZM22 18 6.7 29.5 27 22l-5-4Z
-               m2-2 5.5-4.4c1.4 1 1.4 2.1 0 3.1l-3 1.8 3 1.8c1.4 1 1.4 2.1 0 3.1
-               L24 17l-1.2-.5L24 16Z"
           />
         </symbol>
         <symbol id="icon-apple" viewBox="0 0 32 32">
@@ -146,382 +135,247 @@
                c1.9 0 3.1-1.7 4.2-3.4 1.3-1.9 1.9-3.7 1.9-3.8-.1 0-3.7-1.4-3.7-6.2Z"
           />
         </symbol>
-        <symbol id="icon-file" viewBox="0 0 48 56">
-          <path d="M9 2h20l15 15v36H9zM29 2v16h15M17 29h18M17 36h18M17 43h11" />
-        </symbol>
+        <symbol id="icon-leave-out" viewBox="0 0 24 24"><path d="M7 12h10" /></symbol>
+        <symbol id="icon-put-back" viewBox="0 0 24 24"><path d="M12 7v10M7 12h10" /></symbol>
       </defs>
     </svg>
-    <header class="header wrap">
-      <a class="brand" href="#" aria-label="Local PDF home"
-        ><span class="brand-icon"
-          ><svg><use href="#icon-logo" /></svg></span
-        >Local PDF<span class="brand-dot">.</span></a
-      >
-      <nav aria-label="Main navigation">
-        <a href="#app">The app</a>
-        <a href="#benchmarks">The engine</a>
-        <a href="#guides">Guides</a>
-        <a
-          class="source-link"
-          href="https://github.com/megabyte0x/local-pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          ><svg><use href="#icon-github" /></svg><span>Open source</span
-          ><svg class="small"><use href="#icon-external" /></svg
-        ></a>
-      </nav>
-    </header>
+      <header class="header wrap">
+        <a class="brand" href="#"
+          ><img src="assets/app-icon.png" width="36" height="36" alt="" />Local PDF</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#jobs">Tools</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#benchmarks">Engine</a>
+          <a href="#guides">Guides</a>
+          <a class="source-link" href="https://github.com/megabyte0x/local-pdf" target="_blank" rel="noopener noreferrer"
+            ><svg><use href="#icon-github" /></svg>GitHub</a
+          >
+        </nav>
+      </header>
     <main id="main">
+      <div class="hero-ground">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="status-dot"></span> FREE TO DOWNLOAD. OPEN SOURCE. ALL YOURS.
-          </div>
-          <h1 id="hero-title">Big PDF energy.<br /><span>Zero uploads.</span></h1>
-          <p class="hero-description">
-            Local PDF is an offline PDF toolkit, scanner, and reader for Android and iOS.
-            Scan, merge, and convert PDFs on your device.
+          <h1 id="hero-title">Big PDF energy. <span>Zero uploads.</span></h1>
+          <p class="hero-lead">
+            Local PDF is an offline PDF toolkit, scanner, and reader. Scan, sign, merge, and convert
+            on your phone, without an account or a connection.
           </p>
-          <div class="store-buttons" aria-label="Download Local PDF">
-            <a class="store-button" data-store="android" href="#downloads"
-              ><svg><use href="#icon-play" /></svg
-              ><span><small>COMING SOON ON</small><strong>Google Play</strong></span></a
-            >
-            <a
-              class="store-button"
-              data-store="ios"
-              href="https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845"
-              target="_blank"
-              rel="noopener noreferrer"
+          <div class="hero-actions">
+            <a class="store-button" data-store="ios" href="https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845" target="_blank" rel="noopener noreferrer"
               ><svg><use href="#icon-apple" /></svg
-              ><span><small>DOWNLOAD ON THE</small><strong>App Store</strong></span></a
+              ><span><small>Download on the</small> <strong>App Store</strong></span></a
             >
+            <a class="text-link" data-store="android" href="#downloads">Android is coming soon</a>
           </div>
-          <a
-            class="apk-link"
-            href="https://github.com/megabyte0x/local-pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Explore the project on GitHub <svg><use href="#icon-external" /></svg
-          ></a>
-          <div class="hero-checks">
-            <span
-              ><svg><use href="#icon-check" /></svg>No account</span
-            ><span
-              ><svg><use href="#icon-check" /></svg>No cloud processing</span
-            ><span
-              ><svg><use href="#icon-check" /></svg>Works offline</span
-            >
-          </div>
+          <p class="hero-terms">Free to download. Open source. All yours.</p>
         </div>
-        <div
-          class="hero-art"
-          aria-label="Local PDF running on an Android phone, surrounded by documents"
-        >
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="art-spark spark-one">✳</div>
-          <div class="art-spark spark-two">+</div>
-          <div class="floating-file file-one">
-            <svg><use href="#icon-file" /></svg><strong>PDF</strong><span>less busywork.</span>
+        <div class="stage" id="stage">
+          <div class="fan" aria-hidden="true">
+            <img class="fan-page" data-offset="4" style="--o: 4; --d: 4" src="assets/page-buyers.jpg" width="640" height="906" alt="" draggable="false" />
+            <img class="fan-page" data-offset="3" style="--o: 3; --d: 3" src="assets/page-agreement.jpg" width="640" height="906" alt="" draggable="false" />
+            <img class="fan-page" data-offset="-2" style="--o: -2; --d: 2" src="assets/page-sales.jpg" width="640" height="906" alt="" draggable="false" />
+            <img class="fan-page" data-offset="2" style="--o: 2; --d: 2" src="assets/page-report.jpg" width="640" height="906" alt="" draggable="false" />
+            <img class="fan-page" data-offset="-1" style="--o: -1; --d: 1" src="assets/page-garden.jpg" width="640" height="906" alt="" draggable="false" />
+            <img class="fan-page" data-offset="1" style="--o: 1; --d: 1" src="assets/page-photos.jpg" width="640" height="906" alt="" draggable="false" />
           </div>
-          <div class="floating-file file-two">
-            <span class="picture-icon"><i></i></span><strong>JPG</strong>
-          </div>
-          <div class="hero-phone">
+          <div class="phone hero-phone">
             <img
-              src="assets/android-home.png"
-              width="922"
-              height="2048"
-              alt="Local PDF Android home screen with Scan a document, Merge PDFs,
-                Compress PDF, Sign PDF and PDF to images tools"
+              src="assets/screen-home.webp"
+              width="780"
+              height="1696"
+              alt="Local PDF home screen on iPhone. It says everything stays on this phone, with buttons to open a PDF, scan, merge, compress, sign, and turn a PDF into images."
               fetchpriority="high"
+              draggable="false"
             />
           </div>
-          <div class="privacy-stamp">
-            <span
-              ><svg><use href="#icon-lock" /></svg
-            ></span>
-            <div>Stays on your phone.<small>Exactly where it belongs.</small></div>
-          </div>
-          <div class="offline-tag"> <span class="status-dot"></span> EVEN IN AIRPLANE MODE </div>
         </div>
-        <a class="scroll-cue" href="#app"
-          ><span>LESS SCROLLING. MORE DOING.</span><span class="down-arrow">↓</span></a
-        >
       </section>
-      <div class="feature-strip" aria-label="PDF tools">
-        <div class="wrap">
-          <span>SCAN</span><i>✳</i><span>CONVERT</span><i>✳</i><span>MERGE</span><i>✳</i
-          ><span>COMPRESS</span><i>✳</i><span>SIGN</span><i>✳</i><span>READ</span>
-        </div>
       </div>
-      <section class="app-section section wrap" id="app" aria-labelledby="app-title">
-        <div class="section-topline">
-          <span class="eyebrow">01 / IN YOUR POCKET</span
-          ><span class="section-aside">ONE APP. YOUR WHOLE PAPER TRAIL.</span>
-        </div>
-        <div class="section-heading">
-          <div>
-            <h2 id="app-title">
-              Paperwork, minus<br />the <span class="serif-word">work.</span>
-            </h2>
-            <p>A little less admin. A lot more getting on with life.</p>
+
+      <section class="demo section" id="try" aria-labelledby="demo-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="demo-title">Try it here. Nothing gets uploaded.</h2>
+            <p id="demo-help">
+              Drag the pages into order<span class="keys-hint">, or use the arrow keys</span>. Leave one
+              out if you like. Then save them as one PDF. This tab builds the file by itself, the way the app does on your phone.
+            </p>
           </div>
-          <div class="platform-tabs" role="tablist" aria-label="App platform">
-            <button
-              id="tab-android"
-              role="tab"
-              aria-selected="true"
-              aria-controls="panel-android"
-              tabindex="0"
-            >
-              <svg><use href="#icon-play" /></svg>Android</button
-            ><button
-              id="tab-ios"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-ios"
-              tabindex="-1"
-            >
-              <svg><use href="#icon-apple" /></svg>iOS
-            </button>
+          <ol class="tray" id="tray" aria-label="Pages in the new PDF">
+            <li class="sheet" data-name="Sales by month">
+              <button class="sheet-page" type="button" aria-describedby="demo-help">
+                <img src="assets/page-sales.jpg" width="640" height="906" alt="Sales by month" draggable="false" loading="lazy" />
+              </button>
+              <div class="sheet-foot">
+                <span class="sheet-number" aria-hidden="true"></span>
+                <button class="sheet-toggle" type="button" aria-pressed="false" aria-label="Leave out Sales by month" title="Leave out"><svg><use href="#icon-leave-out" /></svg></button>
+              </div>
+            </li>
+            <li class="sheet" data-name="Balcony garden guide">
+              <button class="sheet-page" type="button" aria-describedby="demo-help">
+                <img src="assets/page-garden.jpg" width="640" height="906" alt="Balcony garden guide" draggable="false" loading="lazy" />
+              </button>
+              <div class="sheet-foot">
+                <span class="sheet-number" aria-hidden="true"></span>
+                <button class="sheet-toggle" type="button" aria-pressed="false" aria-label="Leave out Balcony garden guide" title="Leave out"><svg><use href="#icon-leave-out" /></svg></button>
+              </div>
+            </li>
+            <li class="sheet" data-name="Autumn report">
+              <button class="sheet-page" type="button" aria-describedby="demo-help">
+                <img src="assets/page-report.jpg" width="640" height="906" alt="Autumn report" draggable="false" loading="lazy" />
+              </button>
+              <div class="sheet-foot">
+                <span class="sheet-number" aria-hidden="true"></span>
+                <button class="sheet-toggle" type="button" aria-pressed="false" aria-label="Leave out Autumn report" title="Leave out"><svg><use href="#icon-leave-out" /></svg></button>
+              </div>
+            </li>
+            <li class="sheet" data-name="Last light">
+              <button class="sheet-page" type="button" aria-describedby="demo-help">
+                <img src="assets/page-photos.jpg" width="640" height="906" alt="Last light" draggable="false" loading="lazy" />
+              </button>
+              <div class="sheet-foot">
+                <span class="sheet-number" aria-hidden="true"></span>
+                <button class="sheet-toggle" type="button" aria-pressed="false" aria-label="Leave out Last light" title="Leave out"><svg><use href="#icon-leave-out" /></svg></button>
+              </div>
+            </li>
+            <li class="sheet" data-name="Studio rental agreement">
+              <button class="sheet-page" type="button" aria-describedby="demo-help">
+                <img src="assets/page-agreement.jpg" width="640" height="906" alt="Studio rental agreement" draggable="false" loading="lazy" />
+              </button>
+              <div class="sheet-foot">
+                <span class="sheet-number" aria-hidden="true"></span>
+                <button class="sheet-toggle" type="button" aria-pressed="false" aria-label="Leave out Studio rental agreement" title="Leave out"><svg><use href="#icon-leave-out" /></svg></button>
+              </div>
+            </li>
+          </ol>
+          <div class="demo-actions">
+            <button class="button" id="demo-save" type="button">Save as one PDF</button>
+            <button class="text-link" id="demo-reset" type="button" hidden>Start again</button>
+            <p id="demo-status" role="status">5 sample pages</p>
           </div>
-        </div>
-        <div id="panel-android" role="tabpanel" aria-labelledby="tab-android" tabindex="0">
-          <div class="screen-grid">
-            <figure class="screen-card">
-              <figcaption>
-                <span>01</span>
-                <div> Find your flow.<small>All your everyday tools, together.</small> </div>
-              </figcaption>
-              <div class="screen-stage stage-mint">
-                <div class="screen-phone">
-                  <img
-                    src="assets/android-home.png"
-                    width="922"
-                    height="2048"
-                    alt="Android home: scan, search tools, open, merge, compress, sign and convert"
-                    loading="lazy"
-                  />
-                </div>
-                <span class="stage-tag">THE EVERYDAY ESSENTIALS</span>
-              </div>
-            </figure>
-            <figure class="screen-card">
-              <figcaption>
-                <span>02</span>
-                <div> Open. Read. Done.<small>Your documents, always at hand.</small> </div>
-              </figcaption>
-              <div class="screen-stage stage-lavender">
-                <div class="screen-phone">
-                  <img
-                    src="assets/android-reader.png"
-                    width="922"
-                    height="2048"
-                    alt="Android PDF reader displaying a four-page merged PDF with page,
-                      zoom and Convert controls"
-                    loading="lazy"
-                  />
-                </div>
-                <span class="stage-tag">A LITTLE LIGHT READING</span>
-              </div>
-            </figure>
-            <figure class="screen-card">
-              <figcaption>
-                <span>03</span>
-                <div>
-                  Bring it all together.<small>Merge documents. Keep what matters.</small>
-                </div>
-              </figcaption>
-              <div class="screen-stage stage-peach">
-                <div class="screen-phone">
-                  <img
-                    src="assets/android-merge.png"
-                    width="922"
-                    height="2048"
-                    alt="Android reader showing a three-page PDF assembled
-                      from selected page ranges"
-                    loading="lazy"
-                  />
-                </div>
-                <span class="stage-tag">MANY FILES. ONE PDF.</span>
-              </div>
-            </figure>
-          </div>
-          <p class="capture-note">Actual Android emulator captures · Local PDF 1.0.3</p>
-        </div>
-        <div id="panel-ios" role="tabpanel" aria-labelledby="tab-ios" tabindex="0" hidden>
-          <div class="screen-grid ios-screen-grid">
-            <figure class="screen-card">
-              <figcaption>
-                <span>01</span>
-                <div> Find your flow.<small>Your everyday tools, on iPhone.</small> </div>
-              </figcaption>
-              <div class="screen-stage stage-mint">
-                <div class="screen-phone">
-                  <img
-                    src="assets/ios-home.png"
-                    width="1206"
-                    height="2622"
-                    alt="iOS home screen with Open PDF, Scan document, Merge PDFs,
-                      Compress PDF, PDF to images and tool search"
-                    loading="lazy"
-                  />
-                </div>
-                <span class="stage-tag">THE EVERYDAY ESSENTIALS</span>
-              </div>
-            </figure>
-            <figure class="screen-card">
-              <figcaption>
-                <span>02</span>
-                <div> Bring files together.<small>Choose your pages. Make one PDF.</small> </div>
-              </figcaption>
-              <div class="screen-stage stage-lavender">
-                <div class="screen-phone">
-                  <img
-                    src="assets/ios-merge.png"
-                    width="1206"
-                    height="2622"
-                    alt="iOS Merge PDFs screen with Quarterly Report and Invoice documents,
-                      page-range fields and Merge PDFs button"
-                    loading="lazy"
-                  />
-                </div>
-                <span class="stage-tag">MANY FILES. ONE PDF.</span>
-              </div>
-            </figure>
-            <figure class="screen-card">
-              <figcaption>
-                <span>03</span>
-                <div> Picture your PDFs.<small>Convert, save to Photos, and share.</small> </div>
-              </figcaption>
-              <div class="screen-stage stage-peach">
-                <div class="screen-phone">
-                  <img
-                    src="assets/ios-pdf-to-images.png"
-                    width="1206"
-                    height="2622"
-                    alt="iOS PDF to images screen with 300 DPI settings, converted page previews,
-                      Save all to Photos and Share all controls"
-                    loading="lazy"
-                  />
-                </div>
-                <span class="stage-tag">FROM PDF TO PHOTOS</span>
-              </div>
-            </figure>
-            <figure class="screen-card">
-              <figcaption>
-                <span>04</span>
-                <div> Read it your way.<small>Open a document. Keep it local.</small> </div>
-              </figcaption>
-              <div class="screen-stage stage-mint">
-                <div class="screen-phone">
-                  <img
-                    src="assets/ios-reader.png"
-                    width="1206"
-                    height="2622"
-                    alt="Native iOS reader displaying merged.pdf with a Quarterly Report page,
-                      Share and Convert controls"
-                    loading="lazy"
-                  />
-                </div>
-                <span class="stage-tag">A LITTLE LIGHT READING</span>
-              </div>
-            </figure>
-          </div>
-          <p class="capture-note"> Actual iOS 27 Simulator captures · Local PDF with pdf-common </p>
+          <noscript><p>This demo needs JavaScript. The rest of the page works without it.</p></noscript>
         </div>
       </section>
-      <section class="benchmark-section" id="benchmarks" aria-labelledby="benchmark-title">
-        <div class="section wrap">
-          <div class="section-topline">
-            <span class="eyebrow">02 / UNDER THE HOOD</span
-            ><span class="engine-badge"
-              ><span class="status-dot"></span> BUILT BY US. OPEN TO EVERYONE.</span
-            >
+
+      <section class="jobs section" id="jobs" aria-labelledby="jobs-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="jobs-title">99 tools. Start with these five.</h2>
           </div>
+          <div class="jobs-layout">
+          <ol class="job-list">
+            <li class="job" data-job="scan">
+              <h3>Scan paper</h3>
+              <p>Point the camera at a page or import a photo. Crop it, switch it to black and white, and save every page in one PDF.</p>
+              <div class="phone job-phone">
+                <img src="assets/screen-scan.webp" width="780" height="1696" alt="The scan editor with a photographed page, colour modes and crop sliders" loading="lazy" />
+              </div>
+            </li>
+            <li class="job" data-job="sign">
+              <h3>Sign without printing</h3>
+              <p>Draw your signature, type it, or import a picture of it. Put it on the line and save the signed copy.</p>
+              <div class="phone job-phone">
+                <img src="assets/screen-sign.webp" width="780" height="1696" alt="A studio rental agreement with a signature on the line and a button that saves the signed PDF" loading="lazy" />
+              </div>
+            </li>
+            <li class="job" data-job="merge">
+              <h3>Merge and reorder</h3>
+              <p>Join whole files or pick single pages, then set the order. The finished PDF is a new file, so the originals stay as they were.</p>
+              <div class="phone job-phone">
+                <img src="assets/screen-merge.webp" width="780" height="1696" alt="Merge PDFs with numbered page thumbnails from two files" loading="lazy" />
+              </div>
+            </li>
+            <li class="job" data-job="compress">
+              <h3>Shrink a big file</h3>
+              <p>Our sample photo book went from 3.3 MB to 123 KB. Pick a level, or type the size you need it to be.</p>
+              <div class="phone job-phone">
+                <img src="assets/screen-compress.webp" width="780" height="1696" alt="A message that says the file went from 3.3 MB to 123.3 KB" loading="lazy" />
+              </div>
+            </li>
+            <li class="job" data-job="images">
+              <h3>Turn pages into pictures</h3>
+              <p>Save each page as JPG, PNG, or WebP, and send the lot to Photos in one tap.</p>
+              <div class="phone job-phone">
+                <img src="assets/screen-images.webp" width="780" height="1696" alt="Five page images with buttons to save all to Photos or share them" loading="lazy" />
+              </div>
+            </li>
+          </ol>
+          <div class="job-stage" aria-hidden="true">
+            <div class="phone">
+            <img data-job="scan" src="assets/screen-scan.webp" width="780" height="1696" alt="" loading="lazy" />
+            <img data-job="sign" src="assets/screen-sign.webp" width="780" height="1696" alt="" loading="lazy" />
+            <img data-job="merge" src="assets/screen-merge.webp" width="780" height="1696" alt="" loading="lazy" />
+            <img data-job="compress" src="assets/screen-compress.webp" width="780" height="1696" alt="" loading="lazy" />
+            <img data-job="images" src="assets/screen-images.webp" width="780" height="1696" alt="" loading="lazy" />
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy section" id="privacy" aria-labelledby="privacy-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="privacy-title">What leaves your phone</h2>
+          </div>
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Your documents and scans</dt>
+              <dd><strong>Never.</strong> Every tool runs on the phone itself.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>An account or email address</dt>
+              <dd><strong>There isn’t one.</strong> Open the app and start.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>How you use the app</dt>
+              <dd><strong>Only if you opt in.</strong> Then it sends which tool ran. No files, no filenames, no text.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>A Pro purchase</dt>
+              <dd><strong>Only to check it with Apple.</strong> Apple’s signed receipt and a random install ID go to our checker.</dd>
+            </div>
+          </dl>
+          <p class="note"><a href="privacy.html">Read the privacy policy</a></p>
+        </div>
+      </section>
+
+      <section class="engine section" id="benchmarks" aria-labelledby="benchmark-title">
+        <div class="wrap">
           <div class="benchmark-layout">
             <div class="benchmark-copy">
-              <h2 id="benchmark-title">
-                Less waiting.<br />More <span class="serif-word">living.</span>
-              </h2>
+              <h2 id="benchmark-title">We wrote our own PDF engine.</h2>
               <p>
-                Meet <strong>pdf-common</strong>, our own open-source PDF engine. Small details.
-                Faster in most of our tests.
+                It’s called <strong>pdf-common</strong>, it’s open source, and it was faster in most
+                of our tests. Each pair below races the reference library for that job.
               </p>
-              <a
-                class="contribute-link"
-                href="https://github.com/megabyte0x/pdf-common"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><svg><use href="#icon-github" /></svg>Build it with us<svg>
-                  <use href="#icon-external" /></svg
-              ></a>
-              <div class="engine-note">
-                <span>NO BLACK BOX.</span>
-                <p>Real code. Real numbers.<br />Yours to explore and improve.</p>
-              </div>
+              <a class="text-link" href="https://github.com/megabyte0x/pdf-common" target="_blank" rel="noopener noreferrer"
+                ><svg><use href="#icon-github" /></svg>Read the code</a
+              >
             </div>
             <div class="benchmark-charts">
               <div class="chart-header">
                 <div class="chart-tabs" role="tablist" aria-label="Benchmark category">
-                  <button
-                    id="chart-pdf"
-                    role="tab"
-                    aria-selected="true"
-                    aria-controls="chart-results"
-                    data-category="pdf"
-                  >
-                    PDF tasks</button
-                  ><button
-                    id="chart-compression"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="chart-results"
-                    tabindex="-1"
-                    data-category="compression"
-                  >
-                    Compression</button
-                  ><button
-                    id="chart-images"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="chart-results"
-                    tabindex="-1"
-                    data-category="images"
-                  >
-                    Images & ZIP
-                  </button>
+                  <button id="chart-pdf" role="tab" aria-selected="true" aria-controls="chart-results" data-category="pdf">PDF tasks</button
+                  ><button id="chart-compression" role="tab" aria-selected="false" aria-controls="chart-results" tabindex="-1" data-category="compression">Compression</button
+                  ><button id="chart-images" role="tab" aria-selected="false" aria-controls="chart-results" tabindex="-1" data-category="images">Images &amp; ZIP</button>
                 </div>
-                <span>LESS TIME IS BETTER ↓</span>
+                <button class="text-link" id="chart-replay" type="button">Race again</button>
               </div>
-              <div class="chart-legend">
-                <span><i></i>pdf-common</span><span><i></i>Reference library</span>
-              </div>
-              <div
-                id="chart-results"
-                role="tabpanel"
-                aria-labelledby="chart-pdf"
-                tabindex="0"
-              ></div>
+              <p class="chart-caption">Shorter is faster. Bars grow at their true relative speed, slowed down so you can see it.</p>
+              <div id="chart-results" role="tabpanel" aria-labelledby="chart-pdf" tabindex="0"></div>
               <noscript
                 ><p>
-                  Enable JavaScript to explore the charts, or
-                  <a
-                    href="https://github.com/megabyte0x/pdf-common/blob/0.1.0/docs/benchmarks/RESULTS-x86.md"
-                    >read the benchmark results</a
-                  >.
+                  Enable JavaScript to see the charts, or
+                  <a href="https://github.com/megabyte0x/pdf-common/blob/0.1.0/docs/benchmarks/RESULTS-x86.md">read the benchmark results</a>.
                 </p></noscript
               >
             </div>
           </div>
           <details class="methodology">
-            <summary>
-              Good numbers deserve context.<span
-                >Methodology & source <span aria-hidden="true">+</span></span
-              >
-            </summary>
+            <summary>How we measured, and where it’s slower</summary>
             <div>
               <p>
                 Selected library microbenchmarks, not phone timings or whole-app speed claims. The
@@ -552,52 +406,71 @@
           </details>
         </div>
       </section>
-      <section class="section wrap discovery-section" id="guides" aria-labelledby="guides-title">
-        <div class="section-topline"><span class="eyebrow">03 / DO IT OFFLINE</span></div>
-        <h2 id="guides-title">PDF guides</h2>
-        <ul class="guide-list">
-          <li><a href="merge-pdfs.html">Merge PDFs without uploading</a> — combine documents or selected page ranges.</li>
-          <li><a href="extract-pdf-pages.html">Extract pages from a PDF</a> — save selected pages as individual PDFs in a ZIP.</li>
-          <li><a href="pdf-to-images.html">Convert PDF to JPG, PNG, or WebP</a> — export individual pages or a long image.</li>
-          <li><a href="scan-to-pdf.html">Scan documents to PDF</a> — capture pages, review them, and make the scan searchable.</li>
-          <li><a href="offline-vs-online-pdf-tools.html">Compare offline and online PDF tools</a> — decide which workflow fits your files.</li>
-        </ul>
+
+      <section class="guides section" id="guides" aria-labelledby="guides-title">
+        <div class="wrap split">
+          <h2 id="guides-title">PDF guides</h2>
+          <ul class="guide-list">
+            <li><a href="merge-pdfs.html"><strong>Merge PDFs without uploading</strong><span>Combine documents or selected page ranges.</span></a></li>
+            <li><a href="extract-pdf-pages.html"><strong>Extract pages from a PDF</strong><span>Save selected pages as individual PDFs in a ZIP.</span></a></li>
+            <li><a href="pdf-to-images.html"><strong>Convert PDF to JPG, PNG, or WebP</strong><span>Export individual pages or a long image.</span></a></li>
+            <li><a href="scan-to-pdf.html"><strong>Scan documents to PDF</strong><span>Capture pages, review them, and make the scan searchable.</span></a></li>
+            <li><a href="offline-vs-online-pdf-tools.html"><strong>Compare offline and online PDF tools</strong><span>Decide which workflow fits your files.</span></a></li>
+          </ul>
+        </div>
       </section>
-      <section class="section wrap discovery-section" id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">Local PDF FAQ</h2>
-        <h3>Does Local PDF work offline?</h3>
-        <p>Yes. Local PDF processes documents on your device without an account or uploading your files. Choose files already downloaded to your device to work offline.</p>
-        <h3>Which devices does Local PDF support?</h3>
-        <p>Local PDF supports Android 9 or later and iPhone and iPad running iOS or iPadOS 17 or later.</p>
-        <h3>Where can I get Local PDF?</h3>
-        <p>Download Local PDF for iPhone and iPad on the <a href="https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845">App Store</a>. The Google Play release for Android is coming soon. The <a href="https://github.com/megabyte0x/local-pdf">source code and build instructions</a> are on GitHub.</p>
+
+      <section class="faq section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap split">
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq-list">
+            <h3>Does Local PDF work offline?</h3>
+            <p>Yes. Local PDF processes documents on your device without an account or uploading your files. Choose files already downloaded to your device to work offline.</p>
+            <h3>Which devices does Local PDF support?</h3>
+            <p>Local PDF supports Android 9 or later and iPhone and iPad running iOS or iPadOS 17 or later.</p>
+            <h3>Is Local PDF free?</h3>
+            <p>Local PDF is free to download, and most tools stay free. Seven Pro tools, including searchable scans, summaries, and PDF to PowerPoint, are open for 7 days on iPhone and iPad, then need a one-time purchase. There is no subscription.</p>
+            <h3>Where can I get Local PDF?</h3>
+            <p>Download Local PDF for iPhone and iPad on the <a href="https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845">App Store</a>. The Google Play release for Android is coming soon. The <a href="https://github.com/megabyte0x/local-pdf">source code and build instructions</a> are on GitHub.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="close" aria-labelledby="close-title">
+        <div class="wrap">
+          <h2 id="close-title">Your PDFs stay with you.</h2>
+          <div class="hero-actions">
+            <a class="store-button" data-store="ios" href="https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845" target="_blank" rel="noopener noreferrer"
+              ><svg><use href="#icon-apple" /></svg
+              ><span><small>Download on the</small> <strong>App Store</strong></span></a
+            >
+            <a class="text-link" data-store="android" href="#downloads">Android is coming soon</a>
+          </div>
+        </div>
+        <div class="pile" aria-hidden="true">
+          <img style="--i: 4; --x: -22; --y: 3; --r: -14" src="assets/page-buyers.jpg" width="640" height="906" alt="" loading="lazy" />
+          <img style="--i: 3; --x: 16; --y: 8; --r: 11" src="assets/page-agreement.jpg" width="640" height="906" alt="" loading="lazy" />
+          <img style="--i: 2; --x: -13; --y: 10; --r: -7" src="assets/page-photos.jpg" width="640" height="906" alt="" loading="lazy" />
+          <img style="--i: 1; --x: 20; --y: -3; --r: 15" src="assets/page-report.jpg" width="640" height="906" alt="" loading="lazy" />
+          <img style="--i: 0; --x: 3; --y: 14; --r: -4" src="assets/page-garden.jpg" width="640" height="906" alt="" loading="lazy" />
+        </div>
       </section>
     </main>
-    <footer class="wrap">
-      <a class="brand footer-brand" href="#"
-        ><span class="brand-icon"
-          ><svg><use href="#icon-logo" /></svg></span
-        >Local PDF<span class="brand-dot">.</span></a
-      ><span>Your files. Your phone. Your business. · <a href="privacy.html">Privacy Policy</a></span
-      ><a href="https://github.com/megabyte0x" target="_blank" rel="noopener noreferrer"
-        >Built by <strong>Megabyte</strong> <svg><use href="#icon-external" /></svg
-      ></a>
+    <footer class="footer">
+      <div class="wrap">
+        <a class="brand" href="#"><img src="assets/app-icon.png" width="28" height="28" alt="" />Local PDF</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="https://github.com/megabyte0x/local-pdf" target="_blank" rel="noopener noreferrer">Source code</a>
+        <a href="https://github.com/megabyte0x" target="_blank" rel="noopener noreferrer">Built by Megabyte</a>
+      </div>
     </footer>
     <dialog id="downloads" aria-labelledby="download-title">
-      <button class="dialog-close" aria-label="Close download information">×</button
-      ><span class="brand-icon"
-        ><svg><use href="#icon-logo" /></svg
-      ></span>
-      <h2 id="download-title">Good things stay local.</h2>
+      <h2 id="download-title">Android is on its way</h2>
       <p id="download-message">The Google Play release is coming soon.</p>
-      <a
-        class="dialog-download"
-        href="https://github.com/megabyte0x/local-pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Explore the Local PDF source <svg><use href="#icon-external" /></svg
-      ></a>
-      <p class="dialog-note">Free to download. Open source. No account needed.</p>
+      <div class="dialog-actions">
+        <a class="button" href="https://github.com/megabyte0x/local-pdf" target="_blank" rel="noopener noreferrer">See the source on GitHub</a>
+        <button class="text-link dialog-close" type="button">Close</button>
+      </div>
     </dialog>
     <script src="app.js"></script>
   </body>
