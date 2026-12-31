@@ -99,7 +99,8 @@ final class StoreMedia: XCTestCase {
     }
     /// Accepts the system "save to Files" sheet.
     func save(_ name: String, wait: Double = 40) {
-        let button = app.buttons["Save"].firstMatch
+        // The viewer has a Save button of its own, so only the system sheet counts.
+        let button = app.buttons["DOCPicker.actionButton"].firstMatch
         let ok = button.waitForExistence(timeout: wait); pause(1.5)
         NSLog("SAVE %@ %@", name, ok ? "sheet" : "NONE"); shot(name + "-save", tree: true)
         if ok { button.tap(); pause(2) }
@@ -139,10 +140,12 @@ final class StoreMedia: XCTestCase {
     func testSign() {
         openSign(); shot("sign-page", tree: true)
         reveal(web("Add signature"), "Add signature")
+        if app.frame.width > 700 { for _ in 0..<5 { press(web("Zoom Out")); pause(0.6) } }
         let bar = web("Add signature").frame
         let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.75))
         from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -min(330, bar.midY - 170))), withVelocity: 500, thenHoldForDuration: 0.3)
-        pause(1); press(web("Add signature")); pause(2.5); shot("sign-1", tree: true)
+        pause(1); if app.frame.width > 700 { shot("sign-zoom", tree: true) }
+        press(web("Add signature")); pause(2.5); shot("sign-1", tree: true)
         NSLog("CUT sign menu"); if web("Add new signature").exists { press(web("Add new signature")); pause(2.5); shot("sign-2", tree: true) }
         let field = app.webViews.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS[c] 'signature' OR label CONTAINS[c] 'signature'")).firstMatch
         if field.waitForExistence(timeout: 10) { press(field); pause(1.5); app.typeText("Mira Lane"); pause(1) } else { NSLog("MISSING signature field") }
