@@ -39,18 +39,45 @@ final class StoreMedia: XCTestCase {
         open("Balcony garden guide"); shot("reader-actions", tree: true)
         app.swipeDown(velocity: .fast); pause(2); shot("reader")
     }
+    /// The part of the screen a finger can reach, below the bars and above the home indicator.
+    var reach: ClosedRange<CGFloat> { 130...(app.frame.height - 60) }
+    func press(_ e: XCUIElement) {
+        e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    }
     func text(_ part: String) -> XCUIElement {
         app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS[c] %@", part)).firstMatch
+    }
+    func web(_ label: String, _ type: XCUIElement.ElementType = .any) -> XCUIElement {
+        app.webViews.firstMatch.descendants(matching: type)
+            .matching(NSPredicate(format: "label ==[c] %@", label)).firstMatch
+    }
+    @discardableResult
+    func reveal(_ e: XCUIElement, _ name: String, wait: Double = 45) -> Bool {
+        guard e.waitForExistence(timeout: wait) else { NSLog("MISSING %@", name); return false }
+        for _ in 0..<12 {
+            let y = e.frame.midY; if reach.contains(y) { break }
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.6))
+            let by = max(-300, min(300, app.frame.height / 2 - y))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: by)),
+                       withVelocity: 500, thenHoldForDuration: 0.3)
+        }
+        return true
+    }
+    @discardableResult
+    func tapWeb(_ label: String, _ type: XCUIElement.ElementType = .button, wait: Double = 45) -> Bool {
+        let e = web(label, type); guard reveal(e, label, wait: wait) else { return false }
+        pause(0.4); press(e); return true
     }
     @discardableResult
     func tapText(_ part: String, wait: Double = 8) -> Bool {
         let hit = text(part)
         guard hit.waitForExistence(timeout: wait) else { NSLog("MISSING %@", part); return false }
-        for _ in 0..<6 where !hit.isHittable { app.swipeUp(velocity: .slow); pause(0.6) }
-        hit.tap(); return true
+        press(hit); return true
     }
-    func start(_ doc: String, _ label: String, load: Double) { open(doc); tap(label); pause(load) }
+    func start(_ doc: String, _ label: String, _ ready: String) {
+        open(doc); tap(label); reveal(web(ready, .any), ready); pause(2)
+    }
     /// Chooses files in the system picker by name.
     func pick(_ names: [String], _ name: String) {
         pause(3); shot(name + "-picker", tree: true)
@@ -77,48 +104,46 @@ final class StoreMedia: XCTestCase {
         pause(1.5); app.cells.containing(NSPredicate(format: "label BEGINSWITH[c] %@", title)).firstMatch.tap(); pause(7)
     }
 
-    func testCompress() {
-        start("Mountain photo book", "Compress", load: 8); shot("compress-page", tree: true)
-        app.buttons["Compress PDF"].firstMatch.tap(); save("compress")
+    func fill(_ value: String) {
+        let field = app.webViews.textFields.firstMatch
+        guard reveal(field, "text field") else { return }
+        press(field); pause(1); field.typeText(value); pause(0.5)
+        if app.toolbars.buttons["Done"].exists { app.toolbars.buttons["Done"].tap() } else { field.typeText("\n") }
+        pause(1)
     }
-    func testSign() { start("Studio rental agreement", "Sign", load: 14); shot("sign-page", tree: true) }
+
+    func testCompress() {
+        start("Mountain photo book", "Compress", "Compress PDF"); shot("compress-page", tree: true)
+        reveal(web("Compress PDF", .button), "Compress button"); shot("compress-button", tree: true)
+        tapWeb("Compress PDF"); save("compress")
+    }
+    func testSign() { start("Studio rental agreement", "Sign", "Sign PDF"); pause(12); shot("sign-page", tree: true) }
     func testMerge() {
-        start("Balcony garden guide", "Merge with another PDF", load: 8); shot("merge-page", tree: true)
-        tapText("Add More Files"); pick(["Bakery report"], "merge"); shot("merge-two", tree: true)
-        tapText("Page Mode"); pause(4); shot("merge-pages", tree: true)
-        app.buttons["Merge PDFs"].firstMatch.tap(); save("merge")
+        start("Balcony garden guide", "Merge with another PDF", "Add More Files"); shot("merge-page", tree: true)
+        tapWeb("Add More Files"); pick(["Bakery report"], "merge"); shot("merge-two", tree: true)
+        tapWeb("Page Mode"); pause(6); shot("merge-pages", tree: true)
+        tapWeb("Merge PDFs"); save("merge")
     }
     func testImages() {
-        start("Balcony garden guide", "Convert to images", load: 8); shot("images-page", tree: true)
-        app.buttons["Convert"].firstMatch.tap(); pause(12); shot("images-result", tree: true)
+        start("Balcony garden guide", "Convert to images", "Convert to images"); shot("images-page", tree: true)
+        tapWeb("Convert to images"); reveal(web("Save all to Photos"), "images result"); pause(4); shot("images-result", tree: true)
     }
     func testOCR() {
-        start("Scanned notes", "Make text searchable", load: 8); shot("ocr-page", tree: true)
-        tapText("Start OCR"); pause(25); shot("ocr-result", tree: true)
-        tapText("Download Searchable"); save("ocr")
+        start("Scanned notes", "Make text searchable", "Start OCR"); shot("ocr-page", tree: true)
+        tapWeb("Start OCR"); reveal(web("Download Searchable PDF"), "ocr result", wait: 120); shot("ocr-result", tree: true)
+        tapWeb("Download Searchable PDF"); save("ocr")
     }
     func testScan() {
-        app.launch(); pause(2); tapText("Scan"); pause(2); shot("scan-empty", tree: true)
-        tap("Add pages"); pause(1); tap("Import Photos"); pause(6); shot("scan-picker", tree: true)
+        app.launch(); pause(2); tapText("Paper to PDF"); tapText("Scan,"); pause(2); shot("scan-empty", tree: true)
+        tap("Add pages"); pause(1); tap("Import Photos"); pause(8); shot("scan-picker", tree: true)
     }
-    func testExtract() {
-        tool("Extract pages"); shot("extract-page", tree: true); tapText("select a file"); pick(["Balcony garden guide"], "extract")
-        let field = app.webViews.textFields.firstMatch; field.tap(); field.typeText("2-3\n"); shot("extract-ready", tree: true)
-        tapText("Extract & Download"); save("extract")
+    func file(_ title: String, _ doc: String, _ name: String) {
+        tool(title); tapWeb("Choose File"); if !text("Recents").exists { tapWeb("Choose Files", wait: 3) }
+        pick([doc], name); pause(3); shot(name + "-ready", tree: true)
     }
-    func testSplit() {
-        tool("Split PDF"); tapText("select a file"); pick(["Balcony garden guide"], "split"); shot("split-ready", tree: true)
-        let field = app.webViews.textFields.firstMatch; field.tap(); field.typeText("1-2\n")
-        app.buttons["Split PDF"].firstMatch.tap(); save("split")
-    }
-    func testRotate() {
-        tool("Rotate pages"); tapText("select a file"); pick(["Bakery report"], "rotate"); shot("rotate-ready", tree: true)
-        app.webViews.buttons.element(boundBy: 2).tap(); tapText("Apply Rotations"); save("rotate")
-    }
-    func testDelete() {
-        tool("Delete pages"); tapText("select a file"); pick(["Bakery report"], "delete"); shot("delete-ready", tree: true)
-        let field = app.webViews.textFields.firstMatch; field.tap(); field.typeText("1\n"); shot("delete-typed", tree: true)
-        app.webViews.buttons["Delete Pages"].firstMatch.tap(); save("delete")
-    }
-    func testWatermark() { tool("Add watermark"); shot("watermark-page", tree: true) }
+    func testExtract() { file("Extract pages", "Balcony garden guide", "extract"); fill("2-3"); tapWeb("Extract & Download ZIP"); save("extract") }
+    func testSplit() { file("Split PDF", "Balcony garden guide", "split"); fill("1-2"); tapWeb("Split PDF"); save("split") }
+    func testRotate() { file("Rotate pages", "Bakery report", "rotate"); tapWeb("Right"); tapWeb("Apply Rotations"); save("rotate") }
+    func testDelete() { file("Delete pages", "Bakery report", "delete"); fill("1"); shot("delete-typed", tree: true); tapWeb("Delete Pages"); save("delete") }
+    func testWatermark() { file("Add watermark", "Bakery report", "watermark") }
 }

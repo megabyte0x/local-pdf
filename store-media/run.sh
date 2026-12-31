@@ -16,7 +16,7 @@ publish() {
 runtime=""; [[ "$device" == *Duo* ]] && runtime=com.apple.CoreSimulator.SimRuntime.iOS-27-1
 udid=$(xcrun simctl create store "$device" $runtime)
 say "boot $device"; xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null; say booted; publish
-xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 \
+xcrun simctl status_bar "$udid" override --time 9:41 --batteryState discharging --batteryLevel 100 \
   --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
 xcrun simctl addmedia "$udid" /tmp/samples/scan-3.jpg /tmp/samples/scan-2.jpg /tmp/samples/scan-1.jpg
 xcrun simctl launch "$udid" com.apple.DocumentsApp || true; sleep 8
