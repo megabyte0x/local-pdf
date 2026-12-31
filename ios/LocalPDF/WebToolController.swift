@@ -103,6 +103,22 @@ final class WebToolController: UIViewController, WKNavigationDelegate, WKUIDeleg
             controller.addUserScript(WKUserScript(
                 source: Self.adapter, injectionTime: .atDocumentStart, forMainFrameOnly: true
             ))
+            controller.add(DebugLog(), name: "webdbg")
+            controller.addUserScript(WKUserScript(source: #"""
+            (() => {
+              const t0 = performance.now(), where = () => location.pathname.split('/').pop() + (window === top ? '' : ' (frame)');
+              const say = (...a) => { try { webkit.messageHandlers.webdbg.postMessage(where() + ' ' + Math.round(performance.now() - t0) + 'ms ' + a.map(String).join(' ').slice(0, 700)); } catch {} };
+              addEventListener('error', (e) => say('ERROR', e.message || (e.target && (e.target.src || e.target.href)), e.filename || '', e.lineno || '', e.error && e.error.stack), true);
+              addEventListener('unhandledrejection', (e) => say('REJECT', e.reason && (e.reason.stack || e.reason.message) || e.reason));
+              for (const k of ['error', 'warn']) { const o = console[k]; console[k] = (...a) => { say(k, ...a.map((x) => x && x.stack || x)); o.apply(console, a); }; }
+              const W = window.Worker; window.Worker = class extends W { constructor(u, o) { super(u, o); say('worker', u, o && o.type); this.addEventListener('error', (e) => say('WORKER ERROR', u, e.message, e.filename, e.lineno)); let n = 0; this.addEventListener('message', () => { if (n++ === 0) say('worker first message', u); }); } };
+              const F = window.fetch; window.fetch = (...a) => { const u = String(a[0] && a[0].url || a[0]).slice(0, 90); say('fetch', u); return F(...a).then((r) => { say('fetched', u, r.status); return r; }, (e) => { say('FETCH FAILED', u, e); throw e; }); };
+              const X = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u, ...r) { say('xhr', String(u).slice(0, 90)); this.addEventListener('loadend', () => say('xhr end', String(u).slice(0, 90), this.status)); return X.call(this, m, u, ...r); };
+              let n = 0; const id = setInterval(() => { const a = window.PDFViewerApplication; if (++n > 8) clearInterval(id);
+                if (a) say('STATE ready=' + document.readyState, 'initialized=' + a.initialized, 'doc=' + !!a.pdfDocument, 'task=' + !!a.pdfLoadingTask, 'pages=' + a.pagesCount, 'visible=' + document.visibilityState,
+                  'pending=' + performance.getEntriesByType('resource').filter((r) => !r.responseEnd).map((r) => r.name).join(',')); }, 6000);
+            })();
+            """#, injectionTime: .atDocumentStart, forMainFrameOnly: false))
             if let cookie = OfflineServer.shared.cookie {
                 await configuration.websiteDataStore.httpCookieStore.setCookie(cookie)
             }
@@ -388,4 +404,8 @@ private final class FileTransfer {
     }
 
     deinit { try? output.close() }
+}
+
+final class DebugLog: NSObject, WKScriptMessageHandler {
+    func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) { NSLog("WEBDBG %@", "\(message.body)") }
 }

@@ -51,13 +51,14 @@ if [[ "$tests" == *Film* ]]; then
   xcrun simctl io "$udid" recordVideo --codec h264 --force /tmp/film.mov > /tmp/rec.log 2>&1 & rec=$!
   for _ in $(seq 40); do grep -qi "recording started" /tmp/rec.log && break; sleep 0.25; done; say "recording $(date -u +%s.%N)"
 fi
+xcrun simctl spawn "$udid" log stream --style compact --predicate 'eventMessage CONTAINS "WEBDBG"' > $out/web.log 2>/dev/null & 
 say "tests: $tests"
 xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug \
   -destination "id=$udid" -derivedDataPath /tmp/dd -parallel-testing-enabled NO "${only[@]}" \
-  -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480 \
+  -test-timeouts-enabled YES -default-test-execution-time-allowance 1500 -maximum-test-execution-time-allowance 1500 \
   > $out/test.log 2>&1 || true
 if [[ -n "${rec:-}" ]]; then kill -INT "$rec"; wait "$rec" || true; cat /tmp/rec.log; ls -la /tmp/film.mov; mv /tmp/film.mov $out/film.mov; fi
 kill $pusher || true; wait $pusher 2>/dev/null || true
 say done
-grep -E 'ASKED|MISSING|CUT|EMPTY|PICKED|DRAG|KEPT|OPENED |BUTTON|SAVE |SAVED|Test Case.*(passed|failed)|error:' $out/test.log | cut -c1-240 > $out/summary.txt || true
+grep -E 'FORM |ASKED|MISSING|CUT|EMPTY|PICKED|DRAG|KEPT|OPENED |BUTTON|SAVE |SAVED|Test Case.*(passed|failed)|error:' $out/test.log | cut -c1-240 > $out/summary.txt || true
 cat $out/summary.txt; publish

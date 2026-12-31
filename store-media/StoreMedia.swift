@@ -237,6 +237,14 @@ final class StoreMedia: XCTestCase {
         }
         shot("forms-before-save", tree: true); tapWeb("Save & Download Filled Form"); save("forms")
     }
+    /// Opens a form again and again, to see how often the viewer comes up blank.
+    func testManyForms() {
+        for i in 1...7 {
+            NSLog("ROUND %d", i); file("Fill PDF forms", "Market stall form", "many\(i)")
+            let ok = app.webViews.textFields.matching(NSPredicate(format: "label CONTAINS[c] 'name'")).firstMatch.waitForExistence(timeout: 45)
+            NSLog("FORM %d %@", i, ok ? "shown" : "BLANK"); if !ok { shot("blank-\(i)", tree: true) }
+        }
+    }
     func testStamps() {
         file("Add stamps", "Studio rental agreement", "stamps"); pause(15); shot("stamps-late", tree: true)
         tapWeb("Save Stamped PDF"); save("stamps")
