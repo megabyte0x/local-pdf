@@ -31,6 +31,10 @@ head_injection = (
     '<script src="/android-export.js"></script>'
 )
 bento_injection = '<link rel="stylesheet" href="/android-bento.css">'
+# PDF.js refuses to start unless its container is absolutely positioned. WebKit can run the viewer
+# before viewer.css has loaded, so the page states that one rule itself.
+viewer_container = 'id="viewerContainer"'
+viewer_injection = '<style>#viewerContainer { position: absolute; }</style>'
 standalone_pages = frozenset({"local-tools.html", "pdf-images.html"})
 seo_section = re.compile(
     r'<section\b[^>]*\b(?:id|class)="[^"]*seo[^"]*".*?</section>',
@@ -83,6 +87,8 @@ def inject_page(root, page, content):
         injection += bento_injection
         # Drop the standalone site's below-the-tool marketing content.
         content = seo_section.sub('', content)
+    if viewer_container in content:
+        injection += viewer_injection
     return head_open.sub(lambda match: match[0] + injection, content, count=1)
 
 
@@ -98,6 +104,7 @@ def inject_pages(root):
 def write_reader(root):
     viewer = root / "pdfjs-viewer"
     viewer_content = (viewer / "viewer.html").read_text(encoding="utf-8")
+    assert viewer_injection in viewer_content, "The PDF viewer's container has moved"
     export_script = '<script src="/android-export.js"></script>'
     reader_assets = (
         '<script src="android-reader.js"></script>'
