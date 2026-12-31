@@ -1,0 +1,43 @@
+Attributes: Application, 0x115b48f00, pid: 10619, label: 'Local PDF'
+Element subtree:
+ →Application, 0x115b48f00, pid: 10619, label: 'Local PDF'
+    Window (Main), 0x115b49040, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x115b49180, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x115b492c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x115b49400, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115b49540, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115b49680, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115b497c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x115b49900, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Compress PDF'
+                    Button, 0x115b49a40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Mountain photo book.pdf'
+                    StaticText, 0x115b48000, {{142.0, 73.7}, {117.7, 20.7}}, label: 'Compress PDF'
+                  Other, 0x115b48140, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115b48280, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x115b483c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x115b48500, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x115b48640, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x115b48780, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x115b488c0, {{0.0, 0.0}, {165.0, 297.0}}
+                                Other, 0x115b48a00, {{0.0, 0.0}, {165.0, 297.0}}
+                                  Other, 0x115b48b40, {{0.0, 116.0}, {165.0, 297.0}}
+                                    Other, 0x115b49b80, {{0.0, 116.0}, {402.0, 725.0}}, Focused
+                            Other, 0x115b49cc0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x115b49e00, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x115b49f40, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x115b4a080, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x115b4a1c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x115b4a300, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x115b4a440, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x115b4a580, {{31.0, 834.0}, {340.0, 3.0}}
+                  Other, 0x115b4a6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115b4a800, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115b4a940, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x115b4aa80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115b4abc0, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x115b48f00, pid: 10619, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x115b4ad00, pid: 10619, label: 'Local PDF'
+  }

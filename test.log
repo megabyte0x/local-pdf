@@ -1,0 +1,405 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=E39C07AA-1336-4D16-A855-E8D466EBCC00 -derivedDataPath /tmp/dd -parallel-testing-enabled NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:E39C07AA-1336-4D16-A855-E8D466EBCC00, OS:26.5, name:store }
+{ platform:iOS Simulator, arch:x86_64, id:E39C07AA-1336-4D16-A855-E8D466EBCC00, OS:26.5, name:store }
+2026-12-31 07:45:47.615324+0000 StoreMedia-Runner[9034:31795] [Default] Running tests...
+objc[9034]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10956c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10810c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-31 07:45:59.738.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 07:45:59.741.
+Test Suite 'StoreMedia' started at 2026-12-31 07:45:59.742.
+Test Case '-[StoreMedia.StoreMedia testCompress]' started.
+    t =     0.00s Start Test at 2026-12-31 07:45:59.746
+    t =     3.25s Set Up
+    t =     3.25s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Mountain%20photo%20book.pdf
+    t =     3.25s     Launch com.megabyte0x.localpdf
+2026-12-31 07:46:04.959 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 07:46:04.960 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    21.38s         Setting up automation session
+    t =    44.49s         Wait for com.megabyte0x.localpdf to idle
+    t =    53.31s Waiting 8.0s for Any (First Match) to exist
+    t =    54.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    54.35s         Checking existence of `Any (First Match)`
+    t =    58.92s Tap Any (First Match)
+    t =    58.92s     Wait for com.megabyte0x.localpdf to idle
+    t =    58.99s     Find the Any (First Match)
+    t =    59.25s     Check for interrupting elements affecting "Compress" Button
+    t =    59.69s     Synthesize event
+    t =    60.28s     Wait for com.megabyte0x.localpdf to idle
+    t =    69.80s Requesting snapshot of accessibility hierarchy for app with pid 10619
+    t =    70.21s Requesting snapshot of accessibility hierarchy for app with pid 10619
+    t =    70.77s Tap "Compress PDF" Button
+    t =    70.77s     Wait for com.megabyte0x.localpdf to idle
+    t =    70.78s     Find the "Compress PDF" Button
+    t =    71.90s         Find the "Compress PDF" Button (retry 1)
+    t =    73.04s         Find the "Compress PDF" Button (retry 2)
+    t =    73.27s     Check for interrupting elements affecting "Compress PDF" Button
+    t =    73.40s     Synthesize event
+    t =    73.42s         Scroll element to visible
+    t =    73.42s         Find the "Compress PDF" Button
+    t =    73.70s         Computed hit point {-1, -1} after scrolling to visible
+    t =    73.71s         Failed: Not hittable: Button, {{13.0, 435.0}, {139.0, 21.0}}, label: 'Compress PDF'
+    t =    74.71s     Retrying `Tap "Compress PDF" Button` (attempt #2)
+    t =    74.71s         Wait for com.megabyte0x.localpdf to idle
+    t =    74.72s         Find the "Compress PDF" Button
+    t =    74.92s         Check for interrupting elements affecting "Compress PDF" Button
+    t =    75.04s         Synthesize event
+    t =    75.05s             Scroll element to visible
+    t =    75.05s             Find the "Compress PDF" Button
+    t =    75.27s             Computed hit point {-1, -1} after scrolling to visible
+    t =    75.27s             Failed: Not hittable: Button, {{13.0, 435.0}, {139.0, 21.0}}, label: 'Compress PDF'
+    t =    76.29s     Retrying `Tap "Compress PDF" Button` (attempt #3)
+    t =    76.29s         Wait for com.megabyte0x.localpdf to idle
+    t =    76.30s         Find the "Compress PDF" Button
+    t =    76.51s         Check for interrupting elements affecting "Compress PDF" Button
+    t =    76.62s         Synthesize event
+    t =    76.63s             Scroll element to visible
+    t =    76.64s             Find the "Compress PDF" Button
+    t =    76.95s             Computed hit point {-1, -1} after scrolling to visible
+    t =    76.95s             Failed: Not hittable: Button, {{13.0, 435.0}, {139.0, 21.0}}, label: 'Compress PDF'
+    t =    76.96s Requesting snapshot of accessibility hierarchy for app with pid 10619
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:82: error: -[StoreMedia.StoreMedia testCompress] : Failed to not hittable: Button, {{13.0, 435.0}, {139.0, 21.0}}, label: 'Compress PDF'
+    t =    95.63s Tear Down
+Test Case '-[StoreMedia.StoreMedia testCompress]' failed (96.140 seconds).
+Test Case '-[StoreMedia.StoreMedia testDelete]' started.
+    t =     0.00s Start Test at 2026-12-31 07:47:35.886
+    t =     0.15s Set Up
+    t =     0.15s Open com.megabyte0x.localpdf
+    t =     0.15s     Launch com.megabyte0x.localpdf
+    t =     0.15s         Terminate com.megabyte0x.localpdf:10619
+2026-12-31 07:47:38.164 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 07:47:38.164 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    11.31s         Setting up automation session
+    t =    17.16s         Wait for com.megabyte0x.localpdf to idle
+    t =    20.17s Waiting 8.0s for Any (First Match) to exist
+    t =    21.19s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.19s         Checking existence of `Any (First Match)`
+    t =    21.90s Tap Any (First Match)
+    t =    21.90s     Wait for com.megabyte0x.localpdf to idle
+    t =    21.94s     Find the Any (First Match)
+    t =    22.42s     Check for interrupting elements affecting "Tools" Button
+    t =    22.66s     Synthesize event
+    t =    23.06s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.41s Waiting 4.0s for SearchField (First Match) to exist
+    t =    27.46s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    27.47s         Checking existence of `SearchField (First Match)`
+    t =    27.56s Tap SearchField (First Match)
+    t =    27.56s     Wait for com.megabyte0x.localpdf to idle
+    t =    27.57s     Find the SearchField (First Match)
+    t =    27.62s     Check for interrupting elements affecting "Search 99 tools" SearchField
+    t =    29.63s     Synthesize event
+    t =    29.96s     Wait for com.megabyte0x.localpdf to idle
+    t =    34.57s Type 'Delete pages' into "Search 99 tools" SearchField
+    t =    34.57s     Wait for com.megabyte0x.localpdf to idle
+    t =    34.96s     Find the "Search 99 tools" SearchField
+    t =    35.43s     Check for interrupting elements affecting "Search 99 tools" SearchField
+    t =    36.14s     Synthesize event
+    t =    36.64s     Wait for com.megabyte0x.localpdf to idle
+    t =    38.72s Tap Cell (First Match)
+    t =    38.72s     Wait for com.megabyte0x.localpdf to idle
+    t =    38.73s     Find the Cell (First Match)
+    t =    39.00s     Check for interrupting elements affecting Cell
+    t =    39.08s     Synthesize event
+    t =    39.40s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.36s Waiting 8.0s for Any (First Match) to exist
+    t =    49.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    49.37s         Checking existence of `Any (First Match)`
+    t =    50.00s Find the Any (First Match)
+    t =    50.38s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    50.38s     Wait for com.megabyte0x.localpdf to idle
+    t =    50.38s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    50.43s     Check for interrupting elements affecting "Local PDF" Application
+    t =    50.53s     Synthesize event
+    t =    51.03s     Wait for com.megabyte0x.localpdf to idle
+    t =    52.11s Find the "Click to select a file" StaticText
+    t =    52.49s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    52.49s     Wait for com.megabyte0x.localpdf to idle
+    t =    52.49s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    52.59s     Check for interrupting elements affecting "Local PDF" Application
+    t =    52.69s     Synthesize event
+    t =    53.19s     Wait for com.megabyte0x.localpdf to idle
+    t =    54.27s Find the "Click to select a file" StaticText
+    t =    54.63s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    54.63s     Wait for com.megabyte0x.localpdf to idle
+    t =    54.65s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    54.75s     Check for interrupting elements affecting "Local PDF" Application
+    t =    54.83s     Synthesize event
+    t =    55.37s     Wait for com.megabyte0x.localpdf to idle
+    t =    56.45s Find the "Click to select a file" StaticText
+    t =    56.68s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    56.68s     Wait for com.megabyte0x.localpdf to idle
+    t =    56.68s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.76s     Check for interrupting elements affecting "Local PDF" Application
+    t =    56.83s     Synthesize event
+    t =    57.41s     Wait for com.megabyte0x.localpdf to idle
+    t =    58.62s Find the "Click to select a file" StaticText
+    t =    58.91s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    58.91s     Wait for com.megabyte0x.localpdf to idle
+    t =    58.92s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    58.99s     Check for interrupting elements affecting "Local PDF" Application
+    t =    59.08s     Synthesize event
+    t =    59.60s     Wait for com.megabyte0x.localpdf to idle
+    t =    60.68s Find the "Click to select a file" StaticText
+    t =    60.82s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    60.82s     Wait for com.megabyte0x.localpdf to idle
+    t =    60.83s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    60.88s     Check for interrupting elements affecting "Local PDF" Application
+    t =    60.96s     Synthesize event
+    t =    61.47s     Wait for com.megabyte0x.localpdf to idle
+    t =    62.56s Tap "Click to select a file" StaticText
+    t =    62.56s     Wait for com.megabyte0x.localpdf to idle
+    t =    62.57s     Find the "Click to select a file" StaticText
+    t =    62.77s     Check for interrupting elements affecting "Click to select a file" StaticText
+    t =    62.99s     Synthesize event
+    t =    63.00s         Scroll element to visible
+    t =    64.34s         Find the "Click to select a file" StaticText
+    t =    64.46s         Computed hit point {-1, -1} after scrolling to visible
+    t =    64.47s         Failed: Not hittable: StaticText, {{78.0, 342.0}, {133.0, 20.0}}, label: 'Click to select a file'
+    t =    65.47s     Retrying `Tap "Click to select a file" StaticText` (attempt #2)
+    t =    65.47s         Wait for com.megabyte0x.localpdf to idle
+    t =    65.49s         Find the "Click to select a file" StaticText
+    t =    65.62s         Check for interrupting elements affecting "Click to select a file" StaticText
+    t =    65.76s         Synthesize event
+    t =    65.77s             Scroll element to visible
+    t =    65.77s             Find the "Click to select a file" StaticText
+    t =    65.91s             Computed hit point {-1, -1} after scrolling to visible
+    t =    65.92s             Failed: Not hittable: StaticText, {{78.0, 342.0}, {133.0, 20.0}}, label: 'Click to select a file'
+    t =    66.92s     Retrying `Tap "Click to select a file" StaticText` (attempt #3)
+    t =    66.92s         Wait for com.megabyte0x.localpdf to idle
+    t =    66.93s         Find the "Click to select a file" StaticText
+    t =    67.05s         Check for interrupting elements affecting "Click to select a file" StaticText
+    t =    67.17s         Synthesize event
+    t =    67.18s             Scroll element to visible
+    t =    67.19s             Find the "Click to select a file" StaticText
+    t =    67.30s             Computed hit point {-1, -1} after scrolling to visible
+    t =    67.30s             Failed: Not hittable: StaticText, {{78.0, 342.0}, {133.0, 20.0}}, label: 'Click to select a file'
+    t =    67.30s Requesting snapshot of accessibility hierarchy for app with pid 12763
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:51: error: -[StoreMedia.StoreMedia testDelete] : Failed to not hittable: StaticText, {{78.0, 342.0}, {133.0, 20.0}}, label: 'Click to select a file'
+    t =    67.40s Tear Down
+Test Case '-[StoreMedia.StoreMedia testDelete]' failed (68.394 seconds).
+Test Case '-[StoreMedia.StoreMedia testExtract]' started.
+    t =     0.00s Start Test at 2026-12-31 07:48:44.281
+    t =     0.17s Set Up
+    t =     0.17s Open com.megabyte0x.localpdf
+    t =     0.17s     Launch com.megabyte0x.localpdf
+    t =     0.18s         Terminate com.megabyte0x.localpdf:12763
+2026-12-31 07:48:45.547 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 07:48:45.547 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     8.47s         Setting up automation session
+    t =    10.97s         Wait for com.megabyte0x.localpdf to idle
+    t =    13.36s Waiting 8.0s for Any (First Match) to exist
+    t =    14.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.39s         Checking existence of `Any (First Match)`
+    t =    14.96s Tap Any (First Match)
+    t =    14.96s     Wait for com.megabyte0x.localpdf to idle
+    t =    14.96s     Find the Any (First Match)
+    t =    15.08s     Check for interrupting elements affecting "Tools" Button
+    t =    15.22s     Synthesize event
+    t =    15.62s     Wait for com.megabyte0x.localpdf to idle
+    t =    18.94s Waiting 4.0s for SearchField (First Match) to exist
+    t =    19.96s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    19.96s         Checking existence of `SearchField (First Match)`
+    t =    20.04s Tap SearchField (First Match)
+    t =    20.04s     Wait for com.megabyte0x.localpdf to idle
+    t =    20.05s     Find the SearchField (First Match)
+    t =    20.12s     Check for interrupting elements affecting "Search 99 tools" SearchField
+    t =    20.97s     Synthesize event
+    t =    21.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    22.73s Type 'Extract pages' into "Search 99 tools" SearchField
+    t =    22.73s     Wait for com.megabyte0x.localpdf to idle
+    t =    23.33s     Find the "Search 99 tools" SearchField
+    t =    23.58s     Check for interrupting elements affecting "Search 99 tools" SearchField
+    t =    24.28s     Synthesize event
+    t =    24.71s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.69s Tap Cell (First Match)
+    t =    26.69s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.70s     Find the Cell (First Match)
+    t =    26.99s     Check for interrupting elements affecting Cell
+    t =    27.09s     Synthesize event
+    t =    27.46s     Wait for com.megabyte0x.localpdf to idle
+    t =    36.57s Requesting snapshot of accessibility hierarchy for app with pid 14511
+    t =    36.96s Requesting snapshot of accessibility hierarchy for app with pid 14511
+    t =    37.14s Waiting 8.0s for Any (First Match) to exist
+    t =    38.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.18s         Checking existence of `Any (First Match)`
+    t =    38.35s Find the Any (First Match)
+    t =    38.56s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    38.56s     Wait for com.megabyte0x.localpdf to idle
+    t =    38.57s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    38.61s     Check for interrupting elements affecting "Local PDF" Application
+    t =    38.69s     Synthesize event
+    t =    39.21s     Wait for com.megabyte0x.localpdf to idle
+    t =    40.31s Find the "Click to select a file" StaticText
+    t =    40.46s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    40.46s     Wait for com.megabyte0x.localpdf to idle
+    t =    40.46s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    40.52s     Check for interrupting elements affecting "Local PDF" Application
+    t =    40.59s     Synthesize event
+    t =    41.09s     Wait for com.megabyte0x.localpdf to idle
+    t =    42.15s Find the "Click to select a file" StaticText
+    t =    42.26s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    42.26s     Wait for com.megabyte0x.localpdf to idle
+    t =    42.27s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    42.31s     Check for interrupting elements affecting "Local PDF" Application
+    t =    42.37s     Synthesize event
+    t =    42.90s     Wait for com.megabyte0x.localpdf to idle
+    t =    43.96s Find the "Click to select a file" StaticText
+    t =    44.11s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    44.12s     Wait for com.megabyte0x.localpdf to idle
+    t =    44.12s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    44.21s     Check for interrupting elements affecting "Local PDF" Application
+    t =    44.25s     Synthesize event
+    t =    44.76s     Wait for com.megabyte0x.localpdf to idle
+    t =    45.84s Find the "Click to select a file" StaticText
+    t =    45.97s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    45.97s     Wait for com.megabyte0x.localpdf to idle
+    t =    45.98s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    46.03s     Check for interrupting elements affecting "Local PDF" Application
+    t =    46.08s     Synthesize event
+    t =    46.60s     Wait for com.megabyte0x.localpdf to idle
+    t =    47.66s Find the "Click to select a file" StaticText
+    t =    47.76s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    47.76s     Wait for com.megabyte0x.localpdf to idle
+    t =    47.77s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    47.82s     Check for interrupting elements affecting "Local PDF" Application
+    t =    47.86s     Synthesize event
+    t =    48.36s     Wait for com.megabyte0x.localpdf to idle
+    t =    49.44s Tap "Click to select a file" StaticText
+    t =    49.44s     Wait for com.megabyte0x.localpdf to idle
+    t =    49.45s     Find the "Click to select a file" StaticText
+    t =    49.56s     Check for interrupting elements affecting "Click to select a file" StaticText
+    t =    49.68s     Synthesize event
+    t =    49.70s         Scroll element to visible
+    t =    49.71s         Find the "Click to select a file" StaticText
+    t =    49.82s         Computed hit point {-1, -1} after scrolling to visible
+    t =    49.82s         Failed: Not hittable: StaticText, {{78.0, 335.0}, {133.0, 19.0}}, label: 'Click to select a file'
+    t =    50.83s     Retrying `Tap "Click to select a file" StaticText` (attempt #2)
+    t =    50.83s         Wait for com.megabyte0x.localpdf to idle
+    t =    50.84s         Find the "Click to select a file" StaticText
+    t =    50.92s         Check for interrupting elements affecting "Click to select a file" StaticText
+    t =    51.07s         Synthesize event
+    t =    51.09s             Scroll element to visible
+    t =    51.10s             Find the "Click to select a file" StaticText
+    t =    51.20s             Computed hit point {-1, -1} after scrolling to visible
+    t =    51.20s             Failed: Not hittable: StaticText, {{78.0, 335.0}, {133.0, 19.0}}, label: 'Click to select a file'
+    t =    52.21s     Retrying `Tap "Click to select a file" StaticText` (attempt #3)
+    t =    52.21s         Wait for com.megabyte0x.localpdf to idle
+    t =    52.22s         Find the "Click to select a file" StaticText
+    t =    52.32s         Check for interrupting elements affecting "Click to select a file" StaticText
+    t =    52.44s         Synthesize event
+    t =    52.45s             Scroll element to visible
+    t =    52.45s             Find the "Click to select a file" StaticText
+    t =    52.56s             Computed hit point {-1, -1} after scrolling to visible
+    t =    52.56s             Failed: Not hittable: StaticText, {{78.0, 335.0}, {133.0, 19.0}}, label: 'Click to select a file'
+    t =    52.57s Requesting snapshot of accessibility hierarchy for app with pid 14511
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:51: error: -[StoreMedia.StoreMedia testExtract] : Failed to not hittable: StaticText, {{78.0, 335.0}, {133.0, 19.0}}, label: 'Click to select a file'
+    t =    52.68s Tear Down
+Test Case '-[StoreMedia.StoreMedia testExtract]' failed (53.377 seconds).
+Test Case '-[StoreMedia.StoreMedia testImages]' started.
+    t =     0.00s Start Test at 2026-12-31 07:49:37.659
+    t =     0.37s Set Up
+    t =     0.37s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =     0.37s     Launch com.megabyte0x.localpdf
+2026-12-31 07:49:38.402 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 07:49:38.402 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.41s         Setting up automation session
+    t =     8.86s         Wait for com.megabyte0x.localpdf to idle
+    t =    16.04s Waiting 8.0s for Any (First Match) to exist
+    t =    17.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.08s         Checking existence of `Any (First Match)`
+    t =    18.54s Tap Any (First Match)
+    t =    18.54s     Wait for com.megabyte0x.localpdf to idle
+    t =    18.54s     Find the Any (First Match)
+    t =    18.74s     Check for interrupting elements affecting "Convert to images" Button
+    t =    20.82s     Synthesize event
+    t =    21.15s     Wait for com.megabyte0x.localpdf to idle
+    t =    30.96s Requesting snapshot of accessibility hierarchy for app with pid 16260
+    t =    31.45s Requesting snapshot of accessibility hierarchy for app with pid 16260
+    t =    31.56s Tap "Convert" Button
+    t =    31.56s     Wait for com.megabyte0x.localpdf to idle
+    t =    31.56s     Find the "Convert" Button
+    t =    32.70s         Find the "Convert" Button (retry 1)
+    t =    33.96s         Find the "Convert" Button (retry 2)
+    t =    34.07s Requesting snapshot of accessibility hierarchy for app with pid 16260
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:93: error: -[StoreMedia.StoreMedia testImages] : Failed to tap "Convert" Button: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate '"Convert" IN identifiers'`, given input App element pid: 16260
+    t =    34.17s Tear Down
+Test Case '-[StoreMedia.StoreMedia testImages]' failed (34.423 seconds).
+Test Case '-[StoreMedia.StoreMedia testMerge]' started.
+    t =     0.00s Start Test at 2026-12-31 07:50:12.083
+    t =     0.04s Set Up
+2026-12-31 07:50:12.261 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 07:50:12.261 xcodebuild[6494:25086] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.04s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =     0.04s     Launch com.megabyte0x.localpdf
+    t =     1.85s         Setting up automation session
+    t =     3.42s         Wait for com.megabyte0x.localpdf to idle
+    t =     9.39s Waiting 8.0s for Any (First Match) to exist
+    t =    10.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    10.44s         Checking existence of `Any (First Match)`
+    t =    11.44s Tap Any (First Match)
+    t =    11.44s     Wait for com.megabyte0x.localpdf to idle
+    t =    11.45s     Find the Any (First Match)
+    t =    11.65s     Check for interrupting elements affecting "Merge with another PDF" Button
+    t =    12.88s     Synthesize event
+    t =    13.24s     Wait for com.megabyte0x.localpdf to idle
+    t =    22.86s Requesting snapshot of accessibility hierarchy for app with pid 17628
+    t =    23.59s Requesting snapshot of accessibility hierarchy for app with pid 17628
+    t =    23.69s Waiting 8.0s for Any (First Match) to exist
+    t =    24.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.73s         Checking existence of `Any (First Match)`
+    t =    24.83s Find the Any (First Match)
+    t =    25.17s Find the "Add More Files" Button
+    t =    25.30s Find the "Add More Files" Button
+    t =    25.43s Find the "Add More Files" Button
+    t =    25.56s Find the "Add More Files" Button
+    t =    25.68s Find the "Add More Files" Button
+    t =    25.94s Tap "Add More Files" Button
+    t =    25.94s     Wait for com.megabyte0x.localpdf to idle
+    t =    25.94s     Find the "Add More Files" Button
+    t =    26.08s     Check for interrupting elements affecting "Add More Files" Button
+    t =    26.26s     Synthesize event
+    t =    26.59s     Wait for com.megabyte0x.localpdf to idle
+    t =    31.57s Requesting snapshot of accessibility hierarchy for app with pid 17628
+    t =    34.40s Requesting snapshot of accessibility hierarchy for app with pid 17628
+    t =    35.01s Waiting 3.0s for Any (First Match) to exist
+    t =    36.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.10s         Checking existence of `Any (First Match)`
+    t =    37.23s         Capturing element debug description
+    t =    38.01s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.01s         Checking existence of `Any (First Match)`
+    t =    38.25s         Capturing element debug description
+    t =    38.25s     Checking existence of `Any (First Match)`
+    t =    38.51s Collecting debug information to assist test failure triage
+    t =    38.51s     Requesting snapshot of accessibility hierarchy for app with pid 17628
+    t =    38.75s Waiting 2.0s for Any (First Match) to exist
+    t =    39.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.83s         Checking existence of `Any (First Match)`
+    t =    40.07s Tap Any (First Match)
+    t =    40.07s     Wait for com.megabyte0x.localpdf to idle
+    t =    40.08s     Find the Any (First Match)
+    t =    40.29s     Check for interrupting elements affecting "Browse" Button
+    t =    40.47s     Synthesize event
+    t =    40.95s     Wait for com.megabyte0x.localpdf to idle
+    t =    42.01s Waiting 3.0s for Any (First Match) to exist
+    t =    43.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.32s         Checking existence of `Any (First Match)`
+    t =    44.80s Find the Any (First Match)
+    t =    45.21s Find the "On My iPhone" StaticText
+    t =    45.71s Find the "On My iPhone" StaticText
+    t =    46.38s Find the "On My iPhone" StaticText
+    t =    46.74s Find the "On My iPhone" StaticText
+    t =    47.34s Find the "On My iPhone" StaticText
+    t =    47.66s Tap "On My iPhone" StaticText
+    t =    47.66s     Wait for com.megabyte0x.localpdf to idle
+    t =    47.67s     Find the "On My iPhone" StaticText
+    t =    47.98s     Check for interrupting elements affecting "On My iPhone" StaticText
+    t =    48.30s     Synthesize event
+    t =    48.71s     Wait for com.megabyte0x.localpdf to idle
