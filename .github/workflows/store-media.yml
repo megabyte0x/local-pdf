@@ -2,11 +2,11 @@
 name: Store media
 on:
   push:
-    branches: ['claude/app-store-media-4']
+    branches: ['claude/app-store-media-5']
 permissions:
   contents: read
 concurrency:
-  group: store-media-d1
+  group: store-media-e1
   cancel-in-progress: true
 jobs:
   web:
@@ -49,7 +49,6 @@ jobs:
       matrix:
         include:
           - { key: y-a, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testForms testStamps testSign' }
-          - { key: y-b, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testForms testStamps testSign' }
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
