@@ -4,7 +4,9 @@ set -euo pipefail
 device="$1"; key="$2"
 out=/tmp/out; mkdir -p $out /tmp/samples
 cp store-media/samples/* /tmp/samples/
-udid=$(xcrun simctl create store "$device" com.apple.CoreSimulator.SimRuntime.iOS-27-1)
+# iPhone Duo has a runtime of its own (27.1); every other device uses 27.2.
+runtime=iOS-27-2; [[ "$device" == *Duo* ]] && runtime=iOS-27-1
+udid=$(xcrun simctl create store "$device" "com.apple.CoreSimulator.SimRuntime.$runtime")
 xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 \
   --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
