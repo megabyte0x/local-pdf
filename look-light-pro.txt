@@ -1,0 +1,34 @@
+Attributes: Application, 0x106a2fe80, pid: 21424, label: 'Local PDF'
+Element subtree:
+ →Application, 0x106a2fe80, pid: 21424, label: 'Local PDF'
+    Window (Main), 0x10f408000, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10f408140, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10f408280, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10f4083c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10f408500, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10f408640, {{0.0, 0.0}, {1032.0, 1376.0}}
+          ScrollView, 0x10f408780, {{0.0, 32.0}, {1032.0, 1246.0}}
+            Other, 0x10f4088c0, {{24.0, 60.0}, {984.0, 75.5}}
+              StaticText, 0x10f408a00, {{24.0, 60.0}, {984.0, 41.0}}, label: 'Local PDF Pro'
+              StaticText, 0x10f408b40, {{24.0, 115.0}, {984.0, 20.5}}, label: 'Your 7-day trial has ended. Purchases are not available in this build. You can still open, share, and use free PDF tools.'
+            Other, 0x10f408c80, {{999.0, 32.0}, {30.0, 1246.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+              Other, 0x10f408dc0, {{1026.0, -7.0}, {3.0, 36.0}}
+            Other, 0x10f408f00, {{0.0, 1245.0}, {1032.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+              Other, 0x10f409040, {{-39.0, 1272.0}, {36.0, 3.0}}
+            Other, 0x10f409180, {{999.0, 32.0}, {30.0, 1246.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+              Other, 0x10f4092c0, {{1026.0, -7.0}, {3.0, 36.0}}
+            Other, 0x10f409400, {{0.0, 1245.0}, {1032.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+              Other, 0x10f409540, {{-39.0, 1272.0}, {36.0, 3.0}}
+          Other, 0x10f409680, {{24.0, 1290.0}, {984.0, 54.0}}
+            Button, 0x10f4097c0, {{24.0, 1290.0}, {984.0, 54.0}}, label: 'Done'
+              StaticText, 0x10f409900, {{495.0, 1306.5}, {42.0, 20.5}}, label: 'Done'
+    Window, 0x10f409a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10f409b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10f409cc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x106a2fe80, pid: 21424, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10f409e00, pid: 21424, label: 'Local PDF'
+  }

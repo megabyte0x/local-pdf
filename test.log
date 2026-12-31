@@ -1,0 +1,394 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=43F2B40F-08F5-4F3A-A7FF-4643E26D568A -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testLookLight" "-only-testing:StoreMedia/StoreMedia/testLookDark" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 15:48:39.277995+0000 StoreMedia-Runner[15844:52359] [Default] Running tests...
+2026-12-31 15:48:39.404494+0000 StoreMedia-Runner[15844:52359] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 15:48:56.487.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 15:48:56.489.
+Test Suite 'StoreMedia' started at 2026-12-31 15:48:56.489.
+Test Case '-[StoreMedia.StoreMedia testLookDark]' started.
+    t =     0.01s Start Test at 2026-12-31 15:48:56.500
+objc[15844]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.St2cUz/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105c98310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.St2cUz/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x105ccc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-31 15:49:02.826 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:49:02.826 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.05s Set Up
+    t =     1.06s Open com.megabyte0x.localpdf
+    t =     1.06s     Launch com.megabyte0x.localpdf
+    t =    11.69s         Setting up automation session
+    t =    20.49s         Wait for com.megabyte0x.localpdf to idle
+    t =    24.04s Waiting 8.0s for Any (First Match) to exist
+    t =    25.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.08s         Checking existence of `Any (First Match)`
+    t =    25.29s Tap Any (First Match)
+    t =    25.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    25.29s     Find the Any (First Match)
+    t =    25.45s     Check for interrupting elements affecting "Settings" Button
+    t =    25.85s         Wait for com.apple.springboard to idle
+    t =    26.10s     Synthesize event
+    t =    26.60s     Wait for com.megabyte0x.localpdf to idle
+    t =    29.35s Waiting 8.0s for Any (First Match) to exist
+    t =    30.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.38s         Checking existence of `Any (First Match)`
+    t =    30.69s Tap Any (First Match)
+    t =    30.69s     Wait for com.megabyte0x.localpdf to idle
+    t =    30.72s     Find the Any (First Match)
+    t =    31.03s     Check for interrupting elements affecting "Dark" Button
+    t =    31.14s         Wait for com.apple.springboard to idle
+    t =    31.37s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    31.37s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    31.50s     Synthesize event
+    t =    31.88s     Wait for com.megabyte0x.localpdf to idle
+    t =    36.02s Requesting snapshot of accessibility hierarchy for app with pid 16456
+    t =    36.69s Requesting snapshot of accessibility hierarchy for app with pid 16456
+    t =    36.80s Checking existence of `Any (First Match)`
+    t =    37.21s Tap Any (First Match)[0.50, 0.50]
+    t =    37.21s     Wait for com.megabyte0x.localpdf to idle
+    t =    37.21s     Find the Any (First Match)
+    t =    37.46s     Check for interrupting elements affecting "7 days left" StaticText
+    t =    37.57s         Wait for com.apple.springboard to idle
+    t =    37.63s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    37.63s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    37.75s     Synthesize event
+    t =    37.75s         Find the "7 days left" StaticText
+    t =    38.14s         Find the "7 days left" StaticText
+    t =    38.30s         Find the "7 days left" StaticText
+    t =    38.74s     Wait for com.megabyte0x.localpdf to idle
+    t =    43.47s Requesting snapshot of accessibility hierarchy for app with pid 16456
+    t =    43.58s Requesting snapshot of accessibility hierarchy for app with pid 16456
+    t =    43.61s Waiting 8.0s for Any (First Match) to exist
+    t =    44.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.64s         Checking existence of `Any (First Match)`
+    t =    44.70s Tap Any (First Match)
+    t =    44.70s     Wait for com.megabyte0x.localpdf to idle
+    t =    44.70s     Find the Any (First Match)
+    t =    44.79s     Check for interrupting elements affecting "Done" Button
+    t =    44.87s         Wait for com.apple.springboard to idle
+    t =    44.94s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    44.94s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    45.01s     Synthesize event
+    t =    45.36s     Wait for com.megabyte0x.localpdf to idle
+    t =    47.38s Waiting 8.0s for Any (First Match) to exist
+    t =    48.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.41s         Checking existence of `Any (First Match)`
+    t =    48.47s Tap Any (First Match)
+    t =    48.47s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.47s     Find the Any (First Match)
+    t =    48.57s     Check for interrupting elements affecting "Home" Button
+    t =    48.69s         Wait for com.apple.springboard to idle
+    t =    48.75s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    48.75s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    48.83s     Synthesize event
+    t =    49.18s     Wait for com.megabyte0x.localpdf to idle
+    t =    52.69s Requesting snapshot of accessibility hierarchy for app with pid 16456
+    t =    52.92s Requesting snapshot of accessibility hierarchy for app with pid 16456
+    t =    52.97s Tap Button (First Match)
+    t =    52.97s     Wait for com.megabyte0x.localpdf to idle
+    t =    52.97s     Find the Button (First Match)
+    t =    53.07s     Check for interrupting elements affecting "Scan, Paper to PDF" Button
+    t =    53.13s         Wait for com.apple.springboard to idle
+    t =    53.16s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    53.16s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    53.17s     Synthesize event
+    t =    53.50s     Wait for com.megabyte0x.localpdf to idle
+    t =    57.83s Tap Button (First Match)
+    t =    57.83s     Wait for com.megabyte0x.localpdf to idle
+    t =    57.84s     Find the Button (First Match)
+    t =    57.93s     Check for interrupting elements affecting "BackButton" Button
+    t =    58.01s         Wait for com.apple.springboard to idle
+    t =    58.08s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    58.08s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    58.09s     Synthesize event
+    t =    58.52s     Wait for com.megabyte0x.localpdf to idle
+    t =    60.11s Waiting 8.0s for Any (First Match) to exist
+    t =    61.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    61.26s         Checking existence of `Any (First Match)`
+    t =    61.41s Tap Any (First Match)
+    t =    61.41s     Wait for com.megabyte0x.localpdf to idle
+    t =    61.42s     Find the Any (First Match)
+    t =    61.50s     Check for interrupting elements affecting "Tools" Button
+    t =    61.54s         Wait for com.apple.springboard to idle
+    t =    61.58s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    61.59s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    61.61s     Synthesize event
+    t =    61.93s     Wait for com.megabyte0x.localpdf to idle
+    t =    65.61s Requesting snapshot of accessibility hierarchy for app with pid 16456
+    t =    70.59s Requesting snapshot of accessibility hierarchy for app with pid 16456
+    t =    71.18s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    71.18s     Wait for com.megabyte0x.localpdf to idle
+    t =    71.19s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    71.49s     Check for interrupting elements affecting "Local PDF" Application
+    t =    72.00s         Wait for com.apple.springboard to idle
+    t =    72.04s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    72.05s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    72.06s     Synthesize event
+    t =    72.52s     Wait for com.megabyte0x.localpdf to idle
+    t =    77.14s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =    77.14s     Launch com.megabyte0x.localpdf
+2026-12-31 15:50:13.680 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:50:13.680 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    78.59s         Setting up automation session
+    t =    86.72s         Wait for com.megabyte0x.localpdf to idle
+    t =    96.52s Requesting snapshot of accessibility hierarchy for app with pid 18645
+    t =    97.23s Requesting snapshot of accessibility hierarchy for app with pid 18645
+    t =    97.36s Swipe down Target Application 'com.megabyte0x.localpdf'
+    t =    97.36s     Wait for com.megabyte0x.localpdf to idle
+    t =    97.37s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    97.46s     Check for interrupting elements affecting "Local PDF" Application
+    t =    97.57s         Wait for com.apple.springboard to idle
+    t =    97.63s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    97.63s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    97.64s     Synthesize event
+    t =    98.11s     Wait for com.megabyte0x.localpdf to idle
+    t =   101.40s Requesting snapshot of accessibility hierarchy for app with pid 18645
+    t =   101.78s Requesting snapshot of accessibility hierarchy for app with pid 18645
+    t =   101.88s Setting device orientation to Landscape Left
+    t =   101.90s     Device orientation changed to Landscape Left
+    t =   102.32s     Interface orientation changed to Landscape Right
+    t =   102.32s     Wait for com.megabyte0x.localpdf to idle
+    t =   103.07s     Wait for com.apple.springboard to idle
+    t =   106.67s Setting device orientation to Portrait
+    t =   106.68s     Device orientation changed to Portrait
+    t =   106.89s     Interface orientation changed to Portrait
+    t =   107.04s     Wait for com.megabyte0x.localpdf to idle
+    t =   107.37s     Wait for com.apple.springboard to idle
+    t =   109.44s Waiting 8.0s for Any (First Match) to exist
+    t =   110.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   110.45s         Checking existence of `Any (First Match)`
+    t =   110.60s Tap Any (First Match)
+    t =   110.60s     Wait for com.megabyte0x.localpdf to idle
+    t =   110.60s     Find the Any (First Match)
+    t =   110.74s     Check for interrupting elements affecting "Actions" Button
+    t =   110.83s         Wait for com.apple.springboard to idle
+    t =   110.89s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =   110.89s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =   110.99s     Synthesize event
+    t =   111.38s     Wait for com.megabyte0x.localpdf to idle
+    t =   113.93s Waiting 8.0s for Any (First Match) to exist
+    t =   114.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   114.96s         Checking existence of `Any (First Match)`
+    t =   115.04s Tap Any (First Match)
+    t =   115.04s     Wait for com.megabyte0x.localpdf to idle
+    t =   115.05s     Find the Any (First Match)
+    t =   115.18s     Check for interrupting elements affecting "Compress" Button
+    t =   115.29s         Wait for com.apple.springboard to idle
+    t =   115.36s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =   115.36s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =   115.42s     Synthesize event
+    t =   115.74s     Wait for com.megabyte0x.localpdf to idle
+    t =   116.92s Waiting 60.0s for StaticText (First Match) to exist
+    t =   117.99s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   117.99s         Checking existence of `StaticText (First Match)`
+    t =   118.51s         Capturing element debug description
+    t =   119.09s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   119.09s         Checking existence of `StaticText (First Match)`
+    t =   120.03s         Capturing element debug description
+    t =   121.01s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   121.01s         Checking existence of `StaticText (First Match)`
+    t =   122.37s         Capturing element debug description
+    t =   122.94s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   122.94s         Checking existence of `StaticText (First Match)`
+    t =   123.79s         Capturing element debug description
+    t =   123.99s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   124.00s         Checking existence of `StaticText (First Match)`
+    t =   124.11s         Capturing element debug description
+    t =   124.94s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   124.94s         Checking existence of `StaticText (First Match)`
+    t =   125.07s         Capturing element debug description
+    t =   126.01s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   126.01s         Checking existence of `StaticText (First Match)`
+    t =   126.76s         Capturing element debug description
+    t =   126.94s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   126.95s         Checking existence of `StaticText (First Match)`
+    t =   127.90s         Capturing element debug description
+    t =   127.99s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   127.99s         Checking existence of `StaticText (First Match)`
+    t =   129.52s         Capturing element debug description
+    t =   129.95s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =   129.95s         Checking existence of `StaticText (First Match)`
+    t =   133.15s Terminate com.megabyte0x.localpdf:18645
+    t =   134.20s Open com.megabyte0x.localpdf
+    t =   134.20s     Launch com.megabyte0x.localpdf
+2026-12-31 15:51:10.783 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:51:10.783 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   135.05s         Setting up automation session
+    t =   142.78s         Wait for com.megabyte0x.localpdf to idle
+    t =   146.16s Waiting 8.0s for Any (First Match) to exist
+    t =   147.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   147.20s         Checking existence of `Any (First Match)`
+    t =   147.26s Tap Any (First Match)
+    t =   147.26s     Wait for com.megabyte0x.localpdf to idle
+    t =   147.27s     Find the Any (First Match)
+    t =   147.34s     Check for interrupting elements affecting "Settings" Button
+    t =   147.42s         Wait for com.apple.springboard to idle
+    t =   147.47s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =   147.47s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =   147.51s     Synthesize event
+    t =   147.84s     Wait for com.megabyte0x.localpdf to idle
+    t =   149.46s Waiting 8.0s for Any (First Match) to exist
+    t =   150.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   150.47s         Checking existence of `Any (First Match)`
+    t =   150.62s Tap Any (First Match)
+    t =   150.62s     Wait for com.megabyte0x.localpdf to idle
+    t =   150.66s     Find the Any (First Match)
+    t =   150.82s     Check for interrupting elements affecting "System" Button
+    t =   150.89s         Wait for com.apple.springboard to idle
+    t =   150.92s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =   150.93s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =   150.99s     Synthesize event
+    t =   151.31s     Wait for com.megabyte0x.localpdf to idle
+    t =   153.04s Tear Down
+Test Case '-[StoreMedia.StoreMedia testLookDark]' passed (153.469 seconds).
+Test Case '-[StoreMedia.StoreMedia testLookLight]' started.
+    t =     0.00s Start Test at 2026-12-31 15:51:29.970
+    t =     0.05s Set Up
+    t =     0.05s Open com.megabyte0x.localpdf
+    t =     0.05s     Launch com.megabyte0x.localpdf
+    t =     0.05s         Terminate com.megabyte0x.localpdf:20691
+2026-12-31 15:51:31.154 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:51:31.163 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.54s         Setting up automation session
+    t =     7.59s         Wait for com.megabyte0x.localpdf to idle
+    t =    10.81s Waiting 8.0s for Any (First Match) to exist
+    t =    11.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.86s         Checking existence of `Any (First Match)`
+    t =    12.03s Tap Any (First Match)
+    t =    12.03s     Wait for com.megabyte0x.localpdf to idle
+    t =    12.04s     Find the Any (First Match)
+    t =    12.09s     Check for interrupting elements affecting "Settings" Button
+    t =    12.15s         Wait for com.apple.springboard to idle
+    t =    12.22s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    12.22s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    12.26s     Synthesize event
+    t =    12.59s     Wait for com.megabyte0x.localpdf to idle
+    t =    15.05s Waiting 8.0s for Any (First Match) to exist
+    t =    16.06s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.07s         Checking existence of `Any (First Match)`
+    t =    16.42s Tap Any (First Match)
+    t =    16.42s     Wait for com.megabyte0x.localpdf to idle
+    t =    16.42s     Find the Any (First Match)
+    t =    16.66s     Check for interrupting elements affecting "Light" Button
+    t =    16.76s         Wait for com.apple.springboard to idle
+    t =    16.81s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    16.81s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    17.00s     Synthesize event
+    t =    17.35s     Wait for com.megabyte0x.localpdf to idle
+    t =    21.63s Requesting snapshot of accessibility hierarchy for app with pid 21424
+    t =    21.89s Requesting snapshot of accessibility hierarchy for app with pid 21424
+    t =    21.96s Checking existence of `Any (First Match)`
+    t =    22.13s Tap Any (First Match)[0.50, 0.50]
+    t =    22.13s     Wait for com.megabyte0x.localpdf to idle
+    t =    22.13s     Find the Any (First Match)
+    t =    22.35s     Check for interrupting elements affecting "7 days left" StaticText
+    t =    22.42s         Wait for com.apple.springboard to idle
+    t =    22.46s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    22.46s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    22.55s     Synthesize event
+    t =    22.56s         Find the "7 days left" StaticText
+    t =    22.72s         Find the "7 days left" StaticText
+    t =    22.87s         Find the "7 days left" StaticText
+    t =    23.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    27.93s Requesting snapshot of accessibility hierarchy for app with pid 21424
+    t =    28.03s Requesting snapshot of accessibility hierarchy for app with pid 21424
+    t =    28.06s Waiting 8.0s for Any (First Match) to exist
+    t =    29.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.12s         Checking existence of `Any (First Match)`
+    t =    29.15s Tap Any (First Match)
+    t =    29.15s     Wait for com.megabyte0x.localpdf to idle
+    t =    29.16s     Find the Any (First Match)
+    t =    29.21s     Check for interrupting elements affecting "Done" Button
+    t =    29.24s         Wait for com.apple.springboard to idle
+    t =    29.29s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    29.30s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    29.34s     Synthesize event
+    t =    29.65s     Wait for com.megabyte0x.localpdf to idle
+    t =    31.62s Waiting 8.0s for Any (First Match) to exist
+    t =    32.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.65s         Checking existence of `Any (First Match)`
+    t =    32.73s Tap Any (First Match)
+    t =    32.73s     Wait for com.megabyte0x.localpdf to idle
+    t =    32.74s     Find the Any (First Match)
+    t =    32.79s     Check for interrupting elements affecting "Home" Button
+    t =    32.87s         Wait for com.apple.springboard to idle
+    t =    32.93s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    32.94s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    32.99s     Synthesize event
+    t =    33.31s     Wait for com.megabyte0x.localpdf to idle
+    t =    36.72s Requesting snapshot of accessibility hierarchy for app with pid 21424
+    t =    36.91s Requesting snapshot of accessibility hierarchy for app with pid 21424
+    t =    37.04s Tap Button (First Match)
+    t =    37.05s     Wait for com.megabyte0x.localpdf to idle
+    t =    37.05s     Find the Button (First Match)
+    t =    37.40s     Check for interrupting elements affecting "Scan, Paper to PDF" Button
+    t =    37.46s         Wait for com.apple.springboard to idle
+    t =    37.51s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    37.51s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    37.51s     Synthesize event
+    t =    37.82s     Wait for com.megabyte0x.localpdf to idle
+    t =    41.77s Tap Button (First Match)
+    t =    41.77s     Wait for com.megabyte0x.localpdf to idle
+    t =    41.78s     Find the Button (First Match)
+    t =    41.87s     Check for interrupting elements affecting "BackButton" Button
+    t =    41.92s         Wait for com.apple.springboard to idle
+    t =    41.96s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    41.97s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    41.98s     Synthesize event
+    t =    42.31s     Wait for com.megabyte0x.localpdf to idle
+    t =    43.73s Waiting 8.0s for Any (First Match) to exist
+    t =    44.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.78s         Checking existence of `Any (First Match)`
+    t =    44.82s Tap Any (First Match)
+    t =    44.82s     Wait for com.megabyte0x.localpdf to idle
+    t =    44.82s     Find the Any (First Match)
+    t =    44.86s     Check for interrupting elements affecting "Tools" Button
+    t =    44.90s         Wait for com.apple.springboard to idle
+    t =    44.94s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    44.95s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    44.97s     Synthesize event
+    t =    45.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.81s Requesting snapshot of accessibility hierarchy for app with pid 21424
+    t =    53.30s Requesting snapshot of accessibility hierarchy for app with pid 21424
+    t =    54.01s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    54.01s     Wait for com.megabyte0x.localpdf to idle
+    t =    54.02s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    54.33s     Check for interrupting elements affecting "Local PDF" Application
+    t =    54.66s         Wait for com.apple.springboard to idle
+    t =    54.72s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    54.72s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    54.72s     Synthesize event
+    t =    55.21s     Wait for com.megabyte0x.localpdf to idle
+    t =    59.83s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =    59.83s     Launch com.megabyte0x.localpdf
+2026-12-31 15:52:29.808 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:52:29.808 xcodebuild[14162:48020] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    61.09s         Setting up automation session
+    t =    65.68s         Wait for com.megabyte0x.localpdf to idle
+    t =    73.35s Requesting snapshot of accessibility hierarchy for app with pid 24089
+    t =    73.78s Requesting snapshot of accessibility hierarchy for app with pid 24089
+    t =    73.91s Swipe down Target Application 'com.megabyte0x.localpdf'
+    t =    73.91s     Wait for com.megabyte0x.localpdf to idle
+    t =    73.91s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    73.97s     Check for interrupting elements affecting "Local PDF" Application
+    t =    74.05s         Wait for com.apple.springboard to idle
+    t =    74.11s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    74.11s Ignoring failure to get hierarchy for remote element in process 16893 (Error getting main window kAXErrorServerNotFound)
+    t =    74.12s     Synthesize event
+    t =    74.53s     Wait for com.megabyte0x.localpdf to idle
+    t =    77.40s Requesting snapshot of accessibility hierarchy for app with pid 24089
+    t =    77.69s Requesting snapshot of accessibility hierarchy for app with pid 24089
+    t =    77.78s Setting device orientation to Landscape Left
+    t =    77.79s     Device orientation changed to Landscape Left
+    t =    77.98s     Interface orientation changed to Landscape Right
+    t =    77.99s     Wait for com.megabyte0x.localpdf to idle
+    t =    78.51s     Wait for com.apple.springboard to idle
+    t =    82.15s Setting device orientation to Portrait
+    t =    82.15s     Device orientation changed to Portrait
+    t =    82.36s     Interface orientation changed to Portrait
+    t =    82.40s     Wait for com.megabyte0x.localpdf to idle
+    t =    82.84s     Wait for com.apple.springboard to idle
