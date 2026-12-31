@@ -1,0 +1,31 @@
+Attributes: Application, 0x108bbf480, pid: 24884, label: 'Local PDF'
+Element subtree:
+ →Application, 0x108bbf480, pid: 24884, label: 'Local PDF'
+    Window (Main), 0x108bbf980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108bbfd40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108bbfc00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108bbfac0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108bbf840, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108bbf5c0, {{0.0, 0.0}, {402.0, 874.0}}
+          ScrollView, 0x108bbf700, {{0.0, 62.0}, {402.0, 700.0}}
+            Other, 0x108bbf200, {{24.0, 90.0}, {354.0, 115.7}}
+              StaticText, 0x108bbf340, {{24.0, 90.0}, {354.0, 40.7}}, label: 'Local PDF Pro'
+              StaticText, 0x108bbebc0, {{24.0, 144.7}, {354.0, 61.0}}, label: 'Your 7-day trial has ended. Purchases are not available in this build. You can still open, share, and use free PDF tools.'
+            Other, 0x108bbed00, {{369.0, 62.0}, {30.0, 700.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+              Other, 0x108bbe1c0, {{396.0, 23.0}, {3.0, 36.0}}
+            Other, 0x108bbe300, {{0.0, 729.0}, {402.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+              Other, 0x108bbe440, {{-39.0, 756.0}, {36.0, 3.0}}
+            Other, 0x108bbe580, {{369.0, 62.0}, {30.0, 700.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+              Other, 0x108bbe6c0, {{396.0, 23.0}, {3.0, 36.0}}
+            Other, 0x108bbe800, {{0.0, 729.0}, {402.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+              Other, 0x108bbe940, {{-39.0, 756.0}, {36.0, 3.0}}
+          Other, 0x108bbea80, {{24.0, 774.0}, {354.0, 54.0}}
+            Button, 0x108bbee40, {{24.0, 774.0}, {354.0, 54.0}}, label: 'Done'
+              StaticText, 0x108bbef80, {{180.0, 790.7}, {41.7, 20.3}}, label: 'Done'
+Path to element:
+ →Application, 0x108bbf480, pid: 24884, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x108bbd7c0, pid: 24884, label: 'Local PDF'
+  }
