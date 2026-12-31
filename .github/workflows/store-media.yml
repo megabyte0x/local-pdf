@@ -46,7 +46,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { key: explore-iphone, device: 'iPhone 17 Pro', runner: macos-26 }
+          - { key: ex-a, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testTabs testReader testCompress' }
+          - { key: ex-b, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testSign testMerge testImages' }
+          - { key: ex-c, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testOCR testScan testExtract' }
+          - { key: ex-d, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testSplit testRotate testDelete testWatermark' }
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
@@ -66,14 +69,6 @@ jobs:
             -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > /tmp/build.log 2>&1 \
             || { grep -E 'error:|FAILED' /tmp/build.log | head -40; tail -20 /tmp/build.log; exit 1; }
       - name: Take the pictures
-        run: bash store-media/run.sh '${{ matrix.device }}' '${{ matrix.key }}'
-      - if: always()
-        name: Put the pictures on their own scratch branch
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p /tmp/out && cd /tmp/out && git init -q -b out && git add -A
-          git -c user.name='Store media' -c user.email='actions@users.noreply.github.com' \
-            commit -qm 'Pictures of ${{ matrix.key }} from ${{ github.sha }}'
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" \
-            'out:refs/heads/claude/store-media-out-${{ matrix.key }}'
+        run: bash store-media/run.sh '${{ matrix.device }}' '${{ matrix.key }}' '${{ matrix.tests }}'
