@@ -1,0 +1,61 @@
+10:48:43 boot iPhone 17 Pro
+10:51:13 booted
+10:54:08 gave up: 120 xcrun simctl addmedia 89C9088F-FD86-46BB-A05D-33C7DAB7E05B /tmp/samples/scan-3.jpg /tmp/samples/scan-2.jpg /tmp/samples/scan-1.jpg
+10:54:08 media in
+10:55:38 gave up: 90 xcrun simctl launch 89C9088F-FD86-46BB-A05D-33C7DAB7E05B com.apple.DocumentsApp
+10:55:46 files app
+10:55:47 files ready
+10:56:48 gave up: 60 xcrun simctl terminate 89C9088F-FD86-46BB-A05D-33C7DAB7E05B com.apple.DocumentsApp
+ %CPU COMM
+ 62.7 diagnosticd
+ 40.3 diagnosticd
+ 21.0 dasd
+ 12.7 apsd
+ 12.1 (diskutil)
+ 10.0 provjobd2982895346
+  7.0 diskarbitrationd
+  4.1 launchd
+  2.8 logd
+  2.7 authd
+  2.0 logd_helper
+  1.9 trustd
+  1.0 powerd
+  1.0 cloudd
+  0.9 storagekitd
+  0.9 trustd
+  0.9 dasd
+  0.8 securityd
+10:59:53 load 486
+11:00:11 load 450
+11:00:28 load 380
+11:00:45 load 327
+11:01:02 load 287
+11:01:20 load 229
+11:01:37 load 187
+11:01:54 load 143
+11:02:11 load 114
+11:02:27 load 89
+11:02:44 load 68
+11:03:01 load 57
+ %CPU COMM
+ 23.8 diagnosticd
+ 23.2 diskimagesiod
+ 18.0 apsd
+ 12.6 diagnosticd
+  7.9 sysdiagnosed
+  7.8 nsurlsessiond
+  6.5 fseventsd
+  6.3 deleted
+  5.7 proactiveeventtrackerd
+  5.3 assistantd
+  4.6 triald
+  3.8 com.apple.StreamingUnzipService.privileged
+  3.6 sirittsd
+  3.4 triald_system
+  3.4 dasd
+  3.2 MTLAssetUpgraderD
+  2.2 ScreenTimeAgent
+  2.0 accessoryupdaterd
+11:03:23 recording 1798715003.644879000
+11:03:23 tests: testFilmSign testForms testStamps
+11:12:32 done

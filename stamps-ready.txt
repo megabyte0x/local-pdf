@@ -1,0 +1,159 @@
+Attributes: Application, 0x110aa3340, pid: 44722, label: 'Local PDF'
+Element subtree:
+ →Application, 0x110aa3340, pid: 44722, label: 'Local PDF'
+    Window (Main), 0x110aa3840, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x110aa3d40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x110aa1900, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x110aa3700, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x110aa1a40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x110aa1680, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x110aa3c00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x110aa3ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x110aa3980, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Add stamps'
+                    Button, 0x110aa3e80, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x110aa3480, {{153.3, 73.7}, {95.0, 20.7}}, label: 'Add stamps'
+                  Other, 0x110aa3200, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x110aa2940, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x110aa0dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x110aa0f00, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x110aa0c80, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x110aa1180, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x110aa12c0, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x110aa1400, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x110aa1040, {{0.0, 116.0}, {402.0, 724.0}}
+                                    Other, 0x110aa0640, {{0.0, 116.0}, {402.0, 1296.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x110aa35c0, {{33.0, 159.0}, {336.0, 32.0}}, label: 'Add Stamps', value: 1, Focused
+                                        StaticText, 0x110aa1540, {{33.0, 158.0}, {144.0, 33.0}}, label: 'Add Stamps', value: Add Stamps, Focused
+                                      Other, 0x110aa17c0, {{33.0, 198.0}, {336.0, 49.0}}, Focused
+                                        StaticText, 0x110aa0280, {{33.0, 200.0}, {301.0, 46.0}}, label: 'Add image stamps to your PDF using the annotation toolbar.', value: Add image stamps t..., Focused
+                                      Other, 0x110aa0000, {{33.0, 270.0}, {336.0, 21.0}}, label: 'Stamp Username', Focused
+                                        StaticText, 0x110aa2d00, {{33.0, 271.0}, {114.0, 20.0}}, label: 'Stamp Username', value: Stamp Username, Focused
+                                      TextField, 0x110aa30c0, {{33.0, 298.0}, {336.0, 43.0}}, label: 'Stamp Username', placeholderValue: 'Enter your name (for stamps)', value: Enter your name (f..., Focused
+                                      Other, 0x110aa2f80, {{33.0, 344.0}, {336.0, 17.0}}, Focused
+                                        StaticText, 0x110aa2e40, {{33.0, 344.0}, {246.0, 17.0}}, label: 'This name will appear on stamps you create.', value: This name will app..., Focused
+                                      StaticText, 0x110aa0140, {{182.0, 416.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x110aa2bc0, {{78.0, 464.0}, {246.0, 21.0}}, Focused
+                                        StaticText, 0x110aa2a80, {{78.0, 465.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x110aa03c0, {{180.0, 492.0}, {42.0, 17.0}}, Focused
+                                        StaticText, 0x110aa1f40, {{180.0, 492.0}, {42.0, 17.0}}, label: 'PDF file', value: PDF file, Focused
+                                      Other, 0x110aa21c0, {{108.0, 508.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x110aa26c0, {{108.0, 508.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x110aa0500, {{35.0, 378.0}, {332.0, 189.0}}, label: 'Choose File', value: Studio ren…ement.pdf, Focused
+                                      Other, 0x110aa0780, {{46.0, 597.0}, {270.0, 21.0}}, Focused
+                                        StaticText, 0x110aa08c0, {{46.0, 598.0}, {186.0, 20.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre..., Focused
+                                      Other, 0x110aa2300, {{46.0, 617.0}, {270.0, 21.0}}, Focused
+                                        StaticText, 0x110aa2580, {{46.0, 618.0}, {49.0, 20.0}}, label: '43.6 KB', value: 43.6 KB, Focused
+                                      Button, 0x110aa2440, {{324.0, 601.0}, {32.0, 33.0}}, label: 'Remove file', Focused
+                                      Other, 0x110aa2080, {{50.0, 687.0}, {86.0, 57.0}}, label: 'Stamp Editor', value: 2, Focused
+                                        StaticText, 0x110aa1cc0, {{50.0, 689.0}, {57.0, 53.0}}, label: 'Stamp Editor', value: Stamp Editor, Focused
+                                      Other, 0x110aa1e00, {{135.0, 699.0}, {218.0, 33.0}}, Focused
+                                        StaticText, 0x110aa0b40, {{135.0, 699.0}, {209.0, 33.0}}, label: 'Use the toolbar's image stamp tool to place stamps.', value: Use the toolbar's ..., Focused
+                                      Other, 0x110aa0a00, {{34.0, 756.0}, {334.0, 502.0}}, Focused
+                                        Other, 0x110898500, {{34.0, 756.0}, {334.0, 501.0}}, Focused
+                                          Other, 0x1108988c0, {{34.0, 756.0}, {350.0, 501.5}}, Focused
+                                            Button, 0x110898000, {{36.0, 758.0}, {28.0, 28.0}}, label: 'Toggle Sidebar', Focused
+                                            Button, 0x110898780, {{66.0, 758.0}, {28.0, 28.0}}, label: 'Find', Focused
+                                            TextField, 0x110898280, {{95.0, 759.0}, {56.0, 27.0}}, label: 'Page', value: 1, Focused
+                                            StaticText, 0x110898640, {{156.0, 764.0}, {21.0, 16.0}}, label: 'of ⁨1⁩', value: of ⁨1⁩, Focused
+                                            Button, 0x1108983c0, {{354.0, 758.0}, {28.0, 28.0}}, label: 'Tools', Focused
+                                            Button, 0x110898140, {{240.0, 758.0}, {29.0, 28.0}}, label: 'Zoom Out', Focused
+                                            Button, 0x106f13700, {{269.0, 758.0}, {29.0, 28.0}}, label: 'Zoom In', Focused
+                                            Other, 0x106f13c00, {{39.0, 808.1}, {520.0, 34.0}}, Focused
+                                              Other, 0x106f13480, {{39.0, 808.1}, {34.0, 34.0}}, label: 'Select', Focused
+                                                Other, 0x106f13340, {{40.0, 809.1}, {32.0, 32.0}}, Focused
+                                                  Image, 0x106f13980, {{50.0, 816.1}, {12.0, 19.0}}, Focused
+                                              Other, 0x106f135c0, {{75.0, 808.1}, {41.0, 34.0}}, label: 'Rectangle', Focused
+                                                Other, 0x106f13d40, {{76.0, 809.1}, {39.0, 32.0}}, Focused
+                                                  Image, 0x106f13e80, {{86.0, 816.1}, {19.0, 19.0}}, Focused
+                                              Other, 0x106f13840, {{118.0, 808.1}, {41.0, 34.0}}, label: 'Circle', Focused
+                                                Other, 0x106f13ac0, {{119.0, 809.1}, {39.0, 32.0}}, Focused
+                                                  Image, 0x106219180, {{129.0, 816.1}, {19.0, 19.0}}, Focused
+                                              Other, 0x106219900, {{161.0, 808.1}, {41.0, 34.0}}, label: 'Note', Focused
+                                                Other, 0x106218280, {{162.0, 809.1}, {39.0, 32.0}}, Focused
+                                                  Image, 0x106218f00, {{172.0, 816.1}, {19.0, 19.0}}, Focused
+                                              Other, 0x106218dc0, {{204.0, 808.1}, {41.0, 34.0}}, label: 'Arrow', Focused
+                                                Other, 0x10621a580, {{205.0, 809.1}, {39.0, 32.0}}, Focused
+                                                  Image, 0x106218c80, {{215.0, 816.1}, {19.0, 19.0}}, Focused
+                                              Other, 0x106218640, {{247.0, 808.1}, {47.0, 34.0}}, label: 'Cloud', Focused
+                                                Other, 0x10621aa80, {{248.0, 809.1}, {45.0, 32.0}}, Focused
+                                                  Image, 0x10621ad00, {{258.0, 816.1}, {25.0, 19.0}}, Focused
+                                              Other, 0x10621bc00, {{296.0, 808.1}, {41.0, 34.0}}, label: 'Free Hand', Focused
+                                                Other, 0x10621bac0, {{297.0, 809.1}, {39.0, 32.0}}, Focused
+                                                  Image, 0x10621ae40, {{307.0, 816.1}, {19.0, 19.0}}, Focused
+                                              Other, 0x106219680, {{339.0, 808.1}, {43.0, 34.0}}, label: 'Free Highlight', Focused
+                                                Other, 0x10621a440, {{340.0, 809.1}, {41.0, 32.0}}, Focused
+                                                  Image, 0x106218b40, {{350.0, 816.1}, {21.0, 19.0}}, Focused
+                                              Other, 0x106218000, {{384.0, 808.1}, {37.0, 34.0}}, label: 'Text', Focused
+                                                Other, 0x10621b0c0, {{385.0, 809.1}, {35.0, 32.0}}, Focused
+                                                  Image, 0x1062183c0, {{395.0, 816.1}, {15.0, 19.0}}, Focused
+                                              Other, 0x106219f40, {{422.0, 808.1}, {46.0, 34.0}}, label: 'Signature', Focused
+                                                Other, 0x106218a00, {{422.0, 809.1}, {45.0, 32.0}}, Focused
+                                                  Other, 0x10621b480, {{423.0, 809.1}, {44.0, 32.0}}, Focused
+                                                    Image, 0x106219a40, {{433.0, 816.1}, {24.0, 19.0}}, Focused
+                                              Other, 0x10621a080, {{470.0, 808.1}, {41.0, 34.0}}, label: 'Stamp', Focused
+                                                Other, 0x10621b200, {{471.0, 809.1}, {39.0, 32.0}}, Focused
+                                                  Other, 0x1062188c0, {{471.0, 809.1}, {39.0, 32.0}}, Focused
+                                                    Image, 0x10621bd40, {{481.0, 816.1}, {19.0, 19.0}}, Focused
+                                              Other, 0x10621a1c0, {{513.0, 808.1}, {41.0, 34.0}}, label: 'Color', Focused
+                                                Other, 0x10621abc0, {{514.0, 809.1}, {39.0, 32.0}}, Focused
+                                                  Image, 0x10621a800, {{524.0, 816.1}, {19.0, 19.0}}, Focused
+                                            Other, 0x106219040, {{563.0, 810.1}, {2.0, 30.0}}, Focused
+                                            Other, 0x106219b80, {{574.0, 808.1}, {87.0, 34.0}}, Focused
+                                              Other, 0x106219cc0, {{574.0, 808.1}, {39.0, 34.0}}, label: 'Save', Focused
+                                                Other, 0x106219e00, {{575.0, 809.1}, {37.0, 32.0}}, Focused
+                                                  Image, 0x10621a940, {{585.0, 816.1}, {17.0, 19.0}}, Focused
+                                              Other, 0x1062192c0, {{615.0, 808.1}, {41.0, 34.0}}, label: 'Export', Focused
+                                                Other, 0x106219540, {{615.0, 809.1}, {40.0, 32.0}}, Focused
+                                                  Other, 0x10621b5c0, {{616.0, 809.1}, {39.0, 32.0}}, Focused
+                                                    Image, 0x1062197c0, {{626.0, 816.1}, {19.0, 19.0}}, Focused
+                                            Other, 0x106218140, {{329.0, 808.1}, {45.0, 34.0}}, Focused
+                                              Other, 0x106218780, {{329.0, 808.1}, {40.0, 34.0}}, Focused
+                                                Other, 0x10621b980, {{330.0, 809.1}, {38.0, 32.0}}, Focused
+                                                  Image, 0x106218500, {{340.0, 816.1}, {18.0, 19.0}}, Focused
+                                            Other, 0x10621be80, {{34.0, 863.1}, {350.0, 394.4}}, Focused
+                                              Other, 0x10621b700, {{45.0, 864.1}, {328.0, 457.5}}, label: 'Page ⁨1⁩, region', Focused
+                                                Other, 0x106219400, {{54.0, 873.1}, {310.0, 439.4}}, Focused
+                                                  StaticText, 0x10621b840, {{83.0, 899.1}, {130.0, 28.0}}, label: 'Studio rental', value: Studio rental, Focused
+                                                  StaticText, 0x10621a300, {{83.0, 923.2}, {111.0, 28.0}}, label: 'agreement', value: agreement, Focused
+                                                  StaticText, 0x102fde6c0, {{83.0, 966.2}, {55.0, 13.0}}, label: '1. The studio', value: 1. The studio, Focused
+                                                  StaticText, 0x102fdd2c0, {{83.0, 979.2}, {245.0, 12.0}}, label: 'A ground floor room of 24 square metres with north light, one sink', value: A ground floor roo..., Focused
+                                                  StaticText, 0x102fdf480, {{83.0, 991.2}, {75.0, 12.0}}, label: 'and shared storage.', value: and shared storage., Focused
+                                                  StaticText, 0x102fdef80, {{83.0, 1010.3}, {36.0, 13.0}}, label: '2. Dates', value: 2. Dates, Focused
+                                                  StaticText, 0x102fddcc0, {{83.0, 1023.3}, {242.0, 12.0}}, label: 'From 1 March to 31 August. Either side can end it with four weeks', value: From 1 March to 31..., Focused
+                                                  StaticText, 0x102fdd900, {{83.0, 1035.3}, {35.0, 12.0}}, label: 'of notice.', value: of notice., Focused
+                                                  StaticText, 0x102fdcdc0, {{83.0, 1054.3}, {32.0, 13.0}}, label: '3. Care', value: 3. Care, Focused
+                                                  StaticText, 0x102fdd180, {{83.0, 1067.3}, {247.0, 12.0}}, label: 'Leave the room clean and tell the owner early if something breaks.', value: Leave the room cle..., Focused
+                                                  StaticText, 0x102fdea80, {{83.0, 1086.3}, {33.0, 13.0}}, label: '4. Keys', value: 4. Keys, Focused
+                                                  StaticText, 0x102fdf840, {{83.0, 1099.3}, {250.0, 12.0}}, label: 'Two keys are handed over on the first day and returned on the last.', value: Two keys are hande..., Focused
+                                                  StaticText, 0x102fdf5c0, {{83.0, 1183.4}, {73.0, 11.0}}, label: 'Signed by the tenant', value: Signed by the tenant, Focused
+                                                  StaticText, 0x102fdde00, {{83.0, 1247.5}, {31.0, 11.0}}, label: 'Signature', value: Signature, Focused
+                                                  StaticText, 0x102fded00, {{251.0, 1247.5}, {16.0, 11.0}}, label: 'Date', value: Date, Focused
+                                                  Other, 0x102fddb80, {{54.0, 873.1}, {310.0, 10.0}}, Focused
+                                              Other, 0x102fdc500, {{34.0, 863.1}, {350.0, 10.0}}, Focused
+                                            Other, 0x102fde080, {{34.0, 756.0}, {350.0, 10.0}}, Focused
+                                            Other, 0x102fdfac0, {{34.0, 756.0}, {334.0, 10.0}}, Focused
+                                      Button, 0x102fde1c0, {{33.0, 1282.0}, {336.0, 49.0}}, label: 'Save Stamped PDF', Focused
+                            Other, 0x102fdfc00, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x102fdf0c0, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x102fddf40, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x102fdd7c0, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x102fde800, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x102fdd040, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x102fdca00, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x102fdf700, {{31.0, 834.0}, {340.0, 3.0}}
+                  Toolbar, 0x102fdebc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x102fde440, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x102fdfe80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x102fdf200, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x102fdf340, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x102fdd400, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x102fdee40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102fde940, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102fde580, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x110aa3340, pid: 44722, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x102fdfd40, pid: 44722, label: 'Local PDF'
+  }
