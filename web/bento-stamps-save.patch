@@ -1,0 +1,25 @@
+--- a/src/js/logic/add-stamps.ts
++++ b/src/js/logic/add-stamps.ts
+@@ -328,15 +328,11 @@
+         const result = extensionInstance.exportPdf();
+         if (result && typeof result.then === 'function') {
+-          result
+-            .then(() => {
+-              // Reset state after successful export
+-              setTimeout(() => resetState(), 500);
+-            })
+-            .catch((err: unknown) => {
+-              console.error(
+-                'Error while exporting stamped PDF via annotation extension:',
+-                err
+-              );
+-            });
++          // The viewer stays open: closing it would cut off the save.
++          result.catch((err: unknown) => {
++            console.error(
++              'Error while exporting stamped PDF via annotation extension:',
++              err
++            );
++          });
+         }
+         return;
