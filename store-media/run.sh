@@ -34,9 +34,9 @@ only=(); for t in $tests; do only+=("-only-testing:StoreMedia/StoreMedia/$t"); d
 say "tests: $tests"
 xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug \
   -destination "id=$udid" -derivedDataPath /tmp/dd -parallel-testing-enabled NO "${only[@]}" \
-  -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 240 \
+  -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300 \
   > $out/test.log 2>&1 || true
 kill $pusher || true; wait $pusher 2>/dev/null || true
 say done
-grep -E 'MISSING|SAVE |Test Case.*(passed|failed)|error:' $out/test.log | cut -c1-240 > $out/summary.txt || true
+grep -E 'MISSING|EMPTY|PICKED|SAVE |Test Case.*(passed|failed)|error:' $out/test.log | cut -c1-240 > $out/summary.txt || true
 cat $out/summary.txt; publish

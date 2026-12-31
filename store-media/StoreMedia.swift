@@ -78,16 +78,24 @@ final class StoreMedia: XCTestCase {
     func start(_ doc: String, _ label: String, _ ready: String) {
         open(doc); tap(label); reveal(web(ready, .any), ready); pause(2)
     }
-    /// Chooses files in the system picker by name.
-    func pick(_ names: [String], _ name: String) {
-        pause(3); shot(name + "-picker", tree: true)
-        if !text(names[0]).waitForExistence(timeout: 3) {
-            tap("Browse", wait: 2); pause(1); tapText("On My iP", wait: 3); pause(2)
-            shot(name + "-picker2", tree: true)
+    /// Chooses files in the system picker by name, and stays until the picker has gone.
+    func pick(_ names: [String], _ name: String, many: Bool = false) {
+        func cell(_ n: String) -> XCUIElement { app.cells["\(n), pdf"].firstMatch }
+        let first = cell(names[0])
+        if !first.waitForExistence(timeout: 8) {
+            let browse = app.buttons["Browse"].firstMatch
+            if browse.waitForExistence(timeout: 20) { press(browse); pause(2) }
+            if !first.waitForExistence(timeout: 6) { tapText("On My iP", wait: 4) }
         }
-        for n in names { tapText(n, wait: 4); pause(0.7) }
-        if names.count > 1 || app.buttons["Open"].exists { tap("Open", wait: 3) }
-        pause(4)
+        guard first.waitForExistence(timeout: 25) else { NSLog("MISSING picker %@", name); shot(name + "-picker", tree: true); return }
+        pause(1.5); shot(name + "-picker")
+        for n in names { cell(n).tap(); pause(1) }
+        for _ in 0..<6 {
+            if many { let open = app.buttons["Open"].firstMatch; if open.waitForExistence(timeout: 5) { press(open) } }
+            pause(3); if !first.exists { NSLog("PICKED %@", name); return }
+            if !many { first.tap() }
+        }
+        NSLog("MISSING pick %@", name)
     }
     /// Accepts the system "save to Files" sheet.
     func save(_ name: String, wait: Double = 40) {
@@ -117,10 +125,24 @@ final class StoreMedia: XCTestCase {
         reveal(web("Compress PDF", .button), "Compress button"); shot("compress-button", tree: true)
         tapWeb("Compress PDF"); save("compress")
     }
-    func testSign() { start("Studio rental agreement", "Sign", "Sign PDF"); pause(12); shot("sign-page", tree: true) }
+    func testSign() {
+        start("Studio rental agreement", "Sign", "Sign PDF"); pause(6)
+        if web("Choose File", .button).exists && !web("Studio rental agreement.pdf", .staticText).exists {
+            NSLog("EMPTY sign on first open"); shot("sign-empty")
+            app.navigationBars.buttons.firstMatch.tap(); pause(1); tap("Actions"); pause(1.5); tap("Sign"); pause(10)
+        }
+        shot("sign-page", tree: true); app.swipeUp(); pause(3); shot("sign-page2", tree: true)
+    }
+    func testDark() {
+        app.launch(); tap("Settings"); pause(1); tap("Dark"); pause(1.5); shot("dark-settings")
+        tap("Home"); pause(1.5); shot("dark-home"); tap("Tools"); pause(1.5); shot("dark-tools")
+        open("Mountain photo book"); shot("dark-actions"); tap("Convert to images"); reveal(web("Convert to images"), "dark images"); shot("dark-images")
+        app.terminate(); app.launch(); tap("Settings"); tap("System")
+    }
+    func testOrganize() { file("Organize pages", "Balcony garden guide", "organize") }
     func testMerge() {
         start("Balcony garden guide", "Merge with another PDF", "Add More Files"); shot("merge-page", tree: true)
-        tapWeb("Add More Files"); pick(["Bakery report"], "merge"); shot("merge-two", tree: true)
+        tapWeb("Add More Files"); pick(["Bakery report"], "merge", many: true); shot("merge-two", tree: true)
         tapWeb("Page Mode"); pause(6); shot("merge-pages", tree: true)
         tapWeb("Merge PDFs"); save("merge")
     }
@@ -138,8 +160,11 @@ final class StoreMedia: XCTestCase {
         tap("Add pages"); pause(1); tap("Import Photos"); pause(8); shot("scan-picker", tree: true)
     }
     func file(_ title: String, _ doc: String, _ name: String) {
-        tool(title); tapWeb("Choose File"); if !text("Recents").exists { tapWeb("Choose Files", wait: 3) }
-        pick([doc], name); pause(3); shot(name + "-ready", tree: true)
+        tool(title)
+        let input = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Choose File'")).firstMatch
+        guard reveal(input, "file input") else { return }
+        let many = input.label == "Choose Files"; pause(2); press(input)
+        pick([doc], name, many: many); pause(5); shot(name + "-ready", tree: true)
     }
     func testExtract() { file("Extract pages", "Balcony garden guide", "extract"); fill("2-3"); tapWeb("Extract & Download ZIP"); save("extract") }
     func testSplit() { file("Split PDF", "Balcony garden guide", "split"); fill("1-2"); tapWeb("Split PDF"); save("split") }

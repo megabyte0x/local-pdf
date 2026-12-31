@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: store-media-2
+  group: store-media-3
   cancel-in-progress: true
 jobs:
   web:
@@ -46,10 +46,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { key: ex-a, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testTabs testReader testCompress' }
-          - { key: ex-b, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testSign testMerge testImages' }
-          - { key: ex-c, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testOCR testScan testExtract' }
-          - { key: ex-d, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testSplit testRotate testDelete testWatermark' }
+          - { key: e1, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testSign testMerge' }
+          - { key: e2, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testExtract testSplit' }
+          - { key: e3, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testRotate testDelete testOrganize' }
+          - { key: e4, device: 'iPhone 17 Pro', runner: macos-26, tests: 'testDark testWatermark' }
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
