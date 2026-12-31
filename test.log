@@ -1,0 +1,272 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=6EACB310-3FF1-4853-8E04-061472EBB19A -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testFilmSign" -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 09:44:02.639 xcodebuild[25225:72345] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:44:15.548016+0000 StoreMedia-Runner[26153:74543] [Default] Running tests...
+2026-12-31 09:44:15.956668+0000 StoreMedia-Runner[26153:74543] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+objc[26153]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6jMUhg/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108108310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.6jMUhg/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10813c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 09:44:22.599.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 09:44:22.602.
+Test Suite 'StoreMedia' started at 2026-12-31 09:44:22.602.
+Test Case '-[StoreMedia.StoreMedia testFilmSign]' started.
+    t =     0.02s Start Test at 2026-12-31 09:44:22.620
+    t =     0.07s Set Up
+    t =     0.07s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =     0.07s     Launch com.megabyte0x.localpdf
+2026-12-31 09:44:23.530 xcodebuild[25225:72345] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 09:44:23.530 xcodebuild[25225:72345] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 09:44:23.655 xcodebuild[25225:72345] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     3.92s         Setting up automation session
+    t =     7.44s         Wait for com.megabyte0x.localpdf to idle
+    t =    14.60s Waiting 8.0s for Any (First Match) to exist
+    t =    15.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.65s         Checking existence of `Any (First Match)`
+    t =    15.75s Tap Any (First Match)
+    t =    15.75s     Wait for com.megabyte0x.localpdf to idle
+    t =    15.76s     Find the Any (First Match)
+    t =    15.82s     Check for interrupting elements affecting "Sign" Button
+    t =    15.98s         Wait for com.apple.springboard to idle
+    t =    16.11s     Synthesize event
+    t =    16.55s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.78s Waiting 45.0s for Any (First Match) to exist
+    t =    18.82s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.82s         Checking existence of `Any (First Match)`
+    t =    19.33s         Capturing element debug description
+    t =    19.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.85s         Checking existence of `Any (First Match)`
+    t =    19.93s         Capturing element debug description
+    t =    20.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.79s         Checking existence of `Any (First Match)`
+    t =    20.85s         Capturing element debug description
+    t =    21.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.79s         Checking existence of `Any (First Match)`
+    t =    21.84s         Capturing element debug description
+    t =    22.80s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.80s         Checking existence of `Any (First Match)`
+    t =    23.42s         Capturing element debug description
+    t =    23.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.86s         Checking existence of `Any (First Match)`
+    t =    25.11s Find the Any (First Match)
+    t =    25.37s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    33.42s Waiting 20.0s for StaticText (First Match) to exist
+    t =    34.45s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    34.45s         Checking existence of `StaticText (First Match)`
+    t =    34.54s Waiting 60.0s for Any (First Match) to exist
+    t =    35.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.59s         Checking existence of `Any (First Match)`
+    t =    38.96s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    39.62s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    39.69s Waiting 45.0s for Any (First Match) to exist
+    t =    40.74s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.74s         Checking existence of `Any (First Match)`
+    t =    40.82s Find the Any (First Match)
+    t =    40.95s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    40.98s Find the Any (First Match)
+    t =    41.13s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.75] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.75] -> (0.0, -330.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    41.13s     Wait for com.megabyte0x.localpdf to idle
+    t =    41.14s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    41.20s     Check for interrupting elements affecting "Local PDF" Application
+    t =    41.29s         Wait for com.apple.springboard to idle
+    t =    41.32s     Synthesize event
+    t =    41.35s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    41.39s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    41.46s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    41.56s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    41.61s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    42.92s     Wait for com.megabyte0x.localpdf to idle
+    t =    44.47s Tap Any (First Match)[0.50, 0.50]
+    t =    44.47s     Wait for com.megabyte0x.localpdf to idle
+    t =    44.68s     Find the Any (First Match)
+    t =    44.76s     Check for interrupting elements affecting "Add signature" Other
+    t =    44.82s         Wait for com.apple.springboard to idle
+    t =    44.84s     Synthesize event
+    t =    44.85s         Find the "Add signature" Other
+    t =    44.97s         Find the "Add signature" Other
+    t =    45.08s         Find the "Add signature" Other
+    t =    45.46s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.48s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    49.12s Requesting snapshot of accessibility hierarchy for app with pid 26747
+2026-12-31 09:45:11.835699+0000 StoreMedia-Runner[26153:74543] CUT sign menu
+    t =    49.23s Checking existence of `Any (First Match)`
+    t =    49.31s Tap Any (First Match)[0.50, 0.50]
+    t =    49.31s     Wait for com.megabyte0x.localpdf to idle
+    t =    49.32s     Find the Any (First Match)
+    t =    49.45s     Check for interrupting elements affecting "Add new signature" Button
+    t =    49.52s         Wait for com.apple.springboard to idle
+    t =    49.56s     Synthesize event
+    t =    49.58s         Find the "Add new signature" Button
+    t =    49.73s         Find the "Add new signature" Button
+    t =    49.86s         Find the "Add new signature" Button
+    t =    50.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    53.01s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    53.51s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    53.60s Waiting 10.0s for TextField (First Match) to exist
+    t =    54.65s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    54.65s         Checking existence of `TextField (First Match)`
+    t =    54.74s Tap TextField (First Match)[0.50, 0.50]
+    t =    54.74s     Wait for com.megabyte0x.localpdf to idle
+    t =    54.74s     Find the TextField (First Match)
+    t =    54.83s     Check for interrupting elements affecting "Type your signature" TextField
+    t =    54.89s         Wait for com.apple.springboard to idle
+    t =    54.91s     Synthesize event
+    t =    54.92s         Find the "Type your signature" TextField
+    t =    55.05s         Find the "Type your signature" TextField
+    t =    55.18s         Find the "Type your signature" TextField
+    t =    55.59s     Wait for com.megabyte0x.localpdf to idle
+    t =    58.44s Type 'Mira Lane' into Target Application 'com.megabyte0x.localpdf'
+    t =    58.44s     Wait for com.megabyte0x.localpdf to idle
+    t =    58.44s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    58.50s     Check for interrupting elements affecting "Local PDF" Application
+    t =    58.56s         Wait for com.apple.springboard to idle
+    t =    58.59s     Synthesize event
+    t =    59.03s     Wait for com.megabyte0x.localpdf to idle
+    t =    60.36s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    61.13s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    61.24s Checking existence of `"Done" Button`
+2026-12-31 09:45:23.959195+0000 StoreMedia-Runner[26153:74543] CUT sign typed
+    t =    61.36s Tap Button (First Match)[0.50, 0.50]
+    t =    61.36s     Wait for com.megabyte0x.localpdf to idle
+    t =    61.36s     Find the Button (First Match)
+    t =    61.68s     Check for interrupting elements affecting "Add" Button
+    t =    61.77s         Wait for com.apple.springboard to idle
+    t =    61.80s     Synthesize event
+    t =    61.81s         Find the "Add" Button
+    t =    62.27s         Find the "Add" Button
+    t =    62.50s         Find the "Add" Button
+    t =    63.05s     Wait for com.megabyte0x.localpdf to idle
+    t =    66.77s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    67.64s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    67.76s Checking existence of `Any (First Match)`
+    t =    67.85s Checking existence of `StaticText (First Match)`
+    t =    67.96s Find the StaticText (First Match)
+    t =    68.06s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    68.12s Find the Any (First Match)
+    t =    68.23s Find the "Signature" StaticText
+    t =    68.34s Find the "Signature" StaticText
+2026-12-31 09:45:31.063625+0000 StoreMedia-Runner[26153:74543] CUT sign drag
+    t =    68.46s Press Target Application 'com.megabyte0x.localpdf'[0.00, 0.00] -> (516.0, 690.0) for 0.4 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.00, 0.00] -> (249.8, 966.4) with velocity of 260.00 pixels per second, and then hold for 0.4 seconds 
+    t =    68.46s     Wait for com.megabyte0x.localpdf to idle
+    t =    68.47s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    68.51s     Check for interrupting elements affecting "Local PDF" Application
+    t =    68.55s         Wait for com.apple.springboard to idle
+    t =    68.57s     Synthesize event
+    t =    68.58s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    68.62s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    68.66s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    68.70s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    68.75s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    71.33s     Wait for com.megabyte0x.localpdf to idle
+    t =    73.08s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    73.85s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    73.96s Press Target Application 'com.megabyte0x.localpdf'[0.02, 0.50] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.02, 0.50] -> (0.0, 70.0) with velocity of 400.00 pixels per second, and then hold for 0.3 seconds 
+    t =    73.96s     Wait for com.megabyte0x.localpdf to idle
+    t =    73.96s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    74.01s     Check for interrupting elements affecting "Local PDF" Application
+    t =    74.06s         Wait for com.apple.springboard to idle
+    t =    74.09s     Synthesize event
+    t =    74.10s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    74.14s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    74.20s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    74.24s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    74.30s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    75.11s     Wait for com.megabyte0x.localpdf to idle
+    t =    76.65s Tap Any (First Match)[0.50, 0.50]
+    t =    76.65s     Wait for com.megabyte0x.localpdf to idle
+    t =    76.89s     Find the Any (First Match)
+    t =    76.99s     Check for interrupting elements affecting "Add signature" Other
+    t =    77.05s         Wait for com.apple.springboard to idle
+    t =    77.08s     Synthesize event
+    t =    77.09s         Find the "Add signature" Other
+    t =    77.19s         Find the "Add signature" Other
+    t =    77.30s         Find the "Add signature" Other
+    t =    77.68s     Wait for com.megabyte0x.localpdf to idle
+    t =    79.94s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    80.56s Requesting snapshot of accessibility hierarchy for app with pid 26747
+2026-12-31 09:45:43.235094+0000 StoreMedia-Runner[26153:74543] CUT sign end
+    t =    80.63s Waiting 45.0s for Button (First Match) to exist
+    t =    81.67s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    81.67s         Checking existence of `Button (First Match)`
+    t =    81.74s Find the Button (First Match)
+    t =    81.84s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    82.29s Tap "Save & Download Signed PDF" Button[0.50, 0.50]
+    t =    82.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    82.29s     Find the "Save & Download Signed PDF" Button
+    t =    82.36s     Check for interrupting elements affecting "Save & Download Signed PDF" Button
+    t =    82.42s         Wait for com.apple.springboard to idle
+    t =    82.44s     Synthesize event
+    t =    82.45s         Find the "Save & Download Signed PDF" Button
+    t =    82.54s         Find the "Save & Download Signed PDF" Button
+    t =    82.63s         Find the "Save & Download Signed PDF" Button
+    t =    83.02s     Wait for com.megabyte0x.localpdf to idle
+    t =    83.07s Waiting 40.0s for "Save" Button to exist
+    t =    84.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =    84.08s         Checking existence of `"Save" Button`
+2026-12-31 09:45:48.296033+0000 StoreMedia-Runner[26153:74543] SAVE sign sheet
+    t =    85.93s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    87.95s Requesting snapshot of accessibility hierarchy for app with pid 26747
+    t =    88.26s Tap "Save" Button
+    t =    88.27s     Wait for com.megabyte0x.localpdf to idle
+    t =    88.27s     Find the "Save" Button
+    t =    90.02s     Check for interrupting elements affecting "Save" Button
+    t =    93.49s         Wait for com.apple.springboard to idle
+    t =    93.86s     Synthesize event
+    t =    93.91s         Scroll element to visible
+    t =    93.92s         Find the "Save" Button
+    t =    94.55s         Computed hit point {-1, -1} after scrolling to visible
+    t =    94.56s         Failed: Not hittable: Button, {{951.0, 176.0}, {28.0, 28.0}}, label: 'Save'
+    t =    95.56s     Retrying `Tap "Save" Button` (attempt #2)
+    t =    95.56s         Wait for com.megabyte0x.localpdf to idle
+    t =    95.57s         Find the "Save" Button
+    t =    95.78s         Check for interrupting elements affecting "Save" Button
+    t =    95.94s             Wait for com.apple.springboard to idle
+    t =    95.96s         Synthesize event
+    t =    95.98s             Scroll element to visible
+    t =    95.98s             Find the "Save" Button
+    t =    96.26s             Computed hit point {-1, -1} after scrolling to visible
+    t =    96.26s             Failed: Not hittable: Button, {{951.0, 176.0}, {28.0, 28.0}}, label: 'Save'
+    t =    97.27s     Retrying `Tap "Save" Button` (attempt #3)
+    t =    97.27s         Wait for com.megabyte0x.localpdf to idle
+    t =    97.28s         Find the "Save" Button
+    t =    97.52s         Check for interrupting elements affecting "Save" Button
+    t =    97.69s             Wait for com.apple.springboard to idle
+    t =    97.72s         Synthesize event
+    t =    97.73s             Scroll element to visible
+    t =    97.73s             Find the "Save" Button
+    t =    97.97s             Computed hit point {-1, -1} after scrolling to visible
+    t =    97.97s             Failed: Not hittable: Button, {{951.0, 176.0}, {28.0, 28.0}}, label: 'Save'
+    t =    97.97s Requesting snapshot of accessibility hierarchy for app with pid 26747
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:105: error: -[StoreMedia.StoreMedia testFilmSign] : Failed to not hittable: Button, {{951.0, 176.0}, {28.0, 28.0}}, label: 'Save'
+    t =    98.50s Tear Down
+Test Case '-[StoreMedia.StoreMedia testFilmSign]' failed (98.825 seconds).
+Test Suite 'StoreMedia' failed at 2026-12-31 09:46:01.445.
+	 Executed 1 test, with 1 failure (0 unexpected) in 98.825 (98.842) seconds
+Test Suite 'StoreMedia.xctest' failed at 2026-12-31 09:46:01.445.
+	 Executed 1 test, with 1 failure (0 unexpected) in 98.825 (98.843) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 09:46:01.446.
+	 Executed 1 test, with 1 failure (0 unexpected) in 98.825 (98.847) seconds
+2026-12-31 09:46:01.770 xcodebuild[25225:72345] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:46:01.777 xcodebuild[25225:72345] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:46:01.982 xcodebuild[25225:72345] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:46:02.100 xcodebuild[25225:72345] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:46:02.100 xcodebuild[25225:72345] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:46:02.102 xcodebuild[25225:72345] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:46:19.176 xcodebuild[25225:72345] [MT] IDETestOperationsObserverDebug: 137.827 elapsed -- Testing started completed.
+2026-12-31 09:46:19.176 xcodebuild[25225:72345] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 09:46:19.177 xcodebuild[25225:72345] [MT] IDETestOperationsObserverDebug: 137.827 sec, +137.827 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_09-44-01-+0000.xcresult
+
+Failing tests:
+	StoreMedia.testFilmSign()
+
+** TEST EXECUTE FAILED **
+
+Testing started

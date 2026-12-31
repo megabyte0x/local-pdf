@@ -1,0 +1,60 @@
+09:33:18 boot iPad Pro 13-inch (M5)
+09:34:30 booted
+09:38:03 gave up: 120 xcrun simctl addmedia 6EACB310-3FF1-4853-8E04-061472EBB19A /tmp/samples/scan-3.jpg /tmp/samples/scan-2.jpg /tmp/samples/scan-1.jpg
+09:38:05 media in
+09:40:01 gave up: 90 xcrun simctl launch 6EACB310-3FF1-4853-8E04-061472EBB19A com.apple.DocumentsApp
+09:40:09 files app
+09:40:10 files ready
+ %CPU COMM
+ 70.6 ReportCrashService
+ 56.3 ReportCrashService
+ 18.5 diagnosticd
+ 12.0 diagnosticd
+  6.9 apsd
+  5.1 runningboardd
+  5.1 opendirectoryd
+  4.8 tccd
+  3.5 coresymbolicationd
+  2.9 SpringBoard
+  2.7 trustd
+  1.5 amsondevicestoraged
+  1.3 geoanalyticsd
+  1.3 logd
+  1.2 launchd_sim
+  1.0 mediaremoted
+  0.8 trustd
+  0.8 mds
+09:40:32 load 120
+09:40:48 load 97
+09:41:05 load 70
+09:41:22 load 55
+09:41:39 load 45
+09:41:55 load 43
+09:42:12 load 33
+09:42:28 load 26
+09:42:45 load 21
+09:43:02 load 18
+09:43:18 load 14
+09:43:35 load 14
+ %CPU COMM
+ 35.3 diagnosticd
+ 22.1 diagnosticd
+ 20.5 apsd
+  2.8 trustd
+  1.5 securityd
+  1.4 provjobd3030186554
+  1.0 logd
+  0.8 cfprefsd
+  0.6 trustd
+  0.6 com.apple.CoreSimulator.CoreSimulatorService
+  0.5 identityservicesd
+  0.4 symptomsd
+  0.4 SpringBoard
+  0.4 mDNSResponder
+  0.3 dataaccessd
+  0.2 homed
+  0.2 fitcored
+  0.2 configd_sim
+09:43:54 recording 1798710234.734479000
+09:43:54 tests: testFilmSign
+09:46:20 done
