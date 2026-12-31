@@ -1402,8 +1402,9 @@ dialog .dialog-note {
   }
 }
 
-/* Keep store badges inside the smallest supported phone viewport. */
+/* Keep the hero tagline and store badges inside the smallest supported phone viewport. */
 @media (max-width: 360px) {
+  .hero-copy .eyebrow { letter-spacing: .7px; }
   .feature-strip > .wrap {
     font-size: 7px;
     letter-spacing: .6px;
