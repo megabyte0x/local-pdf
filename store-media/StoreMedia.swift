@@ -208,7 +208,11 @@ final class StoreMedia: XCTestCase {
         let first = box.exists ? box : app.webViews.textFields.element(boundBy: 1)
         if reveal(first, "form box") { press(first); pause(1.5); app.typeText("Honey and jam"); pause(1); shot("forms-typed", tree: true) }
         if app.toolbars.buttons["Done"].exists { app.toolbars.buttons["Done"].tap(); pause(1.5) }
-        tapWeb("Save & Download Filled Form"); save("forms")
+        // The iPad has no Done key, only one that hides the keyboard, in its corner.
+        if app.keyboards.firstMatch.exists && app.frame.width > 700 {
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.width - 32, dy: app.frame.height - 46)).tap(); pause(1.5)
+        }
+        shot("forms-before-save", tree: true); tapWeb("Save & Download Filled Form"); save("forms")
     }
     func testStamps() {
         file("Add stamps", "Studio rental agreement", "stamps"); pause(15); shot("stamps-late", tree: true)
