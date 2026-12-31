@@ -5,16 +5,71 @@ on:
     branches: ['claude/app-store-media']
 permissions:
   contents: read
+concurrency:
+  group: store-media
+  cancel-in-progress: true
 jobs:
-  probe:
-    runs-on: xcode-27
-    timeout-minutes: 15
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
-      - name: List the simulators this Mac offers
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: build/ios-assets.tar.gz
+          key: ios-assets-${{ hashFiles('web/**', 'rust/**', 'build-web.sh', 'prepare-web.py', 'android/src/main/java/app/localpdf/Tool.java') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.3'
+      - if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          sw_vers
-          ls /Applications | grep -i xcode
-          xcodebuild -version
-          xcrun simctl list runtimes
-          xcrun simctl list devicetypes | grep -Ei 'iphone (1[678]|duo|air)|ipad pro'
-          command -v xcodegen ffmpeg || true
+          rustup toolchain install --no-self-update
+          bash build-web.sh ios
+          tar -czf build/ios-assets.tar.gz -C build ios-assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-assets
+          path: build/ios-assets.tar.gz
+          compression-level: 0
+          retention-days: 2
+  pictures:
+    needs: web
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { key: iphone-6.3, device: 'iPhone 17 Pro' }
+          - { key: ipad-13, device: 'iPad Pro 13-inch (M5)' }
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ios-assets
+          path: build
+      - name: Build the app
+        run: |
+          tar -xzf build/ios-assets.tar.gz -C build
+          gem list xcodeproj | grep xcodeproj
+          ruby store-media/add-tests.rb
+          xcodebuild build-for-testing -project ios/LocalPDF.xcodeproj -scheme StoreMedia \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
+            -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > /tmp/build.log 2>&1 \
+            || { grep -E 'error:|FAILED' /tmp/build.log | head -40; tail -20 /tmp/build.log; exit 1; }
+      - name: Take the pictures
+        run: bash store-media/run.sh '${{ matrix.device }}' '${{ matrix.key }}'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.key }}
+          path: /tmp/out
+          retention-days: 5
