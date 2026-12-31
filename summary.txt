@@ -1,0 +1,21 @@
+2026-12-31 08:43:01.221249+0000 StoreMedia-Runner[33196:92716] CUT compress actions
+2026-12-31 08:43:22.525975+0000 StoreMedia-Runner[33196:92716] CUT compress page
+2026-12-31 08:43:32.865032+0000 StoreMedia-Runner[33196:92716] CUT compress run
+2026-12-31 08:44:11.691213+0000 StoreMedia-Runner[33196:92716] SAVE film-compress sheet
+2026-12-31 08:44:37.095561+0000 StoreMedia-Runner[33196:92716] CUT compress result
+Test Case '-[StoreMedia.StoreMedia testFilmCompress]' passed (122.584 seconds).
+2026-12-31 08:44:54.961380+0000 StoreMedia-Runner[33196:92716] CUT open home
+2026-12-31 08:45:11.756712+0000 StoreMedia-Runner[33196:92716] CUT open actions
+2026-12-31 08:45:27.017642+0000 StoreMedia-Runner[33196:92716] CUT open convert
+2026-12-31 08:45:38.361638+0000 StoreMedia-Runner[33196:92716] CUT open images
+2026-12-31 08:45:44.635107+0000 StoreMedia-Runner[33196:92716] CUT open end
+Test Case '-[StoreMedia.StoreMedia testFilmOpen]' passed (62.676 seconds).
+2026-12-31 08:45:58.032861+0000 StoreMedia-Runner[33196:92716] CUT scan home
+2026-12-31 08:46:30.997757+0000 StoreMedia-Runner[33196:92716] CUT scan picker
+2026-12-31 08:46:49.174151+0000 StoreMedia-Runner[33196:92716] CUT scan pages
+2026-12-31 08:46:54.256615+0000 StoreMedia-Runner[33196:92716] CUT scan edit
+2026-12-31 08:46:58.408232+0000 StoreMedia-Runner[33196:92716] CUT scan bw
+2026-12-31 08:47:23.956035+0000 StoreMedia-Runner[33196:92716] SAVE scan sheet
+2026-12-31 08:47:36.490350+0000 StoreMedia-Runner[33196:92716] CUT scan end
+Test Case '-[StoreMedia.StoreMedia testScan]' passed (111.932 seconds).
+** TEST EXECUTE SUCCEEDED **
