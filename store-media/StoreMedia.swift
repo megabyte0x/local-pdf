@@ -106,12 +106,13 @@ final class StoreMedia: XCTestCase {
         if app.buttons["Replace"].exists { app.buttons["Replace"].tap(); pause(1) }
         pause(6); shot(name + "-done", tree: true)
     }
+    /// Opens a tool from the Tools list by scrolling to it.
     func tool(_ title: String) {
-        app.launch(); tap("Tools"); pause(1.5)
-        let field = app.searchFields.firstMatch; if field.waitForExistence(timeout: 4) { field.tap(); field.typeText(title) }
-        pause(1.5); app.cells.containing(NSPredicate(format: "label BEGINSWITH[c] %@", title)).firstMatch.tap(); pause(7)
+        app.launch(); app.buttons["Tools"].firstMatch.tap(); pause(1.5)
+        let row = app.staticTexts[title].firstMatch
+        for _ in 0..<14 where !(row.exists && row.frame.midY < app.frame.height - 130) { app.swipeUp(velocity: 900); pause(0.5) }
+        row.tap()
     }
-
     func fill(_ value: String) {
         let field = app.webViews.textFields.firstMatch
         guard reveal(field, "text field") else { return }

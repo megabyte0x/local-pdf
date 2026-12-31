@@ -6,6 +6,7 @@ device="$1"; key="$2"; tests="${3:-}"
 out=/tmp/out; mkdir -p $out /tmp/samples
 cp store-media/samples/* /tmp/samples/
 say() { echo "$(date -u +%T) $*" | tee -a $out/run.log; }
+limit() { perl -e 'alarm shift; exec @ARGV' "$@" || say "gave up: $2 $3 $4"; }
 publish() {
   ( cd $out; [[ -d .git ]] || git init -q -b out; git add -A
     git -c user.name='Store media' -c user.email='actions@users.noreply.github.com' commit -q --amend -m "$key $GITHUB_SHA" 2>/dev/null ||
@@ -15,11 +16,12 @@ publish() {
 # Without a named runtime, simctl takes the newest that fits the device.
 runtime=""; [[ "$device" == *Duo* ]] && runtime=com.apple.CoreSimulator.SimRuntime.iOS-27-1
 udid=$(xcrun simctl create store "$device" $runtime)
+sudo mdutil -a -i off > /dev/null 2>&1 || true
 say "boot $device"; xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null; say booted; publish
-xcrun simctl status_bar "$udid" override --time 9:41 --batteryState discharging --batteryLevel 100 \
+limit 60 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState discharging --batteryLevel 100 \
   --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
-xcrun simctl addmedia "$udid" /tmp/samples/scan-3.jpg /tmp/samples/scan-2.jpg /tmp/samples/scan-1.jpg
-xcrun simctl launch "$udid" com.apple.DocumentsApp || true; sleep 8
+limit 120 xcrun simctl addmedia "$udid" /tmp/samples/scan-3.jpg /tmp/samples/scan-2.jpg /tmp/samples/scan-1.jpg
+say "media in"; limit 90 xcrun simctl launch "$udid" com.apple.DocumentsApp; sleep 8; say "files app"
 shared=~/Library/Developer/CoreSimulator/Devices/$udid/data/Containers/Shared/AppGroup
 for m in "$shared"/*/.com.apple.mobile_container_manager.metadata.plist; do
   if [[ $(plutil -extract MCMMetadataIdentifier raw "$m") == group.com.apple.FileProvider.LocalStorage ]]; then
@@ -27,7 +29,11 @@ for m in "$shared"/*/.com.apple.mobile_container_manager.metadata.plist; do
     cp /tmp/samples/*.pdf "$(dirname "$m")/File Provider Storage/"; say "files ready"
   fi
 done
-xcrun simctl terminate "$udid" com.apple.DocumentsApp || true
+limit 60 xcrun simctl terminate "$udid" com.apple.DocumentsApp; publish
+# A fresh simulator indexes for minutes; wait until the Mac is calm, so taps and takes are smooth.
+for _ in $(seq 24); do
+  load=$(sysctl -n vm.loadavg | awk '{print int($2)}'); say "load $load"; publish; (( load < 5 )) && break; sleep 15
+done
 export TEST_RUNNER_SHOTS=$out TEST_RUNNER_SAMPLES=/tmp/samples
 only=(); for t in $tests; do only+=("-only-testing:StoreMedia/StoreMedia/$t"); done
 ( while sleep 25; do publish; done ) & pusher=$!
