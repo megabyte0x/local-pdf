@@ -1,0 +1,52 @@
+Attributes: Application, 0x109c92940, pid: 20279, label: 'Local PDF'
+Element subtree:
+ →Application, 0x109c92940, pid: 20279, label: 'Local PDF'
+    Window (Main), 0x109c93d40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x109c93700, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x109c93480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x109c90b40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x109c90640, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x109c92440, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x109c90c80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x109c93c00, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x109c92d00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Page 1'
+                    Button, 0x109c92080, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Scan document'
+                    StaticText, 0x109c930c0, {{175.0, 73.7}, {52.0, 20.7}}, label: 'Page 1'
+                    Button, 0x109c93980, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Rotate right'
+                  Other, 0x109c92e40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x109c935c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x109c93840, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x109c92580, {{20.0, 120.0}, {362.0, 712.0}}
+                          Other, 0x109c91040, {{20.0, 120.0}, {362.0, 515.0}}, label: 'Page crop preview'
+                          SegmentedControl, 0x109c926c0, {{20.0, 641.0}, {362.0, 32.0}}, label: 'Page color'
+                            Button, 0x109c92300, {{20.0, 641.0}, {120.7, 32.0}}, label: 'Color', Selected
+                            Button, 0x109c93e80, {{140.7, 641.0}, {120.7, 32.0}}, label: 'Grayscale'
+                            Button, 0x109c93ac0, {{261.3, 641.0}, {120.7, 32.0}}, label: 'B&W'
+                          Other, 0x109c92bc0, {{20.0, 678.0}, {362.0, 34.0}}
+                            StaticText, 0x109c93340, {{20.0, 678.0}, {65.0, 34.0}}, label: 'Left'
+                            Slider, 0x109c92a80, {{97.0, 678.0}, {285.0, 34.0}}, label: 'Trim left edge', value: 0%
+                          Other, 0x106e35400, {{20.0, 718.0}, {362.0, 34.0}}
+                            StaticText, 0x106e37980, {{20.0, 718.0}, {65.0, 34.0}}, label: 'Top'
+                            Slider, 0x106e37840, {{97.0, 718.0}, {285.0, 34.0}}, label: 'Trim top edge', value: 0%
+                          Other, 0x106e352c0, {{20.0, 758.0}, {362.0, 34.0}}
+                            StaticText, 0x106e37c00, {{20.0, 758.0}, {65.0, 34.0}}, label: 'Right'
+                            Slider, 0x106e37340, {{97.0, 758.0}, {285.0, 34.0}}, label: 'Trim right edge', value: 0%
+                          Other, 0x106e370c0, {{20.0, 798.0}, {362.0, 34.0}}
+                            StaticText, 0x106e37700, {{20.0, 798.0}, {65.0, 34.0}}, label: 'Bottom'
+                            Slider, 0x106e37d40, {{97.0, 798.0}, {285.0, 34.0}}, label: 'Trim bottom edge', value: 0%
+                  Toolbar, 0x106e37480, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x106e37ac0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113737d40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x113737340, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x113737700, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113737980, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x113737ac0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1137375c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113737e80, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x109c92940, pid: 20279, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x113737840, pid: 20279, label: 'Local PDF'
+  }

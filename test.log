@@ -1,0 +1,295 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=203595C2-5E17-4D80-A977-E321E61FDE36 -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testLookLight" "-only-testing:StoreMedia/StoreMedia/testLookDark" "-only-testing:StoreMedia/StoreMedia/testScan" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 14:48:45.826289+0000 StoreMedia-Runner[16712:53103] [Default] Running tests...
+objc[16712]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.UwFJZ2/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a098310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.UwFJZ2/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a04c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 14:48:56.530.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 14:48:56.537.
+Test Suite 'StoreMedia' started at 2026-12-31 14:48:56.538.
+2026-12-31 14:49:01.164 xcodebuild[15058:48828] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 14:49:01.164 xcodebuild[15058:48828] [MT] IDELaunchParametersSnapshot: no debugger version
+Test Case '-[StoreMedia.StoreMedia testLookDark]' started.
+    t =     0.01s Start Test at 2026-12-31 14:48:56.546
+    t =     1.25s Set Up
+    t =     1.25s Open com.megabyte0x.localpdf
+    t =     1.25s     Launch com.megabyte0x.localpdf
+    t =     9.60s         Setting up automation session
+    t =    15.91s         Wait for com.megabyte0x.localpdf to idle
+    t =    18.13s Waiting 8.0s for Any (First Match) to exist
+    t =    19.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.18s         Checking existence of `Any (First Match)`
+    t =    19.50s Tap Any (First Match)
+    t =    19.50s     Wait for com.megabyte0x.localpdf to idle
+    t =    19.52s     Find the Any (First Match)
+    t =    20.00s     Check for interrupting elements affecting "Settings" Button
+    t =    20.37s     Synthesize event
+    t =    20.92s     Wait for com.megabyte0x.localpdf to idle
+    t =    24.03s Waiting 8.0s for Any (First Match) to exist
+    t =    25.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.04s         Checking existence of `Any (First Match)`
+    t =    25.37s Tap Any (First Match)
+    t =    25.37s     Wait for com.megabyte0x.localpdf to idle
+    t =    25.37s     Find the Any (First Match)
+    t =    25.68s     Check for interrupting elements affecting "Dark" Button
+    t =    25.84s     Synthesize event
+    t =    26.22s     Wait for com.megabyte0x.localpdf to idle
+    t =    30.22s Requesting snapshot of accessibility hierarchy for app with pid 17379
+    t =    30.76s Requesting snapshot of accessibility hierarchy for app with pid 17379
+    t =    31.04s Checking existence of `Any (First Match)`
+    t =    31.81s Tap Any (First Match)[0.50, 0.50]
+    t =    31.81s     Wait for com.megabyte0x.localpdf to idle
+    t =    31.82s     Find the Any (First Match)
+    t =    32.27s     Check for interrupting elements affecting "7 days left" StaticText
+    t =    32.44s     Synthesize event
+    t =    32.45s         Find the "7 days left" StaticText
+    t =    32.85s         Find the "7 days left" StaticText
+    t =    33.24s         Find the "7 days left" StaticText
+    t =    34.21s     Wait for com.megabyte0x.localpdf to idle
+    t =    38.63s Requesting snapshot of accessibility hierarchy for app with pid 17379
+    t =    38.70s Requesting snapshot of accessibility hierarchy for app with pid 17379
+    t =    38.73s Tap Button (First Match)
+    t =    38.73s     Wait for com.megabyte0x.localpdf to idle
+    t =    38.73s     Find the Button (First Match)
+    t =    39.91s         Find the Button (First Match) (retry 1)
+    t =    40.99s         Find the Button (First Match) (retry 2)
+    t =    41.19s Requesting snapshot of accessibility hierarchy for app with pid 17379
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:42: error: -[StoreMedia.StoreMedia testLookDark] : Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type NavigationBar` -> `Descendants matching type Button`, given input App element pid: 17379
+    t =    41.86s Tear Down
+Test Case '-[StoreMedia.StoreMedia testLookDark]' failed (42.171 seconds).
+Test Case '-[StoreMedia.StoreMedia testLookLight]' started.
+    t =     0.00s Start Test at 2026-12-31 14:49:38.715
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf
+    t =     0.04s     Launch com.megabyte0x.localpdf
+    t =     0.04s         Terminate com.megabyte0x.localpdf:17379
+2026-12-31 14:49:40.817 xcodebuild[15058:48828] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 14:49:40.818 xcodebuild[15058:48828] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.92s         Setting up automation session
+    t =    10.71s         Wait for com.megabyte0x.localpdf to idle
+    t =    12.66s Waiting 8.0s for Any (First Match) to exist
+    t =    13.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.70s         Checking existence of `Any (First Match)`
+    t =    13.85s Tap Any (First Match)
+    t =    13.85s     Wait for com.megabyte0x.localpdf to idle
+    t =    13.86s     Find the Any (First Match)
+    t =    13.96s     Check for interrupting elements affecting "Settings" Button
+    t =    14.18s     Synthesize event
+    t =    14.50s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.61s Waiting 8.0s for Any (First Match) to exist
+    t =    18.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.64s         Checking existence of `Any (First Match)`
+    t =    18.80s Tap Any (First Match)
+    t =    18.81s     Wait for com.megabyte0x.localpdf to idle
+    t =    18.81s     Find the Any (First Match)
+    t =    19.02s     Check for interrupting elements affecting "Light" Button
+    t =    19.16s     Synthesize event
+    t =    19.50s     Wait for com.megabyte0x.localpdf to idle
+    t =    23.45s Requesting snapshot of accessibility hierarchy for app with pid 18469
+    t =    23.82s Requesting snapshot of accessibility hierarchy for app with pid 18469
+    t =    23.95s Checking existence of `Any (First Match)`
+    t =    24.22s Tap Any (First Match)[0.50, 0.50]
+    t =    24.23s     Wait for com.megabyte0x.localpdf to idle
+    t =    24.23s     Find the Any (First Match)
+    t =    24.39s     Check for interrupting elements affecting "7 days left" StaticText
+    t =    24.53s     Synthesize event
+    t =    24.55s         Find the "7 days left" StaticText
+    t =    24.69s         Find the "7 days left" StaticText
+    t =    24.84s         Find the "7 days left" StaticText
+    t =    25.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    29.63s Requesting snapshot of accessibility hierarchy for app with pid 18469
+    t =    29.74s Requesting snapshot of accessibility hierarchy for app with pid 18469
+    t =    29.78s Tap Button (First Match)
+    t =    29.78s     Wait for com.megabyte0x.localpdf to idle
+    t =    29.78s     Find the Button (First Match)
+    t =    30.90s         Find the Button (First Match) (retry 1)
+    t =    32.22s         Find the Button (First Match) (retry 2)
+    t =    32.28s Requesting snapshot of accessibility hierarchy for app with pid 18469
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:42: error: -[StoreMedia.StoreMedia testLookLight] : Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type NavigationBar` -> `Descendants matching type Button`, given input App element pid: 18469
+    t =    32.31s Tear Down
+Test Case '-[StoreMedia.StoreMedia testLookLight]' failed (32.603 seconds).
+Test Case '-[StoreMedia.StoreMedia testScan]' started.
+    t =     0.00s Start Test at 2026-12-31 14:50:11.319
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf
+    t =     0.04s     Launch com.megabyte0x.localpdf
+    t =     0.04s         Terminate com.megabyte0x.localpdf:18469
+2026-12-31 14:50:12.383 xcodebuild[15058:48828] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 14:50:12.383 xcodebuild[15058:48828] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.54s         Setting up automation session
+    t =     7.89s         Wait for com.megabyte0x.localpdf to idle
+2026-12-31 14:50:23.104254+0000 StoreMedia-Runner[16712:53103] CUT scan home
+    t =    13.29s Tap Button (First Match)
+    t =    13.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    13.29s     Find the Button (First Match)
+    t =    13.53s     Check for interrupting elements affecting "Scan, Paper to PDF" Button
+    t =    13.61s     Synthesize event
+    t =    13.98s     Wait for com.megabyte0x.localpdf to idle
+    t =    14.93s Waiting 15.0s for "Add pages" Button to exist
+    t =    15.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Add pages" Button`
+    t =    15.94s         Checking existence of `"Add pages" Button`
+    t =    17.72s Tap "Add pages" Button
+    t =    17.72s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.73s     Find the "Add pages" Button
+    t =    17.79s     Check for interrupting elements affecting "Add pages" Button
+    t =    17.85s     Synthesize event
+    t =    18.19s     Wait for com.megabyte0x.localpdf to idle
+    t =    20.59s Tap "Import Photos" Button
+    t =    20.59s     Wait for com.megabyte0x.localpdf to idle
+    t =    20.59s     Find the "Import Photos" Button
+    t =    20.70s     Check for interrupting elements affecting "Import Photos" Button
+    t =    20.78s     Synthesize event
+    t =    21.13s     Wait for com.megabyte0x.localpdf to idle
+    t =    22.23s Waiting 60.0s for Image (First Match) to exist
+    t =    23.27s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    23.27s         Checking existence of `Image (First Match)`
+    t =    23.50s         Capturing element debug description
+    t =    24.26s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    24.26s         Checking existence of `Image (First Match)`
+    t =    24.67s         Capturing element debug description
+    t =    25.27s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    25.28s         Checking existence of `Image (First Match)`
+    t =    25.44s         Capturing element debug description
+    t =    26.27s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    26.27s         Checking existence of `Image (First Match)`
+    t =    26.45s         Capturing element debug description
+    t =    27.27s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    27.28s         Checking existence of `Image (First Match)`
+    t =    27.55s         Capturing element debug description
+    t =    28.28s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    28.28s         Checking existence of `Image (First Match)`
+    t =    32.04s         Capturing element debug description
+    t =    32.25s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    32.25s         Checking existence of `Image (First Match)`
+    t =    37.13s         Capturing element debug description
+    t =    37.31s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    37.31s         Checking existence of `Image (First Match)`
+    t =    42.85s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =    44.51s Requesting snapshot of accessibility hierarchy for app with pid 20279
+2026-12-31 14:50:56.614824+0000 StoreMedia-Runner[16712:53103] CUT scan picker
+    t =    45.30s Tap Image (Element at index 2)[0.50, 0.50]
+    t =    45.30s     Wait for com.megabyte0x.localpdf to idle
+    t =    45.31s     Find the Image (Element at index 2)
+    t =    45.81s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    46.10s     Synthesize event
+    t =    46.14s         Find the "PXGGridLayout-Info" Image
+    t =    46.38s         Find the "PXGGridLayout-Info" Image
+    t =    46.64s         Find the "PXGGridLayout-Info" Image
+    t =    47.18s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.00s Tap Image (Element at index 1)[0.50, 0.50]
+    t =    48.00s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.01s     Find the Image (Element at index 1)
+    t =    48.29s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    48.53s     Synthesize event
+    t =    48.55s         Find the "PXGGridLayout-Info" Image
+    t =    48.84s         Find the "PXGGridLayout-Info" Image
+    t =    49.13s         Find the "PXGGridLayout-Info" Image
+    t =    49.72s     Wait for com.megabyte0x.localpdf to idle
+    t =    50.52s Tap Image (Element at index 0)[0.50, 0.50]
+    t =    50.53s     Wait for com.megabyte0x.localpdf to idle
+    t =    50.53s     Find the Image (Element at index 0)
+    t =    50.84s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    51.08s     Synthesize event
+    t =    51.11s         Find the "PXGGridLayout-Info" Image
+    t =    51.45s         Find the "PXGGridLayout-Info" Image
+    t =    51.80s         Find the "PXGGridLayout-Info" Image
+    t =    52.56s     Wait for com.megabyte0x.localpdf to idle
+    t =    53.74s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =    55.18s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =    55.94s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.22s Tap Target Application 'com.megabyte0x.localpdf'[0.00, 0.00] -> (364.0, 110.0)
+    t =    56.23s     Wait for com.megabyte0x.localpdf to idle
+    t =    56.23s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.60s     Check for interrupting elements affecting "Local PDF" Application
+    t =    56.95s     Synthesize event
+    t =    57.02s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    57.22s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    57.44s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    57.95s     Wait for com.megabyte0x.localpdf to idle
+    t =    57.97s Waiting 30.0s for "Page 1" StaticText to exist
+    t =    59.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    59.02s         Checking existence of `"Page 1" StaticText`
+    t =    61.57s Ignoring failure to get hierarchy for remote element in process 21113 (Error getting main window kAXErrorInvalidUIElement)
+    t =    61.58s         Capturing element debug description
+    t =    61.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    61.97s         Checking existence of `"Page 1" StaticText`
+2026-12-31 14:51:16.423964+0000 StoreMedia-Runner[16712:53103] CUT scan pages
+    t =    65.32s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =    65.62s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =    65.74s Tap "Page 1" StaticText
+    t =    65.75s     Wait for com.megabyte0x.localpdf to idle
+    t =    65.75s     Find the "Page 1" StaticText
+    t =    65.90s     Check for interrupting elements affecting "Page 1" StaticText
+    t =    66.00s     Synthesize event
+    t =    66.35s     Wait for com.megabyte0x.localpdf to idle
+    t =    70.13s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =    70.31s Requesting snapshot of accessibility hierarchy for app with pid 20279
+2026-12-31 14:51:21.709312+0000 StoreMedia-Runner[16712:53103] CUT scan edit
+    t =    70.39s Checking existence of `"B&W" Button`
+    t =    70.47s Tap "B&W" Button
+    t =    70.47s     Wait for com.megabyte0x.localpdf to idle
+    t =    70.48s     Find the "B&W" Button
+    t =    70.52s     Check for interrupting elements affecting "B&W" Button
+    t =    70.58s     Synthesize event
+    t =    70.95s     Wait for com.megabyte0x.localpdf to idle
+2026-12-31 14:51:25.714547+0000 StoreMedia-Runner[16712:53103] CUT scan bw
+    t =    74.40s Tap Button (First Match)
+    t =    74.40s     Wait for com.megabyte0x.localpdf to idle
+    t =    74.41s     Find the Button (First Match)
+    t =    74.79s     Check for interrupting elements affecting "BackButton" Button
+    t =    74.88s     Synthesize event
+    t =    75.25s     Wait for com.megabyte0x.localpdf to idle
+    t =    78.02s Tap "Export PDF" Button
+    t =    78.02s     Wait for com.megabyte0x.localpdf to idle
+    t =    78.03s     Find the "Export PDF" Button
+    t =    78.13s     Check for interrupting elements affecting "Export PDF" Button
+    t =    78.22s     Synthesize event
+    t =    78.55s     Wait for com.megabyte0x.localpdf to idle
+    t =    80.49s Waiting 40.0s for "DOCPicker.actionButton" Button to exist
+    t =    81.49s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    81.49s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    85.07s         Capturing element debug description
+    t =    85.57s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    85.57s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    87.49s         Capturing element debug description
+    t =    87.57s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    87.57s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    88.72s         Capturing element debug description
+    t =    89.60s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    89.60s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    92.08s         Capturing element debug description
+    t =    92.49s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    92.49s         Checking existence of `"DOCPicker.actionButton" Button`
+2026-12-31 14:51:50.445987+0000 StoreMedia-Runner[16712:53103] SAVE scan sheet
+    t =    99.38s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =   100.18s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =   100.43s Tap "DOCPicker.actionButton" Button
+    t =   100.43s     Wait for com.megabyte0x.localpdf to idle
+    t =   100.44s     Find the "DOCPicker.actionButton" Button
+    t =   100.93s     Check for interrupting elements affecting "DOCPicker.actionButton" Button
+    t =   101.07s     Synthesize event
+    t =   101.44s     Wait for com.megabyte0x.localpdf to idle
+    t =   103.47s Checking existence of `"Replace" Button`
+2026-12-31 14:51:55.804352+0000 StoreMedia-Runner[16712:53103] ASKED scan nothing
+    t =   104.49s Checking existence of `"Replace" Button`
+    t =   112.29s Requesting snapshot of accessibility hierarchy for app with pid 20279
+    t =   112.55s Requesting snapshot of accessibility hierarchy for app with pid 20279
+2026-12-31 14:52:04.007931+0000 StoreMedia-Runner[16712:53103] SAVED scan as Scan-2026-12-31.pdf
+2026-12-31 14:52:04.008980+0000 StoreMedia-Runner[16712:53103] CUT scan end
+    t =   112.69s Tear Down
+Test Case '-[StoreMedia.StoreMedia testScan]' passed (113.057 seconds).
+Test Suite 'StoreMedia' failed at 2026-12-31 14:52:04.376.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 187.831 (187.838) seconds
+Test Suite 'StoreMedia.xctest' failed at 2026-12-31 14:52:04.377.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 187.831 (187.840) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 14:52:04.378.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 187.831 (187.848) seconds
+2026-12-31 14:52:55.168 xcodebuild[15058:48828] [MT] IDETestOperationsObserverDebug: 274.547 elapsed -- Testing started completed.
+2026-12-31 14:52:55.169 xcodebuild[15058:48828] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 14:52:55.169 xcodebuild[15058:48828] [MT] IDETestOperationsObserverDebug: 274.547 sec, +274.547 sec -- end
