@@ -1,0 +1,407 @@
+Attributes: Application, 0x10a6bcdc0, pid: 30048, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10a6bcdc0, pid: 30048, label: 'Local PDF'
+    Window (Main), 0x10a6bcf00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a6bd040, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a6bd180, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a6bd2c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10a6bd400, {{-1032.0, -1376.0}, {3096.0, 4128.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+          Other, 0x10a6bd540, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10a6bd680, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10a6bd7c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10a6bd900, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x10a6bda40, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Merge PDFs'
+                    Button, 0x10a6bdb80, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Balcony garden guide.pdf'
+                    StaticText, 0x10a6bdcc0, {{467.5, 97.5}, {96.5, 21.0}}, label: 'Merge PDFs'
+                  Other, 0x10a6bde00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10a6bdf40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10a6be080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x10a6be1c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x10a6be300, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x10a6be440, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x10a6be580, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x10a6be6c0, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x10a6be800, {{0.0, 140.0}, {1032.0, 1216.0}}
+                                    Other, 0x10a6be940, {{0.0, 140.0}, {1032.0, 1273.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x10a6bea80, {{49.0, 183.0}, {934.0, 32.0}}, label: 'Merge PDF', value: 1, Focused
+                                        StaticText, 0x10a6bebc0, {{49.0, 182.0}, {125.0, 33.0}}, label: 'Merge PDF', value: Merge PDF, Focused
+                                      Other, 0x10a6bed00, {{49.0, 222.0}, {934.0, 25.0}}, Focused
+                                        StaticText, 0x10a6bee40, {{49.0, 224.0}, {432.0, 22.0}}, label: 'Combine multiple PDFs into one file. Preserves Bookmarks.', value: Combine multiple P..., Focused
+                                      StaticText, 0x10a6bef80, {{497.0, 342.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x10a6bf0c0, {{393.0, 391.0}, {245.0, 20.0}}, Focused
+                                        StaticText, 0x10a6bf200, {{393.0, 391.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x10a6bf340, {{473.0, 419.0}, {86.0, 16.0}}, Focused
+                                        StaticText, 0x10a6bf480, {{473.0, 418.0}, {86.0, 17.0}}, label: 'PDFs or Images', value: PDFs or Images, Focused
+                                      Other, 0x10a6bf5c0, {{423.0, 434.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x10a6bf700, {{423.0, 434.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x10a6bf840, {{51.0, 272.0}, {930.0, 253.0}}, label: 'Choose Files', value: Bakery report.pdf, Focused
+                                      Button, 0x10a6bf980, {{49.0, 542.0}, {178.0, 41.0}}, label: 'Add More Files', Focused
+                                      Button, 0x10a6bfac0, {{238.0, 542.0}, {129.0, 41.0}}, label: 'Clear All', Focused
+                                      Other, 0x10a6bfc00, {{917.0, 542.0}, {66.0, 41.0}}, label: 'Sort by', Focused
+                                      Button, 0x10a6bfd40, {{54.0, 611.0}, {458.0, 41.0}}, label: 'File Mode', Focused
+                                      Button, 0x10a6bfe80, {{520.0, 611.0}, {458.0, 41.0}}, label: 'Page Mode', Focused
+                                      Other, 0x10a76ef80, {{62.0, 685.0}, {908.0, 21.0}}, Focused
+                                        StaticText, 0x10a76e080, {{62.0, 686.0}, {91.0, 20.0}}, label: 'How it works:', value: How it works:, Focused
+                                      Other, 0x10a76c640, {{62.0, 709.0}, {908.0, 37.0}}, Focused
+                                        Other, 0x10a6b8000, {{62.0, 709.0}, {908.0, 17.0}}, label: 'All pages from your uploaded PDFs are shown below.', Focused
+                                          StaticText, 0x10a6b8140, {{61.0, 709.0}, {305.0, 17.0}}, label: '• All pages from your uploaded PDFs are shown below.', value: • All pages from y..., Focused
+                                        Other, 0x10a6b8280, {{62.0, 729.0}, {908.0, 17.0}}, label: 'Simply drag and drop the individual page thumbnails to create the exact order you want for your new file.', Focused
+                                          StaticText, 0x10a6b83c0, {{61.0, 729.0}, {596.0, 17.0}}, label: '• Simply drag and drop the individual page thumbnails to create the exact order you want for your new file.', value: • Simply drag and ..., Focused
+                                      Image, 0x10a6b8500, {{76.0, 797.0}, {95.0, 136.0}}, Focused
+                                      Other, 0x10a6b8640, {{80.0, 801.0}, {20.0, 25.0}}, Focused
+                                        StaticText, 0x10a6b8780, {{88.0, 805.0}, {5.0, 17.0}}, label: '1', value: 1, Focused
+                                      Other, 0x10a6b88c0, {{76.0, 936.0}, {95.0, 17.0}}, label: 'Balcony garden guide.pdf (page 1)', Focused
+                                        StaticText, 0x10a6b8a00, {{78.0, 936.0}, {91.0, 17.0}}, label: 'Balcony ga... (p1)', value: Balcony ga... (p1), Focused
+                                      Button, 0x10a6b8b40, {{146.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10a6b8c80, {{206.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x10a6b8dc0, {{210.0, 801.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x10a6b8f00, {{218.0, 805.0}, {8.0, 17.0}}, label: '2', value: 2, Focused
+                                      Other, 0x10a6b9040, {{206.0, 936.0}, {96.0, 17.0}}, label: 'Balcony garden guide.pdf (page 2)', Focused
+                                        StaticText, 0x10a6b9180, {{207.0, 936.0}, {95.0, 17.0}}, label: 'Balcony ga... (p2)', value: Balcony ga... (p2), Focused
+                                      Button, 0x10a6b92c0, {{277.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10a6b9400, {{337.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x10a6b9540, {{341.0, 801.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x10a6b9680, {{349.0, 805.0}, {8.0, 17.0}}, label: '3', value: 3, Focused
+                                      Other, 0x10a6b97c0, {{337.0, 936.0}, {96.0, 17.0}}, label: 'Balcony garden guide.pdf (page 3)', Focused
+                                        StaticText, 0x10a6b9900, {{338.0, 936.0}, {95.0, 17.0}}, label: 'Balcony ga... (p3)', value: Balcony ga... (p3), Focused
+                                      Button, 0x10a6b9a40, {{408.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10a6b9b80, {{468.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x10a6b9cc0, {{472.0, 801.0}, {25.0, 25.0}}, Focused
+                                        StaticText, 0x10a6b9e00, {{480.0, 805.0}, {9.0, 17.0}}, label: '4', value: 4, Focused
+                                      Other, 0x10a6b9f40, {{468.0, 936.0}, {96.0, 17.0}}, label: 'Balcony garden guide.pdf (page 4)', Focused
+                                        StaticText, 0x10a6ba080, {{468.0, 936.0}, {96.0, 17.0}}, label: 'Balcony ga... (p4)', value: Balcony ga... (p4), Focused
+                                      Button, 0x10a6ba1c0, {{539.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10a6ba300, {{599.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x10a6ba440, {{603.0, 801.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x10a6ba580, {{611.0, 805.0}, {8.0, 17.0}}, label: '5', value: 5, Focused
+                                      Other, 0x10a6ba6c0, {{599.0, 936.0}, {96.0, 17.0}}, label: 'Balcony garden guide.pdf (page 5)', Focused
+                                        StaticText, 0x10a6ba800, {{599.0, 936.0}, {96.0, 17.0}}, label: 'Balcony ga... (p5)', value: Balcony ga... (p5), Focused
+                                      Button, 0x10a6ba940, {{670.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10a6baa80, {{730.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x10a6babc0, {{734.0, 801.0}, {21.0, 25.0}}, Focused
+                                        StaticText, 0x10a6bad00, {{742.0, 805.0}, {5.0, 17.0}}, label: '1', value: 1, Focused
+                                      Other, 0x10a6bae40, {{730.0, 936.0}, {96.0, 17.0}}, label: 'Bakery report.pdf (page 1)', Focused
+                                        StaticText, 0x10a6baf80, {{733.0, 936.0}, {90.0, 17.0}}, label: 'Bakery rep... (p1)', value: Bakery rep... (p1), Focused
+                                      Button, 0x10a6bb0c0, {{801.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10a6bb200, {{861.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x10a6bb340, {{865.0, 801.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x10a6bb480, {{873.0, 805.0}, {8.0, 17.0}}, label: '2', value: 2, Focused
+                                      Other, 0x10a6bb5c0, {{861.0, 936.0}, {96.0, 17.0}}, label: 'Bakery report.pdf (page 2)', Focused
+                                        StaticText, 0x10a6bb700, {{862.0, 936.0}, {93.0, 17.0}}, label: 'Bakery rep... (p2)', value: Bakery rep... (p2), Focused
+                                      Button, 0x10a6bb840, {{932.0, 928.0}, {28.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x10a6bb980, {{76.0, 988.0}, {95.0, 135.0}}, Focused
+                                      Other, 0x10a6bbac0, {{80.0, 992.0}, {23.0, 25.0}}, Focused
+                                        StaticText, 0x10a6bbc00, {{88.0, 996.0}, {8.0, 17.0}}, label: '3', value: 3, Focused
+                                      Other, 0x10a6bbd40, {{76.0, 1126.0}, {95.0, 17.0}}, label: 'Bakery report.pdf (page 3)', Focused
+                                        StaticText, 0x10a6bbe80, {{76.0, 1126.0}, {94.0, 17.0}}, label: 'Bakery rep... (p3)', value: Bakery rep... (p3), Focused
+                                      Button, 0x113d1c000, {{146.0, 1118.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Other, 0x113d1c140, {{49.0, 1185.0}, {934.0, 39.0}}, Focused
+                                        Switch, 0x113d1c280, {{49.0, 1185.0}, {934.0, 39.0}}, label: 'Keep original page labels from each file Off (default): the merged PDF uses natural page numbering 1–N. On: each file's original page labels are preserved (may produce duplicate labels).', value: 0, Focused
+                                        StaticText, 0x113d1c3c0, {{73.0, 1186.0}, {257.0, 20.0}}, label: 'Keep original page labels from each file', value: Keep original page..., Focused
+                                        StaticText, 0x113d1c500, {{73.0, 1207.0}, {800.0, 17.0}}, label: 'Off (default): the merged PDF uses natural page numbering 1–N. On: each file's original page labels are preserved (may produce duplicate labels).', value: Off (default): the..., Focused
+                                      Other, 0x113d1c640, {{49.0, 1239.0}, {934.0, 21.0}}, Focused
+                                        Switch, 0x113d1c780, {{49.0, 1239.0}, {934.0, 21.0}}, label: 'Remove duplicate fonts', value: 0, Focused
+                                        StaticText, 0x113d1c8c0, {{73.0, 1240.0}, {156.0, 20.0}}, label: 'Remove duplicate fonts', value: Remove duplicate f..., Focused
+                                      Button, 0x113d1ca00, {{49.0, 1283.0}, {934.0, 49.0}}, label: 'Merge PDFs', Focused
+                                      Other, 0x113d1cb40, {{349.0, 686.0}, {334.0, 28.0}}, label: 'Success', value: 3, Focused
+                                        StaticText, 0x113d1cc80, {{349.0, 686.0}, {82.0, 28.0}}, label: 'Success', value: Success, Focused
+                                      Other, 0x113d1cdc0, {{349.0, 722.0}, {334.0, 24.0}}, Focused
+                                        StaticText, 0x113d1cf00, {{349.0, 723.0}, {198.0, 22.0}}, label: 'PDFs merged successfully!', value: PDFs merged succes..., Focused
+                                      Button, 0x113d1d040, {{349.0, 770.0}, {334.0, 40.0}}, label: 'OK', Focused
+                            Other, 0x113d1d180, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x113d1d2c0, {{1026.0, 143.0}, {3.0, 1200.0}}
+                            Other, 0x113d1d400, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x113d1d540, {{13.0, 1350.0}, {1006.0, 3.0}}
+                            Other, 0x113d1d680, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x113d1d7c0, {{1026.0, 143.0}, {3.0, 1200.0}}
+                            Other, 0x113d1d900, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x113d1da40, {{13.0, 1350.0}, {1006.0, 3.0}}
+                  Toolbar, 0x113d1db80, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x113d1dcc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x113d1de00, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x113d1df40, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x113d1e080, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x113d1e1c0, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x113d1e300, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x113d1e440, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x113d1e580, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x113d1e6c0, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+      Other, 0x113d1e800, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x113d1e940, {{-1032.0, -1376.0}, {3096.0, 4128.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Other, 0x113d1ea80, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x113d1ebc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x113d1ed00, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x113d1ee40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x113d1ef80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x113d1f0c0, {{896.0, 368.0}, {1.0, 54.0}}, label: 'Cancel'
+                Other, 0x113d1f200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x113d1f340, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x113d1f480, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x113d1f5c0, {{0.0, 0.0}, {2064.0, 2752.0}}
+                        Other, 0x113d1f700, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x113d1f840, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            Other, 0x113d1f980, {{36.0, 358.0}, {960.0, 660.0}}
+                              Image, 0x113d1fac0, {{-114.0, 208.0}, {1260.0, 960.0}}
+                              Other, 0x113d1fc00, {{36.0, 358.0}, {960.0, 660.0}}
+                                Other, 0x113d1fd40, {{36.0, 358.0}, {960.0, 660.0}}
+                                  Other, 0x113d1fe80, {{36.0, 358.0}, {960.0, 660.0}}
+                                    Other, 0x10a5e0000, {{36.0, 358.0}, {960.0, 660.0}}
+                                      Other, 0x10a5e0140, {{36.0, 358.0}, {960.0, 660.0}}
+                                      Other, 0x10a5e0280, {{36.0, 358.0}, {960.0, 660.0}}
+                                        Other, 0x10a5e03c0, {{36.0, 358.0}, {960.0, 660.0}}
+                                          Other, 0x10a5e0500, {{36.0, 358.0}, {960.0, 660.0}}
+                                            Other, 0x10a5e0640, {{36.0, 358.0}, {960.0, 660.0}}
+                                              Other, 0x10a5e0780, {{36.0, 358.0}, {960.0, 660.0}}, identifier: 'Browse View (Picker)'
+                                                Other, 0x10a5e08c0, {{36.0, 358.0}, {960.0, 660.0}}
+                                                  Other, 0x10a5e0a00, {{36.0, 358.0}, {960.0, 660.0}}
+                                                    Other, 0x10a5e0b40, {{36.0, 358.0}, {320.0, 660.0}}
+                                                      Other, 0x10a5e0c80, {{36.0, 358.0}, {320.0, 660.0}}
+                                                        Other, 0x10a5e0dc0, {{36.0, 358.0}, {320.0, 660.0}}
+                                                          Other, 0x10a5e0f00, {{36.0, 358.0}, {320.0, 660.0}}
+                                                            Other, 0x10a5e1040, {{36.0, 358.0}, {320.0, 660.0}}, identifier: 'Browse View'
+                                                              CollectionView, 0x10a5e1180, {{36.0, 358.0}, {320.0, 660.0}}, identifier: 'Browse View'
+                                                                Other, 0x10a5e12c0, {{20.0, -2330.0}, {352.0, 2752.0}}
+                                                                Other, 0x10a5e1400, {{36.0, 358.0}, {320.0, 660.0}}
+                                                                  Other, 0x10a5e1540, {{36.0, 358.0}, {320.0, 104.0}}
+                                                                Other, 0x10a5e1680, {{36.0, 358.0}, {320.0, 660.0}}
+                                                                Other, 0x10a5e17c0, {{20.0, 422.0}, {352.0, 142.0}}
+                                                                Cell, 0x10a5e1900, {{52.0, 422.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.header.Locations', label: 'Locations'
+                                                                  Other, 0x10a5e1a40, {{52.0, 422.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a5e1b80, {{52.0, 422.0}, {258.0, 44.0}}
+                                                                    StaticText, 0x10a5e1cc0, {{68.0, 434.0}, {76.0, 20.5}}, label: 'Locations'
+                                                                  Other, 0x10a5e1e00, {{295.0, 422.0}, {44.0, 44.0}}, identifier: 'DOC.sidebar.header.Locations', label: 'Locations'
+                                                                    Image, 0x10a5e1f40, {{310.2, 438.8}, {14.0, 10.5}}, identifier: 'chevron.forward', label: 'Forward'
+                                                                  Other, 0x10a5e2080, {{295.0, 422.0}, {44.0, 44.0}}, identifier: 'DOC.sidebar.header.Locations', label: 'Locations'
+                                                                    Image, 0x10a5e21c0, {{310.2, 438.8}, {14.0, 10.5}}, identifier: 'chevron.forward', label: 'Forward'
+                                                                Cell, 0x10a5e2300, {{52.0, 466.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.iCloud Drive', label: 'iCloud Drive'
+                                                                  Other, 0x10a5e2440, {{52.0, 466.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a5e2580, {{52.0, 466.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a5e26c0, {{66.5, 477.0}, {31.0, 22.5}}, identifier: 'icloud', label: 'iCloud'
+                                                                    StaticText, 0x10a5e2800, {{106.0, 478.0}, {92.5, 20.5}}, label: 'iCloud Drive'
+                                                                Cell, 0x10a5e2940, {{52.0, 510.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.On My iPad', label: 'On My iPad', Selected
+                                                                  Other, 0x10a5e2a80, {{52.0, 510.0}, {288.0, 44.0}}
+                                                                    Other, 0x10a5e2bc0, {{52.0, 510.0}, {288.0, 44.0}}
+                                                                      Other, 0x10a5e2d00, {{52.0, 510.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a5e2e40, {{52.0, 510.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a5e2f80, {{70.5, 518.0}, {23.0, 28.0}}, identifier: 'ipad', label: 'iPad'
+                                                                    StaticText, 0x10a5e30c0, {{106.0, 522.0}, {88.5, 20.5}}, label: 'On My iPad'
+                                                                Other, 0x10a5e3200, {{20.0, 564.0}, {352.0, 3246.0}}
+                                                                Cell, 0x10a5e3340, {{52.0, 564.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.header.Tags', label: 'Tags'
+                                                                  Other, 0x10a5e3480, {{52.0, 564.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a5e35c0, {{52.0, 564.0}, {258.0, 44.0}}
+                                                                    StaticText, 0x10a5e3700, {{68.0, 576.0}, {37.0, 20.5}}, label: 'Tags'
+                                                                  Other, 0x10a5e3840, {{295.0, 564.0}, {44.0, 44.0}}, identifier: 'DOC.sidebar.header.Tags', label: 'Tags'
+                                                                    Image, 0x10a5e3980, {{310.2, 580.8}, {14.0, 10.5}}, identifier: 'chevron.forward', label: 'Forward'
+                                                                  Other, 0x10a5e3ac0, {{295.0, 564.0}, {44.0, 44.0}}, identifier: 'DOC.sidebar.header.Tags', label: 'Tags'
+                                                                    Image, 0x10a5e3c00, {{310.2, 580.8}, {14.0, 10.5}}, identifier: 'chevron.forward', label: 'Forward'
+                                                                Cell, 0x10a5e3d40, {{52.0, 608.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Red', label: 'Red'
+                                                                  Other, 0x10a5e3e80, {{52.0, 608.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a770000, {{52.0, 608.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a770140, {{73.0, 621.0}, {18.0, 18.0}}
+                                                                    StaticText, 0x10a770280, {{106.0, 620.0}, {30.0, 20.5}}, label: 'Red'
+                                                                Cell, 0x10a7703c0, {{52.0, 652.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Orange', label: 'Orange'
+                                                                  Other, 0x10a770500, {{52.0, 652.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a770640, {{52.0, 652.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a770780, {{73.0, 665.0}, {18.0, 18.0}}
+                                                                    StaticText, 0x10a7708c0, {{106.0, 664.0}, {56.5, 20.5}}, label: 'Orange'
+                                                                Cell, 0x10a770a00, {{52.0, 696.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Yellow', label: 'Yellow'
+                                                                  Other, 0x10a770b40, {{52.0, 696.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a770c80, {{52.0, 696.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a770dc0, {{73.0, 709.0}, {18.0, 18.0}}
+                                                                    StaticText, 0x10a770f00, {{106.0, 708.0}, {48.5, 20.5}}, label: 'Yellow'
+                                                                Cell, 0x10a771040, {{52.0, 740.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Green', label: 'Green'
+                                                                  Other, 0x10a771180, {{52.0, 740.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a7712c0, {{52.0, 740.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a771400, {{73.0, 753.0}, {18.0, 18.0}}
+                                                                    StaticText, 0x10a771540, {{106.0, 752.0}, {46.5, 20.5}}, label: 'Green'
+                                                                Cell, 0x10a771680, {{52.0, 784.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Blue', label: 'Blue'
+                                                                  Other, 0x10a7717c0, {{52.0, 784.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a771900, {{52.0, 784.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a771a40, {{73.0, 797.0}, {18.0, 18.0}}
+                                                                    StaticText, 0x10a771b80, {{106.0, 796.0}, {33.5, 20.5}}, label: 'Blue'
+                                                                Cell, 0x10a771cc0, {{52.0, 828.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Purple', label: 'Purple'
+                                                                  Other, 0x10a771e00, {{52.0, 828.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a771f40, {{52.0, 828.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a772080, {{73.0, 841.0}, {18.0, 18.0}}
+                                                                    StaticText, 0x10a7721c0, {{106.0, 840.0}, {49.5, 20.5}}, label: 'Purple'
+                                                                Cell, 0x10a772300, {{52.0, 872.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Gray', label: 'Gray'
+                                                                  Other, 0x10a772440, {{52.0, 872.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a772580, {{52.0, 872.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a7726c0, {{73.0, 885.0}, {18.0, 18.0}}
+                                                                    StaticText, 0x10a772800, {{106.0, 884.0}, {36.0, 20.5}}, label: 'Gray'
+                                                                Cell, 0x10a772940, {{52.0, 916.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Work', label: 'Work'
+                                                                  Other, 0x10a772a80, {{52.0, 916.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a772bc0, {{52.0, 916.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a772d00, {{73.5, 929.5}, {17.0, 17.0}}
+                                                                    StaticText, 0x10a772e40, {{106.0, 928.0}, {40.0, 20.5}}, label: 'Work'
+                                                                Cell, 0x10a772f80, {{52.0, 960.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Home', label: 'Home'
+                                                                  Other, 0x10a7730c0, {{52.0, 960.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a773200, {{52.0, 960.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a773340, {{73.5, 973.5}, {17.0, 17.0}}
+                                                                    StaticText, 0x10a773480, {{106.0, 972.0}, {45.5, 20.5}}, label: 'Home'
+                                                                Cell, 0x10a7735c0, {{52.0, 1004.0}, {288.0, 44.0}}, identifier: 'DOC.sidebar.item.Important', label: 'Important'
+                                                                  Other, 0x10a773700, {{52.0, 1004.0}, {288.0, 44.0}}
+                                                                  Other, 0x10a773840, {{52.0, 1004.0}, {288.0, 44.0}}
+                                                                    Image, 0x10a773980, {{73.5, 1017.5}, {17.0, 17.0}}
+                                                                    StaticText, 0x10a773ac0, {{106.0, 1016.0}, {74.5, 20.5}}, label: 'Important'
+                                                                Other, 0x10a773c00, {{323.0, 422.0}, {30.0, 596.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                                                  Other, 0x10a773d40, {{350.0, 1724.0}, {3.0, 7.0}}
+                                                                Other, 0x10a773e80, {{68.0, 985.0}, {288.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                  Other, 0x113d08000, {{39.0, 1012.0}, {314.0, 3.0}}
+                                                                Other, 0x113d08140, {{323.0, 422.0}, {30.0, 596.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                                                  Other, 0x113d08280, {{350.0, 1724.0}, {3.0, 7.0}}
+                                                                Other, 0x113d083c0, {{68.0, 985.0}, {288.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                  Other, 0x113d08500, {{39.0, 1012.0}, {314.0, 3.0}}
+                                                        NavigationBar, 0x113d08640, {{36.0, 368.0}, {320.0, 54.0}}, identifier: 'DOCSidebarView'
+                                                          Button, 0x113d08780, {{50.0, 372.0}, {36.0, 36.0}}, label: 'Cancel'
+                                                          Button, 0x113d088c0, {{306.0, 372.0}, {36.0, 36.0}}, label: 'More'
+                                                        Toolbar, 0x113d08a00, {{36.0, 358.0}, {320.0, 660.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                                          Other, 0x113d08b40, {{36.0, 358.0}, {320.0, 660.0}}
+                                                      Other, 0x113d08c80, {{36.0, 358.0}, {320.0, 660.0}}
+                                                        Other, 0x113d08dc0, {{36.0, 358.0}, {320.0, 660.0}}
+                                                          Other, 0x113d08f00, {{36.0, 358.0}, {320.0, 660.0}}
+                                                            Other, 0x113d09040, {{36.0, 358.0}, {320.0, 660.0}}
+                                                              Other, 0x113d09180, {{36.0, 358.0}, {320.0, 660.0}}
+                                                                Other, 0x113d092c0, {{36.0, 358.0}, {320.0, 1376.0}}
+                                                            Other, 0x113d09400, {{36.0, 358.0}, {320.0, 660.0}}
+                                                              Other, 0x113d09540, {{36.0, 358.0}, {320.0, 1376.0}}
+                                                    Other, 0x113d09680, {{36.0, 358.0}, {960.0, 660.0}}
+                                                      Other, 0x113d097c0, {{36.0, 358.0}, {960.0, 660.0}}
+                                                        Other, 0x113d09900, {{36.0, 358.0}, {960.0, 660.0}}
+                                                        Other, 0x113d09a40, {{36.0, 358.0}, {960.0, 660.0}}, identifier: 'DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: On My iPad'
+                                                          NavigationBar, 0x113d09b80, {{36.0, 368.0}, {960.0, 54.0}}, identifier: 'FullDocumentManagerViewControllerNavigationBar'
+                                                            Button, 0x113d09cc0, {{370.0, 372.0}, {36.0, 36.0}}, identifier: 'DOC.navBarButton.backInHistory', label: 'Back', Disabled
+                                                            Button, 0x113d09e00, {{422.0, 372.0}, {36.0, 36.0}}, identifier: 'DOC.navBarButton.forwardInHistory', label: 'Forward', Disabled
+                                                            StaticText, 0x113d09f40, {{474.0, 379.5}, {90.0, 21.0}}, label: 'On My iPad'
+                                                            Button, 0x113d0a080, {{744.5, 372.0}, {44.0, 36.0}}, label: 'New Folder'
+                                                            Button, 0x113d0a1c0, {{804.5, 372.0}, {39.0, 36.0}}, identifier: 'DOC.itemCollectionMenuButton.Icons', label: 'Icons'
+                                                            Button, 0x113d0a300, {{863.5, 372.0}, {36.0, 36.0}}, label: 'Search'
+                                                            Button, 0x113d0a440, {{919.5, 372.0}, {62.5, 36.0}}, identifier: 'DOCPicker.actionButton', label: 'Save'
+                                                          Other, 0x113d0a580, {{36.0, 358.0}, {960.0, 660.0}}
+                                                            Other, 0x113d0a6c0, {{36.0, 358.0}, {960.0, 660.0}}
+                                                              Other, 0x113d0a800, {{36.0, 358.0}, {960.0, 660.0}}
+                                                                Other, 0x113d0a940, {{36.0, 358.0}, {960.0, 660.0}}
+                                                                  ScrollView, 0x113d0aa80, {{36.0, 358.0}, {960.0, 660.0}}
+                                                                    Other, 0x113d0abc0, {{36.0, 358.0}, {960.0, 660.0}}
+                                                                      Other, 0x113d0ad00, {{36.0, 358.0}, {960.0, 104.0}}
+                                                                    Other, 0x113d0ae40, {{36.0, 358.0}, {960.0, 660.0}}
+                                                                    CollectionView, 0x113d0af80, {{36.0, 358.0}, {960.0, 660.0}}, identifier: 'File View', value: Icon Mode
+                                                                      Other, 0x113d0b0c0, {{36.0, 358.0}, {960.0, 660.0}}
+                                                                        Other, 0x113d0b200, {{36.0, 358.0}, {960.0, 104.0}}
+                                                                      Other, 0x113d0b340, {{36.0, 358.0}, {960.0, 660.0}}
+                                                                      Cell, 0x113d0b480, {{366.0, 432.0}, {117.5, 190.0}}, identifier: 'Bakery report, pdf', label: 'Bakery report, pdf, 2:32 PM, 59 KB', Disabled
+                                                                        Other, 0x113d0b5c0, {{366.0, 432.0}, {117.5, 190.0}}
+                                                                        Other, 0x113d0b700, {{366.0, 432.0}, {117.5, 190.0}}
+                                                                          Other, 0x113d0b840, {{383.0, 436.0}, {84.0, 84.0}}
+                                                                            Image, 0x113d0b980, {{395.0, 436.0}, {59.5, 84.0}}
+                                                                            Other, 0x113d0bac0, {{395.0, 436.0}, {59.5, 84.0}}
+                                                                          Other, 0x113d0bc00, {{369.0, 525.0}, {111.5, 56.0}}
+                                                                            StaticText, 0x113d0bd40, {{369.0, 525.0}, {111.5, 20.0}}, label: 'Bakery report'
+                                                                            StaticText, 0x113d0be80, {{369.0, 548.0}, {111.5, 14.5}}, label: '2:32 PM'
+                                                                            StaticText, 0x113d24000, {{369.0, 566.5}, {111.5, 14.5}}, label: '59 KB'
+                                                                      Cell, 0x113d24140, {{491.5, 432.0}, {117.5, 190.0}}, identifier: 'Balcony garden guide, pdf', label: 'Balcony garden guide, pdf, 2:32 PM, 57 KB', Disabled
+                                                                        Other, 0x113d24280, {{491.5, 432.0}, {117.5, 190.0}}
+                                                                        Other, 0x113d243c0, {{491.5, 432.0}, {117.5, 190.0}}
+                                                                          Other, 0x113d24500, {{508.5, 436.0}, {84.0, 84.0}}
+                                                                            Image, 0x113d24640, {{520.5, 436.0}, {59.5, 84.0}}
+                                                                            Other, 0x113d24780, {{520.5, 436.0}, {59.5, 84.0}}
+                                                                          Other, 0x113d248c0, {{494.5, 525.0}, {111.5, 76.0}}
+                                                                            StaticText, 0x113d24a00, {{494.5, 525.0}, {111.5, 40.0}}, label: 'Balcony garden guide'
+                                                                            StaticText, 0x113d24b40, {{494.5, 568.0}, {111.5, 14.5}}, label: '2:32 PM'
+                                                                            StaticText, 0x113d24c80, {{494.5, 586.5}, {111.5, 14.5}}, label: '57 KB'
+                                                                      Cell, 0x113d24dc0, {{617.0, 432.0}, {117.5, 190.0}}, identifier: 'Market stall form, pdf', label: 'Market stall form, pdf, 2:32 PM, 27 KB', Disabled
+                                                                        Other, 0x113d24f00, {{617.0, 432.0}, {117.5, 190.0}}
+                                                                        Other, 0x113d25040, {{617.0, 432.0}, {117.5, 190.0}}
+                                                                          Other, 0x113d25180, {{634.0, 436.0}, {84.0, 84.0}}
+                                                                            Image, 0x113d252c0, {{646.0, 436.0}, {59.5, 84.0}}
+                                                                            Other, 0x113d25400, {{646.0, 436.0}, {59.5, 84.0}}
+                                                                          Other, 0x113d25540, {{620.0, 525.0}, {111.5, 76.0}}
+                                                                            StaticText, 0x113d25680, {{620.0, 525.0}, {111.5, 40.0}}, label: 'Market stall form'
+                                                                            StaticText, 0x113d257c0, {{620.0, 568.0}, {111.5, 14.5}}, label: '2:32 PM'
+                                                                            StaticText, 0x113d25900, {{620.0, 586.5}, {111.5, 14.5}}, label: '27 KB'
+                                                                      Cell, 0x113d25a40, {{742.5, 432.0}, {117.5, 190.0}}, identifier: 'Mountain photo book, pdf', label: 'Mountain photo book, pdf, 2:32 PM, 3.5 MB', Disabled
+                                                                        Other, 0x113d25b80, {{742.5, 432.0}, {117.5, 190.0}}
+                                                                        Other, 0x113d25cc0, {{742.5, 432.0}, {117.5, 190.0}}
+                                                                          Other, 0x113d25e00, {{759.5, 436.0}, {84.0, 84.0}}
+                                                                            Image, 0x113d25f40, {{771.5, 436.0}, {59.5, 84.0}}
+                                                                            Other, 0x113d26080, {{771.5, 436.0}, {59.5, 84.0}}
+                                                                          Other, 0x113d261c0, {{745.5, 525.0}, {111.5, 76.0}}
+                                                                            StaticText, 0x113d26300, {{745.5, 525.0}, {111.5, 40.0}}, label: 'Mountain photo book'
+                                                                            StaticText, 0x113d26440, {{745.5, 568.0}, {111.5, 14.5}}, label: '2:32 PM'
+                                                                            StaticText, 0x113d26580, {{745.5, 586.5}, {111.5, 14.5}}, label: '3.5 MB'
+                                                                      Cell, 0x113d266c0, {{868.0, 432.0}, {117.5, 190.0}}, identifier: 'Scanned notes, pdf', label: 'Scanned notes, pdf, 2:32 PM, 911 KB', Disabled
+                                                                        Other, 0x113d26800, {{868.0, 432.0}, {117.5, 190.0}}
+                                                                        Other, 0x113d26940, {{868.0, 432.0}, {117.5, 190.0}}
+                                                                          Other, 0x113d26a80, {{885.0, 436.0}, {84.0, 84.0}}
+                                                                            Image, 0x113d26bc0, {{897.0, 436.0}, {59.5, 84.0}}
+                                                                            Other, 0x113d26d00, {{897.0, 436.0}, {59.5, 84.0}}
+                                                                          Other, 0x113d26e40, {{871.0, 525.0}, {111.5, 56.0}}
+                                                                            StaticText, 0x113d26f80, {{871.0, 525.0}, {111.5, 20.0}}, label: 'Scanned notes'
+                                                                            StaticText, 0x113d270c0, {{871.0, 548.0}, {111.5, 14.5}}, label: '2:32 PM'
+                                                                            StaticText, 0x113d27200, {{871.0, 566.5}, {111.5, 14.5}}, label: '911 KB'
+                                                                      Cell, 0x113d27340, {{366.0, 630.0}, {117.5, 190.0}}, identifier: 'Studio rental agreement, pdf', label: 'Studio rental agreement, pdf, 2:32 PM, 45 KB', Disabled
+                                                                        Other, 0x113d27480, {{366.0, 630.0}, {117.5, 190.0}}
+                                                                        Other, 0x113d275c0, {{366.0, 630.0}, {117.5, 190.0}}
+                                                                          Other, 0x113d27700, {{383.0, 634.0}, {84.0, 84.0}}
+                                                                            Image, 0x113d27840, {{395.0, 634.0}, {59.5, 84.0}}
+                                                                            Other, 0x113d27980, {{395.0, 634.0}, {59.5, 84.0}}
+                                                                          Other, 0x113d27ac0, {{369.0, 723.0}, {111.5, 76.0}}
+                                                                            StaticText, 0x113d27c00, {{369.0, 723.0}, {111.5, 40.0}}, label: 'Studio rental agreement'
+                                                                            StaticText, 0x113d27d40, {{369.0, 766.0}, {111.5, 14.5}}, label: '2:32 PM'
+                                                                            StaticText, 0x113d27e80, {{369.0, 784.5}, {111.5, 14.5}}, label: '45 KB'
+                                                                      Other, 0x113d14000, {{36.0, 894.0}, {960.0, 38.0}}
+                                                                        Other, 0x113d14140, {{36.0, 894.0}, {960.0, 38.0}}, identifier: 'DOCItemCollectionViewFooterViewIdentifier'
+                                                                          StaticText, 0x113d14280, {{649.0, 894.0}, {54.5, 18.0}}, label: '6 items'
+                                                                      Other, 0x113d143c0, {{963.0, 422.0}, {30.0, 510.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                        Other, 0x113d14500, {{990.0, 922.0}, {3.0, 7.0}}
+                                                                      Other, 0x113d14640, {{963.0, 422.0}, {30.0, 510.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                        Other, 0x113d14780, {{990.0, 922.0}, {3.0, 7.0}}
+                                                                    Other, 0x113d148c0, {{963.0, 422.0}, {30.0, 510.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                      Other, 0x113d14a00, {{990.0, 922.0}, {3.0, 7.0}}
+                                                                    Other, 0x113d14b40, {{356.0, 899.0}, {608.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                      Other, 0x113d14c80, {{954.0, 926.0}, {7.0, 3.0}}
+                                                                    Other, 0x113d14dc0, {{963.0, 422.0}, {30.0, 510.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                      Other, 0x113d14f00, {{990.0, 922.0}, {3.0, 7.0}}
+                                                                    Other, 0x113d15040, {{356.0, 899.0}, {608.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                      Other, 0x113d15180, {{954.0, 926.0}, {7.0, 3.0}}
+                                                          Toolbar, 0x113d152c0, {{36.0, 358.0}, {960.0, 660.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                                            Other, 0x113d15400, {{36.0, 358.0}, {960.0, 660.0}}
+                                                        Other, 0x113d15540, {{356.0, 932.0}, {640.0, 86.0}}
+                                                          Other, 0x113d15680, {{356.0, 932.0}, {640.0, 86.0}}
+                                                          Other, 0x113d157c0, {{372.0, 932.0}, {608.0, 70.0}}
+                                                            Other, 0x113d15900, {{372.0, 932.0}, {608.0, 70.0}}
+                                                              Other, 0x113d15a40, {{372.0, 932.0}, {608.0, 70.0}}
+                                                                Other, 0x113d15b80, {{372.0, 932.0}, {608.0, 70.0}}
+                                                                  Other, 0x113d15cc0, {{372.0, 932.0}, {608.0, 70.0}}
+                                                                    Other, 0x113d15e00, {{372.0, 932.0}, {608.0, 70.0}}
+                                                                      Other, 0x113d15f40, {{372.0, 932.0}, {680.0, 70.0}}
+                                                                  Other, 0x113d16080, {{372.0, 932.0}, {608.0, 70.0}}
+                                                                    Other, 0x113d161c0, {{372.0, 932.0}, {680.0, 70.0}}
+                                                            Other, 0x113d16300, {{392.0, 942.0}, {568.0, 50.0}}
+                                                              Other, 0x113d16440, {{392.0, 942.0}, {35.5, 50.0}}
+                                                                Image, 0x113d16580, {{392.0, 942.0}, {35.5, 50.0}}
+                                                              Other, 0x113d166c0, {{439.5, 947.5}, {426.0, 39.0}}
+                                                                StaticText, 0x113d16800, {{439.5, 947.5}, {47.0, 16.0}}, label: 'Save as'
+                                                                TextField, 0x113d16940, {{439.5, 964.5}, {426.0, 22.0}}, identifier: 'DOCPicker.filenameTextField', value: merged
+                                                              Button, 0x113d16a80, {{877.5, 950.0}, {82.5, 34.5}}, label: 'Add Tags'
+                                                                StaticText, 0x113d16bc0, {{912.0, 957.0}, {36.0, 20.5}}, label: 'Tags'
+                                                    Toolbar, 0x113d16d00, {{36.0, 358.0}, {960.0, 660.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                                      Other, 0x113d16e40, {{36.0, 358.0}, {960.0, 660.0}}
+                                                Other, 0x113d16f80, {{36.0, 358.0}, {960.0, 660.0}}
+                                                  Other, 0x113d170c0, {{36.0, 358.0}, {960.0, 660.0}}
+                                        Other, 0x113d17200, {{36.0, 358.0}, {960.0, 660.0}}
+                          Other, 0x113d17340, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x113d17480, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x113d175c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            Other, 0x113d17700, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x113d17840, {{0.0, 0.0}, {0.0, 0.0}}
+    Window, 0x113d17980, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x113d17ac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x113d17c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10a6bcdc0, pid: 30048, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x113d17d40, pid: 30048, label: 'Local PDF'
+  }

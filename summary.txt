@@ -1,0 +1,29 @@
+2026-12-31 14:42:58.724781+0000 StoreMedia-Runner[17481:56396] PICKED forms
+2026-12-31 14:44:00.450887+0000 StoreMedia-Runner[17481:56396] MISSING form box
+2026-12-31 14:44:56.460556+0000 StoreMedia-Runner[17481:56396] SAVE forms NONE
+2026-12-31 14:44:57.347444+0000 StoreMedia-Runner[17481:56396] ASKED forms nothing
+2026-12-31 14:45:04.448892+0000 StoreMedia-Runner[17481:56396] SAVED forms as Studio rental agreement.pdf
+Test Case '-[StoreMedia.StoreMedia testForms]' passed (285.977 seconds).
+Test Case '-[StoreMedia.StoreMedia testImages]' passed (42.211 seconds).
+2026-12-31 14:47:05.530558+0000 StoreMedia-Runner[17481:56396] PICKED merge
+2026-12-31 14:48:27.166974+0000 StoreMedia-Runner[17481:56396] SAVE merge sheet
+2026-12-31 14:48:37.572606+0000 StoreMedia-Runner[17481:56396] ASKED merge nothing
+2026-12-31 14:48:45.013379+0000 StoreMedia-Runner[17481:56396] SAVED merge as merged.pdf
+Test Case '-[StoreMedia.StoreMedia testMerge]' passed (178.207 seconds).
+2026-12-31 14:49:53.743098+0000 StoreMedia-Runner[17481:56396] CUT sign menu
+2026-12-31 14:50:10.894061+0000 StoreMedia-Runner[17481:56396] CUT sign typed
+2026-12-31 14:50:20.803489+0000 StoreMedia-Runner[17481:56396] CUT sign drag
+2026-12-31 14:50:25.114551+0000 StoreMedia-Runner[17481:56396] DRAG 0.40 moved
+2026-12-31 14:50:37.831706+0000 StoreMedia-Runner[17481:56396] CUT sign end
+2026-12-31 14:51:09.714786+0000 StoreMedia-Runner[17481:56396] SAVE sign first sheet
+2026-12-31 14:51:24.016146+0000 StoreMedia-Runner[17481:56396] KEPT sign page no claim
+2026-12-31 14:51:38.683037+0000 StoreMedia-Runner[17481:56396] SAVE sign sheet
+2026-12-31 14:51:45.515036+0000 StoreMedia-Runner[17481:56396] ASKED sign to replace the file
+2026-12-31 14:51:54.677342+0000 StoreMedia-Runner[17481:56396] SAVED sign as Studio rental agreement.pdf
+Test Case '-[StoreMedia.StoreMedia testSign]' passed (189.665 seconds).
+2026-12-31 14:54:12.456519+0000 StoreMedia-Runner[17481:56396] PICKED stamps
+2026-12-31 14:54:58.900769+0000 StoreMedia-Runner[17481:56396] SAVE stamps sheet
+2026-12-31 14:55:04.516898+0000 StoreMedia-Runner[17481:56396] ASKED stamps to replace the file
+2026-12-31 14:55:13.084808+0000 StoreMedia-Runner[17481:56396] SAVED stamps as Studio rental agreement.pdf
+Test Case '-[StoreMedia.StoreMedia testStamps]' passed (198.421 seconds).
+** TEST EXECUTE SUCCEEDED **
