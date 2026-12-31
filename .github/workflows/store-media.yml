@@ -1,0 +1,20 @@
+# Work branch only: pictures the iOS app in Apple's simulators for the App Store page.
+name: Store media
+on:
+  push:
+    branches: ['claude/app-store-media']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - name: List the simulators this Mac offers
+        run: |
+          sw_vers
+          ls /Applications | grep -i xcode
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devicetypes | grep -Ei 'iphone (1[678]|duo|air)|ipad pro'
+          command -v xcodegen ffmpeg || true
