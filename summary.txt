@@ -1,0 +1,17 @@
+2026-12-31 08:53:52.273942+0000 StoreMedia-Runner[23211:69607] CUT compress actions
+2026-12-31 08:54:15.671050+0000 StoreMedia-Runner[23211:69607] CUT compress page
+2026-12-31 08:54:26.174452+0000 StoreMedia-Runner[23211:69607] CUT compress run
+2026-12-31 08:55:13.907836+0000 StoreMedia-Runner[23211:69607] SAVE film-compress sheet
+2026-12-31 08:55:31.351880+0000 StoreMedia-Runner[23211:69607] CUT compress result
+Test Case '-[StoreMedia.StoreMedia testFilmCompress]' passed (129.630 seconds).
+2026-12-31 08:55:49.568544+0000 StoreMedia-Runner[23211:69607] CUT open home
+2026-12-31 08:56:07.162338+0000 StoreMedia-Runner[23211:69607] CUT open actions
+2026-12-31 08:56:22.918695+0000 StoreMedia-Runner[23211:69607] CUT open convert
+2026-12-31 08:56:35.055499+0000 StoreMedia-Runner[23211:69607] CUT open images
+2026-12-31 08:56:41.279024+0000 StoreMedia-Runner[23211:69607] CUT open end
+Test Case '-[StoreMedia.StoreMedia testFilmOpen]' passed (65.547 seconds).
+2026-12-31 08:56:55.007197+0000 StoreMedia-Runner[23211:69607] CUT scan home
+2026-12-31 08:57:31.734773+0000 StoreMedia-Runner[23211:69607] CUT scan picker
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:171: error: -[StoreMedia.StoreMedia testScan] : Failed to tap "Add" Button: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements
+Test Case '-[StoreMedia.StoreMedia testScan]' failed (71.458 seconds).
+** TEST EXECUTE FAILED **

@@ -1,0 +1,117 @@
+Attributes: Application, 0x10a7f7200, pid: 24200, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10a7f7200, pid: 24200, label: 'Local PDF'
+    Window (Main), 0x10a7f7700, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a7f7340, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a7f75c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a7f66c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10a7f6a80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10a7f6f80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10a7f6bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10a7f7480, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x10a7f70c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Compress PDF'
+                    Button, 0x10a7f6e40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Mountain photo book.pdf'
+                    StaticText, 0x10a7f6d00, {{142.0, 73.7}, {117.7, 20.7}}, label: 'Compress PDF'
+                  Other, 0x10a7f6580, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10a7f6940, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10a7f5b80, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x10a7f5900, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x10a7f6300, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x10a7f5f40, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x10a7f6800, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x10a7f6440, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x10a7f5cc0, {{0.0, -256.0}, {402.0, 724.0}}
+                                    Other, 0x10a7f61c0, {{0.0, -256.0}, {402.0, 1560.6}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x10a7f6080, {{33.0, -213.0}, {336.0, 32.0}}, label: 'Compress PDF', value: 1, Focused
+                                        StaticText, 0x10a7f5e00, {{33.0, -214.0}, {171.0, 33.0}}, label: 'Compress PDF', value: Compress PDF, Focused
+                                      Other, 0x10a7f4dc0, {{33.0, -173.9}, {336.0, 25.0}}, Focused
+                                        StaticText, 0x10a7f4f00, {{33.0, -171.9}, {235.0, 22.0}}, label: 'Reduce the file size of your PDF.', value: Reduce the file si..., Focused
+                                      StaticText, 0x10a7f57c0, {{182.0, -85.8}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x10a7f5a40, {{78.0, -36.8}, {246.0, 20.0}}, Focused
+                                        StaticText, 0x10a7f5680, {{78.0, -36.8}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x10a7f52c0, {{140.0, -8.8}, {121.0, 16.0}}, Focused
+                                        StaticText, 0x10a7f5540, {{140.0, -9.8}, {122.0, 17.0}}, label: 'One or more PDF files', value: One or more PDF fi..., Focused
+                                      Other, 0x10a7f5400, {{108.0, 6.3}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x10a7f5040, {{108.0, 6.3}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x10a7f5180, {{35.0, -123.9}, {332.0, 189.2}}, label: 'Choose Files', value: Mountain photo boo..., Focused
+                                      Other, 0x10a7f4140, {{45.0, 94.4}, {280.0, 21.0}}, Focused
+                                        StaticText, 0x10a7f4000, {{45.0, 95.4}, {167.0, 20.0}}, label: 'Mountain photo book.pdf', value: Mountain photo boo..., Focused
+                                      Other, 0x10a7f4a00, {{45.0, 118.4}, {280.0, 17.0}}, Focused
+                                        StaticText, 0x10a7f4c80, {{45.0, 118.4}, {38.0, 17.0}}, label: '3.3 MB', value: 3.3 MB, Focused
+                                      Button, 0x10a7f4b40, {{341.0, 104.4}, {16.0, 22.0}}, label: 'Remove Mountain photo book.pdf', Focused
+                                      Other, 0x10a7f4780, {{33.0, 170.4}, {336.0, 21.0}}, label: 'Compression Level', Focused
+                                        StaticText, 0x10a7f48c0, {{33.0, 171.4}, {126.0, 20.0}}, label: 'Compression Level', value: Compression Level, Focused
+                                      Other, 0x10a7f4640, {{33.0, 198.5}, {336.0, 44.0}}, label: 'Compression Level', value: Medium (Recommended), Focused
+                                        Other, 0x10a7f4500, {{0.0, 0.0}, {0.0, 0.0}}, Focused
+                                      Other, 0x10a7f43c0, {{33.0, 249.5}, {336.0, 65.1}}, Focused
+                                        StaticText, 0x10a7f7d40, {{33.0, 249.5}, {336.0, 65.1}}, label: 'Powered by Hyper Compress: it recompresses images, subsets and merges fonts, and strips dead weight while text, links, and forms keep working. For image-only scans, turn on Rasterize pages under Custom Settings.', value: Powered by Hyper C..., Focused
+                                      Other, 0x10a7f4280, {{33.0, 337.6}, {336.0, 21.0}}, label: 'Target File Size (Optional)', Focused
+                                        StaticText, 0x10a7f7e80, {{33.0, 338.6}, {168.0, 20.0}}, label: 'Target File Size (Optional)', value: Target File Size (..., Focused
+                                      TextField, 0x10a7f7ac0, {{33.0, 365.6}, {265.0, 47.0}}, label: 'Target File Size (Optional)', placeholderValue: 'No target', value: No target, Focused
+                                      Other, 0x10a7f7c00, {{306.0, 365.6}, {63.0, 47.0}}, label: 'Target file size unit', value: MB, Focused
+                                        Other, 0x1066a70c0, {{0.0, 0.0}, {0.0, 0.0}}, Focused
+                                      Other, 0x1066a7c00, {{33.0, 415.7}, {336.0, 33.0}}, Focused
+                                        StaticText, 0x1066a7980, {{33.0, 415.7}, {310.0, 33.0}}, label: 'Hyper Compress finds the best quality that fits. Leave it empty to use the level as is.', value: Hyper Compress fin..., Focused
+                                      Button, 0x1066a7700, {{33.0, 471.7}, {158.0, 21.0}}, label: 'Custom Settings', Focused
+                                      Button, 0x1066a7ac0, {{33.0, 531.8}, {336.0, 49.0}}, label: 'Compress PDF', Focused
+                                      Other, 0x1066a7840, {{34.0, 404.7}, {334.0, 28.0}}, label: 'Compression Complete', value: 3, Focused
+                                        StaticText, 0x1066a7200, {{34.0, 404.7}, {232.0, 28.0}}, label: 'Compression Complete', value: Compression Complete, Focused
+                                      Other, 0x1066a7340, {{34.0, 440.7}, {334.0, 48.0}}, Focused
+                                        StaticText, 0x1066a7480, {{34.0, 441.7}, {301.0, 46.0}}, label: 'File size reduced from 3.3 MB to 123.3 KB (Saved 96.4%).', value: File size reduced ..., Focused
+                                      Button, 0x109470640, {{34.0, 512.8}, {334.0, 40.0}}, label: 'OK', Focused
+                                      Other, 0x109473ac0, {{16.0, 709.0}, {370.0, 33.0}}, label: 'Compress to a Specific Size', value: 2, Focused
+                                        StaticText, 0x109470c80, {{39.0, 709.0}, {324.0, 33.0}}, label: 'Compress to a Specific Size', value: Compress to a Spec..., Focused
+                                      Link, 0x109472d00, {{16.0, 765.0}, {177.0, 147.1}}, label: 'Compress PDF to 100KB Get your PDF under 100KB for portals with strict upload limits.', Focused
+                                        Link, 0x109472940, {{33.0, 784.0}, {133.0, 46.0}}, label: 'Compress PDF to 100KB', value: 3, Focused
+                                          StaticText, 0x109471cc0, {{33.0, 784.0}, {133.0, 46.0}}, label: 'Compress PDF to 100KB', value: Compress PDF to 10..., Focused
+                                        Link, 0x109470a00, {{33.0, 835.1}, {143.0, 60.1}}, Focused
+                                          StaticText, 0x109473e80, {{33.0, 835.1}, {143.0, 60.1}}, label: 'Get your PDF under 100KB for portals with strict upload limits.', value: Get your PDF under..., Focused
+                                      Link, 0x109472f80, {{209.0, 765.0}, {177.0, 147.1}}, label: 'Compress PDF to 200KB Reduce your PDF below 200KB without losing readability.', Focused
+                                        Link, 0x1094726c0, {{226.0, 784.0}, {133.0, 46.0}}, label: 'Compress PDF to 200KB', value: 3, Focused
+                                          StaticText, 0x109472440, {{226.0, 784.0}, {133.0, 46.0}}, label: 'Compress PDF to 200KB', value: Compress PDF to 20..., Focused
+                                        Link, 0x1094721c0, {{226.0, 835.1}, {140.0, 60.1}}, Focused
+                                          StaticText, 0x109472300, {{226.0, 835.1}, {140.0, 60.1}}, label: 'Reduce your PDF below 200KB without losing readability.', value: Reduce your PDF be..., Focused
+                                      Link, 0x109472800, {{16.0, 927.2}, {177.0, 167.2}}, label: 'Compress PDF to 500KB Bring your PDF under 500KB while keeping images sharp.', Focused
+                                        Link, 0x109473d40, {{33.0, 946.2}, {133.0, 46.0}}, label: 'Compress PDF to 500KB', value: 3, Focused
+                                          StaticText, 0x109471e00, {{33.0, 946.2}, {133.0, 46.0}}, label: 'Compress PDF to 500KB', value: Compress PDF to 50..., Focused
+                                        Link, 0x109472580, {{33.0, 997.3}, {136.0, 60.1}}, Focused
+                                          StaticText, 0x109471180, {{33.0, 997.3}, {136.0, 60.1}}, label: 'Bring your PDF under 500KB while keeping images sharp.', value: Bring your PDF und..., Focused
+                                      Link, 0x109471a40, {{209.0, 927.2}, {177.0, 167.2}}, label: 'Compress PDF to 1MB Reduce large PDFs below the most common 1MB upload limit.', Focused
+                                        Link, 0x109470b40, {{226.0, 946.2}, {133.0, 46.0}}, label: 'Compress PDF to 1MB', value: 3, Focused
+                                          StaticText, 0x109472080, {{226.0, 946.2}, {133.0, 46.0}}, label: 'Compress PDF to 1MB', value: Compress PDF to 1MB, Focused
+                                        Link, 0x109471f40, {{226.0, 997.3}, {135.0, 80.1}}, Focused
+                                          StaticText, 0x109471540, {{226.0, 997.3}, {135.0, 80.1}}, label: 'Reduce large PDFs below the most common 1MB upload limit.', value: Reduce large PDFs ..., Focused
+                                      Link, 0x109471b80, {{16.0, 1109.4}, {177.0, 147.1}}, label: 'Compress PDF to 2MB Meet 2MB portal limits while keeping high image quality.', Focused
+                                        Link, 0x109471040, {{33.0, 1128.4}, {133.0, 46.0}}, label: 'Compress PDF to 2MB', value: 3, Focused
+                                          StaticText, 0x109472e40, {{33.0, 1128.4}, {133.0, 46.0}}, label: 'Compress PDF to 2MB', value: Compress PDF to 2MB, Focused
+                                        Link, 0x109471400, {{33.0, 1179.4}, {126.0, 60.1}}, Focused
+                                          StaticText, 0x109473980, {{33.0, 1179.4}, {126.0, 60.1}}, label: 'Meet 2MB portal limits while keeping high image quality.', value: Meet 2MB portal li..., Focused
+                                      Link, 0x1094735c0, {{209.0, 1109.4}, {177.0, 147.1}}, label: 'Compress PDF for Email Shrink PDFs to fit any email attachment limit.', Focused
+                                        Link, 0x109473c00, {{226.0, 1128.4}, {138.0, 46.0}}, label: 'Compress PDF for Email', value: 3, Focused
+                                          StaticText, 0x109473840, {{226.0, 1128.4}, {138.0, 46.0}}, label: 'Compress PDF for Email', value: Compress PDF for E..., Focused
+                                        Link, 0x109473700, {{226.0, 1179.4}, {137.0, 60.1}}, Focused
+                                          StaticText, 0x1094712c0, {{226.0, 1179.4}, {137.0, 60.1}}, label: 'Shrink PDFs to fit any email attachment limit.', value: Shrink PDFs to fit..., Focused
+                            Other, 0x109473480, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 45%
+                              Other, 0x109473200, {{396.0, 283.7}, {3.0, 320.3}}
+                            Other, 0x109473340, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x109472bc0, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x1094730c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 45%
+                              Other, 0x109d12bc0, {{396.0, 283.7}, {3.0, 320.3}}
+                            Other, 0x109d13ac0, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x109d13e80, {{31.0, 834.0}, {340.0, 3.0}}
+                  Toolbar, 0x109d13d40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x109d13c00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x109d13840, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x109d13980, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x109d135c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x109d13700, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x109d13340, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x109d13480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x109d130c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10a7f7200, pid: 24200, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x109d12d00, pid: 24200, label: 'Local PDF'
+  }
