@@ -1,0 +1,60 @@
+10:47:34 boot iPhone 17 Pro
+10:49:21 booted
+10:52:05 gave up: 120 xcrun simctl addmedia 63D92375-A795-4F6D-9F79-752E1F210C68 /tmp/samples/scan-3.jpg /tmp/samples/scan-2.jpg /tmp/samples/scan-1.jpg
+10:52:08 media in
+10:54:18 gave up: 90 xcrun simctl launch 63D92375-A795-4F6D-9F79-752E1F210C68 com.apple.DocumentsApp
+10:54:26 files app
+10:54:27 files ready
+10:55:28 gave up: 60 xcrun simctl terminate 63D92375-A795-4F6D-9F79-752E1F210C68 com.apple.DocumentsApp
+ %CPU COMM
+ 51.8 ReportCrashService
+ 38.6 diagnosticd
+ 23.0 apsd
+ 20.2 diagnosticd
+ 10.9 ValidUpdater
+  9.7 ManagedConfigurationFilesSubscriber
+  7.0 opendirectoryd
+  4.6 coresymbolicationd
+  3.8 RemoteManagementAgent
+  3.5 mobileassetd
+  2.3 trustd
+  1.6 securityd
+  1.5 facetimemessagestored
+  1.3 logd
+  1.3 logd_helper
+  1.2 mdmclient
+  1.1 logd
+  1.0 trustd
+10:55:56 load 306
+10:56:14 load 284
+10:56:31 load 257
+10:56:48 load 218
+10:57:05 load 217
+10:57:24 load 193
+10:57:41 load 165
+10:57:58 load 131
+10:58:15 load 97
+10:58:32 load 86
+10:58:49 load 63
+10:59:06 load 49
+ %CPU COMM
+ 55.2 diagnosticd
+ 29.5 diagnosticd
+ 28.7 triald
+ 27.2 apsd
+ 21.6 provjobd3724484708
+ 16.5 mobileassetd
+  6.5 nsurlsessiond
+  3.3 trustd
+  3.0 ecosystemd
+  1.9 securityd
+  1.6 com.apple.StreamingUnzipService.privileged
+  1.6 corespeechd
+  1.5 TrialArchivingService
+  1.4 trustd
+  1.1 cfprefsd
+  1.1 airportd
+  1.0 logd
+  0.8 remindd
+10:59:25 tests: testOpenedCompress testOpenedSign testOCR testDelete testOrganize
+11:09:09 done
