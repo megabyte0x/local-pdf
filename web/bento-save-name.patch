@@ -1,0 +1,24 @@
+--- a/src/js/logic/add-stamps.ts
++++ b/src/js/logic/add-stamps.ts
+@@ -184,4 +184,5 @@
+   iframe.className = 'w-full h-full border-0';
+   iframe.allowFullscreen = true;
++  iframe.dataset.fileName = file.name;
+ 
+   const viewerUrl = new URL(
+--- a/src/js/logic/form-filler-page.ts
++++ b/src/js/logic/form-filler-page.ts
+@@ -206,4 +206,5 @@
+     viewerIframe.style.height = '100%';
+     viewerIframe.style.border = 'none';
++    viewerIframe.dataset.fileName = currentFile.name;
+ 
+     viewerIframe.onload = () => {
+--- a/src/js/logic/sign-pdf-page.ts
++++ b/src/js/logic/sign-pdf-page.ts
+@@ -180,4 +180,5 @@
+   iframe.style.height = '100%';
+   iframe.style.border = 'none';
++  iframe.dataset.fileName = signState.file.name;
+   container.appendChild(iframe);
+   signState.viewerIframe = iframe;

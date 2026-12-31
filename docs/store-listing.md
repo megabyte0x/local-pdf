@@ -4,33 +4,41 @@ These are drafts for the App Store and Google Play, not published listings. Veri
 
 ## Apple App Store
 
-### App name
+The text for version 1.1.0 lives in [`store.config.json`](../store.config.json),
+in the form that `eas metadata:push` reads. Nothing is pushed by a build or a merge.
 
-Local PDF
+| Field | Limit | Used |
+|---|---|---|
+| Name | 30 characters | 26 |
+| Subtitle | 30 characters | 27 |
+| Promotional text | 170 characters | 150 |
+| Description | 4,000 characters | 1393 |
+| Keywords | 100 bytes | 93 |
+| What's new | 4,000 characters | 319 |
 
-### Subtitle
+All web addresses sit together at the end of the `en-US` block, so a new domain is one edit.
 
-Offline Scanner & Reader
+### Fields that the file can't carry
 
-### Keywords
+Enter these in App Store Connect.
 
-merge,combine,compress,convert,ocr,extract,split,jpg,png,webp,document,searchable
+- **Product page header, screenshots and app previews:** upload the files made for this version.
+- **In-app purchase name:** Local PDF Pro
+- **In-app purchase description (45 characters):** Unlocks OCR, auto-redact, summaries and more
+- **In-app purchase image:** 1024 x 1024 pixels, no transparency.
+- **Accessibility:** declare a feature only after trying the app's common tasks with it.
 
-### Promotional text
+### Notes for App Review
 
-Scan paper, merge PDFs, and export pages as images. Local PDF processes your documents on your iPhone or iPad, even without an internet connection.
+Local PDF needs no account and no sign-in. Its tool pages are bundled web pages that the app
+serves to itself on 127.0.0.1, and a content rule blocks every other address.
 
-### Description
+To try it: open Files, share any PDF to Local PDF (or tap Open PDF), then pick an action such as Compress.
+To scan, tap Scan, then Add pages. The camera needs a real device; Import Photos works everywhere.
 
-Local PDF is an offline PDF toolkit for iPhone and iPad. Read a document, scan paperwork, or combine files without uploading documents or creating an account.
-
-- Scan paper with the camera on supported devices or import photos. Review and reorder pages before exporting a PDF.
-- Run optical character recognition (OCR) on a scanned PDF to make its text searchable.
-- Merge PDFs in the order you choose, select page ranges, extract individual pages, or compress a file.
-- Convert PDF pages to JPG, PNG, or WebP. Preview and save them to Photos, or choose how to share them.
-- Open a PDF from Files or another app and read it on your device.
-
-For offline use, choose files and photos already downloaded to your device. Local PDF is open source: github.com/megabyte0x/local-pdf
+The in-app purchase com.megabyte0x.localpdf.premium is a one-time unlock. The tools in it are open for 7 days
+from the first launch. Tap "See Pro" on Home, or Settings, then Trial, to see the purchase screen.
+The app contacts a server only for that purchase, and for anonymous usage counts if the person allows them.
 
 ## Google Play
 
