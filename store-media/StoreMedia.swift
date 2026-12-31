@@ -35,6 +35,23 @@ final class StoreMedia: XCTestCase {
         tap("Tools"); pause(2); shot("tools", tree: true)
         tap("Settings"); pause(2); shot("settings", tree: true)
     }
+    /// Pictures every main screen in one look, for comparing SDKs.
+    func look(_ style: String) {
+        let p = "look-" + style.lowercased()
+        app.launch(); tap("Settings"); pause(1); tap(style); pause(2); shot(p + "-settings", tree: true)
+        if text("days left").exists { press(text("days left")); pause(4); shot(p + "-pro", tree: true); app.navigationBars.buttons.firstMatch.tap(); pause(1) }
+        tap("Home"); pause(1.5); shot(p + "-home", tree: true)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Scan'")).firstMatch.tap(); pause(3); shot(p + "-scan")
+        app.navigationBars.buttons.firstMatch.tap(); pause(1)
+        tap("Tools"); pause(1.5); shot(p + "-tools", tree: true); app.swipeUp(velocity: 900); pause(2); shot(p + "-tools-low")
+        open("Balcony garden guide"); pause(1); shot(p + "-actions", tree: true); app.swipeDown(velocity: .fast); pause(2); shot(p + "-reader", tree: true)
+        XCUIDevice.shared.orientation = .landscapeLeft; pause(3); shot(p + "-reader-wide")
+        XCUIDevice.shared.orientation = .portrait; pause(2)
+        tap("Actions"); pause(2); tap("Compress"); _ = web("Balcony garden guide.pdf", .staticText).waitForExistence(timeout: 60); pause(2); shot(p + "-tool")
+        app.terminate()
+    }
+    func testLookLight() { look("Light") }
+    func testLookDark() { look("Dark"); app.launch(); tap("Settings"); tap("System") }
     func testReader() {
         open("Balcony garden guide"); shot("reader-actions", tree: true)
         app.swipeDown(velocity: .fast); pause(2); shot("reader")
@@ -97,10 +114,15 @@ final class StoreMedia: XCTestCase {
         }
         NSLog("MISSING pick %@", name)
     }
+    /// iOS 27 names the sheet's button; before that it is the "Save" in the sheet's own bar, or "Move" on some.
+    var saveButton: XCUIElement {
+        if #available(iOS 27, *) { return app.buttons["DOCPicker.actionButton"].firstMatch }
+        return app.navigationBars.buttons["Save"].firstMatch
+    }
     /// Accepts the system "save to Files" sheet.
     func save(_ name: String, wait: Double = 40) {
         // The viewer has a Save button of its own, so only the system sheet counts.
-        let button = app.buttons["DOCPicker.actionButton"].firstMatch
+        let button = saveButton
         let ok = button.waitForExistence(timeout: wait); pause(1.5)
         NSLog("SAVE %@ %@", name, ok ? "sheet" : "NONE"); shot(name + "-save", tree: true)
         if ok { button.tap(); pause(2) }
@@ -126,7 +148,7 @@ final class StoreMedia: XCTestCase {
         do { try files.copyItem(at: newest.0, to: to) } catch { NSLog("MISSING copy %@", "\(error)") }
     }
     func cancelSave(_ name: String) {
-        let button = app.buttons["DOCPicker.actionButton"].firstMatch
+        let button = saveButton
         NSLog("SAVE %@ first %@", name, button.waitForExistence(timeout: 40) ? "sheet" : "NONE"); pause(1.5)
         let close = app.buttons.matching(NSPredicate(format: "label IN {'Cancel', 'Close', 'close'}")).firstMatch
         if close.exists { press(close) } else { shot(name + "-cancel", tree: true); NSLog("MISSING cancel") }

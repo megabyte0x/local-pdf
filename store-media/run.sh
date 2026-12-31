@@ -17,6 +17,7 @@ publish() {
 top_now() { { ps -Aro %cpu,comm | sed 's|/.*/||' | awk 'NR<20' >> $out/run.log; } || true; }
 # Without a named runtime, simctl takes the newest that fits the device.
 runtime=""; [[ "$device" == *Duo* ]] && runtime=com.apple.CoreSimulator.SimRuntime.iOS-27-1
+[[ -n "${RUNTIME:-}" ]] && runtime=$(xcrun simctl list runtimes | grep "iOS $RUNTIME" | tail -1 | sed 's/.* - //')
 udid=$(xcrun simctl create store "$device" $runtime)
 sudo mdutil -a -i off > /dev/null 2>&1 || true
 say "boot $device"; xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null; say booted; publish
