@@ -1,0 +1,46 @@
+Attributes: Application, 0x10888a6c0, pid: 11057, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10888a6c0, pid: 11057, label: 'Local PDF'
+    Window (Main), 0x108889540, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108889680, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1088897c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108889900, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108889a40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108889b80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108889cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x108889e00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Scan document'
+                    Button, 0x108889f40, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Local PDF'
+                    StaticText, 0x10888a080, {{72.0, 73.7}, {112.3, 20.7}}, label: 'Scan document'
+                    Button, 0x10888a1c0, {{200.3, 66.0}, {54.3, 36.0}}, label: 'Edit', Disabled
+                    Button, 0x10888a300, {{274.7, 66.0}, {107.3, 36.0}}, label: 'Add pages'
+                  Other, 0x10888a440, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10888a580, {{0.0, 0.0}, {402.0, 874.0}}
+                      Table, 0x108889400, {{0.0, 0.0}, {402.0, 874.0}}, label: 'Empty list'
+                        Other, 0x10888a800, {{0.0, 151.0}, {402.0, 46.0}}
+                          StaticText, 0x108888280, {{0.0, 151.0}, {402.0, 46.0}}, label: 'Scan with the camera or import photos. Tap a page to crop, rotate, or change its color.'
+                        Other, 0x1088883c0, {{369.0, 116.0}, {30.0, 672.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x108888500, {{396.0, 690.0}, {3.0, 95.0}}
+                        Other, 0x108888640, {{62.0, 755.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                          Other, 0x108888780, {{65.0, 782.0}, {272.0, 3.0}}
+                        Other, 0x1088888c0, {{20.0, 151.0}, {362.0, 46.0}}, label: 'Scan with the camera or import photos. Tap a page to crop, rotate, or change its color.'
+                  Other, 0x108888a00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x108888b40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108888c80, {{0.0, 788.0}, {402.0, 86.0}}
+                        Other, 0x108888dc0, {{28.0, 798.0}, {346.0, 48.0}}
+                          Other, 0x108888f00, {{28.0, 798.0}, {346.0, 48.0}}
+                            Other, 0x108889040, {{28.0, 798.0}, {0.0, 0.0}}
+                              Other, 0x108889180, {{252.7, 798.0}, {121.3, 48.0}}
+                                Other, 0x1088892c0, {{252.7, 798.0}, {121.3, 48.0}}
+                                  Other, 0x10888a940, {{257.7, 803.0}, {111.3, 38.0}}
+                                    Other, 0x10888aa80, {{257.7, 803.0}, {111.3, 38.0}}
+                                      Button, 0x10888abc0, {{257.7, 803.0}, {111.3, 38.0}}, label: 'Export PDF', Disabled
+            Other, 0x10888ad00, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10888ae40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10888af80, {{0.0, 791.0}, {402.0, 83.0}}
+Path to element:
+ →Application, 0x10888a6c0, pid: 11057, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10888b0c0, pid: 11057, label: 'Local PDF'
+  }

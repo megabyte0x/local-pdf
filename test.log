@@ -1,0 +1,158 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=C1EF1B3D-85CD-47F5-8FAB-0658144B0CF4 -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testScan" -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:C1EF1B3D-85CD-47F5-8FAB-0658144B0CF4, OS:26.5, name:store }
+{ platform:iOS Simulator, arch:x86_64, id:C1EF1B3D-85CD-47F5-8FAB-0658144B0CF4, OS:26.5, name:store }
+2026-12-31 08:19:37.733684+0000 StoreMedia-Runner[9743:33730] [Default] Running tests...
+objc[9743]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109c10310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108fd4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 08:19:50.462.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 08:19:50.464.
+Test Suite 'StoreMedia' started at 2026-12-31 08:19:50.464.
+Test Case '-[StoreMedia.StoreMedia testScan]' started.
+    t =     0.00s Start Test at 2026-12-31 08:19:50.466
+    t =     1.06s Set Up
+2026-12-31 08:19:55.226 xcodebuild[6479:24358] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-31 08:19:55.227 xcodebuild[6479:24358] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.09s Open com.megabyte0x.localpdf
+    t =     1.09s     Launch com.megabyte0x.localpdf
+    t =    19.71s         Setting up automation session
+    t =    36.82s         Wait for com.megabyte0x.localpdf to idle
+    t =    41.36s Waiting 8.0s for Any (First Match) to exist
+    t =    42.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.40s         Checking existence of `Any (First Match)`
+    t =    43.82s Tap Any (First Match)[0.50, 0.50]
+    t =    43.82s     Wait for com.megabyte0x.localpdf to idle
+    t =    43.82s     Find the Any (First Match)
+    t =    43.98s     Check for interrupting elements affecting "Scan, Paper to PDF" Button
+    t =    44.54s     Synthesize event
+    t =    44.54s         Find the "Scan, Paper to PDF" Button
+    t =    44.98s         Find the "Scan, Paper to PDF" Button
+    t =    45.35s         Find the "Scan, Paper to PDF" Button
+    t =    46.95s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.54s Waiting 4.0s for "Add pages" Button to exist
+    t =    49.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Add pages" Button`
+    t =    49.61s         Checking existence of `"Add pages" Button`
+    t =    55.05s Requesting snapshot of accessibility hierarchy for app with pid 11057
+    t =    55.31s Requesting snapshot of accessibility hierarchy for app with pid 11057
+    t =    55.47s Waiting 8.0s for Any (First Match) to exist
+    t =    56.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    56.48s         Checking existence of `Any (First Match)`
+    t =    56.61s Tap Any (First Match)
+    t =    56.61s     Wait for com.megabyte0x.localpdf to idle
+    t =    56.61s     Find the Any (First Match)
+    t =    56.75s     Check for interrupting elements affecting "Add pages" Button
+    t =    56.92s     Synthesize event
+    t =    57.33s     Wait for com.megabyte0x.localpdf to idle
+    t =    59.55s Waiting 8.0s for Any (First Match) to exist
+    t =    60.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    60.61s         Checking existence of `Any (First Match)`
+    t =    60.76s Tap Any (First Match)
+    t =    60.76s     Wait for com.megabyte0x.localpdf to idle
+    t =    60.76s     Find the Any (First Match)
+    t =    60.95s     Check for interrupting elements affecting "Import Photos" Button
+    t =    61.11s     Synthesize event
+    t =    61.56s     Wait for com.megabyte0x.localpdf to idle
+    t =    75.06s Requesting snapshot of accessibility hierarchy for app with pid 11057
+    t =    78.63s Requesting snapshot of accessibility hierarchy for app with pid 11057
+    t =    79.71s Waiting 40.0s for Image (First Match) to exist
+    t =    80.76s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    80.76s         Checking existence of `Image (First Match)`
+    t =    83.93s Requesting snapshot of accessibility hierarchy for app with pid 11057
+    t =    85.58s Requesting snapshot of accessibility hierarchy for app with pid 11057
+    t =    86.75s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Photo"'
+    t =    87.46s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Photo"'
+    t =    88.14s Tap Image (Element at index 8)[0.50, 0.50]
+    t =    88.14s     Wait for com.megabyte0x.localpdf to idle
+    t =    88.14s     Find the Image (Element at index 8)
+    t =    88.74s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    89.21s     Synthesize event
+    t =    89.23s         Find the "PXGGridLayout-Info" Image
+    t =    89.79s         Find the "PXGGridLayout-Info" Image
+    t =    90.47s         Find the "PXGGridLayout-Info" Image
+    t =    91.98s     Wait for com.megabyte0x.localpdf to idle
+    t =    93.39s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Photo"'
+    t =    94.20s Tap Image (Element at index 7)[0.50, 0.50]
+    t =    94.20s     Wait for com.megabyte0x.localpdf to idle
+    t =    94.21s     Find the Image (Element at index 7)
+    t =    95.05s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    95.52s     Synthesize event
+    t =    95.54s         Find the "PXGGridLayout-Info" Image
+    t =    96.16s         Find the "PXGGridLayout-Info" Image
+    t =    96.74s         Find the "PXGGridLayout-Info" Image
+    t =    97.68s     Wait for com.megabyte0x.localpdf to idle
+    t =    98.71s Get number of matches for: Elements matching predicate 'label BEGINSWITH "Photo"'
+    t =    99.45s Tap Image (Element at index 6)[0.50, 0.50]
+    t =    99.46s     Wait for com.megabyte0x.localpdf to idle
+    t =    99.47s     Find the Image (Element at index 6)
+    t =   100.09s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =   100.53s     Synthesize event
+    t =   100.55s         Find the "PXGGridLayout-Info" Image
+    t =   101.16s         Find the "PXGGridLayout-Info" Image
+    t =   101.76s         Find the "PXGGridLayout-Info" Image
+    t =   102.65s     Wait for com.megabyte0x.localpdf to idle
+    t =   103.69s Waiting 8.0s for Any (First Match) to exist
+    t =   104.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   104.73s         Checking existence of `Any (First Match)`
+    t =   105.46s         Capturing element debug description
+    t =   105.73s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.73s         Checking existence of `Any (First Match)`
+    t =   106.49s         Capturing element debug description
+    t =   106.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   106.70s         Checking existence of `Any (First Match)`
+    t =   107.35s         Capturing element debug description
+    t =   107.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   107.75s         Checking existence of `Any (First Match)`
+    t =   108.55s         Capturing element debug description
+    t =   108.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   108.75s         Checking existence of `Any (First Match)`
+    t =   109.43s         Capturing element debug description
+    t =   109.75s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   109.75s         Checking existence of `Any (First Match)`
+    t =   110.52s         Capturing element debug description
+    t =   110.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   110.69s         Checking existence of `Any (First Match)`
+    t =   111.57s         Capturing element debug description
+    t =   111.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   111.69s         Checking existence of `Any (First Match)`
+    t =   111.96s         Capturing element debug description
+    t =   111.97s     Checking existence of `Any (First Match)`
+    t =   113.01s Collecting debug information to assist test failure triage
+    t =   113.01s     Requesting snapshot of accessibility hierarchy for app with pid 11057
+2026-12-31 08:21:44.554538+0000 StoreMedia-Runner[9743:33730] MISSING Add
+    t =   120.43s Requesting snapshot of accessibility hierarchy for app with pid 11057
+    t =   121.80s Requesting snapshot of accessibility hierarchy for app with pid 11057
+    t =   122.99s Tap Cell (First Match)
+    t =   122.99s     Wait for com.megabyte0x.localpdf to idle
+    t =   123.00s     Find the Cell (First Match)
+    t =   124.63s         Find the Cell (First Match) (retry 1)
+    t =   126.12s         Find the Cell (First Match) (retry 2)
+    t =   126.52s Requesting snapshot of accessibility hierarchy for app with pid 11057
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:166: error: -[StoreMedia.StoreMedia testScan] : Failed to tap Cell (First Match): No matches found for first query match sequence: `Descendants matching type Cell`, given input App element pid: 11057
+    t =   133.63s Tear Down
+Test Case '-[StoreMedia.StoreMedia testScan]' failed (134.114 seconds).
+Test Suite 'StoreMedia' failed at 2026-12-31 08:22:04.580.
+	 Executed 1 test, with 1 failure (0 unexpected) in 134.114 (134.116) seconds
+Test Suite 'StoreMedia.xctest' failed at 2026-12-31 08:22:04.581.
+	 Executed 1 test, with 1 failure (0 unexpected) in 134.114 (134.117) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 08:22:04.581.
+	 Executed 1 test, with 1 failure (0 unexpected) in 134.114 (134.119) seconds
+2026-12-31 08:22:49.319 xcodebuild[6479:24358] [MT] IDETestOperationsObserverDebug: 299.220 elapsed -- Testing started completed.
+2026-12-31 08:22:49.320 xcodebuild[6479:24358] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 08:22:49.320 xcodebuild[6479:24358] [MT] IDETestOperationsObserverDebug: 299.220 sec, +299.220 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_08-17-38-+0000.xcresult
+
+Failing tests:
+	StoreMedia.testScan()
+
+** TEST EXECUTE FAILED **
+
