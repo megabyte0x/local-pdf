@@ -1,0 +1,86 @@
+Attributes: Application, 0x11168a940, pid: 26983, label: 'Local PDF'
+Element subtree:
+ →Application, 0x11168a940, pid: 26983, label: 'Local PDF'
+    Window (Main), 0x11168af80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x111688dc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x111688a00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x111688b40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11168b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x111689e00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x111689b80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x111689180, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x11168a440, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Sign PDF'
+                    Button, 0x11168b700, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                    StaticText, 0x111689040, {{165.0, 73.7}, {72.0, 20.7}}, label: 'Sign PDF'
+                  Other, 0x11168a300, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x111688280, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x111689900, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x111688000, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x104e72f80, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x111576a80, {{0.0, 116.0}, {402.0, 724.0}}
+                              RemotePlaceholder, 0x111740dc0, pid: 27470, {{inf, inf}, {0.0, 0.0}}
+                            Other, 0x111740640, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                              Other, 0x1116ba940, {{396.0, 400.7}, {3.0, 408.3}}
+                            Other, 0x1116ba580, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x1116ba800, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x1116ba6c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                              Other, 0x1116b8640, {{396.0, 400.7}, {3.0, 408.3}}
+                            Other, 0x1116b8780, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x1116b9f40, {{31.0, 834.0}, {340.0, 3.0}}
+                  Toolbar, 0x1116ba080, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x1116ba1c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1116ba440, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1116ba300, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x1116b88c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1116b9e00, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x1116b9cc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1116b9b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1116b9a40, {{0.0, 0.0}, {402.0, 874.0}}
+        Alert, 0x1116b9900, {{41.0, 375.0}, {320.0, 152.0}}, label: 'Local PDF'
+          Other, 0x1116b9680, {{41.0, 375.0}, {320.0, 152.0}}
+            Other, 0x1116b97c0, {{41.0, 375.0}, {320.0, 152.0}}
+              Other, 0x1116b9540, {{41.0, 375.0}, {320.0, 152.0}}
+              Other, 0x1116b9400, {{41.0, 375.0}, {320.0, 152.0}}
+                ScrollView, 0x1116b92c0, {{41.0, 375.0}, {320.0, 72.0}}
+                  Other, 0x1116b9180, {{41.0, 375.0}, {320.0, 72.0}}
+                    StaticText, 0x1116b9040, {{71.0, 397.0}, {260.0, 20.3}}, label: 'Local PDF'
+                    StaticText, 0x1116b8f00, {{71.0, 424.7}, {260.0, 18.0}}, label: 'Can't find variable: LocalPdfExport'
+                  Other, 0x1116b8dc0, {{41.0, 445.0}, {320.0, 2.0}}
+                  Other, 0x1116b8c80, {{328.0, 375.0}, {30.0, 72.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x1116b8b40, {{355.0, 336.0}, {3.0, 36.0}}
+                  Other, 0x1116b8a00, {{41.0, 414.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x1116b8500, {{2.0, 441.0}, {36.0, 3.0}}
+                  Other, 0x1116b83c0, {{328.0, 375.0}, {30.0, 72.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x1116b8280, {{355.0, 336.0}, {3.0, 36.0}}
+                  Other, 0x1116b8140, {{41.0, 414.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x1116b8000, {{2.0, 441.0}, {36.0, 3.0}}
+                ScrollView, 0x104fa0c80, {{41.0, 447.0}, {320.0, 80.0}}
+                  Other, 0x104fa2a80, {{41.0, 447.0}, {320.0, 80.0}}
+                    Other, 0x104fa1e00, {{57.0, 463.0}, {288.0, 48.0}}
+                      Button, 0x104fa12c0, {{57.0, 463.0}, {288.0, 48.0}}, label: 'OK'
+                  Other, 0x104fa30c0, {{328.0, 447.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x104fa3200, {{355.0, 537.0}, {3.0, 7.0}}
+                  Other, 0x104fa17c0, {{41.0, 494.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x104fa1cc0, {{131.0, 521.0}, {7.0, 3.0}}
+                  Other, 0x104fa0500, {{328.0, 447.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x104fa1b80, {{355.0, 537.0}, {3.0, 7.0}}
+                  Other, 0x104fa1040, {{41.0, 494.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x104fa3ac0, {{131.0, 521.0}, {7.0, 3.0}}
+          Other, 0x11174bd40, {{41.0, 375.0}, {320.0, 152.0}}
+            Other, 0x11174a800, {{41.0, 375.0}, {320.0, 152.0}}
+              Other, 0x11174abc0, {{41.0, 375.0}, {320.0, 152.0}}
+                Other, 0x111748140, {{41.0, 375.0}, {320.0, 152.0}}
+                  Other, 0x111748780, {{41.0, 375.0}, {320.0, 152.0}}
+                    Other, 0x111748a00, {{41.0, 375.0}, {402.0, 874.0}}
+                Other, 0x11174aa80, {{41.0, 375.0}, {320.0, 152.0}}
+                  Other, 0x11174b340, {{41.0, 375.0}, {402.0, 874.0}}
+    Window, 0x11174a940, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11174b5c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11174ad00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11168a940, pid: 26983, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x11174ae40, pid: 26983, label: 'Local PDF'
+  }
