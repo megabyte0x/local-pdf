@@ -13,6 +13,8 @@ publish() {
       git -c user.name='Store media' -c user.email='actions@users.noreply.github.com' commit -qm "$key $GITHUB_SHA" || true
     git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "out:refs/heads/claude/store-media-out-$key" ) || true
 }
+# The list is cut short, which ends ps early; that is no failure.
+top_now() { { ps -Aro %cpu,comm | sed 's|/.*/||' | awk 'NR<20' >> $out/run.log; } || true; }
 # Without a named runtime, simctl takes the newest that fits the device.
 runtime=""; [[ "$device" == *Duo* ]] && runtime=com.apple.CoreSimulator.SimRuntime.iOS-27-1
 udid=$(xcrun simctl create store "$device" $runtime)
@@ -36,11 +38,11 @@ for d in mediaanalysisd photoanalysisd searchd suggestd siriknowledged assistant
          intelligenceplatformd modelcatalogd triald geoanalyticsd healthd chronod newsd; do
   for n in com.apple.$d; do perl -e 'alarm shift; exec @ARGV' 10 xcrun simctl spawn "$udid" launchctl bootout "user/$(id -u)/$n" > /dev/null 2>&1 || true; done
 done
-ps -Aro %cpu,comm | head -25 | sed 's|/.*/||' >> $out/run.log
+top_now
 for n in $(seq 12); do
   load=$(sysctl -n vm.loadavg | awk '{print int($2)}'); say "load $load"; publish; (( load < 5 )) && break; sleep 15
 done
-ps -Aro %cpu,comm | head -25 | sed 's|/.*/||' >> $out/run.log; publish
+top_now; publish
 export TEST_RUNNER_SHOTS=$out TEST_RUNNER_SAMPLES=/tmp/samples
 only=(); for t in $tests; do only+=("-only-testing:StoreMedia/StoreMedia/$t"); done
 ( while sleep 25; do publish; done ) & pusher=$!
