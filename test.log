@@ -1,0 +1,2187 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=70A4981C-C061-45C1-A33D-E5E0571FFBD2 -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testManyForms" -test-timeouts-enabled YES -default-test-execution-time-allowance 1500 -maximum-test-execution-time-allowance 1500
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 15:08:27.290163+0000 StoreMedia-Runner[17145:53707] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 15:08:49.269.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 15:08:49.272.
+Test Suite 'StoreMedia' started at 2026-12-31 15:08:49.272.
+Test Case '-[StoreMedia.StoreMedia testManyForms]' started.
+    t =     0.06s Start Test at 2026-12-31 15:08:49.327
+objc[17145]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.zIfBKY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109c78310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.zIfBKY/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x109ccc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.13s Set Up
+2026-12-31 15:08:50.476268+0000 StoreMedia-Runner[17145:53707] ROUND 1
+    t =     1.21s Open com.megabyte0x.localpdf
+    t =     1.21s     Launch com.megabyte0x.localpdf
+2026-12-31 15:08:56.335 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:08:56.337 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    13.31s         Setting up automation session
+    t =    20.21s         Wait for com.megabyte0x.localpdf to idle
+    t =    22.36s Tap "Tools" Button
+    t =    22.36s     Wait for com.megabyte0x.localpdf to idle
+    t =    22.37s     Find the "Tools" Button
+    t =    23.02s     Check for interrupting elements affecting "Tools" Button
+    t =    23.20s     Synthesize event
+    t =    23.77s     Wait for com.megabyte0x.localpdf to idle
+    t =    27.58s Checking existence of `"Fill PDF forms" StaticText`
+    t =    29.51s Find the "Fill PDF forms" StaticText
+    t =    30.84s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    31.08s Checking existence of `"Fill PDF forms" StaticText`
+    t =    32.58s Find the "Fill PDF forms" StaticText
+    t =    34.10s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    34.35s Checking existence of `"Fill PDF forms" StaticText`
+    t =    36.13s Find the "Fill PDF forms" StaticText
+    t =    36.84s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    37.04s Checking existence of `"Fill PDF forms" StaticText`
+    t =    37.93s Find the "Fill PDF forms" StaticText
+    t =    39.20s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    39.48s Checking existence of `"Fill PDF forms" StaticText`
+    t =    40.57s Find the "Fill PDF forms" StaticText
+    t =    41.50s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    41.78s Checking existence of `"Fill PDF forms" StaticText`
+    t =    42.59s Find the "Fill PDF forms" StaticText
+    t =    43.70s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    43.91s Checking existence of `"Fill PDF forms" StaticText`
+    t =    44.88s Find the "Fill PDF forms" StaticText
+    t =    45.86s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    46.08s Checking existence of `"Fill PDF forms" StaticText`
+    t =    47.21s Find the "Fill PDF forms" StaticText
+    t =    48.17s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    48.38s Checking existence of `"Fill PDF forms" StaticText`
+    t =    49.43s Find the "Fill PDF forms" StaticText
+    t =    50.37s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    50.63s Checking existence of `"Fill PDF forms" StaticText`
+    t =    51.57s Find the "Fill PDF forms" StaticText
+    t =    52.36s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    52.61s Checking existence of `"Fill PDF forms" StaticText`
+    t =    53.49s Find the "Fill PDF forms" StaticText
+    t =    54.57s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    54.77s Checking existence of `"Fill PDF forms" StaticText`
+    t =    55.95s Find the "Fill PDF forms" StaticText
+    t =    56.77s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    57.03s Checking existence of `"Fill PDF forms" StaticText`
+    t =    57.78s Find the "Fill PDF forms" StaticText
+    t =    58.18s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    58.37s Checking existence of `"Fill PDF forms" StaticText`
+    t =    58.90s Find the "Fill PDF forms" StaticText
+    t =    59.39s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    59.64s Tap "Fill PDF forms" StaticText
+    t =    59.64s     Wait for com.megabyte0x.localpdf to idle
+    t =    59.64s     Find the "Fill PDF forms" StaticText
+    t =    60.07s     Check for interrupting elements affecting "Fill PDF forms" StaticText
+    t =    60.32s     Synthesize event
+    t =    60.36s         Scroll element to visible
+    t =    60.39s         Find the "Fill PDF forms" StaticText
+    t =    61.60s         Computed hit point {88.666666666666671, 195.83335940043108} after scrolling to visible
+    t =    61.91s     Wait for com.megabyte0x.localpdf to idle
+    t =    62.74s Waiting 45.0s for Button (First Match) to exist
+    t =    63.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    63.80s         Checking existence of `Button (First Match)`
+    t =    63.89s         Capturing element debug description
+    t =    64.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    64.82s         Checking existence of `Button (First Match)`
+    t =    66.08s         Capturing element debug description
+    t =    66.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    67.17s         Checking existence of `Button (First Match)`
+    t =    69.98s         Capturing element debug description
+    t =    70.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    70.80s         Checking existence of `Button (First Match)`
+    t =    70.97s         Capturing element debug description
+    t =    71.80s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    71.80s         Checking existence of `Button (First Match)`
+    t =    72.93s         Capturing element debug description
+    t =    73.79s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    73.79s         Checking existence of `Button (First Match)`
+    t =    74.48s         Capturing element debug description
+    t =    74.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    74.84s         Checking existence of `Button (First Match)`
+    t =    75.77s Find the Button (First Match)
+    t =    76.29s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    76.49s Find the "Choose File" Button
+    t =    79.12s Tap "Choose File" Button[0.50, 0.50]
+    t =    79.12s     Wait for com.megabyte0x.localpdf to idle
+    t =    79.12s     Find the "Choose File" Button
+    t =    79.24s     Check for interrupting elements affecting "Choose File" Button
+    t =    79.31s     Synthesize event
+    t =    79.31s         Find the "Choose File" Button
+    t =    79.43s         Find the "Choose File" Button
+    t =    79.56s         Find the "Choose File" Button
+    t =    79.98s     Wait for com.megabyte0x.localpdf to idle
+    t =    82.03s Waiting 8.0s for "Market stall form, pdf" Cell to exist
+    t =    83.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =    83.12s         Checking existence of `"Market stall form, pdf" Cell`
+    t =    90.31s         Capturing element debug description
+    t =    90.32s     Checking existence of `"Market stall form, pdf" Cell`
+    t =    97.30s Collecting debug information to assist test failure triage
+    t =    97.30s     Requesting snapshot of accessibility hierarchy for app with pid 17707
+    t =    97.54s Waiting 20.0s for "Browse" Button to exist
+    t =    98.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    98.61s         Checking existence of `"Browse" Button`
+    t =   106.47s Tap "Browse" Button[0.50, 0.50]
+    t =   106.47s     Wait for com.megabyte0x.localpdf to idle
+    t =   106.48s     Find the "Browse" Button
+    t =   107.08s     Check for interrupting elements affecting "Browse" Button
+    t =   107.26s     Synthesize event
+    t =   107.31s         Find the "Browse" Button
+    t =   107.75s         Find the "Browse" Button
+    t =   108.18s         Find the "Browse" Button
+    t =   108.72s     Wait for com.megabyte0x.localpdf to idle
+    t =   110.74s Waiting 6.0s for "Market stall form, pdf" Cell to exist
+    t =   111.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   111.80s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   116.99s         Capturing element debug description
+    t =   116.99s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   118.69s Waiting 25.0s for "Market stall form, pdf" Cell to exist
+    t =   119.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   119.69s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   121.70s Tap "Market stall form, pdf" Cell
+    t =   121.70s     Wait for com.megabyte0x.localpdf to idle
+    t =   121.71s     Find the "Market stall form, pdf" Cell
+    t =   121.99s     Check for interrupting elements affecting "Market stall form, pdf" Cell
+    t =   122.11s     Synthesize event
+    t =   122.50s     Wait for com.megabyte0x.localpdf to idle
+    t =   126.60s Checking existence of `"Market stall form, pdf" Cell`
+2026-12-31 15:10:56.458546+0000 StoreMedia-Runner[17145:53707] PICKED many1
+    t =   132.39s Requesting snapshot of accessibility hierarchy for app with pid 17707
+    t =   133.92s Requesting snapshot of accessibility hierarchy for app with pid 17707
+    t =   134.04s Waiting 45.0s for TextField (First Match) to exist
+    t =   135.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   135.07s         Checking existence of `TextField (First Match)`
+    t =   135.20s         Capturing element debug description
+    t =   136.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   136.04s         Checking existence of `TextField (First Match)`
+    t =   136.15s         Capturing element debug description
+    t =   137.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   137.09s         Checking existence of `TextField (First Match)`
+    t =   137.19s         Capturing element debug description
+    t =   138.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   138.05s         Checking existence of `TextField (First Match)`
+    t =   138.16s         Capturing element debug description
+    t =   139.11s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   139.11s         Checking existence of `TextField (First Match)`
+    t =   139.21s         Capturing element debug description
+    t =   140.11s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   140.12s         Checking existence of `TextField (First Match)`
+    t =   140.64s         Capturing element debug description
+    t =   141.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   141.04s         Checking existence of `TextField (First Match)`
+    t =   141.15s         Capturing element debug description
+    t =   142.10s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   142.10s         Checking existence of `TextField (First Match)`
+    t =   142.22s         Capturing element debug description
+    t =   143.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   143.05s         Checking existence of `TextField (First Match)`
+    t =   143.22s         Capturing element debug description
+    t =   144.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   144.07s         Checking existence of `TextField (First Match)`
+    t =   144.21s         Capturing element debug description
+    t =   145.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   145.05s         Checking existence of `TextField (First Match)`
+    t =   145.23s         Capturing element debug description
+    t =   146.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   146.04s         Checking existence of `TextField (First Match)`
+    t =   146.21s         Capturing element debug description
+    t =   147.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   147.09s         Checking existence of `TextField (First Match)`
+    t =   147.28s         Capturing element debug description
+    t =   148.10s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   148.10s         Checking existence of `TextField (First Match)`
+    t =   148.33s         Capturing element debug description
+    t =   149.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   149.04s         Checking existence of `TextField (First Match)`
+    t =   149.25s         Capturing element debug description
+    t =   150.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   150.07s         Checking existence of `TextField (First Match)`
+    t =   150.27s         Capturing element debug description
+    t =   151.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   151.07s         Checking existence of `TextField (First Match)`
+    t =   151.41s         Capturing element debug description
+    t =   152.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   152.04s         Checking existence of `TextField (First Match)`
+    t =   152.36s         Capturing element debug description
+    t =   153.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   153.07s         Checking existence of `TextField (First Match)`
+    t =   153.54s         Capturing element debug description
+    t =   154.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   154.07s         Checking existence of `TextField (First Match)`
+    t =   154.28s         Capturing element debug description
+    t =   155.13s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   155.13s         Checking existence of `TextField (First Match)`
+    t =   155.39s         Capturing element debug description
+    t =   156.08s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   156.08s         Checking existence of `TextField (First Match)`
+    t =   156.28s         Capturing element debug description
+    t =   157.08s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   157.08s         Checking existence of `TextField (First Match)`
+    t =   157.51s         Capturing element debug description
+    t =   158.13s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   158.13s         Checking existence of `TextField (First Match)`
+    t =   158.33s         Capturing element debug description
+    t =   159.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   159.05s         Checking existence of `TextField (First Match)`
+    t =   159.23s         Capturing element debug description
+    t =   160.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   160.07s         Checking existence of `TextField (First Match)`
+    t =   160.22s         Capturing element debug description
+    t =   161.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   161.04s         Checking existence of `TextField (First Match)`
+    t =   161.22s         Capturing element debug description
+    t =   162.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   162.07s         Checking existence of `TextField (First Match)`
+    t =   162.28s         Capturing element debug description
+    t =   163.11s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   163.11s         Checking existence of `TextField (First Match)`
+    t =   163.46s         Capturing element debug description
+    t =   164.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   164.07s         Checking existence of `TextField (First Match)`
+    t =   164.35s         Capturing element debug description
+    t =   165.09s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   165.09s         Checking existence of `TextField (First Match)`
+    t =   165.20s         Capturing element debug description
+    t =   166.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   166.04s         Checking existence of `TextField (First Match)`
+    t =   166.17s         Capturing element debug description
+    t =   167.11s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   167.11s         Checking existence of `TextField (First Match)`
+    t =   167.24s         Capturing element debug description
+    t =   168.08s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   168.08s         Checking existence of `TextField (First Match)`
+    t =   168.21s         Capturing element debug description
+    t =   169.05s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   169.05s         Checking existence of `TextField (First Match)`
+    t =   169.17s         Capturing element debug description
+    t =   170.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   170.04s         Checking existence of `TextField (First Match)`
+    t =   170.22s         Capturing element debug description
+    t =   171.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   171.04s         Checking existence of `TextField (First Match)`
+    t =   171.24s         Capturing element debug description
+    t =   172.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   172.07s         Checking existence of `TextField (First Match)`
+    t =   172.36s         Capturing element debug description
+    t =   173.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   173.07s         Checking existence of `TextField (First Match)`
+    t =   173.25s         Capturing element debug description
+    t =   174.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   174.07s         Checking existence of `TextField (First Match)`
+    t =   174.62s         Capturing element debug description
+    t =   175.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   175.04s         Checking existence of `TextField (First Match)`
+    t =   175.23s         Capturing element debug description
+    t =   176.06s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   176.06s         Checking existence of `TextField (First Match)`
+    t =   176.28s         Capturing element debug description
+    t =   177.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   177.07s         Checking existence of `TextField (First Match)`
+    t =   177.26s         Capturing element debug description
+    t =   178.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   178.07s         Checking existence of `TextField (First Match)`
+    t =   178.26s         Capturing element debug description
+    t =   179.04s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   179.04s         Checking existence of `TextField (First Match)`
+    t =   179.23s         Capturing element debug description
+    t =   179.23s     Checking existence of `TextField (First Match)`
+    t =   179.42s Collecting debug information to assist test failure triage
+    t =   179.42s     Requesting snapshot of accessibility hierarchy for app with pid 17707
+2026-12-31 15:11:48.784610+0000 StoreMedia-Runner[17145:53707] FORM 1 BLANK
+    t =   179.69s Requesting snapshot of accessibility hierarchy for app with pid 17707
+    t =   180.80s Requesting snapshot of accessibility hierarchy for app with pid 17707
+2026-12-31 15:11:50.208645+0000 StoreMedia-Runner[17145:53707] ROUND 2
+    t =   180.94s Open com.megabyte0x.localpdf
+    t =   180.94s     Launch com.megabyte0x.localpdf
+    t =   180.94s         Terminate com.megabyte0x.localpdf:17707
+2026-12-31 15:11:52.222 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:11:52.223 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   184.02s         Setting up automation session
+    t =   190.21s         Wait for com.megabyte0x.localpdf to idle
+    t =   192.18s Tap "Tools" Button
+    t =   192.18s     Wait for com.megabyte0x.localpdf to idle
+    t =   192.18s     Find the "Tools" Button
+    t =   192.57s     Check for interrupting elements affecting "Tools" Button
+    t =   192.66s     Synthesize event
+    t =   192.99s     Wait for com.megabyte0x.localpdf to idle
+    t =   196.66s Checking existence of `"Fill PDF forms" StaticText`
+    t =   197.78s Find the "Fill PDF forms" StaticText
+    t =   198.57s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   198.80s Checking existence of `"Fill PDF forms" StaticText`
+    t =   199.42s Find the "Fill PDF forms" StaticText
+    t =   200.12s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   200.39s Checking existence of `"Fill PDF forms" StaticText`
+    t =   201.13s Find the "Fill PDF forms" StaticText
+    t =   201.79s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   202.04s Checking existence of `"Fill PDF forms" StaticText`
+    t =   202.61s Find the "Fill PDF forms" StaticText
+    t =   203.62s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   203.87s Checking existence of `"Fill PDF forms" StaticText`
+    t =   204.71s Find the "Fill PDF forms" StaticText
+    t =   206.58s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   206.82s Checking existence of `"Fill PDF forms" StaticText`
+    t =   207.73s Find the "Fill PDF forms" StaticText
+    t =   208.70s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   209.02s Checking existence of `"Fill PDF forms" StaticText`
+    t =   210.05s Find the "Fill PDF forms" StaticText
+    t =   211.04s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   211.35s Checking existence of `"Fill PDF forms" StaticText`
+    t =   212.25s Find the "Fill PDF forms" StaticText
+    t =   213.88s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   214.15s Checking existence of `"Fill PDF forms" StaticText`
+    t =   215.55s Find the "Fill PDF forms" StaticText
+    t =   217.33s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   217.58s Checking existence of `"Fill PDF forms" StaticText`
+    t =   218.81s Find the "Fill PDF forms" StaticText
+    t =   220.09s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   220.37s Checking existence of `"Fill PDF forms" StaticText`
+    t =   221.68s Find the "Fill PDF forms" StaticText
+    t =   222.65s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   222.88s Checking existence of `"Fill PDF forms" StaticText`
+    t =   224.33s Find the "Fill PDF forms" StaticText
+    t =   225.71s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   225.95s Checking existence of `"Fill PDF forms" StaticText`
+    t =   227.34s Find the "Fill PDF forms" StaticText
+    t =   228.84s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   229.09s Checking existence of `"Fill PDF forms" StaticText`
+    t =   230.36s Find the "Fill PDF forms" StaticText
+    t =   231.41s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   231.65s Tap "Fill PDF forms" StaticText
+    t =   231.65s     Wait for com.megabyte0x.localpdf to idle
+    t =   231.66s     Find the "Fill PDF forms" StaticText
+    t =   232.56s     Check for interrupting elements affecting "Fill PDF forms" StaticText
+    t =   232.84s     Synthesize event
+    t =   232.87s         Scroll element to visible
+    t =   232.90s         Find the "Fill PDF forms" StaticText
+    t =   234.55s         Computed hit point {88.666666666666671, 195.83335940043108} after scrolling to visible
+    t =   234.87s     Wait for com.megabyte0x.localpdf to idle
+    t =   235.52s Waiting 45.0s for Button (First Match) to exist
+    t =   236.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   236.55s         Checking existence of `Button (First Match)`
+    t =   237.48s         Capturing element debug description
+    t =   237.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   237.53s         Checking existence of `Button (First Match)`
+    t =   237.89s         Capturing element debug description
+    t =   238.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   238.53s         Checking existence of `Button (First Match)`
+    t =   238.74s         Capturing element debug description
+    t =   239.60s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   239.60s         Checking existence of `Button (First Match)`
+    t =   239.84s         Capturing element debug description
+    t =   240.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   240.55s         Checking existence of `Button (First Match)`
+    t =   240.80s         Capturing element debug description
+    t =   241.52s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   241.52s         Checking existence of `Button (First Match)`
+    t =   241.79s         Capturing element debug description
+    t =   242.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   242.53s         Checking existence of `Button (First Match)`
+    t =   243.50s         Capturing element debug description
+    t =   243.60s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   243.60s         Checking existence of `Button (First Match)`
+    t =   245.26s Find the Button (First Match)
+    t =   246.88s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   247.00s Find the "Choose File" Button
+    t =   249.51s Tap "Choose File" Button[0.50, 0.50]
+    t =   249.51s     Wait for com.megabyte0x.localpdf to idle
+    t =   249.51s     Find the "Choose File" Button
+    t =   249.68s     Check for interrupting elements affecting "Choose File" Button
+    t =   249.77s     Synthesize event
+    t =   249.77s         Find the "Choose File" Button
+    t =   249.97s         Find the "Choose File" Button
+    t =   250.21s         Find the "Choose File" Button
+    t =   250.72s     Wait for com.megabyte0x.localpdf to idle
+    t =   251.46s Waiting 8.0s for "Market stall form, pdf" Cell to exist
+    t =   252.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   252.49s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   252.87s         Capturing element debug description
+    t =   253.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   253.48s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   253.80s         Capturing element debug description
+    t =   254.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   254.50s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   256.08s         Capturing element debug description
+    t =   256.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   256.47s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   257.11s         Capturing element debug description
+    t =   257.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   257.47s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   258.92s         Capturing element debug description
+    t =   259.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   259.49s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   259.76s         Capturing element debug description
+    t =   259.76s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   262.48s Collecting debug information to assist test failure triage
+    t =   262.48s     Requesting snapshot of accessibility hierarchy for app with pid 22320
+    t =   264.13s Waiting 20.0s for "Browse" Button to exist
+    t =   265.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   265.15s         Checking existence of `"Browse" Button`
+    t =   266.04s Tap "Browse" Button[0.50, 0.50]
+    t =   266.04s     Wait for com.megabyte0x.localpdf to idle
+    t =   266.59s     Find the "Browse" Button
+    t =   266.91s     Check for interrupting elements affecting "Browse" Button
+    t =   267.05s     Synthesize event
+    t =   267.07s         Find the "Browse" Button
+    t =   267.30s         Find the "Browse" Button
+    t =   267.56s         Find the "Browse" Button
+    t =   268.10s     Wait for com.megabyte0x.localpdf to idle
+    t =   270.12s Waiting 6.0s for "Market stall form, pdf" Cell to exist
+    t =   271.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   271.18s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   271.65s         Capturing element debug description
+    t =   272.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   272.13s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   272.51s         Capturing element debug description
+    t =   273.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   273.13s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   273.51s         Capturing element debug description
+    t =   274.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   274.14s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   274.41s         Capturing element debug description
+    t =   275.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   275.15s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   275.42s         Capturing element debug description
+    t =   276.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   276.13s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   276.38s         Capturing element debug description
+    t =   276.39s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   276.59s Collecting debug information to assist test failure triage
+    t =   276.59s     Requesting snapshot of accessibility hierarchy for app with pid 22320
+    t =   276.89s Waiting 4.0s for Any (First Match) to exist
+    t =   277.93s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   277.93s         Checking existence of `Any (First Match)`
+    t =   278.20s Tap Any (First Match)[0.50, 0.50]
+    t =   278.20s     Wait for com.megabyte0x.localpdf to idle
+    t =   278.20s     Find the Any (First Match)
+    t =   278.44s     Check for interrupting elements affecting "DOC.sidebar.item.On My iPhone" Cell
+    t =   278.69s     Synthesize event
+    t =   278.71s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   278.97s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   279.24s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   279.80s     Wait for com.megabyte0x.localpdf to idle
+    t =   279.81s Waiting 25.0s for "Market stall form, pdf" Cell to exist
+    t =   280.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   280.83s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   287.52s Tap "Market stall form, pdf" Cell
+    t =   287.52s     Wait for com.megabyte0x.localpdf to idle
+    t =   287.53s     Find the "Market stall form, pdf" Cell
+    t =   287.88s     Check for interrupting elements affecting "Market stall form, pdf" Cell
+    t =   288.12s     Synthesize event
+    t =   288.49s     Wait for com.megabyte0x.localpdf to idle
+    t =   292.52s Checking existence of `"Market stall form, pdf" Cell`
+2026-12-31 15:13:42.861073+0000 StoreMedia-Runner[17145:53707] PICKED many2
+    t =   298.82s Requesting snapshot of accessibility hierarchy for app with pid 22320
+    t =   300.61s Requesting snapshot of accessibility hierarchy for app with pid 22320
+    t =   300.79s Waiting 45.0s for TextField (First Match) to exist
+    t =   301.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   301.80s         Checking existence of `TextField (First Match)`
+    t =   302.36s         Capturing element debug description
+    t =   302.87s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   302.87s         Checking existence of `TextField (First Match)`
+    t =   303.10s         Capturing element debug description
+    t =   303.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   303.80s         Checking existence of `TextField (First Match)`
+    t =   304.03s         Capturing element debug description
+    t =   304.84s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   304.84s         Checking existence of `TextField (First Match)`
+    t =   305.06s         Capturing element debug description
+    t =   305.87s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   305.87s         Checking existence of `TextField (First Match)`
+    t =   306.02s         Capturing element debug description
+    t =   306.82s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   306.82s         Checking existence of `TextField (First Match)`
+    t =   307.00s         Capturing element debug description
+    t =   307.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   307.80s         Checking existence of `TextField (First Match)`
+    t =   308.03s         Capturing element debug description
+    t =   308.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   308.80s         Checking existence of `TextField (First Match)`
+    t =   308.99s         Capturing element debug description
+    t =   309.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   309.80s         Checking existence of `TextField (First Match)`
+    t =   310.02s         Capturing element debug description
+    t =   310.88s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   310.88s         Checking existence of `TextField (First Match)`
+    t =   311.10s         Capturing element debug description
+    t =   311.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   311.80s         Checking existence of `TextField (First Match)`
+    t =   311.97s         Capturing element debug description
+    t =   312.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   312.80s         Checking existence of `TextField (First Match)`
+    t =   313.11s         Capturing element debug description
+    t =   313.82s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   313.82s         Checking existence of `TextField (First Match)`
+    t =   313.96s         Capturing element debug description
+    t =   314.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   314.80s         Checking existence of `TextField (First Match)`
+    t =   314.97s         Capturing element debug description
+    t =   315.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   315.80s         Checking existence of `TextField (First Match)`
+    t =   315.96s         Capturing element debug description
+    t =   316.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   316.80s         Checking existence of `TextField (First Match)`
+    t =   317.00s         Capturing element debug description
+    t =   317.82s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   317.82s         Checking existence of `TextField (First Match)`
+    t =   318.07s         Capturing element debug description
+    t =   318.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   318.80s         Checking existence of `TextField (First Match)`
+    t =   318.97s         Capturing element debug description
+    t =   319.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   319.80s         Checking existence of `TextField (First Match)`
+    t =   320.01s         Capturing element debug description
+    t =   320.83s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   320.83s         Checking existence of `TextField (First Match)`
+    t =   321.01s         Capturing element debug description
+    t =   321.82s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   321.82s         Checking existence of `TextField (First Match)`
+    t =   321.93s         Capturing element debug description
+    t =   322.88s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   322.88s         Checking existence of `TextField (First Match)`
+    t =   323.08s         Capturing element debug description
+    t =   323.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   323.80s         Checking existence of `TextField (First Match)`
+    t =   324.00s         Capturing element debug description
+    t =   324.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   324.80s         Checking existence of `TextField (First Match)`
+    t =   324.99s         Capturing element debug description
+    t =   325.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   325.80s         Checking existence of `TextField (First Match)`
+    t =   326.01s         Capturing element debug description
+    t =   326.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   326.80s         Checking existence of `TextField (First Match)`
+    t =   327.16s         Capturing element debug description
+    t =   327.88s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   327.88s         Checking existence of `TextField (First Match)`
+    t =   328.16s         Capturing element debug description
+    t =   328.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   328.80s         Checking existence of `TextField (First Match)`
+    t =   329.28s         Capturing element debug description
+    t =   329.79s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   329.79s         Checking existence of `TextField (First Match)`
+    t =   330.00s         Capturing element debug description
+    t =   330.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   330.80s         Checking existence of `TextField (First Match)`
+    t =   330.93s         Capturing element debug description
+    t =   331.88s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   331.88s         Checking existence of `TextField (First Match)`
+    t =   332.06s         Capturing element debug description
+    t =   332.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   332.80s         Checking existence of `TextField (First Match)`
+    t =   332.96s         Capturing element debug description
+    t =   333.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   333.80s         Checking existence of `TextField (First Match)`
+    t =   334.14s         Capturing element debug description
+    t =   334.87s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   334.87s         Checking existence of `TextField (First Match)`
+    t =   335.03s         Capturing element debug description
+    t =   335.87s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   335.87s         Checking existence of `TextField (First Match)`
+    t =   336.16s         Capturing element debug description
+    t =   336.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   336.80s         Checking existence of `TextField (First Match)`
+    t =   336.98s         Capturing element debug description
+    t =   337.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   337.80s         Checking existence of `TextField (First Match)`
+    t =   337.96s         Capturing element debug description
+    t =   338.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   338.80s         Checking existence of `TextField (First Match)`
+    t =   339.00s         Capturing element debug description
+    t =   339.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   339.80s         Checking existence of `TextField (First Match)`
+    t =   340.00s         Capturing element debug description
+    t =   340.82s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   340.82s         Checking existence of `TextField (First Match)`
+    t =   341.12s         Capturing element debug description
+    t =   341.83s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   341.83s         Checking existence of `TextField (First Match)`
+    t =   342.14s         Capturing element debug description
+    t =   342.87s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   342.87s         Checking existence of `TextField (First Match)`
+    t =   343.12s         Capturing element debug description
+    t =   343.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   343.80s         Checking existence of `TextField (First Match)`
+    t =   344.02s         Capturing element debug description
+    t =   344.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   344.80s         Checking existence of `TextField (First Match)`
+    t =   345.43s         Capturing element debug description
+    t =   345.80s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   345.80s         Checking existence of `TextField (First Match)`
+    t =   346.07s         Capturing element debug description
+    t =   346.07s     Checking existence of `TextField (First Match)`
+    t =   346.46s Collecting debug information to assist test failure triage
+    t =   346.46s     Requesting snapshot of accessibility hierarchy for app with pid 22320
+2026-12-31 15:14:35.823862+0000 StoreMedia-Runner[17145:53707] FORM 2 BLANK
+    t =   346.78s Requesting snapshot of accessibility hierarchy for app with pid 22320
+    t =   348.12s Requesting snapshot of accessibility hierarchy for app with pid 22320
+2026-12-31 15:14:37.520032+0000 StoreMedia-Runner[17145:53707] ROUND 3
+    t =   348.25s Open com.megabyte0x.localpdf
+    t =   348.25s     Launch com.megabyte0x.localpdf
+    t =   348.25s         Terminate com.megabyte0x.localpdf:22320
+2026-12-31 15:14:39.586 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:14:39.586 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   351.32s         Setting up automation session
+    t =   358.50s         Wait for com.megabyte0x.localpdf to idle
+    t =   360.53s Tap "Tools" Button
+    t =   360.53s     Wait for com.megabyte0x.localpdf to idle
+    t =   360.55s     Find the "Tools" Button
+    t =   362.28s     Check for interrupting elements affecting "Tools" Button
+    t =   362.51s     Synthesize event
+    t =   362.85s     Wait for com.megabyte0x.localpdf to idle
+    t =   366.40s Checking existence of `"Fill PDF forms" StaticText`
+    t =   367.81s Find the "Fill PDF forms" StaticText
+    t =   368.53s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   368.70s Checking existence of `"Fill PDF forms" StaticText`
+    t =   369.35s Find the "Fill PDF forms" StaticText
+    t =   370.01s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   370.22s Checking existence of `"Fill PDF forms" StaticText`
+    t =   371.07s Find the "Fill PDF forms" StaticText
+    t =   372.21s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   372.52s Checking existence of `"Fill PDF forms" StaticText`
+    t =   373.34s Find the "Fill PDF forms" StaticText
+    t =   374.17s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   374.42s Checking existence of `"Fill PDF forms" StaticText`
+    t =   375.20s Find the "Fill PDF forms" StaticText
+    t =   376.22s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   376.49s Checking existence of `"Fill PDF forms" StaticText`
+    t =   378.21s Find the "Fill PDF forms" StaticText
+    t =   379.59s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   379.91s Checking existence of `"Fill PDF forms" StaticText`
+    t =   381.35s Find the "Fill PDF forms" StaticText
+    t =   382.62s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   382.85s Checking existence of `"Fill PDF forms" StaticText`
+    t =   383.91s Find the "Fill PDF forms" StaticText
+    t =   385.03s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   385.23s Checking existence of `"Fill PDF forms" StaticText`
+    t =   386.45s Find the "Fill PDF forms" StaticText
+    t =   387.30s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   387.50s Checking existence of `"Fill PDF forms" StaticText`
+    t =   388.65s Find the "Fill PDF forms" StaticText
+    t =   389.81s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   390.01s Checking existence of `"Fill PDF forms" StaticText`
+    t =   391.15s Find the "Fill PDF forms" StaticText
+    t =   392.46s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   392.72s Checking existence of `"Fill PDF forms" StaticText`
+    t =   393.89s Find the "Fill PDF forms" StaticText
+    t =   394.79s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   395.02s Checking existence of `"Fill PDF forms" StaticText`
+    t =   395.81s Find the "Fill PDF forms" StaticText
+    t =   396.58s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   396.79s Checking existence of `"Fill PDF forms" StaticText`
+    t =   397.52s Find the "Fill PDF forms" StaticText
+    t =   398.43s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   398.59s Tap "Fill PDF forms" StaticText
+    t =   398.59s     Wait for com.megabyte0x.localpdf to idle
+    t =   398.60s     Find the "Fill PDF forms" StaticText
+    t =   399.38s     Check for interrupting elements affecting "Fill PDF forms" StaticText
+    t =   399.65s     Synthesize event
+    t =   399.68s         Scroll element to visible
+    t =   399.73s         Find the "Fill PDF forms" StaticText
+    t =   401.39s         Computed hit point {88.666666666666671, 195.83335940043108} after scrolling to visible
+    t =   401.70s     Wait for com.megabyte0x.localpdf to idle
+    t =   402.32s Waiting 45.0s for Button (First Match) to exist
+    t =   403.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   403.43s         Checking existence of `Button (First Match)`
+    t =   404.09s         Capturing element debug description
+    t =   404.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   404.33s         Checking existence of `Button (First Match)`
+    t =   404.60s         Capturing element debug description
+    t =   405.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   405.33s         Checking existence of `Button (First Match)`
+    t =   405.57s         Capturing element debug description
+    t =   406.32s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   406.32s         Checking existence of `Button (First Match)`
+    t =   406.54s         Capturing element debug description
+    t =   407.35s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   407.35s         Checking existence of `Button (First Match)`
+    t =   407.53s         Capturing element debug description
+    t =   408.37s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   408.37s         Checking existence of `Button (First Match)`
+    t =   409.06s         Capturing element debug description
+    t =   409.37s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   409.37s         Checking existence of `Button (First Match)`
+    t =   409.90s Find the Button (First Match)
+    t =   410.17s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   410.24s Find the "Choose File" Button
+    t =   412.52s Tap "Choose File" Button[0.50, 0.50]
+    t =   412.52s     Wait for com.megabyte0x.localpdf to idle
+    t =   412.53s     Find the "Choose File" Button
+    t =   412.70s     Check for interrupting elements affecting "Choose File" Button
+    t =   412.79s     Synthesize event
+    t =   412.80s         Find the "Choose File" Button
+    t =   412.97s         Find the "Choose File" Button
+    t =   413.16s         Find the "Choose File" Button
+    t =   413.66s     Wait for com.megabyte0x.localpdf to idle
+    t =   414.00s Waiting 8.0s for "Market stall form, pdf" Cell to exist
+    t =   415.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   415.02s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   415.38s         Capturing element debug description
+    t =   416.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   416.00s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   416.20s         Capturing element debug description
+    t =   417.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   417.03s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   418.40s         Capturing element debug description
+    t =   419.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   419.02s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   420.71s         Capturing element debug description
+    t =   421.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   421.02s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   421.76s         Capturing element debug description
+    t =   422.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   422.01s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   422.31s         Capturing element debug description
+    t =   422.31s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   428.44s Collecting debug information to assist test failure triage
+    t =   428.44s     Requesting snapshot of accessibility hierarchy for app with pid 28398
+    t =   428.51s Waiting 20.0s for "Browse" Button to exist
+    t =   429.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   429.57s         Checking existence of `"Browse" Button`
+    t =   430.89s Tap "Browse" Button[0.50, 0.50]
+    t =   430.89s     Wait for com.megabyte0x.localpdf to idle
+    t =   430.89s     Find the "Browse" Button
+    t =   431.36s     Check for interrupting elements affecting "Browse" Button
+    t =   431.51s     Synthesize event
+    t =   431.52s         Find the "Browse" Button
+    t =   431.87s         Find the "Browse" Button
+    t =   432.17s         Find the "Browse" Button
+    t =   432.81s     Wait for com.megabyte0x.localpdf to idle
+    t =   434.83s Waiting 6.0s for "Market stall form, pdf" Cell to exist
+    t =   435.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   435.87s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   436.32s         Capturing element debug description
+    t =   436.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   436.85s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   437.23s         Capturing element debug description
+    t =   437.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   437.83s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   438.28s         Capturing element debug description
+    t =   438.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   438.89s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   439.19s         Capturing element debug description
+    t =   439.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   439.84s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   440.11s         Capturing element debug description
+    t =   440.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   440.83s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   441.09s         Capturing element debug description
+    t =   441.09s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   441.43s Collecting debug information to assist test failure triage
+    t =   441.43s     Requesting snapshot of accessibility hierarchy for app with pid 28398
+    t =   441.68s Waiting 4.0s for Any (First Match) to exist
+    t =   442.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   442.69s         Checking existence of `Any (First Match)`
+    t =   443.14s Tap Any (First Match)[0.50, 0.50]
+    t =   443.14s     Wait for com.megabyte0x.localpdf to idle
+    t =   443.15s     Find the Any (First Match)
+    t =   443.70s     Check for interrupting elements affecting "DOC.sidebar.item.On My iPhone" Cell
+    t =   444.11s     Synthesize event
+    t =   444.14s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   444.90s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   445.71s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   446.48s     Wait for com.megabyte0x.localpdf to idle
+    t =   446.49s Waiting 25.0s for "Market stall form, pdf" Cell to exist
+    t =   447.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   447.52s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   453.46s Tap "Market stall form, pdf" Cell
+    t =   453.46s     Wait for com.megabyte0x.localpdf to idle
+    t =   453.47s     Find the "Market stall form, pdf" Cell
+    t =   453.88s     Check for interrupting elements affecting "Market stall form, pdf" Cell
+    t =   454.06s     Synthesize event
+    t =   454.43s     Wait for com.megabyte0x.localpdf to idle
+    t =   458.57s Checking existence of `"Market stall form, pdf" Cell`
+2026-12-31 15:16:28.084590+0000 StoreMedia-Runner[17145:53707] PICKED many3
+    t =   464.02s Requesting snapshot of accessibility hierarchy for app with pid 28398
+    t =   465.16s Requesting snapshot of accessibility hierarchy for app with pid 28398
+    t =   465.28s Waiting 45.0s for TextField (First Match) to exist
+    t =   466.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   466.28s         Checking existence of `TextField (First Match)`
+    t =   466.46s         Capturing element debug description
+    t =   467.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   467.28s         Checking existence of `TextField (First Match)`
+    t =   467.45s         Capturing element debug description
+    t =   468.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   468.28s         Checking existence of `TextField (First Match)`
+    t =   468.46s         Capturing element debug description
+    t =   469.29s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   469.29s         Checking existence of `TextField (First Match)`
+    t =   469.46s         Capturing element debug description
+    t =   470.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   470.28s         Checking existence of `TextField (First Match)`
+    t =   470.46s         Capturing element debug description
+    t =   471.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   471.28s         Checking existence of `TextField (First Match)`
+    t =   471.42s         Capturing element debug description
+    t =   472.29s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   472.29s         Checking existence of `TextField (First Match)`
+    t =   472.53s         Capturing element debug description
+    t =   473.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   473.35s         Checking existence of `TextField (First Match)`
+    t =   473.49s         Capturing element debug description
+    t =   474.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   474.33s         Checking existence of `TextField (First Match)`
+    t =   474.44s         Capturing element debug description
+    t =   475.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   475.28s         Checking existence of `TextField (First Match)`
+    t =   475.41s         Capturing element debug description
+    t =   476.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   476.33s         Checking existence of `TextField (First Match)`
+    t =   476.45s         Capturing element debug description
+    t =   477.29s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   477.30s         Checking existence of `TextField (First Match)`
+    t =   477.48s         Capturing element debug description
+    t =   478.29s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   478.29s         Checking existence of `TextField (First Match)`
+    t =   478.40s         Capturing element debug description
+    t =   479.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   479.33s         Checking existence of `TextField (First Match)`
+    t =   479.44s         Capturing element debug description
+    t =   480.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   480.28s         Checking existence of `TextField (First Match)`
+    t =   480.38s         Capturing element debug description
+    t =   481.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   481.33s         Checking existence of `TextField (First Match)`
+    t =   481.48s         Capturing element debug description
+    t =   482.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   482.33s         Checking existence of `TextField (First Match)`
+    t =   482.45s         Capturing element debug description
+    t =   483.29s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   483.29s         Checking existence of `TextField (First Match)`
+    t =   483.42s         Capturing element debug description
+    t =   484.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   484.35s         Checking existence of `TextField (First Match)`
+    t =   484.45s         Capturing element debug description
+    t =   485.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   485.28s         Checking existence of `TextField (First Match)`
+    t =   485.43s         Capturing element debug description
+    t =   486.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   486.28s         Checking existence of `TextField (First Match)`
+    t =   486.39s         Capturing element debug description
+    t =   487.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   487.33s         Checking existence of `TextField (First Match)`
+    t =   487.50s         Capturing element debug description
+    t =   488.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   488.35s         Checking existence of `TextField (First Match)`
+    t =   488.56s         Capturing element debug description
+    t =   489.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   489.28s         Checking existence of `TextField (First Match)`
+    t =   489.45s         Capturing element debug description
+    t =   490.29s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   490.29s         Checking existence of `TextField (First Match)`
+    t =   490.43s         Capturing element debug description
+    t =   491.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   491.33s         Checking existence of `TextField (First Match)`
+    t =   491.43s         Capturing element debug description
+    t =   492.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   492.35s         Checking existence of `TextField (First Match)`
+    t =   492.45s         Capturing element debug description
+    t =   493.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   493.28s         Checking existence of `TextField (First Match)`
+    t =   493.45s         Capturing element debug description
+    t =   494.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   494.28s         Checking existence of `TextField (First Match)`
+    t =   494.44s         Capturing element debug description
+    t =   495.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   495.33s         Checking existence of `TextField (First Match)`
+    t =   495.44s         Capturing element debug description
+    t =   496.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   496.35s         Checking existence of `TextField (First Match)`
+    t =   496.47s         Capturing element debug description
+    t =   497.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   497.28s         Checking existence of `TextField (First Match)`
+    t =   497.39s         Capturing element debug description
+    t =   498.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   498.33s         Checking existence of `TextField (First Match)`
+    t =   498.60s         Capturing element debug description
+    t =   499.34s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   499.34s         Checking existence of `TextField (First Match)`
+    t =   499.59s         Capturing element debug description
+    t =   500.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   500.33s         Checking existence of `TextField (First Match)`
+    t =   500.52s         Capturing element debug description
+    t =   501.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   501.33s         Checking existence of `TextField (First Match)`
+    t =   501.49s         Capturing element debug description
+    t =   502.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   502.33s         Checking existence of `TextField (First Match)`
+    t =   502.47s         Capturing element debug description
+    t =   503.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   503.28s         Checking existence of `TextField (First Match)`
+    t =   503.41s         Capturing element debug description
+    t =   504.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   504.33s         Checking existence of `TextField (First Match)`
+    t =   504.51s         Capturing element debug description
+    t =   505.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   505.33s         Checking existence of `TextField (First Match)`
+    t =   505.49s         Capturing element debug description
+    t =   506.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   506.28s         Checking existence of `TextField (First Match)`
+    t =   506.43s         Capturing element debug description
+    t =   507.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   507.35s         Checking existence of `TextField (First Match)`
+    t =   507.53s         Capturing element debug description
+    t =   508.35s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   508.35s         Checking existence of `TextField (First Match)`
+    t =   508.52s         Capturing element debug description
+    t =   509.33s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   509.33s         Checking existence of `TextField (First Match)`
+    t =   509.51s         Capturing element debug description
+    t =   510.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   510.28s         Checking existence of `TextField (First Match)`
+    t =   510.51s         Capturing element debug description
+    t =   510.51s     Checking existence of `TextField (First Match)`
+    t =   510.75s Collecting debug information to assist test failure triage
+    t =   510.75s     Requesting snapshot of accessibility hierarchy for app with pid 28398
+2026-12-31 15:17:20.125968+0000 StoreMedia-Runner[17145:53707] FORM 3 BLANK
+    t =   511.07s Requesting snapshot of accessibility hierarchy for app with pid 28398
+    t =   512.35s Requesting snapshot of accessibility hierarchy for app with pid 28398
+2026-12-31 15:17:21.733083+0000 StoreMedia-Runner[17145:53707] ROUND 4
+    t =   512.46s Open com.megabyte0x.localpdf
+    t =   512.46s     Launch com.megabyte0x.localpdf
+    t =   512.46s         Terminate com.megabyte0x.localpdf:28398
+2026-12-31 15:17:23.162 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:17:23.162 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   514.67s         Setting up automation session
+    t =   521.04s         Wait for com.megabyte0x.localpdf to idle
+    t =   523.00s Tap "Tools" Button
+    t =   523.00s     Wait for com.megabyte0x.localpdf to idle
+    t =   523.00s     Find the "Tools" Button
+    t =   523.28s     Check for interrupting elements affecting "Tools" Button
+    t =   523.46s     Synthesize event
+    t =   523.83s     Wait for com.megabyte0x.localpdf to idle
+    t =   527.53s Checking existence of `"Fill PDF forms" StaticText`
+    t =   528.53s Find the "Fill PDF forms" StaticText
+    t =   529.20s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   529.45s Checking existence of `"Fill PDF forms" StaticText`
+    t =   530.37s Find the "Fill PDF forms" StaticText
+    t =   531.32s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   531.56s Checking existence of `"Fill PDF forms" StaticText`
+    t =   532.15s Find the "Fill PDF forms" StaticText
+    t =   532.79s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   533.00s Checking existence of `"Fill PDF forms" StaticText`
+    t =   533.61s Find the "Fill PDF forms" StaticText
+    t =   534.22s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   534.43s Checking existence of `"Fill PDF forms" StaticText`
+    t =   535.08s Find the "Fill PDF forms" StaticText
+    t =   535.75s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   536.00s Checking existence of `"Fill PDF forms" StaticText`
+    t =   536.82s Find the "Fill PDF forms" StaticText
+    t =   537.40s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   537.63s Checking existence of `"Fill PDF forms" StaticText`
+    t =   538.26s Find the "Fill PDF forms" StaticText
+    t =   539.44s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   539.67s Checking existence of `"Fill PDF forms" StaticText`
+    t =   541.05s Find the "Fill PDF forms" StaticText
+    t =   541.87s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   542.09s Checking existence of `"Fill PDF forms" StaticText`
+    t =   542.98s Find the "Fill PDF forms" StaticText
+    t =   543.90s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   544.13s Checking existence of `"Fill PDF forms" StaticText`
+    t =   545.07s Find the "Fill PDF forms" StaticText
+    t =   545.96s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   546.17s Checking existence of `"Fill PDF forms" StaticText`
+    t =   547.25s Find the "Fill PDF forms" StaticText
+    t =   548.24s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   548.49s Checking existence of `"Fill PDF forms" StaticText`
+    t =   549.33s Find the "Fill PDF forms" StaticText
+    t =   550.26s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   550.47s Checking existence of `"Fill PDF forms" StaticText`
+    t =   551.51s Find the "Fill PDF forms" StaticText
+    t =   552.16s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   552.41s Checking existence of `"Fill PDF forms" StaticText`
+    t =   553.10s Find the "Fill PDF forms" StaticText
+    t =   553.80s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   554.02s Tap "Fill PDF forms" StaticText
+    t =   554.02s     Wait for com.megabyte0x.localpdf to idle
+    t =   554.03s     Find the "Fill PDF forms" StaticText
+    t =   554.64s     Check for interrupting elements affecting "Fill PDF forms" StaticText
+    t =   554.91s     Synthesize event
+    t =   554.95s         Scroll element to visible
+    t =   554.99s         Find the "Fill PDF forms" StaticText
+    t =   556.21s         Computed hit point {88.666666666666671, 195.83335940043108} after scrolling to visible
+    t =   556.51s     Wait for com.megabyte0x.localpdf to idle
+    t =   557.10s Waiting 45.0s for Button (First Match) to exist
+    t =   558.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   558.13s         Checking existence of `Button (First Match)`
+    t =   558.94s         Capturing element debug description
+    t =   559.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   559.15s         Checking existence of `Button (First Match)`
+    t =   559.27s         Capturing element debug description
+    t =   560.11s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   560.11s         Checking existence of `Button (First Match)`
+    t =   560.24s         Capturing element debug description
+    t =   561.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   561.13s         Checking existence of `Button (First Match)`
+    t =   561.35s         Capturing element debug description
+    t =   562.11s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   562.11s         Checking existence of `Button (First Match)`
+    t =   562.19s         Capturing element debug description
+    t =   563.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   563.13s         Checking existence of `Button (First Match)`
+    t =   563.53s         Capturing element debug description
+    t =   564.16s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   564.16s         Checking existence of `Button (First Match)`
+    t =   564.43s Find the Button (First Match)
+    t =   564.60s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   564.65s Find the "Choose File" Button
+    t =   566.93s Tap "Choose File" Button[0.50, 0.50]
+    t =   566.93s     Wait for com.megabyte0x.localpdf to idle
+    t =   566.93s     Find the "Choose File" Button
+    t =   567.06s     Check for interrupting elements affecting "Choose File" Button
+    t =   567.17s     Synthesize event
+    t =   567.18s         Find the "Choose File" Button
+    t =   567.29s         Find the "Choose File" Button
+    t =   567.42s         Find the "Choose File" Button
+    t =   567.83s     Wait for com.megabyte0x.localpdf to idle
+    t =   568.37s Waiting 8.0s for "Market stall form, pdf" Cell to exist
+    t =   569.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   569.40s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   569.57s         Capturing element debug description
+    t =   570.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   570.40s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   570.52s         Capturing element debug description
+    t =   571.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   571.39s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   572.79s         Capturing element debug description
+    t =   573.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   573.42s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   573.99s         Capturing element debug description
+    t =   574.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   574.40s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   576.08s         Capturing element debug description
+    t =   576.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   576.38s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   576.67s         Capturing element debug description
+    t =   576.67s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   580.34s Collecting debug information to assist test failure triage
+    t =   580.34s     Requesting snapshot of accessibility hierarchy for app with pid 33565
+    t =   580.44s Waiting 20.0s for "Browse" Button to exist
+    t =   581.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   581.47s         Checking existence of `"Browse" Button`
+    t =   584.89s Tap "Browse" Button[0.50, 0.50]
+    t =   584.89s     Wait for com.megabyte0x.localpdf to idle
+    t =   584.90s     Find the "Browse" Button
+    t =   585.41s     Check for interrupting elements affecting "Browse" Button
+    t =   585.57s     Synthesize event
+    t =   585.58s         Find the "Browse" Button
+    t =   585.90s         Find the "Browse" Button
+    t =   586.21s         Find the "Browse" Button
+    t =   586.82s     Wait for com.megabyte0x.localpdf to idle
+    t =   588.83s Waiting 6.0s for "Market stall form, pdf" Cell to exist
+    t =   589.91s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   589.91s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   590.73s         Capturing element debug description
+    t =   590.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   590.84s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   591.18s         Capturing element debug description
+    t =   591.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   591.88s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   592.88s         Capturing element debug description
+    t =   593.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   593.89s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   594.35s         Capturing element debug description
+    t =   594.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   594.84s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   595.10s         Capturing element debug description
+    t =   595.10s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   595.58s Collecting debug information to assist test failure triage
+    t =   595.58s     Requesting snapshot of accessibility hierarchy for app with pid 33565
+    t =   595.83s Waiting 4.0s for Any (First Match) to exist
+    t =   596.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   596.87s         Checking existence of `Any (First Match)`
+    t =   597.49s Tap Any (First Match)[0.50, 0.50]
+    t =   597.49s     Wait for com.megabyte0x.localpdf to idle
+    t =   597.50s     Find the Any (First Match)
+    t =   598.08s     Check for interrupting elements affecting "DOC.sidebar.item.On My iPhone" Cell
+    t =   598.53s     Synthesize event
+    t =   598.57s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   599.07s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   599.95s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   600.89s     Wait for com.megabyte0x.localpdf to idle
+    t =   600.91s Waiting 25.0s for "Market stall form, pdf" Cell to exist
+    t =   601.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   601.95s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   606.58s Tap "Market stall form, pdf" Cell
+    t =   606.58s     Wait for com.megabyte0x.localpdf to idle
+    t =   606.59s     Find the "Market stall form, pdf" Cell
+    t =   607.08s     Check for interrupting elements affecting "Market stall form, pdf" Cell
+    t =   607.26s     Synthesize event
+    t =   607.65s     Wait for com.megabyte0x.localpdf to idle
+    t =   611.75s Checking existence of `"Market stall form, pdf" Cell`
+2026-12-31 15:19:01.688469+0000 StoreMedia-Runner[17145:53707] PICKED many4
+    t =   617.60s Requesting snapshot of accessibility hierarchy for app with pid 33565
+    t =   619.07s Requesting snapshot of accessibility hierarchy for app with pid 33565
+    t =   619.20s Waiting 45.0s for TextField (First Match) to exist
+    t =   620.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   620.22s         Checking existence of `TextField (First Match)`
+    t =   620.40s         Capturing element debug description
+    t =   621.23s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   621.23s         Checking existence of `TextField (First Match)`
+    t =   621.38s         Capturing element debug description
+    t =   622.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   622.22s         Checking existence of `TextField (First Match)`
+    t =   622.38s         Capturing element debug description
+    t =   623.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   623.22s         Checking existence of `TextField (First Match)`
+    t =   623.44s         Capturing element debug description
+    t =   624.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   624.26s         Checking existence of `TextField (First Match)`
+    t =   624.47s         Capturing element debug description
+    t =   625.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   625.27s         Checking existence of `TextField (First Match)`
+    t =   625.46s         Capturing element debug description
+    t =   626.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   626.27s         Checking existence of `TextField (First Match)`
+    t =   626.52s         Capturing element debug description
+    t =   627.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   627.22s         Checking existence of `TextField (First Match)`
+    t =   627.38s         Capturing element debug description
+    t =   628.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   628.21s         Checking existence of `TextField (First Match)`
+    t =   628.40s         Capturing element debug description
+    t =   629.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   629.22s         Checking existence of `TextField (First Match)`
+    t =   629.39s         Capturing element debug description
+    t =   630.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   630.21s         Checking existence of `TextField (First Match)`
+    t =   630.40s         Capturing element debug description
+    t =   631.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   631.22s         Checking existence of `TextField (First Match)`
+    t =   631.67s         Capturing element debug description
+    t =   632.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   632.27s         Checking existence of `TextField (First Match)`
+    t =   632.45s         Capturing element debug description
+    t =   633.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   633.27s         Checking existence of `TextField (First Match)`
+    t =   633.43s         Capturing element debug description
+    t =   634.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   634.27s         Checking existence of `TextField (First Match)`
+    t =   634.49s         Capturing element debug description
+    t =   635.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   635.22s         Checking existence of `TextField (First Match)`
+    t =   635.35s         Capturing element debug description
+    t =   636.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   636.21s         Checking existence of `TextField (First Match)`
+    t =   636.34s         Capturing element debug description
+    t =   637.28s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   637.28s         Checking existence of `TextField (First Match)`
+    t =   637.45s         Capturing element debug description
+    t =   638.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   638.27s         Checking existence of `TextField (First Match)`
+    t =   638.41s         Capturing element debug description
+    t =   639.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   639.27s         Checking existence of `TextField (First Match)`
+    t =   639.42s         Capturing element debug description
+    t =   640.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   640.27s         Checking existence of `TextField (First Match)`
+    t =   640.40s         Capturing element debug description
+    t =   641.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   641.22s         Checking existence of `TextField (First Match)`
+    t =   641.34s         Capturing element debug description
+    t =   642.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   642.27s         Checking existence of `TextField (First Match)`
+    t =   642.46s         Capturing element debug description
+    t =   643.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   643.20s         Checking existence of `TextField (First Match)`
+    t =   643.36s         Capturing element debug description
+    t =   644.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   644.27s         Checking existence of `TextField (First Match)`
+    t =   644.48s         Capturing element debug description
+    t =   645.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   645.21s         Checking existence of `TextField (First Match)`
+    t =   645.39s         Capturing element debug description
+    t =   646.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   646.21s         Checking existence of `TextField (First Match)`
+    t =   646.44s         Capturing element debug description
+    t =   647.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   647.26s         Checking existence of `TextField (First Match)`
+    t =   647.45s         Capturing element debug description
+    t =   648.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   648.23s         Checking existence of `TextField (First Match)`
+    t =   648.41s         Capturing element debug description
+    t =   649.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   649.22s         Checking existence of `TextField (First Match)`
+    t =   649.40s         Capturing element debug description
+    t =   650.23s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   650.23s         Checking existence of `TextField (First Match)`
+    t =   650.40s         Capturing element debug description
+    t =   651.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   651.22s         Checking existence of `TextField (First Match)`
+    t =   651.39s         Capturing element debug description
+    t =   652.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   652.22s         Checking existence of `TextField (First Match)`
+    t =   652.42s         Capturing element debug description
+    t =   653.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   653.22s         Checking existence of `TextField (First Match)`
+    t =   653.39s         Capturing element debug description
+    t =   654.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   654.22s         Checking existence of `TextField (First Match)`
+    t =   654.39s         Capturing element debug description
+    t =   655.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   655.22s         Checking existence of `TextField (First Match)`
+    t =   655.39s         Capturing element debug description
+    t =   656.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   656.22s         Checking existence of `TextField (First Match)`
+    t =   656.37s         Capturing element debug description
+    t =   657.23s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   657.23s         Checking existence of `TextField (First Match)`
+    t =   657.39s         Capturing element debug description
+    t =   658.23s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   658.23s         Checking existence of `TextField (First Match)`
+    t =   658.35s         Capturing element debug description
+    t =   659.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   659.27s         Checking existence of `TextField (First Match)`
+    t =   659.40s         Capturing element debug description
+    t =   660.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   660.22s         Checking existence of `TextField (First Match)`
+    t =   660.36s         Capturing element debug description
+    t =   661.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   661.21s         Checking existence of `TextField (First Match)`
+    t =   661.34s         Capturing element debug description
+    t =   662.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   662.21s         Checking existence of `TextField (First Match)`
+    t =   662.35s         Capturing element debug description
+    t =   663.29s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   663.29s         Checking existence of `TextField (First Match)`
+    t =   663.62s         Capturing element debug description
+    t =   664.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   664.21s         Checking existence of `TextField (First Match)`
+    t =   664.42s         Capturing element debug description
+    t =   664.42s     Checking existence of `TextField (First Match)`
+    t =   664.59s Collecting debug information to assist test failure triage
+    t =   664.59s     Requesting snapshot of accessibility hierarchy for app with pid 33565
+2026-12-31 15:19:53.962213+0000 StoreMedia-Runner[17145:53707] FORM 4 BLANK
+    t =   664.90s Requesting snapshot of accessibility hierarchy for app with pid 33565
+    t =   666.14s Requesting snapshot of accessibility hierarchy for app with pid 33565
+2026-12-31 15:19:55.554477+0000 StoreMedia-Runner[17145:53707] ROUND 5
+    t =   666.28s Open com.megabyte0x.localpdf
+    t =   666.28s     Launch com.megabyte0x.localpdf
+    t =   666.28s         Terminate com.megabyte0x.localpdf:33565
+2026-12-31 15:19:56.651 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:19:56.652 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   667.62s         Setting up automation session
+    t =   674.83s         Wait for com.megabyte0x.localpdf to idle
+    t =   676.77s Tap "Tools" Button
+    t =   676.77s     Wait for com.megabyte0x.localpdf to idle
+    t =   676.77s     Find the "Tools" Button
+    t =   677.42s     Check for interrupting elements affecting "Tools" Button
+    t =   677.59s     Synthesize event
+    t =   677.97s     Wait for com.megabyte0x.localpdf to idle
+    t =   681.51s Checking existence of `"Fill PDF forms" StaticText`
+    t =   684.32s Find the "Fill PDF forms" StaticText
+    t =   686.57s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   686.76s Checking existence of `"Fill PDF forms" StaticText`
+    t =   688.03s Find the "Fill PDF forms" StaticText
+    t =   689.27s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   689.51s Checking existence of `"Fill PDF forms" StaticText`
+    t =   690.58s Find the "Fill PDF forms" StaticText
+    t =   691.82s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   692.03s Checking existence of `"Fill PDF forms" StaticText`
+    t =   692.54s Find the "Fill PDF forms" StaticText
+    t =   693.18s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   693.40s Checking existence of `"Fill PDF forms" StaticText`
+    t =   693.98s Find the "Fill PDF forms" StaticText
+    t =   694.61s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   694.83s Checking existence of `"Fill PDF forms" StaticText`
+    t =   695.85s Find the "Fill PDF forms" StaticText
+    t =   696.92s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   697.13s Checking existence of `"Fill PDF forms" StaticText`
+    t =   698.35s Find the "Fill PDF forms" StaticText
+    t =   699.32s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   699.55s Checking existence of `"Fill PDF forms" StaticText`
+    t =   700.30s Find the "Fill PDF forms" StaticText
+    t =   700.96s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   701.23s Checking existence of `"Fill PDF forms" StaticText`
+    t =   701.82s Find the "Fill PDF forms" StaticText
+    t =   702.42s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   702.64s Checking existence of `"Fill PDF forms" StaticText`
+    t =   703.27s Find the "Fill PDF forms" StaticText
+    t =   703.90s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   704.15s Checking existence of `"Fill PDF forms" StaticText`
+    t =   704.75s Find the "Fill PDF forms" StaticText
+    t =   705.38s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   705.62s Checking existence of `"Fill PDF forms" StaticText`
+    t =   706.17s Find the "Fill PDF forms" StaticText
+    t =   706.82s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   707.04s Checking existence of `"Fill PDF forms" StaticText`
+    t =   707.54s Find the "Fill PDF forms" StaticText
+    t =   708.28s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   708.48s Checking existence of `"Fill PDF forms" StaticText`
+    t =   709.01s Find the "Fill PDF forms" StaticText
+    t =   709.58s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   709.82s Tap "Fill PDF forms" StaticText
+    t =   709.83s     Wait for com.megabyte0x.localpdf to idle
+    t =   709.83s     Find the "Fill PDF forms" StaticText
+    t =   710.40s     Check for interrupting elements affecting "Fill PDF forms" StaticText
+    t =   710.68s     Synthesize event
+    t =   710.72s         Scroll element to visible
+    t =   710.76s         Find the "Fill PDF forms" StaticText
+    t =   711.86s         Computed hit point {88.666666666666671, 195.83335940043108} after scrolling to visible
+    t =   712.17s     Wait for com.megabyte0x.localpdf to idle
+    t =   712.83s Waiting 45.0s for Button (First Match) to exist
+    t =   713.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   713.88s         Checking existence of `Button (First Match)`
+    t =   713.99s         Capturing element debug description
+    t =   714.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   714.87s         Checking existence of `Button (First Match)`
+    t =   715.00s         Capturing element debug description
+    t =   715.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   715.83s         Checking existence of `Button (First Match)`
+    t =   716.05s         Capturing element debug description
+    t =   716.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   716.87s         Checking existence of `Button (First Match)`
+    t =   717.41s         Capturing element debug description
+    t =   717.84s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   717.84s         Checking existence of `Button (First Match)`
+    t =   718.15s         Capturing element debug description
+    t =   718.88s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   718.88s         Checking existence of `Button (First Match)`
+    t =   719.44s         Capturing element debug description
+    t =   719.86s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   719.86s         Checking existence of `Button (First Match)`
+    t =   720.43s         Capturing element debug description
+    t =   720.85s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   720.85s         Checking existence of `Button (First Match)`
+    t =   721.44s Find the Button (First Match)
+    t =   721.97s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   722.08s Find the "Choose File" Button
+    t =   724.44s Tap "Choose File" Button[0.50, 0.50]
+    t =   724.44s     Wait for com.megabyte0x.localpdf to idle
+    t =   724.45s     Find the "Choose File" Button
+    t =   724.63s     Check for interrupting elements affecting "Choose File" Button
+    t =   724.73s     Synthesize event
+    t =   724.74s         Find the "Choose File" Button
+    t =   724.99s         Find the "Choose File" Button
+    t =   725.20s         Find the "Choose File" Button
+    t =   725.69s     Wait for com.megabyte0x.localpdf to idle
+    t =   726.25s Waiting 8.0s for "Market stall form, pdf" Cell to exist
+    t =   727.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   727.27s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   728.34s         Capturing element debug description
+    t =   729.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   729.29s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   731.14s         Capturing element debug description
+    t =   731.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   731.33s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   731.65s         Capturing element debug description
+    t =   732.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   732.27s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   733.34s         Capturing element debug description
+    t =   734.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   734.26s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   734.57s         Capturing element debug description
+    t =   734.57s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   742.66s Waiting 25.0s for "Market stall form, pdf" Cell to exist
+    t =   743.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   743.70s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   745.69s Tap "Market stall form, pdf" Cell
+    t =   745.69s     Wait for com.megabyte0x.localpdf to idle
+    t =   745.70s     Find the "Market stall form, pdf" Cell
+    t =   745.97s     Check for interrupting elements affecting "Market stall form, pdf" Cell
+    t =   746.13s     Synthesize event
+    t =   746.45s     Wait for com.megabyte0x.localpdf to idle
+    t =   750.87s Checking existence of `"Market stall form, pdf" Cell`
+2026-12-31 15:21:20.335474+0000 StoreMedia-Runner[17145:53707] PICKED many5
+    t =   756.27s Requesting snapshot of accessibility hierarchy for app with pid 38606
+    t =   757.31s Requesting snapshot of accessibility hierarchy for app with pid 38606
+    t =   757.44s Waiting 45.0s for TextField (First Match) to exist
+    t =   758.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   758.47s         Checking existence of `TextField (First Match)`
+    t =   758.63s         Capturing element debug description
+    t =   759.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   759.47s         Checking existence of `TextField (First Match)`
+    t =   759.65s         Capturing element debug description
+    t =   760.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   760.47s         Checking existence of `TextField (First Match)`
+    t =   760.60s         Capturing element debug description
+    t =   761.44s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   761.44s         Checking existence of `TextField (First Match)`
+    t =   761.55s         Capturing element debug description
+    t =   762.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   762.47s         Checking existence of `TextField (First Match)`
+    t =   762.60s         Capturing element debug description
+    t =   763.45s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   763.46s         Checking existence of `TextField (First Match)`
+    t =   763.58s         Capturing element debug description
+    t =   764.45s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   764.45s         Checking existence of `TextField (First Match)`
+    t =   764.57s         Capturing element debug description
+    t =   765.46s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   765.46s         Checking existence of `TextField (First Match)`
+    t =   765.63s         Capturing element debug description
+    t =   766.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   766.47s         Checking existence of `TextField (First Match)`
+    t =   766.63s         Capturing element debug description
+    t =   767.46s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   767.47s         Checking existence of `TextField (First Match)`
+    t =   767.72s         Capturing element debug description
+    t =   768.46s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   768.46s         Checking existence of `TextField (First Match)`
+    t =   768.67s         Capturing element debug description
+    t =   769.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   769.47s         Checking existence of `TextField (First Match)`
+    t =   769.66s         Capturing element debug description
+    t =   770.46s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   770.46s         Checking existence of `TextField (First Match)`
+    t =   770.79s         Capturing element debug description
+    t =   771.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   771.47s         Checking existence of `TextField (First Match)`
+    t =   771.78s         Capturing element debug description
+    t =   772.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   772.47s         Checking existence of `TextField (First Match)`
+    t =   772.75s         Capturing element debug description
+    t =   773.46s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   773.46s         Checking existence of `TextField (First Match)`
+    t =   773.80s         Capturing element debug description
+    t =   774.44s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   774.44s         Checking existence of `TextField (First Match)`
+    t =   775.08s         Capturing element debug description
+    t =   775.48s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   775.48s         Checking existence of `TextField (First Match)`
+    t =   775.66s         Capturing element debug description
+    t =   776.48s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   776.48s         Checking existence of `TextField (First Match)`
+    t =   776.66s         Capturing element debug description
+    t =   777.46s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   777.46s         Checking existence of `TextField (First Match)`
+    t =   777.69s         Capturing element debug description
+    t =   778.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   778.47s         Checking existence of `TextField (First Match)`
+    t =   778.63s         Capturing element debug description
+    t =   779.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   779.47s         Checking existence of `TextField (First Match)`
+    t =   779.85s         Capturing element debug description
+    t =   780.46s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   780.46s         Checking existence of `TextField (First Match)`
+    t =   780.64s         Capturing element debug description
+    t =   781.49s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   781.49s         Checking existence of `TextField (First Match)`
+    t =   781.85s         Capturing element debug description
+    t =   782.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   782.47s         Checking existence of `TextField (First Match)`
+    t =   782.66s         Capturing element debug description
+    t =   783.49s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   783.49s         Checking existence of `TextField (First Match)`
+    t =   783.65s         Capturing element debug description
+    t =   784.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   784.47s         Checking existence of `TextField (First Match)`
+    t =   784.63s         Capturing element debug description
+    t =   785.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   785.47s         Checking existence of `TextField (First Match)`
+    t =   785.62s         Capturing element debug description
+    t =   786.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   786.47s         Checking existence of `TextField (First Match)`
+    t =   786.62s         Capturing element debug description
+    t =   787.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   787.47s         Checking existence of `TextField (First Match)`
+    t =   787.62s         Capturing element debug description
+    t =   788.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   788.47s         Checking existence of `TextField (First Match)`
+    t =   788.64s         Capturing element debug description
+    t =   789.48s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   789.48s         Checking existence of `TextField (First Match)`
+    t =   789.68s         Capturing element debug description
+    t =   790.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   790.47s         Checking existence of `TextField (First Match)`
+    t =   790.92s         Capturing element debug description
+    t =   791.45s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   791.45s         Checking existence of `TextField (First Match)`
+    t =   791.62s         Capturing element debug description
+    t =   792.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   792.47s         Checking existence of `TextField (First Match)`
+    t =   792.60s         Capturing element debug description
+    t =   793.44s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   793.44s         Checking existence of `TextField (First Match)`
+    t =   793.63s         Capturing element debug description
+    t =   794.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   794.47s         Checking existence of `TextField (First Match)`
+    t =   794.66s         Capturing element debug description
+    t =   795.46s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   795.46s         Checking existence of `TextField (First Match)`
+    t =   795.66s         Capturing element debug description
+    t =   796.48s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   796.48s         Checking existence of `TextField (First Match)`
+    t =   796.67s         Capturing element debug description
+    t =   797.47s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   797.47s         Checking existence of `TextField (First Match)`
+    t =   797.57s         Capturing element debug description
+    t =   798.50s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   798.50s         Checking existence of `TextField (First Match)`
+    t =   798.61s         Capturing element debug description
+    t =   799.45s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   799.45s         Checking existence of `TextField (First Match)`
+    t =   799.58s         Capturing element debug description
+    t =   800.49s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   800.49s         Checking existence of `TextField (First Match)`
+    t =   800.63s         Capturing element debug description
+    t =   801.48s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   801.48s         Checking existence of `TextField (First Match)`
+    t =   801.62s         Capturing element debug description
+    t =   802.44s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   802.44s         Checking existence of `TextField (First Match)`
+    t =   802.60s         Capturing element debug description
+    t =   802.60s     Checking existence of `TextField (First Match)`
+    t =   802.73s Collecting debug information to assist test failure triage
+    t =   802.73s     Requesting snapshot of accessibility hierarchy for app with pid 38606
+2026-12-31 15:22:12.126101+0000 StoreMedia-Runner[17145:53707] FORM 5 BLANK
+    t =   803.10s Requesting snapshot of accessibility hierarchy for app with pid 38606
+    t =   804.27s Requesting snapshot of accessibility hierarchy for app with pid 38606
+2026-12-31 15:22:13.659196+0000 StoreMedia-Runner[17145:53707] ROUND 6
+    t =   804.39s Open com.megabyte0x.localpdf
+    t =   804.39s     Launch com.megabyte0x.localpdf
+    t =   804.39s         Terminate com.megabyte0x.localpdf:38606
+2026-12-31 15:22:14.682 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:22:14.682 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   805.64s         Setting up automation session
+    t =   812.43s         Wait for com.megabyte0x.localpdf to idle
+    t =   814.25s Tap "Tools" Button
+    t =   814.25s     Wait for com.megabyte0x.localpdf to idle
+    t =   814.25s     Find the "Tools" Button
+    t =   814.61s     Check for interrupting elements affecting "Tools" Button
+    t =   814.79s     Synthesize event
+    t =   815.13s     Wait for com.megabyte0x.localpdf to idle
+    t =   818.78s Checking existence of `"Fill PDF forms" StaticText`
+    t =   819.56s Find the "Fill PDF forms" StaticText
+    t =   820.10s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   820.28s Checking existence of `"Fill PDF forms" StaticText`
+    t =   820.81s Find the "Fill PDF forms" StaticText
+    t =   821.33s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   821.53s Checking existence of `"Fill PDF forms" StaticText`
+    t =   822.18s Find the "Fill PDF forms" StaticText
+    t =   823.54s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   823.78s Checking existence of `"Fill PDF forms" StaticText`
+    t =   824.95s Find the "Fill PDF forms" StaticText
+    t =   825.83s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   826.04s Checking existence of `"Fill PDF forms" StaticText`
+    t =   826.93s Find the "Fill PDF forms" StaticText
+    t =   827.82s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   828.10s Checking existence of `"Fill PDF forms" StaticText`
+    t =   829.33s Find the "Fill PDF forms" StaticText
+    t =   830.58s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   830.79s Checking existence of `"Fill PDF forms" StaticText`
+    t =   831.91s Find the "Fill PDF forms" StaticText
+    t =   833.46s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   833.68s Checking existence of `"Fill PDF forms" StaticText`
+    t =   835.39s Find the "Fill PDF forms" StaticText
+    t =   837.37s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   837.63s Checking existence of `"Fill PDF forms" StaticText`
+    t =   839.59s Find the "Fill PDF forms" StaticText
+    t =   841.90s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   842.18s Checking existence of `"Fill PDF forms" StaticText`
+    t =   844.90s Find the "Fill PDF forms" StaticText
+    t =   847.17s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   847.43s Checking existence of `"Fill PDF forms" StaticText`
+    t =   849.34s Find the "Fill PDF forms" StaticText
+    t =   851.36s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   851.60s Checking existence of `"Fill PDF forms" StaticText`
+    t =   853.36s Find the "Fill PDF forms" StaticText
+    t =   855.04s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   855.26s Checking existence of `"Fill PDF forms" StaticText`
+    t =   856.41s Find the "Fill PDF forms" StaticText
+    t =   857.29s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   857.52s Checking existence of `"Fill PDF forms" StaticText`
+    t =   858.44s Find the "Fill PDF forms" StaticText
+    t =   859.34s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   859.59s Tap "Fill PDF forms" StaticText
+    t =   859.59s     Wait for com.megabyte0x.localpdf to idle
+    t =   859.60s     Find the "Fill PDF forms" StaticText
+    t =   860.56s     Check for interrupting elements affecting "Fill PDF forms" StaticText
+    t =   860.87s     Synthesize event
+    t =   860.91s         Scroll element to visible
+    t =   860.95s         Find the "Fill PDF forms" StaticText
+    t =   862.38s         Computed hit point {88.666666666666671, 195.83335940043108} after scrolling to visible
+    t =   862.69s     Wait for com.megabyte0x.localpdf to idle
+    t =   863.32s Waiting 45.0s for Button (First Match) to exist
+    t =   864.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   864.33s         Checking existence of `Button (First Match)`
+    t =   866.72s         Capturing element debug description
+    t =   867.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   867.33s         Checking existence of `Button (First Match)`
+    t =   867.64s         Capturing element debug description
+    t =   868.35s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   868.35s         Checking existence of `Button (First Match)`
+    t =   868.63s         Capturing element debug description
+    t =   869.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   869.33s         Checking existence of `Button (First Match)`
+    t =   869.63s         Capturing element debug description
+    t =   870.36s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   870.36s         Checking existence of `Button (First Match)`
+    t =   871.25s         Capturing element debug description
+    t =   871.35s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   871.35s         Checking existence of `Button (First Match)`
+    t =   872.06s Find the Button (First Match)
+    t =   872.48s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   872.59s Find the "Choose File" Button
+    t =   874.85s Tap "Choose File" Button[0.50, 0.50]
+    t =   874.85s     Wait for com.megabyte0x.localpdf to idle
+    t =   874.86s     Find the "Choose File" Button
+    t =   875.05s     Check for interrupting elements affecting "Choose File" Button
+    t =   875.15s     Synthesize event
+    t =   875.16s         Find the "Choose File" Button
+    t =   875.49s         Find the "Choose File" Button
+    t =   876.00s         Find the "Choose File" Button
+    t =   876.56s     Wait for com.megabyte0x.localpdf to idle
+    t =   877.13s Waiting 8.0s for "Market stall form, pdf" Cell to exist
+    t =   878.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   878.17s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   878.52s         Capturing element debug description
+    t =   879.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   879.15s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   879.59s         Capturing element debug description
+    t =   880.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   880.22s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   881.43s         Capturing element debug description
+    t =   882.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   882.16s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   882.77s         Capturing element debug description
+    t =   883.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   883.16s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   884.02s         Capturing element debug description
+    t =   884.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   884.20s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   885.06s         Capturing element debug description
+    t =   885.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   885.14s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   885.45s         Capturing element debug description
+    t =   885.45s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   890.00s Collecting debug information to assist test failure triage
+    t =   890.00s     Requesting snapshot of accessibility hierarchy for app with pid 43831
+    t =   892.55s Waiting 20.0s for "Browse" Button to exist
+    t =   893.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   893.57s         Checking existence of `"Browse" Button`
+    t =   893.89s Tap "Browse" Button[0.50, 0.50]
+    t =   893.89s     Wait for com.megabyte0x.localpdf to idle
+    t =   893.89s     Find the "Browse" Button
+    t =   894.19s     Check for interrupting elements affecting "Browse" Button
+    t =   894.34s     Synthesize event
+    t =   894.37s         Find the "Browse" Button
+    t =   894.65s         Find the "Browse" Button
+    t =   894.97s         Find the "Browse" Button
+    t =   895.55s     Wait for com.megabyte0x.localpdf to idle
+    t =   897.57s Waiting 6.0s for "Market stall form, pdf" Cell to exist
+    t =   898.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   898.60s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   899.46s         Capturing element debug description
+    t =   899.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   899.58s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   899.96s         Capturing element debug description
+    t =   900.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   900.59s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   901.03s         Capturing element debug description
+    t =   901.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   901.64s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   901.96s         Capturing element debug description
+    t =   902.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   902.58s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   902.84s         Capturing element debug description
+    t =   903.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   903.58s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   903.87s         Capturing element debug description
+    t =   903.87s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   904.17s Collecting debug information to assist test failure triage
+    t =   904.18s     Requesting snapshot of accessibility hierarchy for app with pid 43831
+    t =   904.40s Waiting 4.0s for Any (First Match) to exist
+    t =   905.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   905.42s         Checking existence of `Any (First Match)`
+    t =   905.74s Tap Any (First Match)[0.50, 0.50]
+    t =   905.74s     Wait for com.megabyte0x.localpdf to idle
+    t =   905.75s     Find the Any (First Match)
+    t =   906.12s     Check for interrupting elements affecting "DOC.sidebar.item.On My iPhone" Cell
+    t =   906.43s     Synthesize event
+    t =   906.47s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   906.85s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   907.37s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =   908.48s     Wait for com.megabyte0x.localpdf to idle
+    t =   908.48s Waiting 25.0s for "Market stall form, pdf" Cell to exist
+    t =   909.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   909.55s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   915.38s Tap "Market stall form, pdf" Cell
+    t =   915.38s     Wait for com.megabyte0x.localpdf to idle
+    t =   915.38s     Find the "Market stall form, pdf" Cell
+    t =   915.73s     Check for interrupting elements affecting "Market stall form, pdf" Cell
+    t =   915.88s     Synthesize event
+    t =   916.27s     Wait for com.megabyte0x.localpdf to idle
+    t =   920.45s Checking existence of `"Market stall form, pdf" Cell`
+2026-12-31 15:24:10.903584+0000 StoreMedia-Runner[17145:53707] PICKED many6
+    t =   926.82s Requesting snapshot of accessibility hierarchy for app with pid 43831
+    t =   927.82s Requesting snapshot of accessibility hierarchy for app with pid 43831
+    t =   927.92s Waiting 45.0s for TextField (First Match) to exist
+    t =   928.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   928.95s         Checking existence of `TextField (First Match)`
+    t =   929.07s         Capturing element debug description
+    t =   929.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   929.93s         Checking existence of `TextField (First Match)`
+    t =   930.04s         Capturing element debug description
+    t =   930.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   930.95s         Checking existence of `TextField (First Match)`
+    t =   931.07s         Capturing element debug description
+    t =   932.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   932.00s         Checking existence of `TextField (First Match)`
+    t =   932.12s         Capturing element debug description
+    t =   932.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   932.95s         Checking existence of `TextField (First Match)`
+    t =   933.05s         Capturing element debug description
+    t =   934.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   934.00s         Checking existence of `TextField (First Match)`
+    t =   934.12s         Capturing element debug description
+    t =   934.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   934.93s         Checking existence of `TextField (First Match)`
+    t =   935.07s         Capturing element debug description
+    t =   936.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   936.00s         Checking existence of `TextField (First Match)`
+    t =   936.12s         Capturing element debug description
+    t =   936.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   936.93s         Checking existence of `TextField (First Match)`
+    t =   937.03s         Capturing element debug description
+    t =   937.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   937.95s         Checking existence of `TextField (First Match)`
+    t =   938.08s         Capturing element debug description
+    t =   938.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   938.93s         Checking existence of `TextField (First Match)`
+    t =   939.05s         Capturing element debug description
+    t =   940.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   940.02s         Checking existence of `TextField (First Match)`
+    t =   940.12s         Capturing element debug description
+    t =   941.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   941.00s         Checking existence of `TextField (First Match)`
+    t =   941.13s         Capturing element debug description
+    t =   942.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   942.00s         Checking existence of `TextField (First Match)`
+    t =   942.11s         Capturing element debug description
+    t =   942.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   942.95s         Checking existence of `TextField (First Match)`
+    t =   943.05s         Capturing element debug description
+    t =   944.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   944.00s         Checking existence of `TextField (First Match)`
+    t =   944.11s         Capturing element debug description
+    t =   944.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   944.95s         Checking existence of `TextField (First Match)`
+    t =   945.08s         Capturing element debug description
+    t =   945.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   945.93s         Checking existence of `TextField (First Match)`
+    t =   946.04s         Capturing element debug description
+    t =   947.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   947.00s         Checking existence of `TextField (First Match)`
+    t =   947.10s         Capturing element debug description
+    t =   947.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   947.95s         Checking existence of `TextField (First Match)`
+    t =   948.11s         Capturing element debug description
+    t =   948.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   948.93s         Checking existence of `TextField (First Match)`
+    t =   949.07s         Capturing element debug description
+    t =   949.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   949.93s         Checking existence of `TextField (First Match)`
+    t =   950.07s         Capturing element debug description
+    t =   950.92s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   950.92s         Checking existence of `TextField (First Match)`
+    t =   951.06s         Capturing element debug description
+    t =   952.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   952.00s         Checking existence of `TextField (First Match)`
+    t =   952.13s         Capturing element debug description
+    t =   952.96s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   952.96s         Checking existence of `TextField (First Match)`
+    t =   953.07s         Capturing element debug description
+    t =   954.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   954.02s         Checking existence of `TextField (First Match)`
+    t =   954.15s         Capturing element debug description
+    t =   955.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   955.00s         Checking existence of `TextField (First Match)`
+    t =   955.11s         Capturing element debug description
+    t =   955.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   955.95s         Checking existence of `TextField (First Match)`
+    t =   956.08s         Capturing element debug description
+    t =   956.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   956.93s         Checking existence of `TextField (First Match)`
+    t =   957.05s         Capturing element debug description
+    t =   957.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   957.95s         Checking existence of `TextField (First Match)`
+    t =   958.08s         Capturing element debug description
+    t =   958.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   958.93s         Checking existence of `TextField (First Match)`
+    t =   959.08s         Capturing element debug description
+    t =   959.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   959.93s         Checking existence of `TextField (First Match)`
+    t =   960.25s         Capturing element debug description
+    t =   960.96s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   960.96s         Checking existence of `TextField (First Match)`
+    t =   961.21s         Capturing element debug description
+    t =   961.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   961.95s         Checking existence of `TextField (First Match)`
+    t =   962.08s         Capturing element debug description
+    t =   962.94s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   962.94s         Checking existence of `TextField (First Match)`
+    t =   963.06s         Capturing element debug description
+    t =   964.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   964.00s         Checking existence of `TextField (First Match)`
+    t =   964.12s         Capturing element debug description
+    t =   964.96s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   964.96s         Checking existence of `TextField (First Match)`
+    t =   965.10s         Capturing element debug description
+    t =   965.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   965.93s         Checking existence of `TextField (First Match)`
+    t =   966.05s         Capturing element debug description
+    t =   966.95s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   966.95s         Checking existence of `TextField (First Match)`
+    t =   967.09s         Capturing element debug description
+    t =   967.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   967.93s         Checking existence of `TextField (First Match)`
+    t =   968.07s         Capturing element debug description
+    t =   969.00s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   969.00s         Checking existence of `TextField (First Match)`
+    t =   969.10s         Capturing element debug description
+    t =   969.94s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   969.94s         Checking existence of `TextField (First Match)`
+    t =   970.07s         Capturing element debug description
+    t =   970.93s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   970.93s         Checking existence of `TextField (First Match)`
+    t =   971.07s         Capturing element debug description
+    t =   972.02s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   972.02s         Checking existence of `TextField (First Match)`
+    t =   972.22s         Capturing element debug description
+    t =   972.94s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   972.95s         Checking existence of `TextField (First Match)`
+    t =   973.20s         Capturing element debug description
+    t =   973.20s     Checking existence of `TextField (First Match)`
+    t =   973.50s Collecting debug information to assist test failure triage
+    t =   973.50s     Requesting snapshot of accessibility hierarchy for app with pid 43831
+2026-12-31 15:25:02.969735+0000 StoreMedia-Runner[17145:53707] FORM 6 BLANK
+    t =   973.93s Requesting snapshot of accessibility hierarchy for app with pid 43831
+    t =   977.19s Requesting snapshot of accessibility hierarchy for app with pid 43831
+2026-12-31 15:25:06.640011+0000 StoreMedia-Runner[17145:53707] ROUND 7
+    t =   977.37s Open com.megabyte0x.localpdf
+    t =   977.37s     Launch com.megabyte0x.localpdf
+    t =   977.37s         Terminate com.megabyte0x.localpdf:43831
+2026-12-31 15:25:07.763 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:25:07.763 xcodebuild[15202:48817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   978.94s         Setting up automation session
+    t =   986.91s         Wait for com.megabyte0x.localpdf to idle
+    t =   988.88s Tap "Tools" Button
+    t =   988.89s     Wait for com.megabyte0x.localpdf to idle
+    t =   988.89s     Find the "Tools" Button
+    t =   989.26s     Check for interrupting elements affecting "Tools" Button
+    t =   989.34s     Synthesize event
+    t =   989.66s     Wait for com.megabyte0x.localpdf to idle
+    t =   993.14s Checking existence of `"Fill PDF forms" StaticText`
+    t =   995.16s Find the "Fill PDF forms" StaticText
+    t =   997.12s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   997.40s Checking existence of `"Fill PDF forms" StaticText`
+    t =   999.65s Find the "Fill PDF forms" StaticText
+    t =  1001.50s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1001.78s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1004.34s Find the "Fill PDF forms" StaticText
+    t =  1006.17s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1006.41s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1008.53s Find the "Fill PDF forms" StaticText
+    t =  1010.40s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1010.65s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1012.60s Find the "Fill PDF forms" StaticText
+    t =  1014.12s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1014.37s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1015.69s Find the "Fill PDF forms" StaticText
+    t =  1016.78s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1017.03s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1018.03s Find the "Fill PDF forms" StaticText
+    t =  1018.87s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1019.11s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1020.03s Find the "Fill PDF forms" StaticText
+    t =  1020.94s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1021.18s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1022.37s Find the "Fill PDF forms" StaticText
+    t =  1024.04s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1024.27s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1025.14s Find the "Fill PDF forms" StaticText
+    t =  1026.11s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1026.34s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1026.87s Find the "Fill PDF forms" StaticText
+    t =  1027.42s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1027.68s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1028.27s Find the "Fill PDF forms" StaticText
+    t =  1028.93s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1029.15s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1029.82s Find the "Fill PDF forms" StaticText
+    t =  1031.22s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1031.47s Checking existence of `"Fill PDF forms" StaticText`
+    t =  1032.63s Find the "Fill PDF forms" StaticText
+    t =  1034.32s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1034.58s Tap "Fill PDF forms" StaticText
+    t =  1034.58s     Wait for com.megabyte0x.localpdf to idle
+    t =  1034.59s     Find the "Fill PDF forms" StaticText
+    t =  1035.78s     Check for interrupting elements affecting "Fill PDF forms" StaticText
+    t =  1036.08s     Synthesize event
+    t =  1036.11s         Scroll element to visible
+    t =  1036.16s         Find the "Fill PDF forms" StaticText
+    t =  1037.99s         Computed hit point {88.666666666666671, 195.83335940043108} after scrolling to visible
+    t =  1038.32s     Wait for com.megabyte0x.localpdf to idle
+    t =  1038.96s Waiting 45.0s for Button (First Match) to exist
+    t =  1039.96s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =  1039.97s         Checking existence of `Button (First Match)`
+    t =  1040.22s         Capturing element debug description
+    t =  1041.00s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =  1041.00s         Checking existence of `Button (First Match)`
+    t =  1041.44s         Capturing element debug description
+    t =  1041.96s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =  1041.96s         Checking existence of `Button (First Match)`
+    t =  1042.14s         Capturing element debug description
+    t =  1043.00s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =  1043.00s         Checking existence of `Button (First Match)`
+    t =  1043.29s         Capturing element debug description
+    t =  1044.00s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =  1044.00s         Checking existence of `Button (First Match)`
+    t =  1044.28s         Capturing element debug description
+    t =  1045.00s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =  1045.00s         Checking existence of `Button (First Match)`
+    t =  1046.06s         Capturing element debug description
+    t =  1046.96s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =  1046.96s         Checking existence of `Button (First Match)`
+    t =  1047.35s Find the Button (First Match)
+    t =  1047.66s Find the Target Application 'com.megabyte0x.localpdf'
+    t =  1047.85s Find the "Choose File" Button
+    t =  1050.10s Tap "Choose File" Button[0.50, 0.50]
+    t =  1050.10s     Wait for com.megabyte0x.localpdf to idle
+    t =  1050.11s     Find the "Choose File" Button
+    t =  1050.27s     Check for interrupting elements affecting "Choose File" Button
+    t =  1050.39s     Synthesize event
+    t =  1050.39s         Find the "Choose File" Button
+    t =  1050.58s         Find the "Choose File" Button
+    t =  1050.77s         Find the "Choose File" Button
+    t =  1051.30s     Wait for com.megabyte0x.localpdf to idle
+    t =  1052.57s Waiting 8.0s for "Market stall form, pdf" Cell to exist
+    t =  1053.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1053.63s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1053.90s         Capturing element debug description
+    t =  1054.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1054.60s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1054.87s         Capturing element debug description
+    t =  1055.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1055.62s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1056.97s         Capturing element debug description
+    t =  1057.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1057.60s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1058.16s         Capturing element debug description
+    t =  1058.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1058.57s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1059.06s         Capturing element debug description
+    t =  1059.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1059.60s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1060.08s         Capturing element debug description
+    t =  1060.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1060.58s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1060.96s         Capturing element debug description
+    t =  1060.96s     Checking existence of `"Market stall form, pdf" Cell`
+    t =  1063.85s Collecting debug information to assist test failure triage
+    t =  1063.85s     Requesting snapshot of accessibility hierarchy for app with pid 50166
+    t =  1063.98s Waiting 20.0s for "Browse" Button to exist
+    t =  1065.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =  1065.00s         Checking existence of `"Browse" Button`
+    t =  1068.63s Tap "Browse" Button[0.50, 0.50]
+    t =  1068.63s     Wait for com.megabyte0x.localpdf to idle
+    t =  1068.65s     Find the "Browse" Button
+    t =  1069.35s     Check for interrupting elements affecting "Browse" Button
+    t =  1069.49s     Synthesize event
+    t =  1069.51s         Find the "Browse" Button
+    t =  1069.79s         Find the "Browse" Button
+    t =  1070.11s         Find the "Browse" Button
+    t =  1070.72s     Wait for com.megabyte0x.localpdf to idle
+    t =  1072.73s Waiting 6.0s for "Market stall form, pdf" Cell to exist
+    t =  1073.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1073.79s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1074.60s         Capturing element debug description
+    t =  1074.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1074.80s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1076.59s         Capturing element debug description
+    t =  1076.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1076.78s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1077.74s         Capturing element debug description
+    t =  1078.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1078.73s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1079.00s         Capturing element debug description
+    t =  1079.00s     Checking existence of `"Market stall form, pdf" Cell`
+    t =  1079.56s Collecting debug information to assist test failure triage
+    t =  1079.56s     Requesting snapshot of accessibility hierarchy for app with pid 50166
+    t =  1079.82s Waiting 4.0s for Any (First Match) to exist
+    t =  1080.85s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =  1080.85s         Checking existence of `Any (First Match)`
+    t =  1081.43s Tap Any (First Match)[0.50, 0.50]
+    t =  1081.43s     Wait for com.megabyte0x.localpdf to idle
+    t =  1081.44s     Find the Any (First Match)
+    t =  1081.90s     Check for interrupting elements affecting "DOC.sidebar.item.On My iPhone" Cell
+    t =  1082.39s     Synthesize event
+    t =  1082.47s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =  1083.06s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =  1083.56s         Find the "DOC.sidebar.item.On My iPhone" Cell
+    t =  1084.59s     Wait for com.megabyte0x.localpdf to idle
+    t =  1084.59s Waiting 25.0s for "Market stall form, pdf" Cell to exist
+    t =  1085.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =  1085.63s         Checking existence of `"Market stall form, pdf" Cell`
+    t =  1091.76s Tap "Market stall form, pdf" Cell
+    t =  1091.76s     Wait for com.megabyte0x.localpdf to idle
+    t =  1091.77s     Find the "Market stall form, pdf" Cell
+    t =  1092.02s     Check for interrupting elements affecting "Market stall form, pdf" Cell
+    t =  1092.17s     Synthesize event
+    t =  1092.59s     Wait for com.megabyte0x.localpdf to idle
+    t =  1096.76s Checking existence of `"Market stall form, pdf" Cell`
+2026-12-31 15:27:06.235501+0000 StoreMedia-Runner[17145:53707] PICKED many7
+    t =  1102.20s Requesting snapshot of accessibility hierarchy for app with pid 50166
+    t =  1103.07s Requesting snapshot of accessibility hierarchy for app with pid 50166
+    t =  1103.17s Waiting 45.0s for TextField (First Match) to exist
+    t =  1104.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1104.20s         Checking existence of `TextField (First Match)`
+    t =  1104.30s         Capturing element debug description
+    t =  1105.24s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1105.24s         Checking existence of `TextField (First Match)`
+    t =  1105.35s         Capturing element debug description
+    t =  1106.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1106.20s         Checking existence of `TextField (First Match)`
+    t =  1106.32s         Capturing element debug description
+    t =  1107.18s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1107.18s         Checking existence of `TextField (First Match)`
+    t =  1107.27s         Capturing element debug description
+    t =  1108.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1108.21s         Checking existence of `TextField (First Match)`
+    t =  1108.29s         Capturing element debug description
+    t =  1109.27s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1109.27s         Checking existence of `TextField (First Match)`
+    t =  1109.38s         Capturing element debug description
+    t =  1110.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1110.20s         Checking existence of `TextField (First Match)`
+    t =  1110.31s         Capturing element debug description
+    t =  1111.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1111.17s         Checking existence of `TextField (First Match)`
+    t =  1111.27s         Capturing element debug description
+    t =  1112.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1112.20s         Checking existence of `TextField (First Match)`
+    t =  1112.29s         Capturing element debug description
+    t =  1113.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1113.22s         Checking existence of `TextField (First Match)`
+    t =  1113.38s         Capturing element debug description
+    t =  1114.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1114.22s         Checking existence of `TextField (First Match)`
+    t =  1114.30s         Capturing element debug description
+    t =  1115.18s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1115.18s         Checking existence of `TextField (First Match)`
+    t =  1115.31s         Capturing element debug description
+    t =  1116.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1116.20s         Checking existence of `TextField (First Match)`
+    t =  1116.32s         Capturing element debug description
+    t =  1117.18s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1117.18s         Checking existence of `TextField (First Match)`
+    t =  1117.31s         Capturing element debug description
+    t =  1118.18s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1118.18s         Checking existence of `TextField (First Match)`
+    t =  1118.40s         Capturing element debug description
+    t =  1119.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1119.20s         Checking existence of `TextField (First Match)`
+    t =  1119.38s         Capturing element debug description
+    t =  1120.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1120.22s         Checking existence of `TextField (First Match)`
+    t =  1120.34s         Capturing element debug description
+    t =  1121.18s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1121.18s         Checking existence of `TextField (First Match)`
+    t =  1121.29s         Capturing element debug description
+    t =  1122.23s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1122.23s         Checking existence of `TextField (First Match)`
+    t =  1122.34s         Capturing element debug description
+    t =  1123.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1123.26s         Checking existence of `TextField (First Match)`
+    t =  1123.37s         Capturing element debug description
+    t =  1124.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1124.17s         Checking existence of `TextField (First Match)`
+    t =  1124.32s         Capturing element debug description
+    t =  1125.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1125.17s         Checking existence of `TextField (First Match)`
+    t =  1125.49s         Capturing element debug description
+    t =  1126.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1126.22s         Checking existence of `TextField (First Match)`
+    t =  1126.40s         Capturing element debug description
+    t =  1127.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1127.22s         Checking existence of `TextField (First Match)`
+    t =  1127.35s         Capturing element debug description
+    t =  1128.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1128.18s         Checking existence of `TextField (First Match)`
+    t =  1128.35s         Capturing element debug description
+    t =  1129.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1129.20s         Checking existence of `TextField (First Match)`
+    t =  1129.32s         Capturing element debug description
+    t =  1130.18s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1130.18s         Checking existence of `TextField (First Match)`
+    t =  1130.32s         Capturing element debug description
+    t =  1131.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1131.18s         Checking existence of `TextField (First Match)`
+    t =  1131.27s         Capturing element debug description
+    t =  1132.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1132.21s         Checking existence of `TextField (First Match)`
+    t =  1132.31s         Capturing element debug description
+    t =  1133.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1133.20s         Checking existence of `TextField (First Match)`
+    t =  1133.28s         Capturing element debug description
+    t =  1134.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1134.22s         Checking existence of `TextField (First Match)`
+    t =  1134.34s         Capturing element debug description
+    t =  1135.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1135.17s         Checking existence of `TextField (First Match)`
+    t =  1135.27s         Capturing element debug description
+    t =  1136.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1136.20s         Checking existence of `TextField (First Match)`
+    t =  1136.31s         Capturing element debug description
+    t =  1137.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1137.17s         Checking existence of `TextField (First Match)`
+    t =  1137.30s         Capturing element debug description
+    t =  1138.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1138.20s         Checking existence of `TextField (First Match)`
+    t =  1138.34s         Capturing element debug description
+    t =  1139.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1139.17s         Checking existence of `TextField (First Match)`
+    t =  1139.37s         Capturing element debug description
+    t =  1140.22s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1140.22s         Checking existence of `TextField (First Match)`
+    t =  1140.33s         Capturing element debug description
+    t =  1141.18s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1141.18s         Checking existence of `TextField (First Match)`
+    t =  1141.27s         Capturing element debug description
+    t =  1142.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1142.20s         Checking existence of `TextField (First Match)`
+    t =  1142.29s         Capturing element debug description
+    t =  1143.26s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1143.26s         Checking existence of `TextField (First Match)`
+    t =  1143.36s         Capturing element debug description
+    t =  1144.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1144.20s         Checking existence of `TextField (First Match)`
+    t =  1144.31s         Capturing element debug description
+    t =  1145.20s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1145.20s         Checking existence of `TextField (First Match)`
+    t =  1145.29s         Capturing element debug description
+    t =  1146.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1146.18s         Checking existence of `TextField (First Match)`
+    t =  1146.27s         Capturing element debug description
+    t =  1147.21s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1147.21s         Checking existence of `TextField (First Match)`
+    t =  1147.31s         Capturing element debug description
+    t =  1148.17s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =  1148.17s         Checking existence of `TextField (First Match)`
+    t =  1148.25s         Capturing element debug description
+    t =  1148.25s     Checking existence of `TextField (First Match)`
+    t =  1148.36s Collecting debug information to assist test failure triage
+    t =  1148.36s     Requesting snapshot of accessibility hierarchy for app with pid 50166
+2026-12-31 15:27:57.753847+0000 StoreMedia-Runner[17145:53707] FORM 7 BLANK
+    t =  1148.73s Requesting snapshot of accessibility hierarchy for app with pid 50166
+    t =  1149.44s Requesting snapshot of accessibility hierarchy for app with pid 50166
+    t =  1149.57s Tear Down
+Test Case '-[StoreMedia.StoreMedia testManyForms]' passed (1150.598 seconds).
+Test Suite 'StoreMedia' passed at 2026-12-31 15:27:59.928.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1150.598 (1150.656) seconds
+Test Suite 'StoreMedia.xctest' passed at 2026-12-31 15:27:59.939.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1150.598 (1150.668) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 15:27:59.940.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1150.598 (1150.671) seconds
+2026-12-31 15:28:02.286 xcodebuild[15202:48817] [MT] IDETestOperationsObserverDebug: 1195.240 elapsed -- Testing started completed.
+2026-12-31 15:28:02.286 xcodebuild[15202:48817] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 15:28:02.286 xcodebuild[15202:48817] [MT] IDETestOperationsObserverDebug: 1195.240 sec, +1195.240 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_15-08-06-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
