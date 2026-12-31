@@ -14,7 +14,7 @@ in the form that `eas metadata:push` reads. Nothing is pushed by a build or a me
 | Promotional text | 170 characters | 150 |
 | Description | 4,000 characters | 1393 |
 | Keywords | 100 bytes | 93 |
-| What's new | 4,000 characters | 294 |
+| What's new | 4,000 characters | 319 |
 
 All web addresses sit together at the end of the `en-US` block, so a new domain is one edit.
 
@@ -30,7 +30,7 @@ Enter these in App Store Connect.
 
 ### Notes for App Review
 
-Local PDF works without an account, a server or a sign-in. Its tool pages are bundled web pages that the app
+Local PDF needs no account and no sign-in. Its tool pages are bundled web pages that the app
 serves to itself on 127.0.0.1, and a content rule blocks every other address.
 
 To try it: open Files, share any PDF to Local PDF (or tap Open PDF), then pick an action such as Compress.
