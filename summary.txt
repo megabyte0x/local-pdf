@@ -1,0 +1,27 @@
+2026-12-31 14:44:15.139723+0000 StoreMedia-Runner[16824:50447] PICKED forms
+2026-12-31 14:44:58.176864+0000 StoreMedia-Runner[16824:50447] SAVE forms sheet
+2026-12-31 14:45:02.162076+0000 StoreMedia-Runner[16824:50447] ASKED forms to replace the file
+2026-12-31 14:45:10.597325+0000 StoreMedia-Runner[16824:50447] SAVED forms as .Trash
+Test Case '-[StoreMedia.StoreMedia testForms]' passed (135.736 seconds).
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:42: error: -[StoreMedia.StoreMedia testLookDark] : Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type Navigatio
+Test Case '-[StoreMedia.StoreMedia testLookDark]' failed (23.052 seconds).
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:42: error: -[StoreMedia.StoreMedia testLookLight] : Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type Navigati
+Test Case '-[StoreMedia.StoreMedia testLookLight]' failed (20.756 seconds).
+2026-12-31 14:46:36.278598+0000 StoreMedia-Runner[16824:50447] CUT sign menu
+2026-12-31 14:46:50.482625+0000 StoreMedia-Runner[16824:50447] CUT sign typed
+2026-12-31 14:46:56.377457+0000 StoreMedia-Runner[16824:50447] CUT sign drag
+2026-12-31 14:46:59.868118+0000 StoreMedia-Runner[16824:50447] DRAG 0.40 moved
+2026-12-31 14:47:10.820262+0000 StoreMedia-Runner[16824:50447] CUT sign end
+2026-12-31 14:47:25.111738+0000 StoreMedia-Runner[16824:50447] SAVE sign first sheet
+2026-12-31 14:47:28.619146+0000 StoreMedia-Runner[16824:50447] MISSING cancel
+2026-12-31 14:47:33.284943+0000 StoreMedia-Runner[16824:50447] KEPT sign page no claim
+2026-12-31 14:47:39.108200+0000 StoreMedia-Runner[16824:50447] SAVE sign sheet
+2026-12-31 14:47:44.318374+0000 StoreMedia-Runner[16824:50447] ASKED sign to replace the file
+2026-12-31 14:47:53.278748+0000 StoreMedia-Runner[16824:50447] SAVED sign as .Trash
+Test Case '-[StoreMedia.StoreMedia testSign]' passed (118.764 seconds).
+2026-12-31 14:49:00.639095+0000 StoreMedia-Runner[16824:50447] PICKED stamps
+2026-12-31 14:49:40.239104+0000 StoreMedia-Runner[16824:50447] SAVE stamps sheet
+2026-12-31 14:49:45.494454+0000 StoreMedia-Runner[16824:50447] ASKED stamps to replace the file
+2026-12-31 14:49:55.728205+0000 StoreMedia-Runner[16824:50447] SAVED stamps as .Trash
+Test Case '-[StoreMedia.StoreMedia testStamps]' passed (122.541 seconds).
+** TEST EXECUTE FAILED **
