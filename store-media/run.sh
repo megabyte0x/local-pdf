@@ -6,7 +6,7 @@ device="$1"; key="$2"; tests="${3:-}"
 out=/tmp/out; mkdir -p $out /tmp/samples
 cp store-media/samples/* /tmp/samples/
 say() { echo "$(date -u +%T) $*" | tee -a $out/run.log; }
-limit() { perl -e 'alarm shift; exec @ARGV' "$@" || say "gave up: $2 $3 $4"; }
+limit() { perl -e 'alarm shift; exec @ARGV' "$@" || say "gave up: $*"; }
 publish() {
   ( cd $out; [[ -d .git ]] || git init -q -b out; git add -A
     git -c user.name='Store media' -c user.email='actions@users.noreply.github.com' commit -q --amend -m "$key $GITHUB_SHA" 2>/dev/null ||
@@ -31,9 +31,16 @@ for m in "$shared"/*/.com.apple.mobile_container_manager.metadata.plist; do
 done
 limit 60 xcrun simctl terminate "$udid" com.apple.DocumentsApp; publish
 # A fresh simulator indexes for minutes; wait until the Mac is calm, so taps and takes are smooth.
-for _ in $(seq 24); do
+# Its photo analysis, search index and Siri are not needed here and eat the whole Mac.
+for d in mediaanalysisd photoanalysisd searchd suggestd siriknowledged assistantd biomesyncd duetexpertd knowledgeconstructiond \
+         intelligenceplatformd modelcatalogd triald geoanalyticsd healthd chronod newsd; do
+  for n in com.apple.$d; do perl -e 'alarm shift; exec @ARGV' 10 xcrun simctl spawn "$udid" launchctl bootout "user/$(id -u)/$n" > /dev/null 2>&1 || true; done
+done
+ps -Aro %cpu,comm | head -25 | sed 's|/.*/||' >> $out/run.log
+for n in $(seq 12); do
   load=$(sysctl -n vm.loadavg | awk '{print int($2)}'); say "load $load"; publish; (( load < 5 )) && break; sleep 15
 done
+ps -Aro %cpu,comm | head -25 | sed 's|/.*/||' >> $out/run.log; publish
 export TEST_RUNNER_SHOTS=$out TEST_RUNNER_SAMPLES=/tmp/samples
 only=(); for t in $tests; do only+=("-only-testing:StoreMedia/StoreMedia/$t"); done
 ( while sleep 25; do publish; done ) & pusher=$!

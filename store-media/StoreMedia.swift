@@ -126,13 +126,31 @@ final class StoreMedia: XCTestCase {
         reveal(web("Compress PDF", .button), "Compress button"); shot("compress-button", tree: true)
         tapWeb("Compress PDF"); save("compress")
     }
-    func testSign() {
+    /// Opens the agreement in Sign, a second time if the page missed the file on the first.
+    func openSign() {
         start("Studio rental agreement", "Sign", "Sign PDF"); pause(6)
-        if web("Choose File", .button).exists && !web("Studio rental agreement.pdf", .staticText).exists {
+        if !web("Studio rental agreement.pdf", .staticText).waitForExistence(timeout: 20) {
             NSLog("EMPTY sign on first open"); shot("sign-empty")
             app.navigationBars.buttons.firstMatch.tap(); pause(1); tap("Actions"); pause(1.5); tap("Sign"); pause(10)
         }
-        shot("sign-page", tree: true); app.swipeUp(); pause(3); shot("sign-page2", tree: true)
+        _ = web("Add signature").waitForExistence(timeout: 60); pause(3)
+    }
+    /// Types a made-up name as the signature and puts it on the page.
+    func testSign() {
+        openSign(); shot("sign-page", tree: true)
+        reveal(web("Add signature"), "Add signature")
+        let bar = web("Add signature").frame
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.75))
+        from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: -min(330, bar.midY - 170))), withVelocity: 500, thenHoldForDuration: 0.3)
+        pause(1); press(web("Add signature")); pause(2.5); shot("sign-1", tree: true)
+        if web("Add new signature").exists { press(web("Add new signature")); pause(2.5); shot("sign-2", tree: true) }
+        let field = app.webViews.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS[c] 'signature' OR label CONTAINS[c] 'signature'")).firstMatch
+        if field.waitForExistence(timeout: 10) { press(field); pause(1.5); app.typeText("Mira Lane"); pause(1) } else { NSLog("MISSING signature field") }
+        shot("sign-3", tree: true)
+        if app.toolbars.buttons["Done"].exists { app.toolbars.buttons["Done"].tap(); pause(1.5) }
+        press(web("Add", .button)); pause(3); shot("sign-4", tree: true)
+        app.swipeUp(velocity: 300); pause(2); shot("sign-5", tree: true)
+        tapWeb("Save & Download Signed PDF"); save("sign")
     }
     func testDark() {
         app.launch(); tap("Settings"); pause(1); tap("Dark"); pause(1.5); shot("dark-settings")
@@ -140,11 +158,22 @@ final class StoreMedia: XCTestCase {
         open("Mountain photo book"); shot("dark-actions"); tap("Convert to images"); reveal(web("Convert to images"), "dark images"); shot("dark-images")
         app.terminate(); app.launch(); tap("Settings"); tap("System")
     }
-    func testOrganize() { file("Organize pages", "Balcony garden guide", "organize") }
+    func testOrganize() {
+        file("Organize pages", "Balcony garden guide", "organize"); pause(15); shot("organize-late", tree: true)
+        app.swipeUp(velocity: 400); pause(3); shot("organize-low", tree: true)
+    }
+    func testFilmOrganize() {
+        tool("Organize pages"); pause(2); NSLog("CUT organize page")
+        let input = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Choose File'")).firstMatch
+        guard reveal(input, "file input") else { return }
+        press(input); pick(["Balcony garden guide"], "film-organize"); pause(20); NSLog("CUT organize ready"); pause(6)
+        app.swipeUp(velocity: 300); pause(4); NSLog("CUT organize end")
+    }
     func testMerge() {
         start("Balcony garden guide", "Merge with another PDF", "Add More Files"); shot("merge-page", tree: true)
         tapWeb("Add More Files"); pick(["Bakery report"], "merge", many: true); shot("merge-two", tree: true)
-        tapWeb("Page Mode"); pause(6); shot("merge-pages", tree: true)
+        tapWeb("Page Mode"); pause(5); reveal(web("Merge PDFs", .button), "merge button")
+        for i in 1...4 { pause(12); shot("merge-pages\(i)", tree: true) }
         tapWeb("Merge PDFs"); save("merge")
     }
     func testImages() {
@@ -202,6 +231,6 @@ final class StoreMedia: XCTestCase {
     func testExtract() { file("Extract pages", "Balcony garden guide", "extract"); fill("2-3"); tapWeb("Extract & Download ZIP"); save("extract") }
     func testSplit() { file("Split PDF", "Balcony garden guide", "split"); fill("1-2"); tapWeb("Split PDF"); save("split") }
     func testRotate() { file("Rotate pages", "Bakery report", "rotate"); tapWeb("Right"); tapWeb("Apply Rotations"); save("rotate") }
-    func testDelete() { file("Delete pages", "Bakery report", "delete"); fill("1"); shot("delete-typed", tree: true); tapWeb("Delete Pages"); save("delete") }
+    func testDelete() { file("Delete pages", "Balcony garden guide", "delete"); fill("2"); shot("delete-typed", tree: true); tapWeb("Delete Pages"); save("delete") }
     func testWatermark() { file("Add watermark", "Bakery report", "watermark") }
 }

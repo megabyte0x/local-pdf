@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: store-media-6
+  group: store-media-7
   cancel-in-progress: true
 jobs:
   web:
@@ -46,7 +46,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { key: h-c, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testFilmOpen testFilmCompress testScan' }
+          - { key: i-a, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testSign testMerge testDelete testOrganize' }
+          - { key: i-b, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testTabs testReader testSign testOrganize testMerge testOCR testDark' }
+          - { key: i-c, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testFilmOpen testFilmOrganize testScan' }
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
