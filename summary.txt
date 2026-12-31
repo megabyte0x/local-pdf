@@ -1,0 +1,14 @@
+2026-12-31 13:50:54.166588+0000 StoreMedia-Runner[15648:52220] PICKED forms
+2026-12-31 13:51:47.434611+0000 StoreMedia-Runner[15648:52220] SAVE forms sheet
+2026-12-31 13:51:53.507061+0000 StoreMedia-Runner[15648:52220] ASKED forms to replace the file
+2026-12-31 13:52:02.824983+0000 StoreMedia-Runner[15648:52220] SAVED forms as Market stall form.pdf
+Test Case '-[StoreMedia.StoreMedia testForms]' passed (222.765 seconds).
+2026-12-31 13:53:11.156911+0000 StoreMedia-Runner[15648:52220] CUT sign menu
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:176: error: -[StoreMedia.StoreMedia testSign] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid
+Test Case '-[StoreMedia.StoreMedia testSign]' failed (88.009 seconds).
+2026-12-31 13:55:58.948072+0000 StoreMedia-Runner[15648:52220] PICKED stamps
+2026-12-31 13:56:52.618885+0000 StoreMedia-Runner[15648:52220] SAVE stamps sheet
+2026-12-31 13:56:58.582897+0000 StoreMedia-Runner[15648:52220] ASKED stamps to replace the file
+2026-12-31 13:57:07.389317+0000 StoreMedia-Runner[15648:52220] SAVED stamps as Studio rental agreement.pdf
+Test Case '-[StoreMedia.StoreMedia testStamps]' passed (216.333 seconds).
+** TEST EXECUTE FAILED **

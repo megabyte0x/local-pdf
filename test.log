@@ -1,0 +1,1527 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=BCD1DEF1-71CA-4BB5-8135-B987E0D4521F -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testForms" "-only-testing:StoreMedia/StoreMedia/testStamps" "-only-testing:StoreMedia/StoreMedia/testSign" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 13:47:39.646 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:48:01.668743+0000 StoreMedia-Runner[15648:52220] [Default] Running tests...
+2026-12-31 13:48:01.790264+0000 StoreMedia-Runner[15648:52220] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 13:48:20.551.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 13:48:20.559.
+Test Suite 'StoreMedia' started at 2026-12-31 13:48:20.559.
+Test Case '-[StoreMedia.StoreMedia testForms]' started.
+    t =     0.04s Start Test at 2026-12-31 13:48:20.596
+    t =     1.21s Set Up
+    t =     1.22s Open com.megabyte0x.localpdf
+    t =     1.22s     Launch com.megabyte0x.localpdf
+2026-12-31 13:48:24.794 xcodebuild[14060:47965] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 13:48:24.795 xcodebuild[14060:47965] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[15648]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.uOy4uJ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108028310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.uOy4uJ/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107bc0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-31 13:48:25.036 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    10.25s         Setting up automation session
+    t =    17.66s         Wait for com.megabyte0x.localpdf to idle
+    t =    21.28s Tap "Tools" Button
+    t =    21.28s     Wait for com.megabyte0x.localpdf to idle
+    t =    21.29s     Find the "Tools" Button
+    t =    21.70s     Check for interrupting elements affecting "Tools" Button
+    t =    22.16s         Wait for com.apple.springboard to idle
+    t =    22.39s     Synthesize event
+    t =    22.98s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.42s Checking existence of `"Fill PDF forms" StaticText`
+    t =    29.01s Find the "Fill PDF forms" StaticText
+    t =    31.01s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    31.29s Checking existence of `"Fill PDF forms" StaticText`
+    t =    33.56s Find the "Fill PDF forms" StaticText
+    t =    36.62s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    36.92s Checking existence of `"Fill PDF forms" StaticText`
+    t =    37.89s Find the "Fill PDF forms" StaticText
+    t =    38.58s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    38.87s Checking existence of `"Fill PDF forms" StaticText`
+    t =    39.70s Find the "Fill PDF forms" StaticText
+    t =    40.72s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    41.03s Checking existence of `"Fill PDF forms" StaticText`
+    t =    42.08s Find the "Fill PDF forms" StaticText
+    t =    42.89s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    43.22s Checking existence of `"Fill PDF forms" StaticText`
+    t =    44.11s Find the "Fill PDF forms" StaticText
+    t =    45.05s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    45.42s Checking existence of `"Fill PDF forms" StaticText`
+    t =    47.94s Find the "Fill PDF forms" StaticText
+    t =    50.41s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    50.70s Checking existence of `"Fill PDF forms" StaticText`
+    t =    54.12s Find the "Fill PDF forms" StaticText
+    t =    54.72s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    54.97s Checking existence of `"Fill PDF forms" StaticText`
+    t =    55.57s Find the "Fill PDF forms" StaticText
+    t =    56.27s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.56s Checking existence of `"Fill PDF forms" StaticText`
+    t =    57.51s Find the "Fill PDF forms" StaticText
+    t =    58.34s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    58.66s Checking existence of `"Fill PDF forms" StaticText`
+    t =    59.25s Find the "Fill PDF forms" StaticText
+    t =    59.95s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    60.26s Checking existence of `"Fill PDF forms" StaticText`
+    t =    60.89s Find the "Fill PDF forms" StaticText
+    t =    61.62s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    61.88s Checking existence of `"Fill PDF forms" StaticText`
+    t =    62.42s Find the "Fill PDF forms" StaticText
+    t =    62.94s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    63.23s Checking existence of `"Fill PDF forms" StaticText`
+    t =    63.67s Find the "Fill PDF forms" StaticText
+    t =    64.20s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    64.45s Tap "Fill PDF forms" StaticText
+    t =    64.45s     Wait for com.megabyte0x.localpdf to idle
+    t =    64.46s     Find the "Fill PDF forms" StaticText
+    t =    65.02s     Check for interrupting elements affecting "Fill PDF forms" StaticText
+    t =    65.39s         Wait for com.apple.springboard to idle
+    t =    65.44s     Synthesize event
+    t =    65.53s         Scroll element to visible
+    t =    65.61s         Find the "Fill PDF forms" StaticText
+    t =    66.54s         Computed hit point {92.75, 111.75} after scrolling to visible
+    t =    66.86s     Wait for com.megabyte0x.localpdf to idle
+    t =    67.65s Waiting 45.0s for Button (First Match) to exist
+    t =    68.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    68.72s         Checking existence of `Button (First Match)`
+    t =    69.11s         Capturing element debug description
+    t =    69.73s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    69.74s         Checking existence of `Button (First Match)`
+    t =    70.89s         Capturing element debug description
+    t =    71.66s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    71.67s         Checking existence of `Button (First Match)`
+    t =    73.73s         Capturing element debug description
+    t =    74.66s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    74.66s         Checking existence of `Button (First Match)`
+    t =    74.91s         Capturing element debug description
+    t =    75.66s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    75.66s         Checking existence of `Button (First Match)`
+    t =    76.10s         Capturing element debug description
+    t =    76.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    76.73s         Checking existence of `Button (First Match)`
+    t =    78.03s         Capturing element debug description
+    t =    78.67s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    78.67s         Checking existence of `Button (First Match)`
+    t =    82.00s         Capturing element debug description
+    t =    82.71s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    82.71s         Checking existence of `Button (First Match)`
+    t =    83.08s Find the Button (First Match)
+    t =    83.41s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    83.49s Find the "Choose File" Button
+    t =    85.66s Tap "Choose File" Button[0.50, 0.50]
+    t =    85.66s     Wait for com.megabyte0x.localpdf to idle
+    t =    85.67s     Find the "Choose File" Button
+    t =    85.86s     Check for interrupting elements affecting "Choose File" Button
+    t =    85.98s         Wait for com.apple.springboard to idle
+    t =    86.04s     Synthesize event
+    t =    86.05s         Find the "Choose File" Button
+    t =    86.29s         Find the "Choose File" Button
+    t =    86.53s         Find the "Choose File" Button
+    t =    87.04s     Wait for com.megabyte0x.localpdf to idle
+    t =    88.61s Waiting 8.0s for "Market stall form, pdf" Cell to exist
+    t =    89.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =    89.90s         Checking existence of `"Market stall form, pdf" Cell`
+    t =    96.91s         Capturing element debug description
+    t =    96.91s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   104.00s Collecting debug information to assist test failure triage
+    t =   104.00s     Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   104.24s Waiting 20.0s for "Browse" Button to exist
+    t =   105.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   105.25s         Checking existence of `"Browse" Button`
+    t =   116.51s         Capturing element debug description
+    t =   117.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   117.26s         Checking existence of `"Browse" Button`
+    t =   122.76s         Capturing element debug description
+    t =   123.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   123.26s         Checking existence of `"Browse" Button`
+    t =   124.54s         Capturing element debug description
+    t =   124.54s     Checking existence of `"Browse" Button`
+    t =   126.05s Collecting debug information to assist test failure triage
+    t =   126.05s     Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   126.28s Waiting 6.0s for "Market stall form, pdf" Cell to exist
+    t =   127.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   127.32s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   127.80s         Capturing element debug description
+    t =   128.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   128.33s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   128.59s         Capturing element debug description
+    t =   129.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   129.33s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   129.73s         Capturing element debug description
+    t =   130.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   130.31s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   130.60s         Capturing element debug description
+    t =   131.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   131.33s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   131.62s         Capturing element debug description
+    t =   132.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   132.28s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   132.56s         Capturing element debug description
+    t =   132.56s     Checking existence of `"Market stall form, pdf" Cell`
+    t =   132.87s Collecting debug information to assist test failure triage
+    t =   132.87s     Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   133.14s Waiting 4.0s for Any (First Match) to exist
+    t =   134.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   134.17s         Checking existence of `Any (First Match)`
+    t =   134.51s Tap Any (First Match)[0.50, 0.50]
+    t =   134.51s     Wait for com.megabyte0x.localpdf to idle
+    t =   134.52s     Find the Any (First Match)
+    t =   134.95s     Check for interrupting elements affecting "DOC.sidebar.item.On My iPad" Cell
+    t =   135.18s         Wait for com.apple.springboard to idle
+    t =   135.32s     Synthesize event
+    t =   135.36s         Find the "DOC.sidebar.item.On My iPad" Cell
+    t =   135.67s         Find the "DOC.sidebar.item.On My iPad" Cell
+    t =   136.00s         Find the "DOC.sidebar.item.On My iPad" Cell
+    t =   136.63s     Wait for com.megabyte0x.localpdf to idle
+    t =   136.65s Waiting 25.0s for "Market stall form, pdf" Cell to exist
+    t =   137.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Market stall form, pdf" Cell`
+    t =   137.66s         Checking existence of `"Market stall form, pdf" Cell`
+    t =   146.74s Tap "Market stall form, pdf" Cell
+    t =   146.74s     Wait for com.megabyte0x.localpdf to idle
+    t =   146.74s     Find the "Market stall form, pdf" Cell
+    t =   147.05s     Check for interrupting elements affecting "Market stall form, pdf" Cell
+    t =   147.27s         Wait for com.apple.springboard to idle
+    t =   147.33s     Synthesize event
+    t =   147.67s     Wait for com.megabyte0x.localpdf to idle
+    t =   151.73s Checking existence of `"Market stall form, pdf" Cell`
+2026-12-31 13:50:54.166588+0000 StoreMedia-Runner[15648:52220] PICKED forms
+    t =   159.04s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   160.61s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   170.85s Checking existence of `TextField (First Match)`
+    t =   171.04s Waiting 45.0s for TextField (Element at index 1) to exist
+    t =   172.07s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (Element at index 1)`
+    t =   172.07s         Checking existence of `TextField (Element at index 1)`
+    t =   172.21s Find the TextField (Element at index 1)
+    t =   172.37s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   172.46s Tap TextField at {{154.0, 1117.4}, {723.0, 50.1}}[0.50, 0.50]
+    t =   172.46s     Wait for com.megabyte0x.localpdf to idle
+    t =   172.47s     Find the TextField at {{154.0, 1117.4}, {723.0, 50.1}}
+    t =   172.53s     Check for interrupting elements affecting TextField
+    t =   172.63s         Wait for com.apple.springboard to idle
+    t =   172.69s     Synthesize event
+    t =   172.70s         Find the TextField at {{154.0, 1117.4}, {723.0, 50.1}}
+    t =   172.82s         Find the TextField at {{154.0, 1117.4}, {723.0, 50.1}}
+    t =   172.93s         Find the TextField at {{154.0, 1117.4}, {723.0, 50.1}}
+    t =   173.39s     Wait for com.megabyte0x.localpdf to idle
+    t =   176.07s Type 'Honey and jam' into Target Application 'com.megabyte0x.localpdf'
+    t =   176.08s     Wait for com.megabyte0x.localpdf to idle
+    t =   176.08s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   176.18s     Check for interrupting elements affecting "Local PDF" Application
+    t =   176.27s         Wait for com.apple.springboard to idle
+    t =   176.34s     Synthesize event
+    t =   177.07s     Wait for com.megabyte0x.localpdf to idle
+    t =   178.72s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   180.18s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   180.37s Checking existence of `"Done" Button`
+    t =   180.56s Checking existence of `Keyboard (First Match)`
+    t =   180.60s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   180.67s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   180.75s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   180.84s Tap Target Application 'com.megabyte0x.localpdf'[0.00, 0.00] -> (1000.0, 1330.0)
+    t =   180.84s     Wait for com.megabyte0x.localpdf to idle
+    t =   180.85s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   180.95s     Check for interrupting elements affecting "Local PDF" Application
+    t =   181.11s         Wait for com.apple.springboard to idle
+    t =   181.17s     Synthesize event
+    t =   181.19s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   181.30s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   181.41s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   181.77s     Wait for com.megabyte0x.localpdf to idle
+    t =   183.69s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   184.87s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   185.03s Waiting 45.0s for Button (First Match) to exist
+    t =   186.07s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   186.08s         Checking existence of `Button (First Match)`
+    t =   186.32s Find the Button (First Match)
+    t =   186.55s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   186.64s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   186.71s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   186.71s     Wait for com.megabyte0x.localpdf to idle
+    t =   186.72s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   186.85s     Check for interrupting elements affecting "Local PDF" Application
+    t =   186.92s         Wait for com.apple.springboard to idle
+    t =   186.97s     Synthesize event
+    t =   186.99s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   187.06s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   187.17s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   187.22s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   187.36s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   188.64s     Wait for com.megabyte0x.localpdf to idle
+    t =   190.25s Find the "Save & Download Filled Form" Button
+    t =   190.49s Find the Target Application 'com.megabyte0x.localpdf'
+    t =   190.98s Tap "Save & Download Filled Form" Button[0.50, 0.50]
+    t =   190.98s     Wait for com.megabyte0x.localpdf to idle
+    t =   190.98s     Find the "Save & Download Filled Form" Button
+    t =   191.17s     Check for interrupting elements affecting "Save & Download Filled Form" Button
+    t =   191.27s         Wait for com.apple.springboard to idle
+    t =   191.32s     Synthesize event
+    t =   191.33s         Find the "Save & Download Filled Form" Button
+    t =   191.50s         Find the "Save & Download Filled Form" Button
+    t =   191.67s         Find the "Save & Download Filled Form" Button
+    t =   192.34s     Wait for com.megabyte0x.localpdf to idle
+    t =   192.78s Waiting 40.0s for "DOCPicker.actionButton" Button to exist
+    t =   193.78s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =   193.78s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =   193.96s         Capturing element debug description
+    t =   194.79s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =   194.79s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =   195.08s         Capturing element debug description
+    t =   195.82s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =   195.82s         Checking existence of `"DOCPicker.actionButton" Button`
+2026-12-31 13:51:47.434611+0000 StoreMedia-Runner[15648:52220] SAVE forms sheet
+    t =   207.41s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   208.95s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   209.34s Tap "DOCPicker.actionButton" Button
+    t =   209.34s     Wait for com.megabyte0x.localpdf to idle
+    t =   209.35s     Find the "DOCPicker.actionButton" Button
+    t =   209.91s     Check for interrupting elements affecting "DOCPicker.actionButton" Button
+    t =   210.12s         Wait for com.apple.springboard to idle
+    t =   210.16s     Synthesize event
+    t =   210.57s     Wait for com.megabyte0x.localpdf to idle
+    t =   212.60s Checking existence of `"Replace" Button`
+2026-12-31 13:51:53.507061+0000 StoreMedia-Runner[15648:52220] ASKED forms to replace the file
+    t =   212.95s Checking existence of `"Replace" Button`
+    t =   213.14s Tap "Replace" Button
+    t =   213.14s     Wait for com.megabyte0x.localpdf to idle
+    t =   213.14s     Find the "Replace" Button
+    t =   213.39s     Check for interrupting elements affecting "Replace" Button
+    t =   213.55s         Wait for com.apple.springboard to idle
+    t =   213.61s     Synthesize event
+    t =   213.99s     Wait for com.megabyte0x.localpdf to idle
+    t =   221.42s Requesting snapshot of accessibility hierarchy for app with pid 16140
+    t =   221.99s Requesting snapshot of accessibility hierarchy for app with pid 16140
+2026-12-31 13:52:02.824983+0000 StoreMedia-Runner[15648:52220] SAVED forms as Market stall form.pdf
+    t =   222.28s Tear Down
+Test Case '-[StoreMedia.StoreMedia testForms]' passed (222.765 seconds).
+Test Case '-[StoreMedia.StoreMedia testSign]' started.
+    t =     0.00s Start Test at 2026-12-31 13:52:03.362
+    t =     0.07s Set Up
+    t =     0.07s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =     0.08s     Launch com.megabyte0x.localpdf
+2026-12-31 13:52:03.470 xcodebuild[14060:47965] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 13:52:03.471 xcodebuild[14060:47965] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 13:52:03.566 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:52:03.962 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:52:03.962 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:52:03.976 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.86s         Setting up automation session
+    t =     9.17s         Wait for com.megabyte0x.localpdf to idle
+    t =    16.09s Waiting 8.0s for Any (First Match) to exist
+    t =    17.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.11s         Checking existence of `Any (First Match)`
+    t =    17.24s Tap Any (First Match)
+    t =    17.24s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.25s     Find the Any (First Match)
+    t =    17.33s     Check for interrupting elements affecting "Sign" Button
+    t =    17.48s         Wait for com.apple.springboard to idle
+    t =    17.61s     Synthesize event
+    t =    17.98s     Wait for com.megabyte0x.localpdf to idle
+    t =    19.23s Waiting 45.0s for Any (First Match) to exist
+    t =    20.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.29s         Checking existence of `Any (First Match)`
+    t =    20.92s         Capturing element debug description
+    t =    21.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.32s         Checking existence of `Any (First Match)`
+    t =    21.51s         Capturing element debug description
+    t =    22.31s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.31s         Checking existence of `Any (First Match)`
+    t =    22.44s         Capturing element debug description
+    t =    23.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.26s         Checking existence of `Any (First Match)`
+    t =    23.48s         Capturing element debug description
+    t =    24.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.29s         Checking existence of `Any (First Match)`
+    t =    24.44s         Capturing element debug description
+    t =    25.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.27s         Checking existence of `Any (First Match)`
+    t =    25.38s         Capturing element debug description
+    t =    26.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.27s         Checking existence of `Any (First Match)`
+    t =    27.11s Find the Any (First Match)
+    t =    29.48s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    37.74s Waiting 20.0s for StaticText (First Match) to exist
+    t =    38.77s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    38.77s         Checking existence of `StaticText (First Match)`
+    t =    38.89s Waiting 60.0s for Any (First Match) to exist
+    t =    39.92s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.92s         Checking existence of `Any (First Match)`
+    t =    43.50s Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    44.81s Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    44.94s Waiting 45.0s for Any (First Match) to exist
+    t =    45.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    45.97s         Checking existence of `Any (First Match)`
+    t =    46.09s Find the Any (First Match)
+    t =    46.28s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    46.34s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    46.40s Tap Any (First Match)[0.50, 0.50]
+    t =    46.40s     Wait for com.megabyte0x.localpdf to idle
+    t =    46.41s     Find the Any (First Match)
+    t =    46.60s     Check for interrupting elements affecting "Zoom Out" Button
+    t =    46.73s         Wait for com.apple.springboard to idle
+    t =    46.78s     Synthesize event
+    t =    46.79s         Find the "Zoom Out" Button
+    t =    47.00s         Find the "Zoom Out" Button
+    t =    47.23s         Find the "Zoom Out" Button
+    t =    47.72s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.79s Tap Any (First Match)[0.50, 0.50]
+    t =    48.79s     Wait for com.megabyte0x.localpdf to idle
+    t =    48.80s     Find the Any (First Match)
+    t =    48.98s     Check for interrupting elements affecting "Zoom Out" Button
+    t =    49.10s         Wait for com.apple.springboard to idle
+    t =    49.15s     Synthesize event
+    t =    49.16s         Find the "Zoom Out" Button
+    t =    49.31s         Find the "Zoom Out" Button
+    t =    49.50s         Find the "Zoom Out" Button
+    t =    49.93s     Wait for com.megabyte0x.localpdf to idle
+    t =    50.55s Tap Any (First Match)[0.50, 0.50]
+    t =    50.55s     Wait for com.megabyte0x.localpdf to idle
+    t =    50.56s     Find the Any (First Match)
+    t =    50.70s     Check for interrupting elements affecting "Zoom Out" Button
+    t =    50.81s         Wait for com.apple.springboard to idle
+    t =    50.85s     Synthesize event
+    t =    50.86s         Find the "Zoom Out" Button
+    t =    51.02s         Find the "Zoom Out" Button
+    t =    51.20s         Find the "Zoom Out" Button
+    t =    51.70s     Wait for com.megabyte0x.localpdf to idle
+    t =    52.32s Tap Any (First Match)[0.50, 0.50]
+    t =    52.32s     Wait for com.megabyte0x.localpdf to idle
+    t =    52.32s     Find the Any (First Match)
+    t =    52.48s     Check for interrupting elements affecting "Zoom Out" Button
+    t =    52.59s         Wait for com.apple.springboard to idle
+    t =    52.65s     Synthesize event
+    t =    52.67s         Find the "Zoom Out" Button
+    t =    52.86s         Find the "Zoom Out" Button
+    t =    53.04s         Find the "Zoom Out" Button
+    t =    53.50s     Wait for com.megabyte0x.localpdf to idle
+    t =    54.11s Tap Any (First Match)[0.50, 0.50]
+    t =    54.11s     Wait for com.megabyte0x.localpdf to idle
+    t =    54.12s     Find the Any (First Match)
+    t =    54.29s     Check for interrupting elements affecting "Zoom Out" Button
+    t =    54.40s         Wait for com.apple.springboard to idle
+    t =    54.46s     Synthesize event
+    t =    54.47s         Find the "Zoom Out" Button
+    t =    54.64s         Find the "Zoom Out" Button
+    t =    54.86s         Find the "Zoom Out" Button
+    t =    55.33s     Wait for com.megabyte0x.localpdf to idle
+    t =    55.96s Find the Any (First Match)
+    t =    56.14s Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.75] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.75] -> (0.0, -330.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    56.14s     Wait for com.megabyte0x.localpdf to idle
+    t =    56.15s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.22s     Check for interrupting elements affecting "Local PDF" Application
+    t =    56.30s         Wait for com.apple.springboard to idle
+    t =    56.34s     Synthesize event
+    t =    56.35s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.40s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.46s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.53s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    56.61s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    58.08s     Wait for com.megabyte0x.localpdf to idle
+    t =    60.60s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    61.00s Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    61.99s Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    62.11s Tap Any (First Match)[0.50, 0.50]
+    t =    62.11s     Wait for com.megabyte0x.localpdf to idle
+    t =    62.11s     Find the Any (First Match)
+    t =    62.39s     Check for interrupting elements affecting "Add signature" Other
+    t =    62.51s         Wait for com.apple.springboard to idle
+    t =    62.58s     Synthesize event
+    t =    62.59s         Find the "Add signature" Other
+    t =    62.84s         Find the "Add signature" Other
+    t =    63.14s         Find the "Add signature" Other
+    t =    63.62s     Wait for com.megabyte0x.localpdf to idle
+    t =    66.53s Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    67.67s Requesting snapshot of accessibility hierarchy for app with pid 22786
+2026-12-31 13:53:11.156911+0000 StoreMedia-Runner[15648:52220] CUT sign menu
+    t =    67.80s Checking existence of `Any (First Match)`
+    t =    67.91s Tap Any (First Match)[0.50, 0.50]
+    t =    67.91s     Wait for com.megabyte0x.localpdf to idle
+    t =    67.91s     Find the Any (First Match)
+    t =    68.07s     Check for interrupting elements affecting "Add new signature" Button
+    t =    68.20s         Wait for com.apple.springboard to idle
+    t =    68.26s     Synthesize event
+    t =    68.28s         Find the "Add new signature" Button
+    t =    68.50s         Find the "Add new signature" Button
+    t =    68.68s         Find the "Add new signature" Button
+    t =    69.16s     Wait for com.megabyte0x.localpdf to idle
+    t =    72.09s Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    72.95s Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    73.06s Waiting 10.0s for TextField (First Match) to exist
+    t =    74.10s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    74.11s         Checking existence of `TextField (First Match)`
+    t =    74.23s Tap TextField (First Match)[0.50, 0.50]
+    t =    74.23s     Wait for com.megabyte0x.localpdf to idle
+    t =    74.24s     Find the TextField (First Match)
+    t =    74.34s     Check for interrupting elements affecting "Type your signature" TextField
+    t =    74.45s         Wait for com.apple.springboard to idle
+    t =    74.49s     Synthesize event
+    t =    74.50s         Find the "Type your signature" TextField
+    t =    74.71s         Find the "Type your signature" TextField
+    t =    74.90s         Find the "Type your signature" TextField
+    t =    75.36s     Wait for com.megabyte0x.localpdf to idle
+    t =    76.88s Type 'Mira Lane' into Target Application 'com.megabyte0x.localpdf'
+    t =    76.88s     Wait for com.megabyte0x.localpdf to idle
+    t =    76.89s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    76.99s     Check for interrupting elements affecting "Local PDF" Application
+    t =    77.09s         Wait for com.apple.springboard to idle
+    t =    77.13s     Synthesize event
+    t =    77.22s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    77.29s         Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    78.20s         Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    78.31s         Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    79.20s         Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    79.43s         Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 22786, label: 'Local PDF'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+                  Other
+                    Other
+                      WebView
+                        WebView
+                          WebView
+                            AX element pid: 22786, elementOrHash.elementID: 330743983436482405.9999
+                              AX element pid: 23631, elementOrHash.elementID: 4319650336.3
+                                AX element pid: 23631, elementOrHash.elementID: 4376284896.4
+                                  AX element pid: 23631, elementOrHash.elementID: 4376285536.5
+                                    AX element pid: 23631, elementOrHash.elementID: 4376285824.6
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286656.19
+                                    AX element pid: 23631, elementOrHash.elementID: 4376285856.7
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286688.20
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286016.8
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286048.9
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286752.21
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286080.10
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286912.22
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286112.11
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286944.23
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286144.12
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286272.13
+                                      AX element pid: 23631, elementOrHash.elementID: 5267007776.35
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286304.14
+                                      AX element pid: 23631, elementOrHash.elementID: 5267008064.36
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286336.15
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286400.16
+                                      AX element pid: 23631, elementOrHash.elementID: 4376292608.37
+                                        AX element pid: 23631, elementOrHash.elementID: 4376292576.38
+                                          AX element pid: 23631, elementOrHash.elementID: 5266998016.55
+                                          AX element pid: 23631, elementOrHash.elementID: 4376290816.88
+                                            AX element pid: 23631, elementOrHash.elementID: 5267011936.89
+                                            AX element pid: 23631, elementOrHash.elementID: 4376298304.90
+                                              AX element pid: 23631, elementOrHash.elementID: 5267011968.100
+                                            AX element pid: 23631, elementOrHash.elementID: 4376290208.91
+                                              AX element pid: 23631, elementOrHash.elementID: 4376289920.86
+                                              AX element pid: 23631, elementOrHash.elementID: 4376288512.101
+                                              AX element pid: 23631, elementOrHash.elementID: 4376291136.102
+                                            AX element pid: 23631, elementOrHash.elementID: 4376290240.92
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298624.103
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298752.104
+                                                AX element pid: 23631, elementOrHash.elementID: 4376298784.110
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298848.105
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298944.106
+                                                AX element pid: 23631, elementOrHash.elementID: 4376298976.111
+                                              AX element pid: 23631, elementOrHash.elementID: 4376299040.107
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300256.93
+                                              AX element pid: 23631, elementOrHash.elementID: 5267012224.108
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300384.94
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300576.95
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300768.96
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300832.97
+                                              AX element pid: 23631, elementOrHash.elementID: 5267012288.109
+                                            AX element pid: 23631, elementOrHash.elementID: 4376301664.98
+                                            AX element pid: 23631, elementOrHash.elementID: 4376301760.99
+                                    AX element pid: 23631, elementOrHash.elementID: 4376284096.17
+                                      AX element pid: 23631, elementOrHash.elementID: 4376285760.27
+                                      AX element pid: 23631, elementOrHash.elementID: 4376287296.28
+                                    AX element pid: 23631, elementOrHash.elementID: 5267006112.34
+Element debug description:
+Attributes: Application, 0x10860d540, pid: 22786, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10860d540, pid: 22786, label: 'Local PDF'
+    Window (Main), 0x10860da40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10860ea80, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10860e940, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10860c500, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10860d2c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10860cdc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10860f700, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10860d040, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x10860f840, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Sign PDF'
+                    Button, 0x10860ee40, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                    StaticText, 0x10860ebc0, {{480.0, 97.5}, {72.0, 21.0}}, label: 'Sign PDF'
+                  Other, 0x10860e1c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10860c000, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10860e6c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x10860f980, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x108718000, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x1087183c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x1087188c0, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x108718500, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x108718140, {{0.0, -317.0}, {1032.0, 1216.0}}
+                                    Other, 0x108718280, {{0.0, -317.0}, {1032.0, 1707.7}}, label: 'Local PDF - PDF Tools'
+                                      Other, 0x108718780, {{49.0, -274.0}, {934.0, 32.0}}, label: 'Sign PDF', value: 1
+                                        StaticText, 0x108718640, {{49.0, -275.0}, {101.0, 33.0}}, label: 'Sign PDF', value: Sign PDF
+                                      Other, 0x10871ae40, {{49.0, -234.9}, {934.0, 25.0}}
+                                        StaticText, 0x108710140, {{49.0, -232.9}, {270.0, 22.0}}, label: 'Draw, type, or upload your signature.', value: Draw, type, or upl...
+                                      StaticText, 0x108710280, {{497.0, -114.8}, {37.0, 38.0}}, label: ''
+                                      Other, 0x1087103c0, {{393.0, -65.7}, {245.0, 20.0}}
+                                        StaticText, 0x108711b80, {{393.0, -65.7}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ...
+                                      Other, 0x108710500, {{471.0, -37.7}, {90.0, 16.0}}
+                                        StaticText, 0x108710f00, {{471.0, -38.7}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents
+                                      Other, 0x108711cc0, {{423.0, -22.7}, {187.0, 17.0}}
+                                        StaticText, 0x108711a40, {{423.0, -22.7}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l...
+                                      Button, 0x108711040, {{51.0, -184.9}, {930.0, 253.3}}, label: 'Choose File', value: Studio rental agre...
+                                      Other, 0x108711540, {{61.0, 97.4}, {878.0, 21.0}}
+                                        StaticText, 0x108710a00, {{61.0, 98.4}, {186.0, 20.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre...
+                                      Other, 0x108710b40, {{61.0, 121.4}, {878.0, 17.0}}
+                                        StaticText, 0x1087112c0, {{61.0, 121.4}, {93.0, 17.0}}, label: '43.6 KB • 1 pages', value: 43.6 KB • 1 pages
+                                      Button, 0x108710dc0, {{955.0, 109.4}, {16.0, 17.0}}
+                                      Other, 0x108711900, {{17.0, 207.5}, {998.0, 1034.0}}
+                                        Other, 0x108711f40, {{17.0, 207.0}, {998.0, 1032.0}}
+                                          Other, 0x108711400, {{17.0, 207.0}, {998.0, 1034.1}}
+                                            Other, 0x108711180, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                            Other, 0x1087117c0, {{230.0, 484.6}, {572.0, 479.0}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use., web dialog'
+                                              StaticText, 0x108711e00, {{231.0, 487.6}, {65.0, 701.4}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use.'
+                                              Other, 0x1087108c0, {{247.0, 501.6}, {99.0, 21.0}}
+                                                StaticText, 0x108710000, {{247.0, 503.6}, {100.0, 17.0}}, label: 'Add a signature', value: Add a signature
+                                              Other, 0x108711680, {{231.0, 533.7}, {570.0, 33.1}}
+                                                Button, 0x108710c80, {{231.0, 533.7}, {190.0, 33.1}}, label: 'Type', Focused, Selected
+                                                Button, 0x108710780, {{421.0, 533.7}, {190.0, 33.1}}, label: 'Draw'
+                                                Button, 0x108710640, {{611.0, 533.7}, {190.0, 33.1}}, label: 'Image'
+                                              Other, 0x10868ee40, {{247.0, 577.7}, {538.0, 221.4}}, label: 'Font: Color:, tab panel'
+                                                TextField, 0x10868fac0, {{247.0, 577.7}, {538.0, 221.4}}, label: 'Type your signature', placeholderValue: 'Type your signature', value: Type your signature
+                                                Other, 0x10868ed00, {{263.0, 589.8}, {27.0, 20.0}}, label: 'Font:'
+                                                  StaticText, 0x10868de00, {{263.0, 592.8}, {27.0, 15.0}}, label: 'Font:', value: Font:
+                                                Other, 0x10868fd40, {{297.0, 589.8}, {114.0, 21.0}}, label: 'Font:', value: Cursive (Default)
+                                                Other, 0x10868e580, {{418.0, 589.8}, {33.0, 20.0}}, label: 'Color:'
+                                                  StaticText, 0x10868e300, {{418.0, 592.8}, {33.0, 15.0}}, label: 'Color:', value: Color:
+                                                ColorWell, 0x10868e1c0, {{458.0, 589.8}, {21.0, 21.0}}, label: 'Color:', value: very dark indigo
+                                              Other, 0x10868f5c0, {{247.0, 810.2}, {125.0, 20.0}}, label: 'Description (alt text)'
+                                                StaticText, 0x10868ebc0, {{247.0, 811.2}, {125.0, 18.0}}, label: 'Description (alt text)', value: Description (alt t...
+                                              TextField, 0x10868ef80, {{247.0, 833.2}, {390.0, 33.1}}, label: 'Description (alt text)', Disabled
+                                              Button, 0x10868f480, {{652.0, 833.2}, {134.0, 33.1}}, label: 'Clear signature', Disabled
+                                              Switch, 0x10868f840, {{247.0, 877.3}, {538.0, 21.0}}, label: 'Save signature', value: 1, Disabled
+                                              Other, 0x10868fc00, {{267.0, 877.3}, {518.0, 21.0}}, label: 'Save signature'
+                                                StaticText, 0x10868f700, {{267.0, 879.3}, {90.0, 17.0}}, label: 'Save signature', value: Save signature
+                                              Button, 0x10868e6c0, {{636.0, 913.4}, {78.0, 33.1}}, label: 'Cancel'
+                                              Button, 0x10868df40, {{725.0, 913.4}, {60.0, 33.1}}, label: 'Add', Disabled
+                                      Other, 0x10868f340, {{16.0, 1257.6}, {289.0, 21.0}}
+                                        Switch, 0x10868e800, {{16.0, 1257.6}, {289.0, 21.0}}, label: 'Flatten PDF (use the Save button below)', value: 0
+                                        StaticText, 0x107c6e800, {{40.0, 1258.6}, {265.0, 20.0}}, label: 'Flatten PDF (use the Save button below)', value: Flatten PDF (use t...
+                                      Button, 0x107c6ed00, {{16.0, 1293.6}, {1000.0, 49.0}}, label: 'Save & Download Signed PDF'
+                            Other, 0x107c6f840, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 93%
+                              Other, 0x107c6dcc0, {{1026.0, 464.0}, {3.0, 855.5}}
+                            Other, 0x107c6f700, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c6f0c0, {{13.0, 1350.0}, {1006.0, 3.0}}
+                            Other, 0x107c6ebc0, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 93%
+                              Other, 0x107c6d7c0, {{1026.0, 464.0}, {3.0, 855.5}}
+                            Other, 0x107c6d040, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c6e440, {{13.0, 1350.0}, {1006.0, 3.0}}
+                  Toolbar, 0x107c6ca00, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x107c6df40, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x107c6fd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x107c6cf00, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x107c6da40, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x107c6ef80, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x107c6fc00, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x107c6e300, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x107c6fe80, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x107c6d180, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x107c6d900, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x107c6f340, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x107c6f200, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10860d540, pid: 22786, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x107c6de00, pid: 22786, label: 'Local PDF'
+  }
+
+    t =    79.44s         Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    79.57s     Wait for com.megabyte0x.localpdf to idle
+    t =    80.58s     Retrying `Type 'Mira Lane' into Target Application 'com.megabyte0x.localpdf'` (attempt #2)
+    t =    80.58s         Wait for com.megabyte0x.localpdf to idle
+    t =    80.59s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    80.71s         Check for interrupting elements affecting "Local PDF" Application
+    t =    80.81s             Wait for com.apple.springboard to idle
+    t =    80.87s         Synthesize event
+    t =    80.96s             Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    81.06s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    82.05s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    82.21s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    83.11s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    83.22s             Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 22786, label: 'Local PDF'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+                  Other
+                    Other
+                      WebView
+                        WebView
+                          WebView
+                            AX element pid: 22786, elementOrHash.elementID: 330743983436482405.9999
+                              AX element pid: 23631, elementOrHash.elementID: 4319650336.3
+                                AX element pid: 23631, elementOrHash.elementID: 4376284896.4
+                                  AX element pid: 23631, elementOrHash.elementID: 4376285536.5
+                                    AX element pid: 23631, elementOrHash.elementID: 4376285824.6
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286656.19
+                                    AX element pid: 23631, elementOrHash.elementID: 4376285856.7
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286688.20
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286016.8
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286048.9
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286752.21
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286080.10
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286912.22
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286112.11
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286944.23
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286144.12
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286272.13
+                                      AX element pid: 23631, elementOrHash.elementID: 5267007776.35
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286304.14
+                                      AX element pid: 23631, elementOrHash.elementID: 5267008064.36
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286336.15
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286400.16
+                                      AX element pid: 23631, elementOrHash.elementID: 4376292608.37
+                                        AX element pid: 23631, elementOrHash.elementID: 4376292576.38
+                                          AX element pid: 23631, elementOrHash.elementID: 5266998016.55
+                                          AX element pid: 23631, elementOrHash.elementID: 4376290816.88
+                                            AX element pid: 23631, elementOrHash.elementID: 5267011936.89
+                                            AX element pid: 23631, elementOrHash.elementID: 4376298304.90
+                                              AX element pid: 23631, elementOrHash.elementID: 5267011968.100
+                                            AX element pid: 23631, elementOrHash.elementID: 4376290208.91
+                                              AX element pid: 23631, elementOrHash.elementID: 4376289920.86
+                                              AX element pid: 23631, elementOrHash.elementID: 4376288512.101
+                                              AX element pid: 23631, elementOrHash.elementID: 4376291136.102
+                                            AX element pid: 23631, elementOrHash.elementID: 4376290240.92
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298624.103
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298752.104
+                                                AX element pid: 23631, elementOrHash.elementID: 4376298784.110
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298848.105
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298944.106
+                                                AX element pid: 23631, elementOrHash.elementID: 4376298976.111
+                                              AX element pid: 23631, elementOrHash.elementID: 4376299040.107
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300256.93
+                                              AX element pid: 23631, elementOrHash.elementID: 5267012224.108
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300384.94
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300576.95
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300768.96
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300832.97
+                                              AX element pid: 23631, elementOrHash.elementID: 5267012288.109
+                                            AX element pid: 23631, elementOrHash.elementID: 4376301664.98
+                                            AX element pid: 23631, elementOrHash.elementID: 4376301760.99
+                                    AX element pid: 23631, elementOrHash.elementID: 4376284096.17
+                                      AX element pid: 23631, elementOrHash.elementID: 4376285760.27
+                                      AX element pid: 23631, elementOrHash.elementID: 4376287296.28
+                                    AX element pid: 23631, elementOrHash.elementID: 5267006112.34
+Element debug description:
+Attributes: Application, 0x1084f8a00, pid: 22786, label: 'Local PDF'
+Element subtree:
+ →Application, 0x1084f8a00, pid: 22786, label: 'Local PDF'
+    Window (Main), 0x1084f8640, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1084f88c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1084f8780, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1084f8500, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x1084f83c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x1084f8000, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1084f8140, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1084f8280, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x1084f9540, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Sign PDF'
+                    Button, 0x1084f9900, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                    StaticText, 0x1084f9b80, {{480.0, 97.5}, {72.0, 21.0}}, label: 'Sign PDF'
+                  Other, 0x1084f97c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x1084f9400, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x1084f9f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x1084f92c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x1084f9e00, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x1084fb340, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x1084f9cc0, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x1084f8b40, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x1084f8c80, {{0.0, -317.0}, {1032.0, 1216.0}}
+                                    Other, 0x1084f8f00, {{0.0, -317.0}, {1032.0, 1707.7}}, label: 'Local PDF - PDF Tools'
+                                      Other, 0x1084f9180, {{49.0, -274.0}, {934.0, 32.0}}, label: 'Sign PDF', value: 1
+                                        StaticText, 0x1084f8dc0, {{49.0, -275.0}, {101.0, 33.0}}, label: 'Sign PDF', value: Sign PDF
+                                      Other, 0x1084f9680, {{49.0, -234.9}, {934.0, 25.0}}
+                                        StaticText, 0x1084f9040, {{49.0, -232.9}, {270.0, 22.0}}, label: 'Draw, type, or upload your signature.', value: Draw, type, or upl...
+                                      StaticText, 0x1084f9a40, {{497.0, -114.8}, {37.0, 38.0}}, label: ''
+                                      Other, 0x107c6f480, {{393.0, -65.7}, {245.0, 20.0}}
+                                        StaticText, 0x107c6f5c0, {{393.0, -65.7}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ...
+                                      Other, 0x107c6d680, {{471.0, -37.7}, {90.0, 16.0}}
+                                        StaticText, 0x107c6de00, {{471.0, -38.7}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents
+                                      Other, 0x107c6fac0, {{423.0, -22.7}, {187.0, 17.0}}
+                                        StaticText, 0x107c6f980, {{423.0, -22.7}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l...
+                                      Button, 0x107c6ee40, {{51.0, -184.9}, {930.0, 253.3}}, label: 'Choose File', value: Studio rental agre...
+                                      Other, 0x107c6d540, {{61.0, 97.4}, {878.0, 21.0}}
+                                        StaticText, 0x107c6e080, {{61.0, 98.4}, {186.0, 20.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre...
+                                      Other, 0x107c6ea80, {{61.0, 121.4}, {878.0, 17.0}}
+                                        StaticText, 0x107c6e6c0, {{61.0, 121.4}, {93.0, 17.0}}, label: '43.6 KB • 1 pages', value: 43.6 KB • 1 pages
+                                      Button, 0x107c6e940, {{955.0, 109.4}, {16.0, 17.0}}
+                                      Other, 0x10849ae40, {{17.0, 207.5}, {998.0, 1034.0}}
+                                        Other, 0x10849b340, {{17.0, 207.0}, {998.0, 1032.0}}
+                                          Other, 0x10849b480, {{17.0, 207.0}, {998.0, 1034.1}}
+                                            Other, 0x10849bac0, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                            Other, 0x10868fac0, {{230.0, 484.6}, {572.0, 479.0}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use., web dialog'
+                                              StaticText, 0x10868ed00, {{231.0, 487.6}, {65.0, 701.4}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use.'
+                                              Other, 0x10868de00, {{247.0, 501.6}, {99.0, 21.0}}
+                                                StaticText, 0x10868e300, {{247.0, 503.6}, {100.0, 17.0}}, label: 'Add a signature', value: Add a signature
+                                              Other, 0x10868ee40, {{231.0, 533.7}, {570.0, 33.1}}
+                                                Button, 0x10868fd40, {{231.0, 533.7}, {190.0, 33.1}}, label: 'Type', Focused, Selected
+                                                Button, 0x10868e1c0, {{421.0, 533.7}, {190.0, 33.1}}, label: 'Draw'
+                                                Button, 0x10868e580, {{611.0, 533.7}, {190.0, 33.1}}, label: 'Image'
+                                              Other, 0x108711680, {{247.0, 577.7}, {538.0, 221.4}}, label: 'Font: Color:, tab panel'
+                                                TextField, 0x1087108c0, {{247.0, 577.7}, {538.0, 221.4}}, label: 'Type your signature', placeholderValue: 'Type your signature', value: Type your signature
+                                                Other, 0x108710780, {{263.0, 589.8}, {27.0, 20.0}}, label: 'Font:'
+                                                  StaticText, 0x108710640, {{263.0, 592.8}, {27.0, 15.0}}, label: 'Font:', value: Font:
+                                                Other, 0x108710c80, {{297.0, 589.8}, {114.0, 21.0}}, label: 'Font:', value: Cursive (Default)
+                                                Other, 0x108711e00, {{418.0, 589.8}, {33.0, 20.0}}, label: 'Color:'
+                                                  StaticText, 0x108710dc0, {{418.0, 592.8}, {33.0, 15.0}}, label: 'Color:', value: Color:
+                                                ColorWell, 0x108710000, {{458.0, 589.8}, {21.0, 21.0}}, label: 'Color:', value: very dark indigo
+                                              Other, 0x108711180, {{247.0, 810.2}, {125.0, 20.0}}, label: 'Description (alt text)'
+                                                StaticText, 0x1087112c0, {{247.0, 811.2}, {125.0, 18.0}}, label: 'Description (alt text)', value: Description (alt t...
+                                              TextField, 0x108710500, {{247.0, 833.2}, {390.0, 33.1}}, label: 'Description (alt text)', Disabled
+                                              Button, 0x1087103c0, {{652.0, 833.2}, {134.0, 33.1}}, label: 'Clear signature', Disabled
+                                              Switch, 0x108711a40, {{247.0, 877.3}, {538.0, 21.0}}, label: 'Save signature', value: 1, Disabled
+                                              Other, 0x108710f00, {{267.0, 877.3}, {518.0, 21.0}}, label: 'Save signature'
+                                                StaticText, 0x108710a00, {{267.0, 879.3}, {90.0, 17.0}}, label: 'Save signature', value: Save signature
+                                              Button, 0x108710280, {{636.0, 913.4}, {78.0, 33.1}}, label: 'Cancel'
+                                              Button, 0x108711b80, {{725.0, 913.4}, {60.0, 33.1}}, label: 'Add', Disabled
+                                      Other, 0x108711400, {{16.0, 1257.6}, {289.0, 21.0}}
+                                        Switch, 0x108711cc0, {{16.0, 1257.6}, {289.0, 21.0}}, label: 'Flatten PDF (use the Save button below)', value: 0
+                                        StaticText, 0x108710140, {{40.0, 1258.6}, {265.0, 20.0}}, label: 'Flatten PDF (use the Save button below)', value: Flatten PDF (use t...
+                                      Button, 0x108710b40, {{16.0, 1293.6}, {1000.0, 49.0}}, label: 'Save & Download Signed PDF'
+                            Other, 0x1087117c0, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 93%
+                              Other, 0x108711040, {{1026.0, 464.0}, {3.0, 855.5}}
+                            Other, 0x108711900, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x108711f40, {{13.0, 1350.0}, {1006.0, 3.0}}
+                            Other, 0x108711540, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 93%
+                              Other, 0x10871bc00, {{1026.0, 464.0}, {3.0, 855.5}}
+                            Other, 0x10871bd40, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x108718f00, {{13.0, 1350.0}, {1006.0, 3.0}}
+                  Toolbar, 0x108719180, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x1087192c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x108719a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10871b0c0, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x108719900, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x108719400, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x108719040, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x108718b40, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x108718dc0, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x108718a00, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x10871b200, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10871af80, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10871abc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x1084f8a00, pid: 22786, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10871ad00, pid: 22786, label: 'Local PDF'
+  }
+
+    t =    83.26s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    83.39s         Wait for com.megabyte0x.localpdf to idle
+    t =    84.40s     Retrying `Type 'Mira Lane' into Target Application 'com.megabyte0x.localpdf'` (attempt #3)
+    t =    84.40s         Wait for com.megabyte0x.localpdf to idle
+    t =    84.41s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    84.47s         Check for interrupting elements affecting "Local PDF" Application
+    t =    84.54s             Wait for com.apple.springboard to idle
+    t =    84.68s         Synthesize event
+    t =    84.76s             Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    84.83s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    85.67s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    85.90s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    86.73s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    86.83s             Failed: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 22786, label: 'Local PDF'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+                  Other
+                    Other
+                      WebView
+                        WebView
+                          WebView
+                            AX element pid: 22786, elementOrHash.elementID: 330743983436482405.9999
+                              AX element pid: 23631, elementOrHash.elementID: 4319650336.3
+                                AX element pid: 23631, elementOrHash.elementID: 4376284896.4
+                                  AX element pid: 23631, elementOrHash.elementID: 4376285536.5
+                                    AX element pid: 23631, elementOrHash.elementID: 4376285824.6
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286656.19
+                                    AX element pid: 23631, elementOrHash.elementID: 4376285856.7
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286688.20
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286016.8
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286048.9
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286752.21
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286080.10
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286912.22
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286112.11
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286944.23
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286144.12
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286272.13
+                                      AX element pid: 23631, elementOrHash.elementID: 5267007776.35
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286304.14
+                                      AX element pid: 23631, elementOrHash.elementID: 5267008064.36
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286336.15
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286400.16
+                                      AX element pid: 23631, elementOrHash.elementID: 4376292608.37
+                                        AX element pid: 23631, elementOrHash.elementID: 4376292576.38
+                                          AX element pid: 23631, elementOrHash.elementID: 5266998016.55
+                                          AX element pid: 23631, elementOrHash.elementID: 4376290816.88
+                                            AX element pid: 23631, elementOrHash.elementID: 5267011936.89
+                                            AX element pid: 23631, elementOrHash.elementID: 4376298304.90
+                                              AX element pid: 23631, elementOrHash.elementID: 5267011968.100
+                                            AX element pid: 23631, elementOrHash.elementID: 4376290208.91
+                                              AX element pid: 23631, elementOrHash.elementID: 4376289920.86
+                                              AX element pid: 23631, elementOrHash.elementID: 4376288512.101
+                                              AX element pid: 23631, elementOrHash.elementID: 4376291136.102
+                                            AX element pid: 23631, elementOrHash.elementID: 4376290240.92
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298624.103
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298752.104
+                                                AX element pid: 23631, elementOrHash.elementID: 4376298784.110
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298848.105
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298944.106
+                                                AX element pid: 23631, elementOrHash.elementID: 4376298976.111
+                                              AX element pid: 23631, elementOrHash.elementID: 4376299040.107
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300256.93
+                                              AX element pid: 23631, elementOrHash.elementID: 5267012224.108
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300384.94
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300576.95
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300768.96
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300832.97
+                                              AX element pid: 23631, elementOrHash.elementID: 5267012288.109
+                                            AX element pid: 23631, elementOrHash.elementID: 4376301664.98
+                                            AX element pid: 23631, elementOrHash.elementID: 4376301760.99
+                                    AX element pid: 23631, elementOrHash.elementID: 4376284096.17
+                                      AX element pid: 23631, elementOrHash.elementID: 4376285760.27
+                                      AX element pid: 23631, elementOrHash.elementID: 4376287296.28
+                                    AX element pid: 23631, elementOrHash.elementID: 5267006112.34
+Element debug description:
+Attributes: Application, 0x10871a1c0, pid: 22786, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10871a1c0, pid: 22786, label: 'Local PDF'
+    Window (Main), 0x1087188c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x108719680, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x108718500, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x108718140, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10871a300, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x108718280, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10871ae40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x108718780, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x108718640, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Sign PDF'
+                    Button, 0x10871a800, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                    StaticText, 0x1087183c0, {{480.0, 97.5}, {72.0, 21.0}}, label: 'Sign PDF'
+                  Other, 0x108718000, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x108718c80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10871bd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x10871a080, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x10871a440, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x10871aa80, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x10871ad00, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x108719540, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x1084988c0, {{0.0, -317.0}, {1032.0, 1216.0}}
+                                    Other, 0x10849bac0, {{0.0, -317.0}, {1032.0, 1707.7}}, label: 'Local PDF - PDF Tools'
+                                      Other, 0x10849b340, {{49.0, -274.0}, {934.0, 32.0}}, label: 'Sign PDF', value: 1
+                                        StaticText, 0x10849b480, {{49.0, -275.0}, {101.0, 33.0}}, label: 'Sign PDF', value: Sign PDF
+                                      Other, 0x10849ae40, {{49.0, -234.9}, {934.0, 25.0}}
+                                        StaticText, 0x10868de00, {{49.0, -232.9}, {270.0, 22.0}}, label: 'Draw, type, or upload your signature.', value: Draw, type, or upl...
+                                      StaticText, 0x10860f200, {{497.0, -114.8}, {37.0, 38.0}}, label: ''
+                                      Other, 0x10860ee40, {{393.0, -65.7}, {245.0, 20.0}}
+                                        StaticText, 0x10860f840, {{393.0, -65.7}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ...
+                                      Other, 0x10860f980, {{471.0, -37.7}, {90.0, 16.0}}
+                                        StaticText, 0x10860d2c0, {{471.0, -38.7}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents
+                                      Other, 0x10860e940, {{423.0, -22.7}, {187.0, 17.0}}
+                                        StaticText, 0x10860c500, {{423.0, -22.7}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l...
+                                      Button, 0x10860d900, {{51.0, -184.9}, {930.0, 253.3}}, label: 'Choose File', value: Studio rental agre...
+                                      Other, 0x10860da40, {{61.0, 97.4}, {878.0, 21.0}}
+                                        StaticText, 0x10860f340, {{61.0, 98.4}, {186.0, 20.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre...
+                                      Other, 0x10860fd40, {{61.0, 121.4}, {878.0, 17.0}}
+                                        StaticText, 0x10860f0c0, {{61.0, 121.4}, {93.0, 17.0}}, label: '43.6 KB • 1 pages', value: 43.6 KB • 1 pages
+                                      Button, 0x10860e440, {{955.0, 109.4}, {16.0, 17.0}}
+                                      Other, 0x10860c780, {{17.0, 207.5}, {998.0, 1034.0}}
+                                        Other, 0x10860c640, {{17.0, 207.0}, {998.0, 1032.0}}
+                                          Other, 0x10860d040, {{17.0, 207.0}, {998.0, 1034.1}}
+                                            Other, 0x10860ea80, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                            Other, 0x10860e080, {{230.0, 484.6}, {572.0, 479.0}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use., web dialog'
+                                              StaticText, 0x10860fc00, {{231.0, 487.6}, {65.0, 701.4}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use.'
+                                              Other, 0x10860df40, {{247.0, 501.6}, {99.0, 21.0}}
+                                                StaticText, 0x10860c280, {{247.0, 503.6}, {100.0, 17.0}}, label: 'Add a signature', value: Add a signature
+                                              Other, 0x10860ed00, {{231.0, 533.7}, {570.0, 33.1}}
+                                                Button, 0x10860e1c0, {{231.0, 533.7}, {190.0, 33.1}}, label: 'Type', Focused, Selected
+                                                Button, 0x10860fe80, {{421.0, 533.7}, {190.0, 33.1}}, label: 'Draw'
+                                                Button, 0x10860e6c0, {{611.0, 533.7}, {190.0, 33.1}}, label: 'Image'
+                                              Other, 0x10860ebc0, {{247.0, 577.7}, {538.0, 221.4}}, label: 'Font: Color:, tab panel'
+                                                TextField, 0x10860c000, {{247.0, 577.7}, {538.0, 221.4}}, label: 'Type your signature', placeholderValue: 'Type your signature', value: Type your signature
+                                                Other, 0x10860d540, {{263.0, 589.8}, {27.0, 20.0}}, label: 'Font:'
+                                                  StaticText, 0x10860cdc0, {{263.0, 592.8}, {27.0, 15.0}}, label: 'Font:', value: Font:
+                                                Other, 0x10860f700, {{297.0, 589.8}, {114.0, 21.0}}, label: 'Font:', value: Cursive (Default)
+                                                Other, 0x10860d7c0, {{418.0, 589.8}, {33.0, 20.0}}, label: 'Color:'
+                                                  StaticText, 0x10860cf00, {{418.0, 592.8}, {33.0, 15.0}}, label: 'Color:', value: Color:
+                                                ColorWell, 0x10860d180, {{458.0, 589.8}, {21.0, 21.0}}, label: 'Color:', value: very dark indigo
+                                              Other, 0x10860d680, {{247.0, 810.2}, {125.0, 20.0}}, label: 'Description (alt text)'
+                                                StaticText, 0x10860de00, {{247.0, 811.2}, {125.0, 18.0}}, label: 'Description (alt text)', value: Description (alt t...
+                                              TextField, 0x10860e300, {{247.0, 833.2}, {390.0, 33.1}}, label: 'Description (alt text)', Disabled
+                                              Button, 0x10860e800, {{652.0, 833.2}, {134.0, 33.1}}, label: 'Clear signature', Disabled
+                                              Switch, 0x10860c3c0, {{247.0, 877.3}, {538.0, 21.0}}, label: 'Save signature', value: 1, Disabled
+                                              Other, 0x10860fac0, {{267.0, 877.3}, {518.0, 21.0}}, label: 'Save signature'
+                                                StaticText, 0x10860e580, {{267.0, 879.3}, {90.0, 17.0}}, label: 'Save signature', value: Save signature
+                                              Button, 0x10860ca00, {{636.0, 913.4}, {78.0, 33.1}}, label: 'Cancel'
+                                              Button, 0x10860f5c0, {{725.0, 913.4}, {60.0, 33.1}}, label: 'Add', Disabled
+                                      Other, 0x10860cb40, {{16.0, 1257.6}, {289.0, 21.0}}
+                                        Switch, 0x10860cc80, {{16.0, 1257.6}, {289.0, 21.0}}, label: 'Flatten PDF (use the Save button below)', value: 0
+                                        StaticText, 0x10860ef80, {{40.0, 1258.6}, {265.0, 20.0}}, label: 'Flatten PDF (use the Save button below)', value: Flatten PDF (use t...
+                                      Button, 0x10860d400, {{16.0, 1293.6}, {1000.0, 49.0}}, label: 'Save & Download Signed PDF'
+                            Other, 0x10860dcc0, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 93%
+                              Other, 0x10860f480, {{1026.0, 464.0}, {3.0, 855.5}}
+                            Other, 0x107c6f200, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c6fd40, {{13.0, 1350.0}, {1006.0, 3.0}}
+                            Other, 0x107c6fe80, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 93%
+                              Other, 0x107c6fc00, {{1026.0, 464.0}, {3.0, 855.5}}
+                            Other, 0x107c6ebc0, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c6f700, {{13.0, 1350.0}, {1006.0, 3.0}}
+                  Toolbar, 0x107c6e440, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x107c6e800, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x107c6f0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x107c6dcc0, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x107c6f840, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x107c6d7c0, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x107c6d040, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x107c6ef80, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x107c6ca00, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x107c6da40, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x107c6df40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x107c6d180, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x107c6ed00, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10871a1c0, pid: 22786, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x107c6e300, pid: 22786, label: 'Local PDF'
+  }
+
+    t =    86.86s             Requesting snapshot of accessibility hierarchy for app with pid 22786
+    t =    86.97s         Wait for com.megabyte0x.localpdf to idle
+    t =    86.98s     Requesting snapshot of accessibility hierarchy for app with pid 22786
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:176: error: -[StoreMedia.StoreMedia testSign] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 22786, label: 'Local PDF'
+  Window (Main)
+    Other
+      Other
+        Other
+          Other
+            Other
+              Other
+                Other
+                  Other
+                    Other
+                      WebView
+                        WebView
+                          WebView
+                            AX element pid: 22786, elementOrHash.elementID: 330743983436482405.9999
+                              AX element pid: 23631, elementOrHash.elementID: 4319650336.3
+                                AX element pid: 23631, elementOrHash.elementID: 4376284896.4
+                                  AX element pid: 23631, elementOrHash.elementID: 4376285536.5
+                                    AX element pid: 23631, elementOrHash.elementID: 4376285824.6
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286656.19
+                                    AX element pid: 23631, elementOrHash.elementID: 4376285856.7
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286688.20
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286016.8
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286048.9
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286752.21
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286080.10
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286912.22
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286112.11
+                                      AX element pid: 23631, elementOrHash.elementID: 4376286944.23
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286144.12
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286272.13
+                                      AX element pid: 23631, elementOrHash.elementID: 5267007776.35
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286304.14
+                                      AX element pid: 23631, elementOrHash.elementID: 5267008064.36
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286336.15
+                                    AX element pid: 23631, elementOrHash.elementID: 4376286400.16
+                                      AX element pid: 23631, elementOrHash.elementID: 4376292608.37
+                                        AX element pid: 23631, elementOrHash.elementID: 4376292576.38
+                                          AX element pid: 23631, elementOrHash.elementID: 5266998016.55
+                                          AX element pid: 23631, elementOrHash.elementID: 4376290816.88
+                                            AX element pid: 23631, elementOrHash.elementID: 5267011936.89
+                                            AX element pid: 23631, elementOrHash.elementID: 4376298304.90
+                                              AX element pid: 23631, elementOrHash.elementID: 5267011968.100
+                                            AX element pid: 23631, elementOrHash.elementID: 4376290208.91
+                                              AX element pid: 23631, elementOrHash.elementID: 4376289920.86
+                                              AX element pid: 23631, elementOrHash.elementID: 4376288512.101
+                                              AX element pid: 23631, elementOrHash.elementID: 4376291136.102
+                                            AX element pid: 23631, elementOrHash.elementID: 4376290240.92
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298624.103
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298752.104
+                                                AX element pid: 23631, elementOrHash.elementID: 4376298784.110
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298848.105
+                                              AX element pid: 23631, elementOrHash.elementID: 4376298944.106
+                                                AX element pid: 23631, elementOrHash.elementID: 4376298976.111
+                                              AX element pid: 23631, elementOrHash.elementID: 4376299040.107
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300256.93
+                                              AX element pid: 23631, elementOrHash.elementID: 5267012224.108
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300384.94
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300576.95
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300768.96
+                                            AX element pid: 23631, elementOrHash.elementID: 4376300832.97
+                                              AX element pid: 23631, elementOrHash.elementID: 5267012288.109
+                                            AX element pid: 23631, elementOrHash.elementID: 4376301664.98
+                                            AX element pid: 23631, elementOrHash.elementID: 4376301760.99
+                                    AX element pid: 23631, elementOrHash.elementID: 4376284096.17
+                                      AX element pid: 23631, elementOrHash.elementID: 4376285760.27
+                                      AX element pid: 23631, elementOrHash.elementID: 4376287296.28
+                                    AX element pid: 23631, elementOrHash.elementID: 5267006112.34
+Element debug description:
+Attributes: Application, 0x10871a1c0, pid: 22786, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10871a1c0, pid: 22786, label: 'Local PDF'
+    Window (Main), 0x1087188c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x108719680, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x108718500, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x108718140, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10871a300, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x108718280, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10871ae40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x108718780, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x108718640, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Sign PDF'
+                    Button, 0x10871a800, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                    StaticText, 0x1087183c0, {{480.0, 97.5}, {72.0, 21.0}}, label: 'Sign PDF'
+                  Other, 0x108718000, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x108718c80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10871bd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x10871a080, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x10871a440, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x10871aa80, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x10871ad00, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x108719540, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x1084988c0, {{0.0, -317.0}, {1032.0, 1216.0}}
+                                    Other, 0x10849bac0, {{0.0, -317.0}, {1032.0, 1707.7}}, label: 'Local PDF - PDF Tools'
+                                      Other, 0x10849b340, {{49.0, -274.0}, {934.0, 32.0}}, label: 'Sign PDF', value: 1
+                                        StaticText, 0x10849b480, {{49.0, -275.0}, {101.0, 33.0}}, label: 'Sign PDF', value: Sign PDF
+                                      Other, 0x10849ae40, {{49.0, -234.9}, {934.0, 25.0}}
+                                        StaticText, 0x10868de00, {{49.0, -232.9}, {270.0, 22.0}}, label: 'Draw, type, or upload your signature.', value: Draw, type, or upl...
+                                      StaticText, 0x10860f200, {{497.0, -114.8}, {37.0, 38.0}}, label: ''
+                                      Other, 0x10860ee40, {{393.0, -65.7}, {245.0, 20.0}}
+                                        StaticText, 0x10860f840, {{393.0, -65.7}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ...
+                                      Other, 0x10860f980, {{471.0, -37.7}, {90.0, 16.0}}
+                                        StaticText, 0x10860d2c0, {{471.0, -38.7}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents
+                                      Other, 0x10860e940, {{423.0, -22.7}, {187.0, 17.0}}
+                                        StaticText, 0x10860c500, {{423.0, -22.7}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l...
+                                      Button, 0x10860d900, {{51.0, -184.9}, {930.0, 253.3}}, label: 'Choose File', value: Studio rental agre...
+                                      Other, 0x10860da40, {{61.0, 97.4}, {878.0, 21.0}}
+                                        StaticText, 0x10860f340, {{61.0, 98.4}, {186.0, 20.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre...
+                                      Other, 0x10860fd40, {{61.0, 121.4}, {878.0, 17.0}}
+                                        StaticText, 0x10860f0c0, {{61.0, 121.4}, {93.0, 17.0}}, label: '43.6 KB • 1 pages', value: 43.6 KB • 1 pages
+                                      Button, 0x10860e440, {{955.0, 109.4}, {16.0, 17.0}}
+                                      Other, 0x10860c780, {{17.0, 207.5}, {998.0, 1034.0}}
+                                        Other, 0x10860c640, {{17.0, 207.0}, {998.0, 1032.0}}
+                                          Other, 0x10860d040, {{17.0, 207.0}, {998.0, 1034.1}}
+                                            Other, 0x10860ea80, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                            Other, 0x10860e080, {{230.0, 484.6}, {572.0, 479.0}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use., web dialog'
+                                              StaticText, 0x10860fc00, {{231.0, 487.6}, {65.0, 701.4}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use.'
+                                              Other, 0x10860df40, {{247.0, 501.6}, {99.0, 21.0}}
+                                                StaticText, 0x10860c280, {{247.0, 503.6}, {100.0, 17.0}}, label: 'Add a signature', value: Add a signature
+                                              Other, 0x10860ed00, {{231.0, 533.7}, {570.0, 33.1}}
+                                                Button, 0x10860e1c0, {{231.0, 533.7}, {190.0, 33.1}}, label: 'Type', Focused, Selected
+                                                Button, 0x10860fe80, {{421.0, 533.7}, {190.0, 33.1}}, label: 'Draw'
+                                                Button, 0x10860e6c0, {{611.0, 533.7}, {190.0, 33.1}}, label: 'Image'
+                                              Other, 0x10860ebc0, {{247.0, 577.7}, {538.0, 221.4}}, label: 'Font: Color:, tab panel'
+                                                TextField, 0x10860c000, {{247.0, 577.7}, {538.0, 221.4}}, label: 'Type your signature', placeholderValue: 'Type your signature', value: Type your signature
+                                                Other, 0x10860d540, {{263.0, 589.8}, {27.0, 20.0}}, label: 'Font:'
+                                                  StaticText, 0x10860cdc0, {{263.0, 592.8}, {27.0, 15.0}}, label: 'Font:', value: Font:
+                                                Other, 0x10860f700, {{297.0, 589.8}, {114.0, 21.0}}, label: 'Font:', value: Cursive (Default)
+                                                Other, 0x10860d7c0, {{418.0, 589.8}, {33.0, 20.0}}, label: 'Color:'
+                                                  StaticText, 0x10860cf00, {{418.0, 592.8}, {33.0, 15.0}}, label: 'Color:', value: Color:
+                                                ColorWell, 0x10860d180, {{458.0, 589.8}, {21.0, 21.0}}, label: 'Color:', value: very dark indigo
+                                              Other, 0x10860d680, {{247.0, 810.2}, {125.0, 20.0}}, label: 'Description (alt text)'
+                                                StaticText, 0x10860de00, {{247.0, 811.2}, {125.0, 18.0}}, label: 'Description (alt text)', value: Description (alt t...
+                                              TextField, 0x10860e300, {{247.0, 833.2}, {390.0, 33.1}}, label: 'Description (alt text)', Disabled
+                                              Button, 0x10860e800, {{652.0, 833.2}, {134.0, 33.1}}, label: 'Clear signature', Disabled
+                                              Switch, 0x10860c3c0, {{247.0, 877.3}, {538.0, 21.0}}, label: 'Save signature', value: 1, Disabled
+                                              Other, 0x10860fac0, {{267.0, 877.3}, {518.0, 21.0}}, label: 'Save signature'
+                                                StaticText, 0x10860e580, {{267.0, 879.3}, {90.0, 17.0}}, label: 'Save signature', value: Save signature
+                                              Button, 0x10860ca00, {{636.0, 913.4}, {78.0, 33.1}}, label: 'Cancel'
+                                              Button, 0x10860f5c0, {{725.0, 913.4}, {60.0, 33.1}}, label: 'Add', Disabled
+                                      Other, 0x10860cb40, {{16.0, 1257.6}, {289.0, 21.0}}
+                                        Switch, 0x10860cc80, {{16.0, 1257.6}, {289.0, 21.0}}, label: 'Flatten PDF (use the Save button below)', value: 0
+                                        StaticText, 0x10860ef80, {{40.0, 1258.6}, {265.0, 20.0}}, label: 'Flatten PDF (use the Save button below)', value: Flatten PDF (use t...
+                                      Button, 0x10860d400, {{16.0, 1293.6}, {1000.0, 49.0}}, label: 'Save & Download Signed PDF'
+                            Other, 0x10860dcc0, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 93%
+                              Other, 0x10860f480, {{1026.0, 464.0}, {3.0, 855.5}}
+                            Other, 0x107c6f200, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c6fd40, {{13.0, 1350.0}, {1006.0, 3.0}}
+                            Other, 0x107c6fe80, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 93%
+                              Other, 0x107c6fc00, {{1026.0, 464.0}, {3.0, 855.5}}
+                            Other, 0x107c6ebc0, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c6f700, {{13.0, 1350.0}, {1006.0, 3.0}}
+                  Toolbar, 0x107c6e440, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x107c6e800, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x107c6f0c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x107c6dcc0, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x107c6f840, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x107c6d7c0, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x107c6d040, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x107c6ef80, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x107c6ca00, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x107c6da40, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x107c6df40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x107c6d180, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x107c6ed00, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10871a1c0, pid: 22786, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x107c6e300, pid: 22786, label: 'Local PDF'
+  }
+
+    t =    87.69s Tear Down
+Test Case '-[StoreMedia.StoreMedia testSign]' failed (88.009 seconds).
+Test Case '-[StoreMedia.StoreMedia testStamps]' started.
+    t =     0.00s Start Test at 2026-12-31 13:53:31.371
+    t =     0.04s Set Up
+    t =     0.04s     Open com.megabyte0x.localpdf
+    t =     0.05s         Launch com.megabyte0x.localpdf
+    t =     0.05s             Terminate com.megabyte0x.localpdf:22786
+2026-12-31 13:53:31.584 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:53:31.603 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:53:31.659 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:53:32.428 xcodebuild[14060:47965] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 13:53:32.428 xcodebuild[14060:47965] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 13:53:32.470 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.50s             Setting up automation session
+    t =     8.41s             Wait for com.megabyte0x.localpdf to idle
+    t =    11.36s     Tap "Tools" Button
+    t =    11.36s         Wait for com.megabyte0x.localpdf to idle
+    t =    11.37s         Find the "Tools" Button
+    t =    11.73s         Check for interrupting elements affecting "Tools" Button
+    t =    11.79s             Wait for com.apple.springboard to idle
+    t =    11.83s         Synthesize event
+    t =    12.14s         Wait for com.megabyte0x.localpdf to idle
+    t =    15.36s     Checking existence of `"Add stamps" StaticText`
+    t =    16.54s     Find the "Add stamps" StaticText
+    t =    17.56s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    17.75s     Checking existence of `"Add stamps" StaticText`
+    t =    18.64s     Find the "Add stamps" StaticText
+    t =    19.58s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    19.92s     Checking existence of `"Add stamps" StaticText`
+    t =    21.33s     Find the "Add stamps" StaticText
+    t =    22.75s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    23.01s     Checking existence of `"Add stamps" StaticText`
+    t =    25.42s     Find the "Add stamps" StaticText
+    t =    27.69s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    27.94s     Checking existence of `"Add stamps" StaticText`
+    t =    30.30s     Find the "Add stamps" StaticText
+    t =    32.86s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    33.15s     Checking existence of `"Add stamps" StaticText`
+    t =    38.86s     Find the "Add stamps" StaticText
+    t =    45.95s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    46.25s     Checking existence of `"Add stamps" StaticText`
+    t =    51.26s     Find the "Add stamps" StaticText
+    t =    54.56s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    54.88s     Checking existence of `"Add stamps" StaticText`
+    t =    57.93s     Find the "Add stamps" StaticText
+    t =    60.69s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    60.99s     Checking existence of `"Add stamps" StaticText`
+    t =    62.65s     Find the "Add stamps" StaticText
+    t =    64.19s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    64.45s     Checking existence of `"Add stamps" StaticText`
+    t =    66.83s     Find the "Add stamps" StaticText
+    t =    68.80s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    69.11s     Checking existence of `"Add stamps" StaticText`
+    t =    70.76s     Find the "Add stamps" StaticText
+    t =    72.55s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    72.80s     Checking existence of `"Add stamps" StaticText`
+    t =    74.06s     Find the "Add stamps" StaticText
+    t =    75.44s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    75.70s     Checking existence of `"Add stamps" StaticText`
+    t =    77.72s     Find the "Add stamps" StaticText
+    t =    79.08s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    79.31s     Checking existence of `"Add stamps" StaticText`
+    t =    81.40s     Find the "Add stamps" StaticText
+    t =    83.71s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    83.97s     Tap "Add stamps" StaticText
+    t =    83.97s         Wait for com.megabyte0x.localpdf to idle
+    t =    83.98s         Find the "Add stamps" StaticText
+    t =    86.28s         Check for interrupting elements affecting "Add stamps" StaticText
+    t =    86.57s             Wait for com.apple.springboard to idle
+    t =    86.65s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =    86.65s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =    86.67s         Synthesize event
+    t =    86.71s             Scroll element to visible
+    t =    86.78s             Find the "Add stamps" StaticText
+    t =    90.59s             Computed hit point {85.5, 878.25} after scrolling to visible
+    t =    90.90s         Wait for com.megabyte0x.localpdf to idle
+    t =    91.45s     Waiting 45.0s for Button (First Match) to exist
+    t =    92.54s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    92.54s             Checking existence of `Button (First Match)`
+    t =    93.37s             Capturing element debug description
+    t =    93.48s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    93.48s             Checking existence of `Button (First Match)`
+    t =    93.80s             Capturing element debug description
+    t =    94.51s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    94.51s             Checking existence of `Button (First Match)`
+    t =    94.70s             Capturing element debug description
+    t =    95.51s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    95.52s             Checking existence of `Button (First Match)`
+    t =    95.93s             Capturing element debug description
+    t =    96.50s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    96.50s             Checking existence of `Button (First Match)`
+    t =    96.69s             Capturing element debug description
+    t =    97.51s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    97.51s             Checking existence of `Button (First Match)`
+    t =    97.64s             Capturing element debug description
+    t =    98.50s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    98.50s             Checking existence of `Button (First Match)`
+    t =    99.36s     Find the Button (First Match)
+    t =    99.79s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    99.90s     Find the "Choose File" Button
+    t =   102.01s     Tap "Choose File" Button[0.50, 0.50]
+    t =   102.01s         Wait for com.megabyte0x.localpdf to idle
+    t =   102.02s         Find the "Choose File" Button
+    t =   102.21s         Check for interrupting elements affecting "Choose File" Button
+    t =   102.29s             Wait for com.apple.springboard to idle
+    t =   102.35s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   102.35s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   102.36s         Synthesize event
+    t =   102.37s             Find the "Choose File" Button
+    t =   102.48s             Find the "Choose File" Button
+    t =   102.59s             Find the "Choose File" Button
+    t =   103.01s         Wait for com.megabyte0x.localpdf to idle
+    t =   103.51s     Waiting 8.0s for "Studio rental agreement, pdf" Cell to exist
+    t =   104.56s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   104.56s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   104.66s             Capturing element debug description
+    t =   105.56s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   105.56s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   105.69s             Capturing element debug description
+    t =   106.54s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   106.54s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   107.27s             Capturing element debug description
+    t =   107.58s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   107.58s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   108.34s             Capturing element debug description
+    t =   108.53s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   108.53s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   108.70s             Capturing element debug description
+    t =   109.53s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   109.53s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   110.16s             Capturing element debug description
+    t =   110.56s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   110.56s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   110.98s             Capturing element debug description
+    t =   111.53s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   111.53s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   111.83s             Capturing element debug description
+    t =   111.83s         Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   113.24s     Collecting debug information to assist test failure triage
+    t =   113.24s         Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   116.76s     Waiting 20.0s for "Browse" Button to exist
+    t =   117.77s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   117.77s             Checking existence of `"Browse" Button`
+    t =   124.80s             Capturing element debug description
+    t =   125.83s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   125.83s             Checking existence of `"Browse" Button`
+    t =   126.26s             Capturing element debug description
+    t =   126.76s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   126.76s             Checking existence of `"Browse" Button`
+    t =   127.03s             Capturing element debug description
+    t =   127.76s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   127.76s             Checking existence of `"Browse" Button`
+    t =   128.05s             Capturing element debug description
+    t =   128.83s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   128.83s             Checking existence of `"Browse" Button`
+    t =   129.35s             Capturing element debug description
+    t =   129.76s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   129.76s             Checking existence of `"Browse" Button`
+    t =   130.09s             Capturing element debug description
+    t =   130.78s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   130.78s             Checking existence of `"Browse" Button`
+    t =   131.09s             Capturing element debug description
+    t =   131.83s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   131.83s             Checking existence of `"Browse" Button`
+    t =   132.17s             Capturing element debug description
+    t =   132.76s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   132.76s             Checking existence of `"Browse" Button`
+    t =   133.02s             Capturing element debug description
+    t =   133.76s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   133.76s             Checking existence of `"Browse" Button`
+    t =   134.09s             Capturing element debug description
+    t =   134.76s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   134.77s             Checking existence of `"Browse" Button`
+    t =   135.07s             Capturing element debug description
+    t =   135.77s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   135.77s             Checking existence of `"Browse" Button`
+    t =   136.07s             Capturing element debug description
+    t =   136.76s         Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =   136.76s             Checking existence of `"Browse" Button`
+    t =   137.00s             Capturing element debug description
+    t =   137.00s         Checking existence of `"Browse" Button`
+    t =   137.26s     Collecting debug information to assist test failure triage
+    t =   137.27s         Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   137.60s     Waiting 6.0s for "Studio rental agreement, pdf" Cell to exist
+    t =   138.63s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   138.63s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   138.85s     Waiting 25.0s for "Studio rental agreement, pdf" Cell to exist
+    t =   139.90s         Checking `Expect predicate `existsNoRetry == 1` for object "Studio rental agreement, pdf" Cell`
+    t =   139.90s             Checking existence of `"Studio rental agreement, pdf" Cell`
+    t =   142.14s     Tap "Studio rental agreement, pdf" Cell
+    t =   142.14s         Wait for com.megabyte0x.localpdf to idle
+    t =   142.15s         Find the "Studio rental agreement, pdf" Cell
+    t =   142.49s         Check for interrupting elements affecting "Studio rental agreement, pdf" Cell
+    t =   142.66s             Wait for com.apple.springboard to idle
+    t =   142.71s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   142.71s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   142.72s         Synthesize event
+    t =   143.07s         Wait for com.megabyte0x.localpdf to idle
+    t =   147.38s     Checking existence of `"Studio rental agreement, pdf" Cell`
+2026-12-31 13:55:58.948072+0000 StoreMedia-Runner[15648:52220] PICKED stamps
+    t =   152.94s     Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   154.84s     Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   170.35s     Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   172.45s     Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   172.60s     Waiting 45.0s for Button (First Match) to exist
+    t =   173.63s         Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   173.63s             Checking existence of `Button (First Match)`
+    t =   173.80s     Find the Button (First Match)
+    t =   173.98s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   174.07s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   174.12s     Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   174.12s         Wait for com.megabyte0x.localpdf to idle
+    t =   174.13s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   174.21s         Check for interrupting elements affecting "Local PDF" Application
+    t =   174.32s             Wait for com.apple.springboard to idle
+    t =   174.40s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   174.40s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   174.41s         Synthesize event
+    t =   174.43s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   174.50s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   174.55s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   174.62s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   174.68s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   175.94s         Wait for com.megabyte0x.localpdf to idle
+    t =   177.55s     Find the "Save Stamped PDF" Button
+    t =   177.75s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   177.83s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   177.91s     Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   177.91s         Wait for com.megabyte0x.localpdf to idle
+    t =   177.92s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   178.01s         Check for interrupting elements affecting "Local PDF" Application
+    t =   178.11s             Wait for com.apple.springboard to idle
+    t =   178.17s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   178.18s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   178.19s         Synthesize event
+    t =   178.21s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   178.32s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   178.40s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   178.48s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   178.58s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   179.88s         Wait for com.megabyte0x.localpdf to idle
+    t =   181.49s     Find the "Save Stamped PDF" Button
+    t =   181.73s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   181.81s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   181.86s     Press Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] for 0.1 seconds, then drag to Target Application 'com.megabyte0x.localpdf'[0.03, 0.60] -> (0.0, -300.0) with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =   181.86s         Wait for com.megabyte0x.localpdf to idle
+    t =   181.88s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =   181.96s         Check for interrupting elements affecting "Local PDF" Application
+    t =   182.05s             Wait for com.apple.springboard to idle
+    t =   182.10s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   182.10s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   182.11s         Synthesize event
+    t =   182.12s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   182.19s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   182.27s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   182.33s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   182.43s             Find the Target Application 'com.megabyte0x.localpdf'
+    t =   183.78s         Wait for com.megabyte0x.localpdf to idle
+    t =   184.14s     Find the "Save Stamped PDF" Button
+    t =   184.53s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   185.03s     Tap "Save Stamped PDF" Button[0.50, 0.50]
+    t =   185.03s         Wait for com.megabyte0x.localpdf to idle
+    t =   185.03s         Find the "Save Stamped PDF" Button
+    t =   185.27s         Check for interrupting elements affecting "Save Stamped PDF" Button
+    t =   185.40s             Wait for com.apple.springboard to idle
+    t =   185.45s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   185.45s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   185.46s         Synthesize event
+    t =   185.47s             Find the "Save Stamped PDF" Button
+    t =   185.69s             Find the "Save Stamped PDF" Button
+    t =   185.89s             Find the "Save Stamped PDF" Button
+    t =   186.43s         Wait for com.megabyte0x.localpdf to idle
+    t =   186.45s     Waiting 40.0s for "DOCPicker.actionButton" Button to exist
+    t =   187.50s         Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =   187.51s             Checking existence of `"DOCPicker.actionButton" Button`
+    t =   188.02s             Capturing element debug description
+    t =   188.55s         Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =   188.55s             Checking existence of `"DOCPicker.actionButton" Button`
+    t =   189.02s             Capturing element debug description
+    t =   189.52s         Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =   189.53s             Checking existence of `"DOCPicker.actionButton" Button`
+2026-12-31 13:56:52.618885+0000 StoreMedia-Runner[15648:52220] SAVE stamps sheet
+    t =   201.92s     Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   203.35s     Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   203.71s     Tap "DOCPicker.actionButton" Button
+    t =   203.71s         Wait for com.megabyte0x.localpdf to idle
+    t =   203.72s         Find the "DOCPicker.actionButton" Button
+    t =   204.10s         Check for interrupting elements affecting "DOCPicker.actionButton" Button
+    t =   204.28s             Wait for com.apple.springboard to idle
+    t =   204.35s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   204.36s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   204.37s         Synthesize event
+    t =   204.85s         Wait for com.megabyte0x.localpdf to idle
+    t =   206.87s     Checking existence of `"Replace" Button`
+2026-12-31 13:56:58.582897+0000 StoreMedia-Runner[15648:52220] ASKED stamps to replace the file
+    t =   207.21s     Checking existence of `"Replace" Button`
+    t =   207.47s     Tap "Replace" Button
+    t =   207.47s         Wait for com.megabyte0x.localpdf to idle
+    t =   207.48s         Find the "Replace" Button
+    t =   207.72s         Check for interrupting elements affecting "Replace" Button
+    t =   207.89s             Wait for com.apple.springboard to idle
+    t =   207.95s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   207.95s Ignoring failure to get hierarchy for remote element in process 27344 (Error getting main window kAXErrorServerNotFound)
+    t =   207.96s         Synthesize event
+    t =   208.33s         Wait for com.megabyte0x.localpdf to idle
+    t =   215.67s     Requesting snapshot of accessibility hierarchy for app with pid 27107
+    t =   215.93s     Requesting snapshot of accessibility hierarchy for app with pid 27107
+2026-12-31 13:57:07.389317+0000 StoreMedia-Runner[15648:52220] SAVED stamps as Studio rental agreement.pdf
+    t =   216.03s Tear Down
+Test Case '-[StoreMedia.StoreMedia testStamps]' passed (216.333 seconds).
+Test Suite 'StoreMedia' failed at 2026-12-31 13:57:07.705.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 527.106 (527.145) seconds
+Test Suite 'StoreMedia.xctest' failed at 2026-12-31 13:57:07.716.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 527.106 (527.158) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 13:57:07.717.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 527.106 (527.166) seconds
+2026-12-31 13:57:08.572 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:57:08.573 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:57:08.578 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:57:08.826 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:57:08.826 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:57:08.839 xcodebuild[14060:47965] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 13:57:41.987 xcodebuild[14060:47965] [MT] IDETestOperationsObserverDebug: 603.987 elapsed -- Testing started completed.
+2026-12-31 13:57:41.987 xcodebuild[14060:47965] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 13:57:41.987 xcodebuild[14060:47965] [MT] IDETestOperationsObserverDebug: 603.987 sec, +603.987 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_13-47-37-+0000.xcresult
+
+Failing tests:
+	StoreMedia.testSign()
+
+** TEST EXECUTE FAILED **
+
+Testing started
