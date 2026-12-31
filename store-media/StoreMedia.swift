@@ -152,7 +152,7 @@ final class StoreMedia: XCTestCase {
     }
     func testOCR() {
         start("Scanned notes", "Make text searchable", "Start OCR"); shot("ocr-page", tree: true)
-        tapWeb("Start OCR"); for i in 1...8 { pause(15); shot("ocr-\(i)", tree: true); if text("Searchable PDF").exists { break } }
+        tapWeb("English", .any); pause(1); shot("ocr-language", tree: true); tapWeb("Start OCR"); for i in 1...8 { pause(15); shot("ocr-\(i)", tree: true); if text("Searchable PDF").exists { break } }
         tapWeb("Download Searchable PDF"); save("ocr")
     }
     func testScan() {
