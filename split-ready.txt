@@ -1,0 +1,91 @@
+Attributes: Application, 0x10b3da1c0, pid: 20176, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10b3da1c0, pid: 20176, label: 'Local PDF'
+    Window (Main), 0x10b3da440, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b3da580, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b3da6c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b3da800, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10b3d97c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10b3d8f00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10b3da940, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b3d8dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x10b3d9040, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Split PDF'
+                    Button, 0x10b3d88c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x10b3d8b40, {{164.7, 73.7}, {72.7, 20.7}}, label: 'Split PDF'
+                  Other, 0x10b3d9180, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10b3d8780, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10b3d8c80, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x10b3d9540, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x10b3d9680, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x10b3d9400, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x10b3d92c0, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x10b3d8280, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x10b3d83c0, {{0.0, 116.0}, {402.0, 724.0}}
+                                    Other, 0x10b3d8640, {{0.0, 116.0}, {402.0, 1003.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x10b3da300, {{33.0, 159.0}, {336.0, 32.0}}, label: 'Split PDF', value: 1, Focused
+                                        StaticText, 0x10b3d9f40, {{33.0, 158.0}, {105.0, 33.0}}, label: 'Split PDF', value: Split PDF, Focused
+                                      Other, 0x10b3da080, {{33.0, 198.0}, {336.0, 25.0}}, Focused
+                                        StaticText, 0x10b3d9cc0, {{33.0, 200.0}, {296.0, 22.0}}, label: 'Extract a range of pages into a new PDF.', value: Extract a range of..., Focused
+                                      StaticText, 0x10b3d9e00, {{182.0, 286.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x10b3dbd40, {{78.0, 335.0}, {246.0, 20.0}}, Focused
+                                        StaticText, 0x10b3d8000, {{78.0, 335.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x10b3d9b80, {{157.0, 363.0}, {88.0, 16.0}}, Focused
+                                        StaticText, 0x10b3db480, {{157.0, 362.0}, {88.0, 17.0}}, label: 'A single PDF file', value: A single PDF file, Focused
+                                      Other, 0x10b3d8a00, {{108.0, 378.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x10b3db980, {{108.0, 378.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x10b3dbe80, {{35.0, 248.0}, {332.0, 189.0}}, label: 'Choose File', value: Balcony ga…guide.pdf, Focused
+                                      Other, 0x10b3dbc00, {{45.0, 466.0}, {168.0, 21.0}}, Focused
+                                        StaticText, 0x10b3dbac0, {{45.0, 467.0}, {168.0, 20.0}}, label: 'Balcony garden guide.pdf', value: Balcony garden gui..., Focused
+                                      Other, 0x10b3d8500, {{45.0, 490.0}, {168.0, 17.0}}, Focused
+                                        StaticText, 0x10b3db840, {{45.0, 490.0}, {97.0, 17.0}}, label: '55.8 KB • 5 pages', value: 55.8 KB • 5 pages, Focused
+                                      Button, 0x10b3d8140, {{341.0, 478.0}, {16.0, 17.0}}, Focused
+                                      Other, 0x10b3db5c0, {{33.0, 542.0}, {336.0, 21.0}}, label: 'Split Mode', Focused
+                                        StaticText, 0x10b3d9a40, {{33.0, 543.0}, {71.0, 20.0}}, label: 'Split Mode', value: Split Mode, Focused
+                                      Other, 0x10b3daf80, {{33.0, 570.0}, {336.0, 44.0}}, label: 'Split Mode', value: Extract by Page Ra..., Focused
+                                      Other, 0x10b3db340, {{46.0, 642.0}, {310.0, 21.0}}, Focused
+                                        StaticText, 0x10b3db200, {{46.0, 643.0}, {91.0, 20.0}}, label: 'How it works:', value: How it works:, Focused
+                                      Other, 0x10b3db0c0, {{46.0, 666.0}, {310.0, 89.0}}, Focused
+                                        Other, 0x10b3dabc0, {{46.0, 666.0}, {310.0, 33.0}}, label: 'Enter page numbers separated by commas (e.g., 2, 8, 14).', Focused
+                                          StaticText, 0x10b3dae40, {{45.0, 666.0}, {306.0, 33.0}}, label: '• Enter page numbers separated by commas (e.g., 2, 8, 14).', value: • Enter page numbe..., Focused
+                                        Other, 0x10b3dad00, {{46.0, 702.0}, {310.0, 17.0}}, label: 'Enter page ranges using a hyphen (e.g., 5-10).', Focused
+                                          StaticText, 0x10b3d9900, {{45.0, 702.0}, {264.0, 17.0}}, label: '• Enter page ranges using a hyphen (e.g., 5-10).', value: • Enter page range..., Focused
+                                        Other, 0x10b28af80, {{46.0, 722.0}, {310.0, 33.0}}, label: 'Combine them for complex selections (e.g., 1-3, 7, 12-15).', Focused
+                                          StaticText, 0x10b289180, {{45.0, 722.0}, {307.0, 33.0}}, label: '• Combine them for complex selections (e.g., 1-3, 7, 12-15).', value: • Combine them for..., Focused
+                                      Other, 0x10b289900, {{33.0, 779.0}, {336.0, 21.0}}, label: 'Page Range', Focused
+                                        StaticText, 0x10b28bac0, {{33.0, 780.0}, {76.0, 20.0}}, label: 'Page Range', value: Page Range, Focused
+                                      TextField, 0x10b288640, {{33.0, 807.0}, {336.0, 43.0}}, label: 'Page Range', placeholderValue: 'e.g. 1-5, 8, 11-13', value: e.g. 1-5, 8, 11-13, Focused
+                                      Other, 0x10b289f40, {{33.0, 865.0}, {336.0, 21.0}}, Focused
+                                        StaticText, 0x10b289040, {{33.0, 866.0}, {48.0, 20.0}}, label: 'Output', value: Output, Focused
+                                      Other, 0x10b2888c0, {{33.0, 893.0}, {163.0, 21.0}}, label: 'Single combined PDF', value: 1, Focused
+                                      Other, 0x10b28a1c0, {{57.0, 893.0}, {139.0, 21.0}}, label: 'Single combined PDF', Focused
+                                        StaticText, 0x10b288b40, {{57.0, 894.0}, {139.0, 20.0}}, label: 'Single combined PDF', value: Single combined PDF, Focused
+                                      Other, 0x10b288a00, {{33.0, 921.0}, {147.0, 21.0}}, label: 'One PDF per range', value: 0, Focused
+                                      Other, 0x10b28b840, {{57.0, 921.0}, {123.0, 21.0}}, label: 'One PDF per range', Focused
+                                        StaticText, 0x10b288780, {{57.0, 922.0}, {124.0, 20.0}}, label: 'One PDF per range', value: One PDF per range, Focused
+                                      Other, 0x10b289cc0, {{33.0, 949.0}, {336.0, 17.0}}, Focused
+                                        StaticText, 0x10b28ad00, {{33.0, 949.0}, {260.0, 17.0}}, label: 'Multiple files are downloaded together as a ZIP.', value: Multiple files are..., Focused
+                                      Button, 0x10b28b700, {{33.0, 989.0}, {336.0, 49.0}}, label: 'Split PDF', Focused
+                            Other, 0x10b288c80, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10b28abc0, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x10b28b0c0, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10b28b980, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x10b28bd40, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x10b28b200, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x10b28b5c0, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10b28a940, {{31.0, 834.0}, {340.0, 3.0}}
+                  Toolbar, 0x10b289e00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10b28ae40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10b289680, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10b28bc00, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x10b289400, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10b28a080, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x10b288dc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10b28a580, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10b289540, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10b3da1c0, pid: 20176, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10b2897c0, pid: 20176, label: 'Local PDF'
+  }

@@ -1,0 +1,71 @@
+Attributes: Application, 0x10aabe580, pid: 8872, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10aabe580, pid: 8872, label: 'Local PDF'
+    Window (Main), 0x10aabe800, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aabe6c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aad1900, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10aad2d00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10aad35c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10aad3d40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10aad12c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10aad1b80, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x10aad2080, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Extract pages'
+                    Button, 0x10aad3700, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x10aad26c0, {{146.0, 73.7}, {109.7, 20.7}}, label: 'Extract pages'
+                  Other, 0x10aad3c00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10aad1540, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10aad2800, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x10aad2a80, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x10aad3480, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x10aad2f80, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x10aad3980, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x10aad1f40, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x10aad3ac0, {{0.0, 116.0}, {402.0, 724.0}}
+                                    Other, 0x10aad3e80, {{0.0, 116.0}, {402.0, 724.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x10aad2440, {{33.0, 159.0}, {336.0, 32.0}}, label: 'Extract Pages', value: 1, Focused
+                                        StaticText, 0x10aad17c0, {{33.0, 158.0}, {162.0, 33.0}}, label: 'Extract Pages', value: Extract Pages, Focused
+                                      Other, 0x10aad1cc0, {{33.0, 198.0}, {336.0, 25.0}}, Focused
+                                        StaticText, 0x10aad2580, {{33.0, 200.0}, {280.0, 22.0}}, label: 'Save a selection of pages as new files.', value: Save a selection o..., Focused
+                                      StaticText, 0x10aad30c0, {{182.0, 286.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x10aad3200, {{78.0, 335.0}, {246.0, 20.0}}, Focused
+                                        StaticText, 0x10aad0f00, {{78.0, 335.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x10aad2300, {{156.0, 363.0}, {90.0, 16.0}}, Focused
+                                        StaticText, 0x10aad3840, {{156.0, 362.0}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents, Focused
+                                      Other, 0x10aad1180, {{108.0, 378.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x10aad1a40, {{108.0, 378.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x10aad1400, {{35.0, 248.0}, {332.0, 189.0}}, label: 'Choose File', value: Balcony ga…guide.pdf, Focused
+                                      Other, 0x10aad1e00, {{45.0, 466.0}, {280.0, 21.0}}, Focused
+                                        StaticText, 0x10aad2bc0, {{45.0, 467.0}, {168.0, 20.0}}, label: 'Balcony garden guide.pdf', value: Balcony garden gui..., Focused
+                                      Other, 0x10aad21c0, {{45.0, 490.0}, {280.0, 17.0}}, Focused
+                                        StaticText, 0x10aad3340, {{45.0, 490.0}, {97.0, 17.0}}, label: '55.8 KB • 5 pages', value: 55.8 KB • 5 pages, Focused
+                                      Button, 0x10aad1040, {{341.0, 478.0}, {16.0, 17.0}}, Focused
+                                      Other, 0x10aad1680, {{33.0, 542.0}, {336.0, 25.0}}, Focused
+                                        StaticText, 0x10aad2e40, {{33.0, 544.0}, {102.0, 22.0}}, label: 'Total Pages: 5', value: Total Pages: 5, Focused
+                                      Other, 0x10aad2940, {{33.0, 574.0}, {336.0, 21.0}}, label: 'Enter pages to extract (e.g., 2, 4-6, 9):', Focused
+                                        StaticText, 0x10aac35c0, {{33.0, 575.0}, {247.0, 20.0}}, label: 'Enter pages to extract (e.g., 2, 4-6, 9):', value: Enter pages to ext..., Focused
+                                      TextField, 0x10aac2440, {{33.0, 602.0}, {336.0, 47.0}}, label: 'Enter pages to extract (e.g., 2, 4-6, 9):', placeholderValue: 'e.g., 2, 4-6, 9', value: e.g., 2, 4-6, 9, Focused
+                                      Button, 0x10aac3840, {{33.0, 672.0}, {336.0, 49.0}}, label: 'Extract & Download ZIP', Focused
+                            Other, 0x10aac2580, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10aac3340, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x10aac2940, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10aac26c0, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x10aac3ac0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10aac3c00, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x10aac2300, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10aac08c0, {{31.0, 834.0}, {340.0, 3.0}}
+                  Toolbar, 0x10aac3d40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10aac2f80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10aac2d00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10aac3480, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x10aac2800, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10aac21c0, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x10aac1e00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aac2080, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10aac2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10aabe580, pid: 8872, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10aac1040, pid: 8872, label: 'Local PDF'
+  }

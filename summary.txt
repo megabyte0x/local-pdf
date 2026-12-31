@@ -1,0 +1,16 @@
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:111: error: -[StoreMedia.StoreMedia testDelete] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: SearchField, {
+Test Case '-[StoreMedia.StoreMedia testDelete]' failed (246.804 seconds).
+2026-12-31 08:35:45.703508+0000 StoreMedia-Runner[6345:24381] PICKED extract
+2026-12-31 08:36:52.019444+0000 StoreMedia-Runner[6345:24381] SAVE extract sheet
+Test Case '-[StoreMedia.StoreMedia testExtract]' passed (177.474 seconds).
+2026-12-31 08:38:45.200354+0000 StoreMedia-Runner[6345:24381] PICKED organize
+Test Case '-[StoreMedia.StoreMedia testOrganize]' passed (98.257 seconds).
+2026-12-31 08:40:20.246500+0000 StoreMedia-Runner[6345:24381] PICKED rotate
+2026-12-31 08:40:46.017078+0000 StoreMedia-Runner[6345:24381] SAVE rotate sheet
+Test Case '-[StoreMedia.StoreMedia testRotate]' passed (127.739 seconds).
+2026-12-31 08:42:16.775279+0000 StoreMedia-Runner[6345:24381] PICKED split
+2026-12-31 08:42:46.538953+0000 StoreMedia-Runner[6345:24381] SAVE split sheet
+Test Case '-[StoreMedia.StoreMedia testSplit]' passed (121.401 seconds).
+2026-12-31 08:44:25.014787+0000 StoreMedia-Runner[6345:24381] PICKED watermark
+Test Case '-[StoreMedia.StoreMedia testWatermark]' passed (90.382 seconds).
+** TEST EXECUTE FAILED **
