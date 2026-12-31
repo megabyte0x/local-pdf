@@ -1,0 +1,20 @@
+2026-12-31 09:18:38.426620+0000 StoreMedia-Runner[17050:55135] CUT open home
+2026-12-31 09:18:57.793562+0000 StoreMedia-Runner[17050:55135] CUT open actions
+2026-12-31 09:19:19.423675+0000 StoreMedia-Runner[17050:55135] CUT open convert
+2026-12-31 09:19:37.667663+0000 StoreMedia-Runner[17050:55135] CUT open images
+2026-12-31 09:19:44.392190+0000 StoreMedia-Runner[17050:55135] CUT open end
+Test Case '-[StoreMedia.StoreMedia testFilmOpen]' passed (85.990 seconds).
+2026-12-31 09:20:20.786996+0000 StoreMedia-Runner[17050:55135] CUT organize page
+2026-12-31 09:21:19.496726+0000 StoreMedia-Runner[17050:55135] PICKED film-organize
+2026-12-31 09:21:39.507325+0000 StoreMedia-Runner[17050:55135] CUT organize ready
+2026-12-31 09:21:51.063396+0000 StoreMedia-Runner[17050:55135] CUT organize end
+Test Case '-[StoreMedia.StoreMedia testFilmOrganize]' passed (125.604 seconds).
+2026-12-31 09:22:02.357871+0000 StoreMedia-Runner[17050:55135] CUT scan home
+2026-12-31 09:22:40.709352+0000 StoreMedia-Runner[17050:55135] CUT scan picker
+2026-12-31 09:23:36.973279+0000 StoreMedia-Runner[17050:55135] CUT scan pages
+2026-12-31 09:23:42.074322+0000 StoreMedia-Runner[17050:55135] CUT scan edit
+2026-12-31 09:23:46.164684+0000 StoreMedia-Runner[17050:55135] CUT scan bw
+2026-12-31 09:24:08.066574+0000 StoreMedia-Runner[17050:55135] SAVE scan sheet
+2026-12-31 09:24:21.240291+0000 StoreMedia-Runner[17050:55135] CUT scan end
+Test Case '-[StoreMedia.StoreMedia testScan]' passed (150.232 seconds).
+** TEST EXECUTE SUCCEEDED **

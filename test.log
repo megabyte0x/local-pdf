@@ -1,0 +1,704 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=92CCAE81-3359-45D8-8160-DC59EA0206D1 -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testFilmOpen" "-only-testing:StoreMedia/StoreMedia/testFilmOrganize" "-only-testing:StoreMedia/StoreMedia/testScan" -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 09:17:45.937 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:18:05.885790+0000 StoreMedia-Runner[17050:55135] [Default] Running tests...
+2026-12-31 09:18:06.113358+0000 StoreMedia-Runner[17050:55135] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 09:18:19.705.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 09:18:19.706.
+Test Suite 'StoreMedia' started at 2026-12-31 09:18:19.706.
+Test Case '-[StoreMedia.StoreMedia testFilmOpen]' started.
+    t =     0.02s Start Test at 2026-12-31 09:18:19.726
+    t =     0.12s Set Up
+    t =     0.12s Open com.megabyte0x.localpdf
+    t =     0.12s     Launch com.megabyte0x.localpdf
+2026-12-31 09:18:21.251 xcodebuild[15175:50604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 09:18:21.251 xcodebuild[15175:50604] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[17050]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.N7Iw7V/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108078310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.N7Iw7V/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10802c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-31 09:18:21.474 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     5.64s         Setting up automation session
+    t =    13.19s         Wait for com.megabyte0x.localpdf to idle
+2026-12-31 09:18:38.426620+0000 StoreMedia-Runner[17050:55135] CUT open home
+    t =    21.74s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =    21.74s     Launch com.megabyte0x.localpdf
+2026-12-31 09:18:41.518 xcodebuild[15175:50604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 09:18:41.518 xcodebuild[15175:50604] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 09:18:41.540 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:18:42.870 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:18:42.958 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:18:43.201 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    24.10s         Setting up automation session
+    t =    30.33s         Wait for com.megabyte0x.localpdf to idle
+2026-12-31 09:18:57.793562+0000 StoreMedia-Runner[17050:55135] CUT open actions
+    t =    41.09s Waiting 8.0s for Any (First Match) to exist
+    t =    42.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.14s         Checking existence of `Any (First Match)`
+    t =    42.35s Tap Any (First Match)
+    t =    42.35s     Wait for com.megabyte0x.localpdf to idle
+    t =    42.36s     Find the Any (First Match)
+    t =    42.51s     Check for interrupting elements affecting "Convert to images" Button
+    t =    42.86s         Wait for com.apple.springboard to idle
+    t =    43.16s     Synthesize event
+    t =    43.73s     Wait for com.megabyte0x.localpdf to idle
+    t =    45.87s Waiting 45.0s for Any (First Match) to exist
+    t =    46.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.89s         Checking existence of `Any (First Match)`
+    t =    47.10s         Capturing element debug description
+    t =    47.88s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.88s         Checking existence of `Any (First Match)`
+    t =    48.88s         Capturing element debug description
+    t =    49.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    49.96s         Checking existence of `Any (First Match)`
+    t =    51.59s         Capturing element debug description
+    t =    51.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    51.90s         Checking existence of `Any (First Match)`
+    t =    52.16s         Capturing element debug description
+    t =    52.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    52.87s         Checking existence of `Any (First Match)`
+    t =    53.90s         Capturing element debug description
+    t =    54.94s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    54.94s         Checking existence of `Any (First Match)`
+    t =    55.87s         Capturing element debug description
+    t =    56.87s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    56.88s         Checking existence of `Any (First Match)`
+    t =    57.89s Find the Any (First Match)
+    t =    58.63s Find the Target Application 'com.megabyte0x.localpdf'
+2026-12-31 09:19:19.423675+0000 StoreMedia-Runner[17050:55135] CUT open convert
+    t =    61.72s Waiting 45.0s for Button (First Match) to exist
+    t =    62.74s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    62.74s         Checking existence of `Button (First Match)`
+    t =    62.90s Find the Button (First Match)
+    t =    63.14s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    63.62s Tap "Convert to images" Button[0.50, 0.50]
+    t =    63.62s     Wait for com.megabyte0x.localpdf to idle
+    t =    63.62s     Find the "Convert to images" Button
+    t =    64.02s     Check for interrupting elements affecting "Convert to images" Button
+    t =    64.36s         Wait for com.apple.springboard to idle
+    t =    64.41s     Synthesize event
+    t =    64.46s         Find the "Convert to images" Button
+    t =    64.68s         Find the "Convert to images" Button
+    t =    64.85s         Find the "Convert to images" Button
+    t =    65.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    66.20s Waiting 45.0s for Any (First Match) to exist
+    t =    67.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    67.24s         Checking existence of `Any (First Match)`
+    t =    69.14s         Capturing element debug description
+    t =    69.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    69.26s         Checking existence of `Any (First Match)`
+    t =    71.19s         Capturing element debug description
+    t =    71.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    71.28s         Checking existence of `Any (First Match)`
+    t =    74.13s Find the Any (First Match)
+    t =    76.35s Find the Target Application 'com.megabyte0x.localpdf'
+2026-12-31 09:19:37.667663+0000 StoreMedia-Runner[17050:55135] CUT open images
+    t =    79.98s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    79.98s     Wait for com.megabyte0x.localpdf to idle
+    t =    79.99s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    80.16s     Check for interrupting elements affecting "Local PDF" Application
+    t =    80.30s         Wait for com.apple.springboard to idle
+    t =    80.42s     Synthesize event
+    t =    81.15s     Wait for com.megabyte0x.localpdf to idle
+2026-12-31 09:19:44.392190+0000 StoreMedia-Runner[17050:55135] CUT open end
+    t =    84.70s Tear Down
+Test Case '-[StoreMedia.StoreMedia testFilmOpen]' passed (85.990 seconds).
+Test Case '-[StoreMedia.StoreMedia testFilmOrganize]' started.
+    t =     0.00s Start Test at 2026-12-31 09:19:45.718
+    t =     0.07s Set Up
+    t =     0.07s Open com.megabyte0x.localpdf
+    t =     0.07s     Launch com.megabyte0x.localpdf
+    t =     0.07s         Terminate com.megabyte0x.localpdf:18680
+2026-12-31 09:19:47.229 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:19:47.231 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:19:47.237 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:19:47.855 xcodebuild[15175:50604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 09:19:47.855 xcodebuild[15175:50604] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 09:19:47.902 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.54s         Setting up automation session
+    t =     9.50s         Wait for com.megabyte0x.localpdf to idle
+    t =    11.73s Tap "Tools" Button
+    t =    11.73s     Wait for com.megabyte0x.localpdf to idle
+    t =    11.73s     Find the "Tools" Button
+    t =    12.74s     Check for interrupting elements affecting "Tools" Button
+    t =    12.92s         Wait for com.apple.springboard to idle
+    t =    12.97s     Synthesize event
+    t =    13.48s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.27s Checking existence of `"Organize pages" StaticText`
+    t =    18.27s Find the "Organize pages" StaticText
+    t =    18.79s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    19.05s Checking existence of `"Organize pages" StaticText`
+    t =    19.56s Find the "Organize pages" StaticText
+    t =    20.93s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    21.21s Checking existence of `"Organize pages" StaticText`
+    t =    21.52s Find the "Organize pages" StaticText
+    t =    21.85s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    22.06s Checking existence of `"Organize pages" StaticText`
+    t =    22.52s Find the "Organize pages" StaticText
+    t =    23.09s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    23.36s Checking existence of `"Organize pages" StaticText`
+    t =    23.87s Find the "Organize pages" StaticText
+    t =    24.44s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    24.68s Checking existence of `"Organize pages" StaticText`
+    t =    25.07s Find the "Organize pages" StaticText
+    t =    25.45s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    25.65s Checking existence of `"Organize pages" StaticText`
+    t =    25.99s Find the "Organize pages" StaticText
+    t =    26.30s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    26.53s Checking existence of `"Organize pages" StaticText`
+    t =    26.80s Find the "Organize pages" StaticText
+    t =    27.10s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    27.34s Checking existence of `"Organize pages" StaticText`
+    t =    27.57s Find the "Organize pages" StaticText
+    t =    27.83s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    28.16s Checking existence of `"Organize pages" StaticText`
+    t =    28.34s Find the "Organize pages" StaticText
+    t =    28.51s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    28.73s Checking existence of `"Organize pages" StaticText`
+    t =    28.88s Find the "Organize pages" StaticText
+    t =    29.02s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    29.24s Checking existence of `"Organize pages" StaticText`
+    t =    29.43s Find the "Organize pages" StaticText
+    t =    29.63s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    29.91s Checking existence of `"Organize pages" StaticText`
+    t =    30.22s Find the "Organize pages" StaticText
+    t =    30.50s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    30.85s Checking existence of `"Organize pages" StaticText`
+    t =    31.24s Find the "Organize pages" StaticText
+    t =    31.43s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    31.66s Tap "Organize pages" StaticText
+    t =    31.66s     Wait for com.megabyte0x.localpdf to idle
+    t =    31.66s     Find the "Organize pages" StaticText
+    t =    31.85s     Check for interrupting elements affecting "Organize pages" StaticText
+    t =    32.11s         Wait for com.apple.springboard to idle
+    t =    32.18s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    32.18s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    32.20s     Synthesize event
+    t =    32.52s     Wait for com.megabyte0x.localpdf to idle
+2026-12-31 09:20:20.786996+0000 StoreMedia-Runner[17050:55135] CUT organize page
+    t =    35.07s Waiting 45.0s for Button (First Match) to exist
+    t =    36.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    36.13s         Checking existence of `Button (First Match)`
+    t =    36.22s         Capturing element debug description
+    t =    37.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    37.08s         Checking existence of `Button (First Match)`
+    t =    37.18s         Capturing element debug description
+    t =    38.10s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    38.10s         Checking existence of `Button (First Match)`
+    t =    38.20s         Capturing element debug description
+    t =    39.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    39.13s         Checking existence of `Button (First Match)`
+    t =    39.44s         Capturing element debug description
+    t =    40.12s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    40.12s         Checking existence of `Button (First Match)`
+    t =    40.43s Find the Button (First Match)
+    t =    41.78s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    41.83s Tap "Choose File" Button[0.50, 0.50]
+    t =    41.83s     Wait for com.megabyte0x.localpdf to idle
+    t =    41.84s     Find the "Choose File" Button
+    t =    41.95s     Check for interrupting elements affecting "Choose File" Button
+    t =    42.04s         Wait for com.apple.springboard to idle
+    t =    42.07s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    42.08s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    42.08s     Synthesize event
+    t =    42.09s         Find the "Choose File" Button
+    t =    42.27s         Find the "Choose File" Button
+    t =    42.39s         Find the "Choose File" Button
+    t =    42.80s     Wait for com.megabyte0x.localpdf to idle
+    t =    43.19s Waiting 8.0s for "Balcony garden guide, pdf" Cell to exist
+    t =    44.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    44.22s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    44.34s         Capturing element debug description
+    t =    45.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    45.26s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    45.38s         Capturing element debug description
+    t =    46.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    46.20s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    46.97s         Capturing element debug description
+    t =    47.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    47.26s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    47.85s         Capturing element debug description
+    t =    48.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    48.27s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    48.38s         Capturing element debug description
+    t =    49.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    49.23s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    49.46s         Capturing element debug description
+    t =    50.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    50.22s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    51.16s         Capturing element debug description
+    t =    51.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    51.19s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    51.31s         Capturing element debug description
+    t =    51.31s     Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    51.58s Collecting debug information to assist test failure triage
+    t =    51.58s     Requesting snapshot of accessibility hierarchy for app with pid 21360
+    t =    51.70s Waiting 20.0s for "Browse" Button to exist
+    t =    52.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    52.73s         Checking existence of `"Browse" Button`
+    t =    58.44s         Capturing element debug description
+    t =    58.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    58.73s         Checking existence of `"Browse" Button`
+    t =    59.19s         Capturing element debug description
+    t =    59.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    59.71s         Checking existence of `"Browse" Button`
+    t =    59.91s         Capturing element debug description
+    t =    60.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    60.73s         Checking existence of `"Browse" Button`
+    t =    61.00s         Capturing element debug description
+    t =    61.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    61.74s         Checking existence of `"Browse" Button`
+    t =    62.11s         Capturing element debug description
+    t =    62.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    62.73s         Checking existence of `"Browse" Button`
+    t =    63.11s         Capturing element debug description
+    t =    63.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    63.73s         Checking existence of `"Browse" Button`
+    t =    64.01s         Capturing element debug description
+    t =    64.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    64.73s         Checking existence of `"Browse" Button`
+    t =    64.99s         Capturing element debug description
+    t =    65.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    65.71s         Checking existence of `"Browse" Button`
+    t =    65.95s         Capturing element debug description
+    t =    66.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    66.78s         Checking existence of `"Browse" Button`
+    t =    66.97s         Capturing element debug description
+    t =    67.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    67.71s         Checking existence of `"Browse" Button`
+    t =    67.94s         Capturing element debug description
+    t =    68.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    68.71s         Checking existence of `"Browse" Button`
+    t =    69.10s         Capturing element debug description
+    t =    69.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    69.70s         Checking existence of `"Browse" Button`
+    t =    70.09s         Capturing element debug description
+    t =    70.72s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    70.72s         Checking existence of `"Browse" Button`
+    t =    70.98s         Capturing element debug description
+    t =    71.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    71.71s         Checking existence of `"Browse" Button`
+    t =    71.99s         Capturing element debug description
+    t =    71.99s     Checking existence of `"Browse" Button`
+    t =    72.20s Collecting debug information to assist test failure triage
+    t =    72.20s     Requesting snapshot of accessibility hierarchy for app with pid 21360
+    t =    72.44s Waiting 6.0s for "Balcony garden guide, pdf" Cell to exist
+    t =    73.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    73.46s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    73.66s         Capturing element debug description
+    t =    74.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    74.48s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    74.68s         Capturing element debug description
+    t =    75.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    75.46s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    75.71s         Capturing element debug description
+    t =    76.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    76.44s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    76.59s         Capturing element debug description
+    t =    77.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    77.53s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    77.71s         Capturing element debug description
+    t =    78.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    78.44s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    78.58s         Capturing element debug description
+    t =    78.58s     Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    78.73s Collecting debug information to assist test failure triage
+    t =    78.73s     Requesting snapshot of accessibility hierarchy for app with pid 21360
+    t =    78.89s Waiting 4.0s for Any (First Match) to exist
+    t =    79.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    79.96s         Checking existence of `Any (First Match)`
+    t =    80.13s Tap Any (First Match)[0.50, 0.50]
+    t =    80.13s     Wait for com.megabyte0x.localpdf to idle
+    t =    80.13s     Find the Any (First Match)
+    t =    80.29s     Check for interrupting elements affecting "DOC.sidebar.item.On My iPad" Cell
+    t =    80.39s         Wait for com.apple.springboard to idle
+    t =    80.43s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    80.43s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    80.49s     Synthesize event
+    t =    80.52s         Find the "DOC.sidebar.item.On My iPad" Cell
+    t =    80.69s         Find the "DOC.sidebar.item.On My iPad" Cell
+    t =    80.85s         Find the "DOC.sidebar.item.On My iPad" Cell
+    t =    81.31s     Wait for com.megabyte0x.localpdf to idle
+    t =    81.31s Waiting 25.0s for "Balcony garden guide, pdf" Cell to exist
+    t =    82.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Balcony garden guide, pdf" Cell`
+    t =    82.35s         Checking existence of `"Balcony garden guide, pdf" Cell`
+    t =    88.57s Tap "Balcony garden guide, pdf" Cell
+    t =    88.57s     Wait for com.megabyte0x.localpdf to idle
+    t =    88.58s     Find the "Balcony garden guide, pdf" Cell
+    t =    88.83s     Check for interrupting elements affecting "Balcony garden guide, pdf" Cell
+    t =    88.96s         Wait for com.apple.springboard to idle
+    t =    89.00s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    89.00s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    89.01s     Synthesize event
+    t =    89.35s     Wait for com.megabyte0x.localpdf to idle
+    t =    93.37s Checking existence of `"Balcony garden guide, pdf" Cell`
+2026-12-31 09:21:19.496726+0000 StoreMedia-Runner[17050:55135] PICKED film-organize
+2026-12-31 09:21:39.507325+0000 StoreMedia-Runner[17050:55135] CUT organize ready
+    t =   119.80s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =   119.80s     Wait for com.megabyte0x.localpdf to idle
+    t =   119.81s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =   119.89s     Check for interrupting elements affecting "Local PDF" Application
+    t =   119.99s         Wait for com.apple.springboard to idle
+    t =   120.03s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   120.03s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   120.04s     Synthesize event
+    t =   120.96s     Wait for com.megabyte0x.localpdf to idle
+2026-12-31 09:21:51.063396+0000 StoreMedia-Runner[17050:55135] CUT organize end
+    t =   125.35s Tear Down
+Test Case '-[StoreMedia.StoreMedia testFilmOrganize]' passed (125.604 seconds).
+Test Case '-[StoreMedia.StoreMedia testScan]' started.
+    t =     0.00s Start Test at 2026-12-31 09:21:51.323
+    t =     0.03s Set Up
+    t =     0.03s Open com.megabyte0x.localpdf
+    t =     0.03s     Launch com.megabyte0x.localpdf
+    t =     0.04s         Terminate com.megabyte0x.localpdf:21360
+2026-12-31 09:21:52.008 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:21:52.009 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:21:52.014 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:21:52.420 xcodebuild[15175:50604] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 09:21:52.420 xcodebuild[15175:50604] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 09:21:52.434 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.37s         Setting up automation session
+    t =     6.71s         Wait for com.megabyte0x.localpdf to idle
+2026-12-31 09:22:02.357871+0000 StoreMedia-Runner[17050:55135] CUT scan home
+    t =    12.54s Tap Button (First Match)
+    t =    12.55s     Wait for com.megabyte0x.localpdf to idle
+    t =    12.55s     Find the Button (First Match)
+    t =    12.84s     Check for interrupting elements affecting "Scan, Paper to PDF" Button
+    t =    12.88s         Wait for com.apple.springboard to idle
+    t =    12.92s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    12.92s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    12.93s     Synthesize event
+    t =    13.23s     Wait for com.megabyte0x.localpdf to idle
+    t =    13.84s Waiting 15.0s for "Add pages" Button to exist
+    t =    14.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Add pages" Button`
+    t =    14.88s         Checking existence of `"Add pages" Button`
+    t =    16.70s Tap "Add pages" Button
+    t =    16.70s     Wait for com.megabyte0x.localpdf to idle
+    t =    16.71s     Find the "Add pages" Button
+    t =    16.77s     Check for interrupting elements affecting "Add pages" Button
+    t =    16.82s         Wait for com.apple.springboard to idle
+    t =    16.86s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    16.86s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    16.87s     Synthesize event
+    t =    17.22s     Wait for com.megabyte0x.localpdf to idle
+    t =    19.46s Tap "Import Photos" Button
+    t =    19.47s     Wait for com.megabyte0x.localpdf to idle
+    t =    19.47s     Find the "Import Photos" Button
+    t =    19.60s     Check for interrupting elements affecting "Import Photos" Button
+    t =    19.81s         Wait for com.apple.springboard to idle
+    t =    19.88s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    19.88s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    19.89s     Synthesize event
+    t =    20.26s     Wait for com.megabyte0x.localpdf to idle
+    t =    21.62s Waiting 60.0s for Image (First Match) to exist
+    t =    22.66s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    22.66s         Checking existence of `Image (First Match)`
+    t =    22.83s         Capturing element debug description
+    t =    23.65s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    23.65s         Checking existence of `Image (First Match)`
+    t =    24.48s         Capturing element debug description
+    t =    24.69s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    24.69s         Checking existence of `Image (First Match)`
+    t =    25.67s         Capturing element debug description
+    t =    26.63s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    26.63s         Checking existence of `Image (First Match)`
+    t =    26.89s         Capturing element debug description
+    t =    27.63s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    27.63s         Checking existence of `Image (First Match)`
+    t =    28.16s         Capturing element debug description
+    t =    28.68s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    28.68s         Checking existence of `Image (First Match)`
+    t =    31.08s         Capturing element debug description
+    t =    31.69s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    31.69s         Checking existence of `Image (First Match)`
+    t =    37.70s         Capturing element debug description
+    t =    38.63s     Checking `Expect predicate `existsNoRetry == 1` for object Image (First Match)`
+    t =    38.67s         Checking existence of `Image (First Match)`
+    t =    46.75s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =    48.62s Requesting snapshot of accessibility hierarchy for app with pid 28263
+2026-12-31 09:22:40.709352+0000 StoreMedia-Runner[17050:55135] CUT scan picker
+    t =    49.39s Tap Image (Element at index 2)[0.50, 0.50]
+    t =    49.39s     Wait for com.megabyte0x.localpdf to idle
+    t =    49.40s     Find the Image (Element at index 2)
+    t =    49.86s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    50.28s         Wait for com.apple.springboard to idle
+    t =    50.36s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    50.36s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    50.39s     Synthesize event
+    t =    50.42s         Find the "PXGGridLayout-Info" Image
+    t =    50.95s         Find the "PXGGridLayout-Info" Image
+    t =    51.47s         Find the "PXGGridLayout-Info" Image
+    t =    52.68s     Wait for com.megabyte0x.localpdf to idle
+    t =    53.49s Tap Image (Element at index 1)[0.50, 0.50]
+    t =    53.49s     Wait for com.megabyte0x.localpdf to idle
+    t =    53.50s     Find the Image (Element at index 1)
+    t =    53.89s     Check for interrupting elements affecting "PXGGridLayout-Info" Image
+    t =    54.25s         Wait for com.apple.springboard to idle
+    t =    54.31s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    54.32s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    54.34s     Synthesize event
+    t =    54.38s         Find the "PXGGridLayout-Info" Image
+    t =    54.80s         Find the "PXGGridLayout-Info" Image
+    t =    55.22s         Find the "PXGGridLayout-Info" Image
+    t =    55.85s     Wait for com.megabyte0x.localpdf to idle
+    t =    56.66s Tap Image (Element at index 0)[0.50, 0.50]
+    t =    56.66s     Wait for com.megabyte0x.localpdf to idle
+    t =    56.67s     Find the Image (Element at index 0)
+    t =    57.06s     Check for interrupting elements affecting "photo.on.rectangle" Image
+    t =    57.43s         Wait for com.apple.springboard to idle
+    t =    57.50s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    57.51s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    57.52s     Synthesize event
+    t =    57.57s         Find the "photo.on.rectangle" Image
+    t =    57.97s         Find the "photo.on.rectangle" Image
+    t =    58.26s         Find the "photo.on.rectangle" Image
+    t =    58.99s     Wait for com.megabyte0x.localpdf to idle
+    t =    60.47s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =    62.37s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =    62.78s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    63.24s Tap Target Application 'com.megabyte0x.localpdf'[0.00, 0.00] -> (994.0, 110.0)
+    t =    63.24s     Wait for com.megabyte0x.localpdf to idle
+    t =    63.25s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    63.54s     Check for interrupting elements affecting "Local PDF" Application
+    t =    63.84s         Wait for com.apple.springboard to idle
+    t =    63.90s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    63.90s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    63.92s     Synthesize event
+    t =    63.97s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    64.21s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    64.43s         Find the Target Application 'com.megabyte0x.localpdf'
+    t =    64.98s     Wait for com.megabyte0x.localpdf to idle
+    t =    64.99s Waiting 30.0s for "Page 1" StaticText to exist
+    t =    66.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    66.04s         Checking existence of `"Page 1" StaticText`
+    t =    66.39s         Capturing element debug description
+    t =    67.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    67.01s         Checking existence of `"Page 1" StaticText`
+    t =    67.33s         Capturing element debug description
+    t =    68.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    68.06s         Checking existence of `"Page 1" StaticText`
+    t =    68.47s         Capturing element debug description
+    t =    68.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    68.99s         Checking existence of `"Page 1" StaticText`
+    t =    69.28s         Capturing element debug description
+    t =    69.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    69.99s         Checking existence of `"Page 1" StaticText`
+    t =    70.44s         Capturing element debug description
+    t =    71.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    71.06s         Checking existence of `"Page 1" StaticText`
+    t =    71.39s         Capturing element debug description
+    t =    71.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    71.99s         Checking existence of `"Page 1" StaticText`
+    t =    72.30s         Capturing element debug description
+    t =    73.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    73.05s         Checking existence of `"Page 1" StaticText`
+    t =    73.51s         Capturing element debug description
+    t =    73.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    73.99s         Checking existence of `"Page 1" StaticText`
+    t =    74.36s         Capturing element debug description
+    t =    74.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    74.99s         Checking existence of `"Page 1" StaticText`
+    t =    75.28s         Capturing element debug description
+    t =    75.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    75.99s         Checking existence of `"Page 1" StaticText`
+    t =    76.28s         Capturing element debug description
+    t =    76.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    76.99s         Checking existence of `"Page 1" StaticText`
+    t =    77.24s         Capturing element debug description
+    t =    78.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    78.06s         Checking existence of `"Page 1" StaticText`
+    t =    78.35s         Capturing element debug description
+    t =    79.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    79.06s         Checking existence of `"Page 1" StaticText`
+    t =    79.34s         Capturing element debug description
+    t =    80.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    80.08s         Checking existence of `"Page 1" StaticText`
+    t =    80.31s         Capturing element debug description
+    t =    80.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    81.00s         Checking existence of `"Page 1" StaticText`
+    t =    81.26s         Capturing element debug description
+    t =    81.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    81.99s         Checking existence of `"Page 1" StaticText`
+    t =    82.38s         Capturing element debug description
+    t =    83.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    83.01s         Checking existence of `"Page 1" StaticText`
+    t =    83.35s         Capturing element debug description
+    t =    83.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    83.99s         Checking existence of `"Page 1" StaticText`
+    t =    84.38s         Capturing element debug description
+    t =    84.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    84.99s         Checking existence of `"Page 1" StaticText`
+    t =    85.32s         Capturing element debug description
+    t =    85.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    85.99s         Checking existence of `"Page 1" StaticText`
+    t =    86.33s         Capturing element debug description
+    t =    87.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    87.01s         Checking existence of `"Page 1" StaticText`
+    t =    87.36s         Capturing element debug description
+    t =    87.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    87.99s         Checking existence of `"Page 1" StaticText`
+    t =    88.61s         Capturing element debug description
+    t =    89.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    89.01s         Checking existence of `"Page 1" StaticText`
+    t =    89.38s         Capturing element debug description
+    t =    90.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    90.03s         Checking existence of `"Page 1" StaticText`
+    t =    90.33s         Capturing element debug description
+    t =    91.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    91.08s         Checking existence of `"Page 1" StaticText`
+    t =    91.58s         Capturing element debug description
+    t =    91.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    91.99s         Checking existence of `"Page 1" StaticText`
+    t =    92.49s         Capturing element debug description
+    t =    92.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    92.99s         Checking existence of `"Page 1" StaticText`
+    t =    93.31s         Capturing element debug description
+    t =    94.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    94.02s         Checking existence of `"Page 1" StaticText`
+    t =    94.62s         Capturing element debug description
+    t =    94.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =    94.99s         Checking existence of `"Page 1" StaticText`
+    t =    95.33s         Capturing element debug description
+    t =    95.33s     Checking existence of `"Page 1" StaticText`
+    t =    95.93s Collecting debug information to assist test failure triage
+    t =    95.93s     Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =    96.39s Checking existence of `"Add" Button`
+    t =    96.93s Find the "Add" Button
+    t =    97.80s Tap "Add" Button
+    t =    97.80s     Wait for com.megabyte0x.localpdf to idle
+    t =    97.81s     Find the "Add" Button
+    t =    98.52s     Check for interrupting elements affecting "Add" Button
+    t =    98.91s         Wait for com.apple.springboard to idle
+    t =    98.99s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    98.99s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =    99.01s     Synthesize event
+    t =    99.47s     Wait for com.megabyte0x.localpdf to idle
+    t =    99.56s Waiting 30.0s for "Page 1" StaticText to exist
+    t =   100.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =   100.65s         Checking existence of `"Page 1" StaticText`
+    t =   101.93s Ignoring failure to get hierarchy for remote element in process 29111 (Error getting main window kAXErrorInvalidUIElement)
+    t =   101.93s Ignoring failure to get hierarchy for remote element in process 29111 (Error getting main window kAXErrorInvalidUIElement)
+    t =   101.93s Ignoring failure to get hierarchy for remote element in process 29111 (Error getting main window kAXErrorInvalidUIElement)
+    t =   101.93s         Capturing element debug description
+    t =   102.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1" StaticText`
+    t =   102.56s         Checking existence of `"Page 1" StaticText`
+2026-12-31 09:23:36.973279+0000 StoreMedia-Runner[17050:55135] CUT scan pages
+    t =   105.97s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =   106.21s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =   106.28s Tap "Page 1" StaticText
+    t =   106.28s     Wait for com.megabyte0x.localpdf to idle
+    t =   106.29s     Find the "Page 1" StaticText
+    t =   106.35s     Check for interrupting elements affecting "Page 1" StaticText
+    t =   106.40s         Wait for com.apple.springboard to idle
+    t =   106.44s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   106.44s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   106.45s     Synthesize event
+    t =   106.76s     Wait for com.megabyte0x.localpdf to idle
+    t =   110.54s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =   110.71s Requesting snapshot of accessibility hierarchy for app with pid 28263
+2026-12-31 09:23:42.074322+0000 StoreMedia-Runner[17050:55135] CUT scan edit
+    t =   110.75s Checking existence of `"B&W" Button`
+    t =   110.80s Tap "B&W" Button
+    t =   110.80s     Wait for com.megabyte0x.localpdf to idle
+    t =   110.80s     Find the "B&W" Button
+    t =   110.83s     Check for interrupting elements affecting "B&W" Button
+    t =   110.87s         Wait for com.apple.springboard to idle
+    t =   110.92s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   110.92s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   110.93s     Synthesize event
+    t =   111.26s     Wait for com.megabyte0x.localpdf to idle
+2026-12-31 09:23:46.164684+0000 StoreMedia-Runner[17050:55135] CUT scan bw
+    t =   114.84s Tap Button (First Match)
+    t =   114.84s     Wait for com.megabyte0x.localpdf to idle
+    t =   114.85s     Find the Button (First Match)
+    t =   114.91s     Check for interrupting elements affecting "BackButton" Button
+    t =   114.97s         Wait for com.apple.springboard to idle
+    t =   115.03s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   115.03s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   115.04s     Synthesize event
+    t =   115.38s     Wait for com.megabyte0x.localpdf to idle
+    t =   118.21s Tap "Export PDF" Button
+    t =   118.21s     Wait for com.megabyte0x.localpdf to idle
+    t =   118.21s     Find the "Export PDF" Button
+    t =   118.29s     Check for interrupting elements affecting "Export PDF" Button
+    t =   118.37s         Wait for com.apple.springboard to idle
+    t =   118.40s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   118.40s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   118.41s     Synthesize event
+    t =   118.72s     Wait for com.megabyte0x.localpdf to idle
+    t =   120.05s Waiting 40.0s for "Save" Button to exist
+    t =   121.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   121.09s         Checking existence of `"Save" Button`
+    t =   121.83s         Capturing element debug description
+    t =   122.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   122.15s         Checking existence of `"Save" Button`
+    t =   122.56s         Capturing element debug description
+    t =   123.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   123.06s         Checking existence of `"Save" Button`
+    t =   123.25s         Capturing element debug description
+    t =   124.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   124.06s         Checking existence of `"Save" Button`
+    t =   124.29s         Capturing element debug description
+    t =   125.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   125.06s         Checking existence of `"Save" Button`
+    t =   125.81s         Capturing element debug description
+    t =   126.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   126.06s         Checking existence of `"Save" Button`
+    t =   126.92s         Capturing element debug description
+    t =   127.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   127.12s         Checking existence of `"Save" Button`
+    t =   127.53s         Capturing element debug description
+    t =   128.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   128.12s         Checking existence of `"Save" Button`
+    t =   128.75s         Capturing element debug description
+    t =   129.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   129.06s         Checking existence of `"Save" Button`
+    t =   129.33s         Capturing element debug description
+    t =   130.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Button`
+    t =   130.06s         Checking existence of `"Save" Button`
+2026-12-31 09:24:08.066574+0000 StoreMedia-Runner[17050:55135] SAVE scan sheet
+    t =   137.11s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =   138.29s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =   138.62s Tap "Save" Button
+    t =   138.62s     Wait for com.megabyte0x.localpdf to idle
+    t =   138.62s     Find the "Save" Button
+    t =   138.99s     Check for interrupting elements affecting "DOCPicker.actionButton" Button
+    t =   139.17s         Wait for com.apple.springboard to idle
+    t =   139.21s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   139.21s Ignoring failure to get hierarchy for remote element in process 21560 (Error getting main window kAXErrorServerNotFound)
+    t =   139.22s     Synthesize event
+    t =   139.58s     Wait for com.megabyte0x.localpdf to idle
+    t =   141.59s Checking existence of `"Replace" Button`
+    t =   149.65s Requesting snapshot of accessibility hierarchy for app with pid 28263
+    t =   149.84s Requesting snapshot of accessibility hierarchy for app with pid 28263
+2026-12-31 09:24:21.240291+0000 StoreMedia-Runner[17050:55135] CUT scan end
+    t =   149.92s Tear Down
+Test Case '-[StoreMedia.StoreMedia testScan]' passed (150.232 seconds).
+Test Suite 'StoreMedia' passed at 2026-12-31 09:24:21.554.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 361.825 (361.849) seconds
+Test Suite 'StoreMedia.xctest' passed at 2026-12-31 09:24:21.555.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 361.825 (361.849) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 09:24:21.556.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 361.825 (361.851) seconds
+2026-12-31 09:24:21.776 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:24:21.939 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:24:21.941 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:24:22.208 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:24:22.209 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:24:22.214 xcodebuild[15175:50604] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 09:24:22.690 xcodebuild[15175:50604] [MT] IDETestOperationsObserverDebug: 398.619 elapsed -- Testing started completed.
+2026-12-31 09:24:22.690 xcodebuild[15175:50604] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 09:24:22.690 xcodebuild[15175:50604] [MT] IDETestOperationsObserverDebug: 398.619 sec, +398.619 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_09-17-43-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
