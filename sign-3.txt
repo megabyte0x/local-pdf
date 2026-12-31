@@ -1,0 +1,187 @@
+Attributes: Application, 0x108e930c0, pid: 17250, label: 'Local PDF'
+Element subtree:
+ →Application, 0x108e930c0, pid: 17250, label: 'Local PDF'
+    Window (Main), 0x108e926c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108e92800, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108e92a80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108e92bc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x108e921c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108e92580, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108e92300, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108e92d00, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x108e90640, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Sign PDF'
+                    Button, 0x108e935c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                    StaticText, 0x108e93200, {{165.0, 73.7}, {72.0, 20.7}}, label: 'Sign PDF'
+                  Other, 0x108e93340, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x108e93480, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x108e93700, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x108e92940, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x108e93840, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x108e92e40, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x108e92440, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x108e93e80, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x108e93d40, {{0.0, -435.0}, {402.0, 724.0}}
+                                    Other, 0x108e92f80, {{0.0, -435.0}, {402.0, 1224.2}}, label: 'Local PDF - PDF Tools'
+                                      Other, 0x108e93c00, {{33.0, -392.0}, {336.0, 32.0}}, label: 'Sign PDF', value: 1
+                                        StaticText, 0x108e93980, {{33.0, -393.0}, {101.0, 33.0}}, label: 'Sign PDF', value: Sign PDF
+                                      Other, 0x108e93ac0, {{33.0, -352.9}, {336.0, 25.0}}
+                                        StaticText, 0x111bb2a80, {{33.0, -350.9}, {270.0, 22.0}}, label: 'Draw, type, or upload your signature.', value: Draw, type, or upl...
+                                      StaticText, 0x111bb2bc0, {{182.0, -264.8}, {37.0, 38.0}}, label: ''
+                                      Other, 0x111bb21c0, {{78.0, -215.8}, {246.0, 20.0}}
+                                        StaticText, 0x111bb0b40, {{78.0, -215.8}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ...
+                                      Other, 0x111bb2940, {{156.0, -187.8}, {90.0, 16.0}}
+                                        StaticText, 0x111bb2080, {{156.0, -188.8}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents
+                                      Other, 0x111bb1040, {{108.0, -172.7}, {187.0, 17.0}}
+                                        StaticText, 0x111bb0a00, {{108.0, -172.7}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l...
+                                      Button, 0x111bb0640, {{35.0, -302.9}, {332.0, 189.2}}, label: 'Choose File', value: Studio rental…gree...
+                                      Other, 0x111bb1400, {{45.0, -84.6}, {280.0, 21.0}}
+                                        StaticText, 0x111bb2440, {{45.0, -83.6}, {186.0, 20.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre...
+                                      Other, 0x111bb2d00, {{45.0, -60.6}, {280.0, 17.0}}
+                                        StaticText, 0x111bb1a40, {{45.0, -60.6}, {93.0, 17.0}}, label: '43.6 KB • 1 pages', value: 43.6 KB • 1 pages
+                                      Button, 0x111bb2580, {{341.0, -72.6}, {16.0, 17.0}}
+                                      Other, 0x111bb2300, {{17.0, 25.5}, {368.0, 615.6}}
+                                        Other, 0x111bb0140, {{17.0, 25.0}, {368.0, 613.0}}
+                                          Other, 0x111bb0f00, {{17.0, 25.0}, {388.0, 614.2}}
+                                            Other, 0x111bb1b80, {{17.0, 93.1}, {370.0, 478.0}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use., web dialog'
+                                              StaticText, 0x111bb3340, {{18.0, 95.1}, {65.0, 701.4}}, label: 'This modal allows the user to create a signature to add to a PDF document. The user can edit the name (which also serves as the alt text), and optionally save the signature for repeated use.'
+                                              Other, 0x111bb0000, {{34.0, 110.2}, {99.0, 20.0}}
+                                                StaticText, 0x111bb26c0, {{34.0, 111.2}, {100.0, 18.0}}, label: 'Add a signature', value: Add a signature
+                                              Other, 0x111bb1f40, {{18.0, 141.2}, {368.0, 33.1}}
+                                                Button, 0x111bb0dc0, {{18.0, 141.2}, {123.0, 33.1}}, label: 'Type', Selected
+                                                Button, 0x111bb1e00, {{140.0, 141.2}, {124.0, 33.1}}, label: 'Draw'
+                                                Button, 0x111bb1900, {{263.0, 141.2}, {124.0, 33.1}}, label: 'Image'
+                                              Other, 0x107c53ac0, {{34.0, 185.3}, {336.0, 221.4}}, label: 'Font: Color:, tab panel'
+                                                TextField, 0x107c51540, {{34.0, 185.3}, {336.0, 221.4}}, label: 'Type your signature', placeholderValue: 'Type your signature', value: Mira Lane, Keyboard Focused, Focused
+                                                Other, 0x107c51400, {{50.0, 198.3}, {27.0, 20.0}}, label: 'Font:'
+                                                  StaticText, 0x107c52d00, {{50.0, 200.3}, {27.0, 15.0}}, label: 'Font:', value: Font:
+                                                Other, 0x107c53980, {{84.0, 197.3}, {114.0, 21.0}}, label: 'Font:', value: Cursive (Default)
+                                                Other, 0x107c53d40, {{205.0, 198.3}, {33.0, 20.0}}, label: 'Color:'
+                                                  StaticText, 0x107c53700, {{205.0, 200.3}, {33.0, 15.0}}, label: 'Color:', value: Color:
+                                                ColorWell, 0x107c53840, {{245.0, 197.3}, {21.0, 21.0}}, label: 'Color:', value: very dark indigo
+                                              Other, 0x108ede080, {{34.0, 417.8}, {125.0, 21.0}}, label: 'Description (alt text)'
+                                                StaticText, 0x108ede1c0, {{34.0, 419.8}, {125.0, 17.0}}, label: 'Description (alt text)', value: Description (alt t...
+                                              TextField, 0x108ede300, {{34.0, 441.8}, {188.0, 33.1}}, label: 'Description (alt text)', value: Mira Lane
+                                              Button, 0x108ede440, {{237.0, 441.8}, {133.0, 33.1}}, label: 'Clear signature'
+                                              Switch, 0x108ede580, {{34.0, 485.9}, {336.0, 20.0}}, label: 'Save signature', value: 1
+                                              Other, 0x108ede6c0, {{54.0, 485.9}, {316.0, 20.0}}, label: 'Save signature'
+                                                StaticText, 0x108ede800, {{54.0, 486.9}, {90.0, 18.0}}, label: 'Save signature', value: Save signature
+                                              Button, 0x108ede940, {{221.0, 521.0}, {78.0, 33.1}}, label: 'Cancel'
+                                              Button, 0x108edea80, {{310.0, 521.0}, {61.0, 33.1}}, label: 'Add'
+                                      Other, 0x108edebc0, {{16.0, 657.1}, {289.0, 21.0}}
+                                        Switch, 0x108eded00, {{16.0, 657.1}, {289.0, 21.0}}, label: 'Flatten PDF (use the Save button below)', value: 0
+                                        StaticText, 0x108edee40, {{40.0, 657.1}, {265.0, 20.0}}, label: 'Flatten PDF (use the Save button below)', value: Flatten PDF (use t...
+                                      Button, 0x108edef80, {{16.0, 693.1}, {370.0, 49.0}}, label: 'Save & Download Signed PDF'
+                            Other, 0x108edf0c0, {{369.0, 116.0}, {30.0, 362.0}}, label: 'Vertical scroll bar, 4 pages', value: 64%
+                              Other, 0x108edf340, {{396.0, 242.7}, {3.0, 162.7}}
+                            Other, 0x108edf480, {{28.0, 445.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x108edf5c0, {{31.0, 472.0}, {340.0, 3.0}}
+                            Other, 0x108edf700, {{369.0, 116.0}, {30.0, 362.0}}, label: 'Vertical scroll bar, 4 pages', value: 64%
+                              Other, 0x108edfe80, {{396.0, 242.7}, {3.0, 162.7}}
+                            Other, 0x108edfd40, {{28.0, 445.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x108edfac0, {{31.0, 472.0}, {340.0, 3.0}}
+                  Toolbar, 0x108edfc00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x108edf840, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x108edf980, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x108edf200, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x108ee7480, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x108ee52c0, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x108ee7e80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108ee7980, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108ee5680, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108ee7840, {{0.0, 478.0}, {402.0, 396.0}}
+          Other, 0x108ee5180, {{0.0, 478.0}, {402.0, 68.0}}
+            Other, 0x108ee4c80, {{0.0, 478.0}, {402.0, 68.0}}
+              Toolbar, 0x108ee7ac0, {{0.0, 488.0}, {402.0, 48.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                Other, 0x108ee5a40, {{0.0, 488.0}, {402.0, 48.0}}
+                  Other, 0x108ee7340, {{16.0, 488.0}, {370.0, 48.0}}
+                    Other, 0x108ee5540, {{16.0, 488.0}, {370.0, 48.0}}
+                      Other, 0x108ee5900, {{16.0, 488.0}, {0.0, 0.0}}
+                        Other, 0x108ee7c00, {{16.0, 488.0}, {370.0, 48.0}}
+                          Other, 0x108ee7200, {{16.0, 488.0}, {50.0, 48.0}}
+                            Other, 0x108ee4b40, {{21.0, 493.0}, {40.0, 38.0}}
+                              Other, 0x108ee4780, {{21.0, 493.0}, {40.0, 38.0}}
+                                Button, 0x108ee7700, {{21.0, 493.0}, {40.0, 38.0}}, label: 'Previous', Disabled
+                          Other, 0x108ee5cc0, {{70.0, 488.0}, {50.0, 48.0}}
+                            Other, 0x108ee4dc0, {{75.0, 493.0}, {40.0, 38.0}}
+                              Other, 0x108ee5b80, {{75.0, 493.0}, {40.0, 38.0}}
+                                Button, 0x108ee4a00, {{75.0, 493.0}, {40.0, 38.0}}, label: 'Next'
+                          Other, 0x108ee48c0, {{336.0, 488.0}, {50.0, 48.0}}
+                            Other, 0x108ee6f80, {{341.0, 493.0}, {40.0, 38.0}}
+                              Other, 0x108ee5400, {{341.0, 493.0}, {40.0, 38.0}}
+                                Button, 0x108ee57c0, {{341.0, 493.0}, {40.0, 38.0}}, label: 'Done'
+          Other, 0x108ee4f00, {{0.0, 546.0}, {402.0, 328.0}}, identifier: 'inputView'
+    Window, 0x108ee5040, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x108ee7d40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x108ee4640, {{0.0, 478.0}, {402.0, 396.0}}
+          Other, 0x108ee75c0, {{0.0, 478.0}, {402.0, 68.0}}
+          Other, 0x111d7c000, {{0.0, 546.0}, {402.0, 44.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x111d7c140, {{0.0, 546.0}, {402.0, 44.0}}
+              Other, 0x111d7c280, {{0.0, 546.0}, {402.0, 44.0}}, identifier: 'CenterPageView'
+                Other, 0x111d7c3c0, {{0.0, -54.0}, {402.0, 1244.0}}
+                  ScrollView, 0x111d7c500, {{0.0, 546.0}, {402.0, 44.0}}
+                Other, 0x111d7c640, {{0.0, 546.0}, {402.0, 44.0}}
+                  Other, 0x111d7c780, {{0.0, 546.0}, {402.0, 44.0}}
+                    Other, 0x111d7c8c0, {{0.0, 546.0}, {402.0, 44.0}}, label: 'Typing Predictions'
+                      Other, 0x111d7ca00, {{0.0, 546.0}, {402.0, 44.0}}
+                        Other, 0x111d7cb40, {{0.0, 546.0}, {402.0, 44.0}}
+                          Button, 0x111d7cc80, {{0.0, 546.0}, {134.0, 44.0}}, label: '“M”'
+                          Button, 0x111d7cdc0, {{134.0, 546.0}, {134.0, 44.0}}, label: 'My'
+                          Button, 0x111d7cf00, {{268.0, 546.0}, {134.0, 44.0}}, label: 'Me'
+          Other, 0x111d7d040, {{0.0, 546.0}, {402.0, 329.0}}
+            Other, 0x111d7d180, {{0.0, 546.0}, {402.0, 329.0}}
+              Other, 0x111d7d2c0, {{0.0, 546.0}, {402.0, 329.0}}
+          Other, 0x111d7d400, {{0.0, 590.0}, {402.0, 226.0}}
+            Keyboard, 0x111d7d540, {{0.0, 590.0}, {402.0, 226.0}}
+              Other, 0x111d7d680, {{0.0, 590.0}, {402.0, 226.0}}
+                Other, 0x111d7d7c0, {{0.0, 590.0}, {402.0, 226.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x111d7d900, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x111d7da40, {{4.7, 597.0}, {39.3, 54.0}}, label: 'Q'
+                  Key, 0x111d7db80, {{44.0, 597.0}, {39.7, 54.0}}, label: 'W'
+                  Key, 0x111d7dcc0, {{83.7, 597.0}, {39.3, 54.0}}, label: 'E'
+                  Key, 0x111d7de00, {{123.0, 597.0}, {39.7, 54.0}}, label: 'R'
+                  Key, 0x111d7df40, {{162.7, 597.0}, {39.3, 54.0}}, label: 'T'
+                  Key, 0x111d7e080, {{202.0, 597.0}, {39.7, 54.0}}, label: 'Y'
+                  Key, 0x111d7e1c0, {{241.7, 597.0}, {39.3, 54.0}}, label: 'U'
+                  Key, 0x111d7e300, {{281.0, 597.0}, {39.7, 54.0}}, label: 'I'
+                  Key, 0x111d7e440, {{320.7, 597.0}, {39.3, 54.0}}, label: 'O'
+                  Key, 0x111d7e580, {{360.0, 597.0}, {39.7, 54.0}}, label: 'P'
+                  Key, 0x111d7e6c0, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x111d7e800, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x111d7e940, {{24.3, 651.0}, {39.3, 54.0}}, label: 'A'
+                  Key, 0x111d7ea80, {{63.7, 651.0}, {39.7, 54.0}}, label: 'S'
+                  Key, 0x111d7ebc0, {{103.3, 651.0}, {39.3, 54.0}}, label: 'D'
+                  Key, 0x111d7ed00, {{142.7, 651.0}, {39.7, 54.0}}, label: 'F'
+                  Key, 0x111d7ee40, {{182.3, 651.0}, {39.3, 54.0}}, label: 'G'
+                  Key, 0x111d7ef80, {{221.7, 651.0}, {39.7, 54.0}}, label: 'H'
+                  Key, 0x111d7f0c0, {{261.3, 651.0}, {39.3, 54.0}}, label: 'J'
+                  Key, 0x111d7f200, {{300.7, 651.0}, {39.7, 54.0}}, label: 'K'
+                  Key, 0x111d7f340, {{340.3, 651.0}, {39.3, 54.0}}, label: 'L'
+                  Key, 0x111d7f480, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Button, 0x111d7f5c0, {{4.7, 705.0}, {51.3, 54.0}}, identifier: 'shift', label: 'shift', Selected
+                  Key, 0x111d7f700, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x111d7f840, {{63.7, 705.0}, {39.7, 54.0}}, label: 'Z'
+                  Key, 0x111d7f980, {{103.3, 705.0}, {39.3, 54.0}}, label: 'X'
+                  Key, 0x111d7fac0, {{142.7, 705.0}, {39.7, 54.0}}, label: 'C'
+                  Key, 0x111d7fc00, {{182.3, 705.0}, {39.3, 54.0}}, label: 'V'
+                  Key, 0x111d7fd40, {{221.7, 705.0}, {39.7, 54.0}}, label: 'B'
+                  Key, 0x111d7fe80, {{261.3, 705.0}, {39.3, 54.0}}, label: 'N'
+                  Key, 0x111e04000, {{300.7, 705.0}, {39.7, 54.0}}, label: 'M'
+                  Key, 0x111e04140, {{0.0, 590.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x111e04280, {{348.0, 705.0}, {51.7, 54.0}}, identifier: 'delete', label: 'delete'
+                  Key, 0x111e043c0, {{4.7, 759.0}, {98.7, 54.0}}, identifier: 'more', label: 'numbers'
+                  Key, 0x111e04500, {{103.3, 759.0}, {197.3, 54.0}}, identifier: 'space', label: 'space'
+                  Button, 0x111e04640, {{300.7, 759.0}, {99.0, 54.0}}, identifier: 'Return', label: 'return'
+          Other, 0x111e04780, {{0.0, 590.0}, {402.0, 284.0}}
+            Button, 0x111e048c0, {{8.5, 805.7}, {68.1, 68.7}}, label: 'Emoji'
+              StaticText, 0x111e04a00, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x111e04b40, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x111e04c80, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x111e04dc0, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: 'Dictate'
+              StaticText, 0x111e04f00, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x108e930c0, pid: 17250, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x111e05040, pid: 17250, label: 'Local PDF'
+  }
