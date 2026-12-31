@@ -1,0 +1,343 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=B8ACB7AA-5D50-4A15-A0EB-C692FF5622D9 -derivedDataPath /tmp/dd -parallel-testing-enabled NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 07:48:37.769 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:49:12.775177+0000 StoreMedia-Runner[5282:22046] [Default] Running tests...
+2026-12-31 07:49:12.909400+0000 StoreMedia-Runner[5282:22046] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-31 07:49:31.907.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 07:49:31.915.
+Test Suite 'StoreMedia' started at 2026-12-31 07:49:31.915.
+Test Case '-[StoreMedia.StoreMedia testCompress]' started.
+    t =     0.02s Start Test at 2026-12-31 07:49:31.931
+objc[5282]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.sEj75f/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106a64310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.sEj75f/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106a98398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.04s Set Up
+    t =     1.04s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Mountain%20photo%20book.pdf
+    t =     1.05s     Launch com.megabyte0x.localpdf
+2026-12-31 07:49:34.289 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:49:34.289 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 07:49:34.514 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     8.15s         Setting up automation session
+    t =    14.94s         Wait for com.megabyte0x.localpdf to idle
+    t =    23.14s Waiting 8.0s for Any (First Match) to exist
+    t =    24.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.22s         Checking existence of `Any (First Match)`
+    t =    24.48s Tap Any (First Match)
+    t =    24.48s     Wait for com.megabyte0x.localpdf to idle
+    t =    24.49s     Find the Any (First Match)
+    t =    24.63s     Check for interrupting elements affecting "Compress" Button
+    t =    24.97s         Wait for com.apple.springboard to idle
+    t =    25.29s     Synthesize event
+    t =    25.87s     Wait for com.megabyte0x.localpdf to idle
+    t =    37.19s Requesting snapshot of accessibility hierarchy for app with pid 6036
+    t =    37.46s Requesting snapshot of accessibility hierarchy for app with pid 6036
+    t =    37.52s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    37.52s     Wait for com.megabyte0x.localpdf to idle
+    t =    37.53s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    37.58s     Check for interrupting elements affecting "Local PDF" Application
+    t =    37.64s         Wait for com.apple.springboard to idle
+    t =    37.69s     Synthesize event
+    t =    38.13s     Wait for com.megabyte0x.localpdf to idle
+    t =    41.09s Tear Down
+Test Case '-[StoreMedia.StoreMedia testCompress]' passed (41.722 seconds).
+Test Case '-[StoreMedia.StoreMedia testImages]' started.
+    t =     0.00s Start Test at 2026-12-31 07:50:13.654
+    t =     0.05s Set Up
+    t =     0.06s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =     0.06s     Launch com.megabyte0x.localpdf
+2026-12-31 07:50:13.737 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:50:13.737 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 07:50:13.881 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:50:14.185 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:50:14.186 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:50:14.220 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     3.18s         Setting up automation session
+    t =    11.01s         Wait for com.megabyte0x.localpdf to idle
+    t =    18.12s Waiting 8.0s for Any (First Match) to exist
+    t =    19.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.13s         Checking existence of `Any (First Match)`
+    t =    19.30s Tap Any (First Match)
+    t =    19.30s     Wait for com.megabyte0x.localpdf to idle
+    t =    19.31s     Find the Any (First Match)
+    t =    19.40s     Check for interrupting elements affecting "Convert to images" Button
+    t =    19.54s         Wait for com.apple.springboard to idle
+    t =    19.62s     Synthesize event
+    t =    19.97s     Wait for com.megabyte0x.localpdf to idle
+    t =    35.73s Requesting snapshot of accessibility hierarchy for app with pid 7428
+    t =    36.58s Requesting snapshot of accessibility hierarchy for app with pid 7428
+    t =    36.67s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    36.67s     Wait for com.megabyte0x.localpdf to idle
+    t =    36.68s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    36.73s     Check for interrupting elements affecting "Local PDF" Application
+    t =    36.80s         Wait for com.apple.springboard to idle
+    t =    36.85s     Synthesize event
+    t =    37.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    40.16s Tear Down
+Test Case '-[StoreMedia.StoreMedia testImages]' passed (40.430 seconds).
+Test Case '-[StoreMedia.StoreMedia testMerge]' started.
+    t =     0.00s Start Test at 2026-12-31 07:50:54.085
+    t =     0.06s Set Up
+    t =     0.06s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =     0.06s     Launch com.megabyte0x.localpdf
+2026-12-31 07:50:54.158 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:50:54.158 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 07:50:54.184 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:50:54.392 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:50:54.392 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:50:54.405 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.50s         Setting up automation session
+    t =     9.17s         Wait for com.megabyte0x.localpdf to idle
+    t =    15.76s Waiting 8.0s for Any (First Match) to exist
+    t =    16.77s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.77s         Checking existence of `Any (First Match)`
+    t =    16.94s Tap Any (First Match)
+    t =    16.94s     Wait for com.megabyte0x.localpdf to idle
+    t =    16.94s     Find the Any (First Match)
+    t =    17.05s     Check for interrupting elements affecting "Merge with another PDF" Button
+    t =    17.16s         Wait for com.apple.springboard to idle
+    t =    17.24s     Synthesize event
+    t =    17.56s     Wait for com.megabyte0x.localpdf to idle
+    t =    28.51s Requesting snapshot of accessibility hierarchy for app with pid 8447
+    t =    28.81s Requesting snapshot of accessibility hierarchy for app with pid 8447
+    t =    28.88s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    28.88s     Wait for com.megabyte0x.localpdf to idle
+    t =    28.88s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    28.92s     Check for interrupting elements affecting "Local PDF" Application
+    t =    28.99s         Wait for com.apple.springboard to idle
+    t =    29.03s     Synthesize event
+    t =    29.46s     Wait for com.megabyte0x.localpdf to idle
+    t =    32.27s Tear Down
+Test Case '-[StoreMedia.StoreMedia testMerge]' passed (32.504 seconds).
+Test Case '-[StoreMedia.StoreMedia testOCR]' started.
+    t =     0.00s Start Test at 2026-12-31 07:51:26.589
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Scanned%20notes.pdf
+    t =     0.04s     Launch com.megabyte0x.localpdf
+2026-12-31 07:51:26.644 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:51:26.644 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 07:51:26.668 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:51:26.890 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:51:26.890 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:51:26.891 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.16s         Setting up automation session
+    t =     8.72s         Wait for com.megabyte0x.localpdf to idle
+    t =    16.22s Waiting 8.0s for Any (First Match) to exist
+    t =    17.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.29s         Checking existence of `Any (First Match)`
+    t =    17.87s         Capturing element debug description
+    t =    18.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.29s         Checking existence of `Any (First Match)`
+    t =    18.53s         Capturing element debug description
+    t =    19.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.25s         Checking existence of `Any (First Match)`
+    t =    19.54s         Capturing element debug description
+    t =    20.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.25s         Checking existence of `Any (First Match)`
+    t =    20.46s         Capturing element debug description
+    t =    21.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.28s         Checking existence of `Any (First Match)`
+    t =    21.47s         Capturing element debug description
+    t =    22.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.30s         Checking existence of `Any (First Match)`
+    t =    22.47s         Capturing element debug description
+    t =    23.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.28s         Checking existence of `Any (First Match)`
+    t =    23.45s         Capturing element debug description
+    t =    24.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.23s         Checking existence of `Any (First Match)`
+    t =    24.50s         Capturing element debug description
+    t =    24.50s     Checking existence of `Any (First Match)`
+    t =    24.79s Collecting debug information to assist test failure triage
+    t =    24.79s     Requesting snapshot of accessibility hierarchy for app with pid 9173
+2026-12-31 07:51:51.537564+0000 StoreMedia-Runner[5282:22046] MISSING Make text searchable, Pro
+    t =    34.63s Requesting snapshot of accessibility hierarchy for app with pid 9173
+    t =    35.14s Requesting snapshot of accessibility hierarchy for app with pid 9173
+    t =    35.27s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    35.27s     Wait for com.megabyte0x.localpdf to idle
+    t =    35.27s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    35.33s     Check for interrupting elements affecting "Local PDF" Application
+    t =    35.42s         Wait for com.apple.springboard to idle
+    t =    35.48s     Synthesize event
+    t =    35.93s     Wait for com.megabyte0x.localpdf to idle
+    t =    39.12s Tear Down
+Test Case '-[StoreMedia.StoreMedia testOCR]' passed (39.425 seconds).
+Test Case '-[StoreMedia.StoreMedia testReader]' started.
+    t =     0.00s Start Test at 2026-12-31 07:52:06.015
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Balcony%20garden%20guide.pdf
+    t =     0.05s     Launch com.megabyte0x.localpdf
+2026-12-31 07:52:06.092 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:52:06.093 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 07:52:06.194 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:07.871 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:07.880 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:07.881 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.09s         Setting up automation session
+    t =     8.28s         Wait for com.megabyte0x.localpdf to idle
+    t =    15.31s Requesting snapshot of accessibility hierarchy for app with pid 10683
+    t =    15.76s Requesting snapshot of accessibility hierarchy for app with pid 10683
+    t =    15.85s Swipe down Target Application 'com.megabyte0x.localpdf'
+    t =    15.85s     Wait for com.megabyte0x.localpdf to idle
+    t =    15.86s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    15.91s     Check for interrupting elements affecting "Local PDF" Application
+    t =    15.97s         Wait for com.apple.springboard to idle
+    t =    16.01s     Synthesize event
+    t =    16.41s     Wait for com.megabyte0x.localpdf to idle
+    t =    19.41s Tear Down
+Test Case '-[StoreMedia.StoreMedia testReader]' passed (19.689 seconds).
+Test Case '-[StoreMedia.StoreMedia testScan]' started.
+    t =     0.00s Start Test at 2026-12-31 07:52:25.704
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf
+    t =     0.04s     Launch com.megabyte0x.localpdf
+    t =     0.04s         Terminate com.megabyte0x.localpdf:10683
+2026-12-31 07:52:25.864 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:25.865 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:25.888 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:26.856 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:52:26.856 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 07:52:26.871 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     2.08s         Setting up automation session
+    t =     7.96s         Wait for com.megabyte0x.localpdf to idle
+    t =    12.55s Waiting 3.0s for Any (First Match) to exist
+    t =    13.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.59s         Checking existence of `Any (First Match)`
+    t =    13.78s Tap Any (First Match)
+    t =    13.79s     Wait for com.megabyte0x.localpdf to idle
+    t =    13.79s     Find the Any (First Match)
+    t =    13.89s     Check for interrupting elements affecting "Scan, Paper to PDF" Button
+    t =    13.95s         Wait for com.apple.springboard to idle
+    t =    14.02s     Synthesize event
+    t =    14.34s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.43s Requesting snapshot of accessibility hierarchy for app with pid 11678
+    t =    17.65s Requesting snapshot of accessibility hierarchy for app with pid 11678
+    t =    17.73s Waiting 8.0s for Any (First Match) to exist
+    t =    18.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.79s         Checking existence of `Any (First Match)`
+    t =    18.86s Tap Any (First Match)
+    t =    18.86s     Wait for com.megabyte0x.localpdf to idle
+    t =    18.86s     Find the Any (First Match)
+    t =    18.92s     Check for interrupting elements affecting "Add pages" Button
+    t =    18.99s         Wait for com.apple.springboard to idle
+    t =    19.06s     Synthesize event
+    t =    19.41s     Wait for com.megabyte0x.localpdf to idle
+    t =    21.40s Waiting 8.0s for Any (First Match) to exist
+    t =    22.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.48s         Checking existence of `Any (First Match)`
+    t =    22.61s Tap Any (First Match)
+    t =    22.61s     Wait for com.megabyte0x.localpdf to idle
+    t =    22.63s     Find the Any (First Match)
+    t =    22.76s     Check for interrupting elements affecting "Import Photos" Button
+    t =    22.82s         Wait for com.apple.springboard to idle
+    t =    22.88s     Synthesize event
+    t =    23.19s     Wait for com.megabyte0x.localpdf to idle
+    t =    29.82s Requesting snapshot of accessibility hierarchy for app with pid 11678
+    t =    30.24s Requesting snapshot of accessibility hierarchy for app with pid 11678
+    t =    30.47s Tear Down
+Test Case '-[StoreMedia.StoreMedia testScan]' passed (30.725 seconds).
+Test Case '-[StoreMedia.StoreMedia testSign]' started.
+    t =     0.00s Start Test at 2026-12-31 07:52:56.429
+    t =     0.08s Set Up
+    t =     0.09s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =     0.09s     Launch com.megabyte0x.localpdf
+2026-12-31 07:52:56.593 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:52:56.593 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 07:52:56.637 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:56.840 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:56.841 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:52:56.845 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.52s         Setting up automation session
+    t =     7.78s         Wait for com.megabyte0x.localpdf to idle
+    t =    15.07s Waiting 8.0s for Any (First Match) to exist
+    t =    16.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.14s         Checking existence of `Any (First Match)`
+    t =    16.29s Tap Any (First Match)
+    t =    16.29s     Wait for com.megabyte0x.localpdf to idle
+    t =    16.30s     Find the Any (First Match)
+    t =    16.40s     Check for interrupting elements affecting "Sign" Button
+    t =    16.58s         Wait for com.apple.springboard to idle
+    t =    16.67s     Synthesize event
+    t =    17.00s     Wait for com.megabyte0x.localpdf to idle
+    t =    32.80s Requesting snapshot of accessibility hierarchy for app with pid 12451
+    t =    33.10s Requesting snapshot of accessibility hierarchy for app with pid 12451
+    t =    33.16s Swipe up Target Application 'com.megabyte0x.localpdf'
+    t =    33.16s     Wait for com.megabyte0x.localpdf to idle
+    t =    33.17s     Find the Target Application 'com.megabyte0x.localpdf'
+    t =    33.21s     Check for interrupting elements affecting "Local PDF" Application
+    t =    33.25s         Wait for com.apple.springboard to idle
+    t =    33.31s     Synthesize event
+    t =    33.75s     Wait for com.megabyte0x.localpdf to idle
+    t =    36.61s Tear Down
+Test Case '-[StoreMedia.StoreMedia testSign]' passed (36.925 seconds).
+Test Case '-[StoreMedia.StoreMedia testTabs]' started.
+    t =     0.00s Start Test at 2026-12-31 07:53:33.355
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf
+    t =     0.05s     Launch com.megabyte0x.localpdf
+    t =     0.05s         Terminate com.megabyte0x.localpdf:12451
+2026-12-31 07:53:33.717 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:53:33.719 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:53:33.738 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:53:34.445 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 07:53:34.445 xcodebuild[4191:18721] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 07:53:34.489 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.31s         Setting up automation session
+    t =     8.39s         Wait for com.megabyte0x.localpdf to idle
+    t =    14.37s Requesting snapshot of accessibility hierarchy for app with pid 14271
+    t =    14.63s Requesting snapshot of accessibility hierarchy for app with pid 14271
+    t =    14.68s Waiting 8.0s for Any (First Match) to exist
+    t =    15.70s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.70s         Checking existence of `Any (First Match)`
+    t =    15.74s Tap Any (First Match)
+    t =    15.74s     Wait for com.megabyte0x.localpdf to idle
+    t =    15.75s     Find the Any (First Match)
+    t =    15.81s     Check for interrupting elements affecting "Tools" Button
+    t =    15.86s         Wait for com.apple.springboard to idle
+    t =    15.92s     Synthesize event
+    t =    16.30s     Wait for com.megabyte0x.localpdf to idle
+    t =    20.73s Requesting snapshot of accessibility hierarchy for app with pid 14271
+    t =    25.25s Requesting snapshot of accessibility hierarchy for app with pid 14271
+    t =    25.96s Waiting 8.0s for Any (First Match) to exist
+    t =    26.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.99s         Checking existence of `Any (First Match)`
+    t =    27.04s Tap Any (First Match)
+    t =    27.04s     Wait for com.megabyte0x.localpdf to idle
+    t =    27.05s     Find the Any (First Match)
+    t =    27.13s     Check for interrupting elements affecting "Settings" Button
+    t =    27.57s         Wait for com.apple.springboard to idle
+    t =    27.76s Ignoring failure to get hierarchy for remote element in process 14356 (Error getting main window kAXErrorServerNotFound)
+    t =    27.77s Ignoring failure to get hierarchy for remote element in process 14356 (Error getting main window kAXErrorServerNotFound)
+    t =    27.84s     Synthesize event
+    t =    28.24s     Wait for com.megabyte0x.localpdf to idle
+    t =    32.48s Requesting snapshot of accessibility hierarchy for app with pid 14271
+    t =    33.01s Requesting snapshot of accessibility hierarchy for app with pid 14271
+    t =    33.09s Tear Down
+Test Case '-[StoreMedia.StoreMedia testTabs]' passed (33.371 seconds).
+Test Suite 'StoreMedia' passed at 2026-12-31 07:54:06.726.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 274.790 (274.812) seconds
+Test Suite 'StoreMedia.xctest' passed at 2026-12-31 07:54:06.736.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 274.790 (274.821) seconds
+Test Suite 'All tests' passed at 2026-12-31 07:54:06.737.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 274.790 (274.830) seconds
+2026-12-31 07:54:07.003 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:54:07.021 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:54:07.028 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:54:07.421 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:54:07.422 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:54:07.425 xcodebuild[4191:18721] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 07:54:07.943 xcodebuild[4191:18721] [MT] IDETestOperationsObserverDebug: 332.436 elapsed -- Testing started completed.
+2026-12-31 07:54:07.943 xcodebuild[4191:18721] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 07:54:07.943 xcodebuild[4191:18721] [MT] IDETestOperationsObserverDebug: 332.437 sec, +332.436 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_07-48-34-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

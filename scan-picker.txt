@@ -1,0 +1,85 @@
+Attributes: Application, 0x10a462580, pid: 11678, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10a462580, pid: 11678, label: 'Local PDF'
+    Window (Main), 0x10a460f00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a461f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a462a80, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a461b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10a4612c0, {{-1032.0, -1376.0}, {3096.0, 4128.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+          Other, 0x10a4617c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10a461a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10a4626c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10a461e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x10a461400, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Scan document'
+                    Button, 0x10a4608c0, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Local PDF'
+                    Button, 0x10a4621c0, {{836.0, 36.0}, {54.5, 36.0}}, label: 'Edit', Disabled
+                    Button, 0x10a460780, {{910.5, 36.0}, {107.5, 36.0}}, label: 'Add pages'
+                    StaticText, 0x10a460500, {{453.5, 97.5}, {124.5, 21.0}}, label: 'Scan document'
+                  Other, 0x10a460640, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10a460280, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Table, 0x10a4603c0, {{0.0, 0.0}, {1032.0, 1376.0}}, label: 'Empty list'
+                        Other, 0x10a460dc0, {{0.0, 175.0}, {1032.0, 30.0}}
+                          StaticText, 0x10a462940, {{0.0, 175.0}, {1032.0, 30.0}}, label: 'Scan with the camera or import photos. Tap a page to crop, rotate, or change its color.'
+                        Other, 0x10a461900, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x10a460c80, {{1026.0, 1220.0}, {3.0, 123.0}}
+                        Other, 0x10a460000, {{30.0, 1343.0}, {972.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                          Other, 0x10a460a00, {{33.0, 1370.0}, {966.0, 3.0}}
+                        Other, 0x10a461180, {{20.0, 175.0}, {992.0, 30.0}}, label: 'Scan with the camera or import photos. Tap a page to crop, rotate, or change its color.'
+                  Toolbar, 0x10a461540, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10a462080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10a461cc0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                        Other, 0x10a462bc0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                          Other, 0x10a461040, {{0.0, 32.0}, {0.0, 0.0}}
+                            Other, 0x10a461680, {{900.5, 1312.0}, {121.5, 44.0}}
+                              Other, 0x10a462300, {{900.5, 1312.0}, {121.5, 44.0}}
+                                Other, 0x10a462d00, {{904.5, 1316.0}, {113.5, 36.0}}
+                                  Other, 0x10a462800, {{904.5, 1316.0}, {113.5, 36.0}}
+                                    Button, 0x10a462e40, {{904.5, 1316.0}, {113.5, 36.0}}, label: 'Export PDF', Disabled
+            Other, 0x10a462440, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10a460140, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x10a460b40, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x106e6bc00, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x106e6be80, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x106e6b980, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x106e6bac0, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x10a923ac0, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+      Other, 0x10a923980, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a923700, {{-1032.0, -1376.0}, {3096.0, 4128.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Other, 0x10a920140, {{66.0, 358.0}, {900.0, 660.0}}
+          Image, 0x10a9235c0, {{-84.0, 208.0}, {1200.0, 960.0}}
+          Other, 0x10a923840, {{66.0, 358.0}, {900.0, 660.0}}
+            Other, 0x10a923d40, {{66.0, 358.0}, {900.0, 660.0}}
+              Other, 0x10a923e80, {{66.0, 358.0}, {900.0, 660.0}}
+                Other, 0x10a923200, {{66.0, 358.0}, {900.0, 660.0}}
+                  Other, 0x10a923c00, {{66.0, 358.0}, {900.0, 660.0}}
+                    Other, 0x10a923480, {{66.0, 358.0}, {900.0, 660.0}}
+                      Other, 0x10a923340, {{66.0, 358.0}, {900.0, 660.0}}
+                        NavigationBar, 0x10aacea80, {{66.0, 368.0}, {900.0, 54.0}}, identifier: 'PUPickerUnavailableView'
+                          Button, 0x10aace940, {{80.0, 372.0}, {36.0, 36.0}}, label: 'Cancel'
+                        Other, 0x10aacde00, {{66.0, 358.0}, {900.0, 660.0}}
+                          Other, 0x10aace1c0, {{66.0, 358.0}, {900.0, 660.0}}
+                            Other, 0x109c6b980, {{66.0, 358.0}, {900.0, 660.0}}
+                              Other, 0x109c6b700, {{66.0, 358.0}, {900.0, 660.0}}
+                                Other, 0x109c6a940, {{66.0, 358.0}, {900.0, 660.0}}
+                                  ActivityIndicator, 0x109c6a800, {{500.0, 691.0}, {32.0, 32.0}}, label: 'In progress', value: 1
+                                  StaticText, 0x109c69e00, {{482.5, 731.0}, {67.0, 18.0}}, label: 'Loading…'
+                              Other, 0x109c68f00, {{66.0, 358.0}, {900.0, 660.0}}
+                                Other, 0x109c68a00, {{66.0, 358.0}, {900.0, 660.0}}
+                                  ActivityIndicator, 0x109c69f40, {{500.0, 691.0}, {32.0, 32.0}}, label: 'In progress', value: 1
+                                  StaticText, 0x109c6b840, {{482.5, 731.0}, {67.0, 18.0}}, label: 'Loading…'
+                        Toolbar, 0x109c69180, {{66.0, 358.0}, {900.0, 660.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                          Other, 0x109c6bc00, {{66.0, 358.0}, {900.0, 660.0}}
+                    Toolbar, 0x109c69900, {{66.0, 358.0}, {900.0, 660.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                      Other, 0x109c69680, {{66.0, 358.0}, {900.0, 660.0}}
+                Other, 0x109c69cc0, {{66.0, 358.0}, {900.0, 660.0}}
+                  Other, 0x109c6be80, {{66.0, 358.0}, {900.0, 660.0}}
+    Window, 0x109c6bac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x109c697c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x109c6a080, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10a462580, pid: 11678, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x109c6abc0, pid: 11678, label: 'Local PDF'
+  }

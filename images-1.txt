@@ -1,0 +1,86 @@
+Attributes: Application, 0x109c69cc0, pid: 7428, label: 'Local PDF'
+Element subtree:
+ →Application, 0x109c69cc0, pid: 7428, label: 'Local PDF'
+    Window (Main), 0x109c69f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x109c6bc00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x109c6bd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x109c68f00, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x109c68a00, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x109c6bac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x109c6be80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x109c6a080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x109c69180, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'PDF to images'
+                    Button, 0x109c69680, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Balcony garden guide.pdf'
+                    StaticText, 0x109c69900, {{458.5, 97.5}, {114.5, 21.0}}, label: 'PDF to images'
+                  Other, 0x109c697c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x109c6a300, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x109c69e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x109c6b5c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x109c6b980, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x109c6a940, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x109c6a800, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x109c6aa80, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x109c6abc0, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                    Other, 0x109c6ae40, {{0.0, 0.0}, {1032.0, 1216.0}}, label: 'PDF to images', Focused
+                                      Other, 0x109c6b700, {{148.0, 0.0}, {736.0, 653.0}}, label: 'main', Focused
+                                        Switch, 0x109c6b840, {{164.0, 16.0}, {81.0, 44.0}}, label: 'Convert', value: 1, Focused
+                                        Switch, 0x109c6b200, {{251.0, 16.0}, {122.0, 44.0}}, label: 'Saved images', value: 0, Focused
+                                        Other, 0x109c6b480, {{164.0, 72.0}, {704.0, 565.0}}, label: 'form', Focused
+                                          Other, 0x109c6b0c0, {{181.0, 89.0}, {670.0, 70.0}}, Focused
+                                            StaticText, 0x109c6b340, {{181.0, 89.0}, {98.0, 20.0}}, label: 'Choose PDFs', value: Choose PDFs, Focused
+                                            Button, 0x109c6ad00, {{181.0, 114.0}, {670.0, 45.0}}, label: 'Choose PDFs', value: no files selected, Focused
+                                          Other, 0x109c6af80, {{181.0, 187.0}, {670.0, 24.0}}, Focused
+                                            StaticText, 0x109c69040, {{181.0, 188.0}, {244.0, 21.0}}, label: 'Using the PDF open in the reader.', value: Using the PDF open..., Focused
+                                          Other, 0x109c6a6c0, {{181.0, 239.0}, {330.0, 66.0}}, Focused
+                                            StaticText, 0x109c6a440, {{181.0, 239.0}, {52.0, 21.0}}, label: 'Format', value: Format, Focused
+                                            Other, 0x109c69a40, {{181.0, 264.0}, {330.0, 41.0}}, label: 'Format', value: JPG / JPEG, Focused
+                                              Other, 0x106e6be80, {{0.0, 0.0}, {0.0, 0.0}}, Focused
+                                          Other, 0x106e6bc00, {{521.0, 239.0}, {331.0, 66.0}}, Focused
+                                            StaticText, 0x106e6b980, {{521.0, 239.0}, {149.0, 21.0}}, label: 'Compression quality', value: Compression quality, Focused
+                                            Other, 0x106e6bac0, {{521.0, 264.0}, {331.0, 41.0}}, label: 'Compression quality', value: High, Focused
+                                              Other, 0x106e69400, {{0.0, 0.0}, {0.0, 0.0}}, Focused
+                                          Other, 0x10a460000, {{181.0, 314.0}, {330.0, 66.0}}, Focused
+                                            StaticText, 0x10a460140, {{181.0, 314.0}, {76.0, 21.0}}, label: 'Resolution', value: Resolution, Focused
+                                            Other, 0x10a460280, {{181.0, 340.0}, {330.0, 41.0}}, label: 'Resolution', value: 300 DPI, Focused
+                                              Other, 0x10a4603c0, {{0.0, 0.0}, {0.0, 0.0}}, Focused
+                                          Other, 0x10a460500, {{521.0, 314.0}, {331.0, 66.0}}, Focused
+                                            StaticText, 0x10a460640, {{521.0, 314.0}, {49.0, 21.0}}, label: 'Layout', value: Layout, Focused
+                                            Other, 0x10a460780, {{521.0, 340.0}, {331.0, 41.0}}, label: 'Layout', value: One image per page, Focused
+                                              Other, 0x10a4608c0, {{0.0, 0.0}, {0.0, 0.0}}, Focused
+                                          Other, 0x10a460a00, {{181.0, 390.0}, {330.0, 66.0}}, Focused
+                                            StaticText, 0x10a460b40, {{181.0, 390.0}, {83.0, 21.0}}, label: 'Image style', value: Image style, Focused
+                                            Other, 0x10a460c80, {{181.0, 416.0}, {330.0, 40.0}}, label: 'Image style', value: Original, Focused
+                                              Other, 0x10a460dc0, {{0.0, 0.0}, {0.0, 0.0}}, Focused
+                                          Other, 0x10a460f00, {{181.0, 468.0}, {670.0, 96.0}}, Focused
+                                            StaticText, 0x10a461040, {{181.0, 468.0}, {45.0, 21.0}}, label: 'Pages', value: Pages, Focused
+                                            TextField, 0x10a461180, {{181.0, 494.0}, {670.0, 45.0}}, label: 'Pages Leave blank for all pages. Use the same range for each PDF in a batch.', placeholderValue: '1, 3–5', value: 1, 3–5, Focused
+                                            StaticText, 0x10a4612c0, {{181.0, 544.0}, {436.0, 18.0}}, label: 'Leave blank for all pages. Use the same range for each PDF in a batch.', value: Leave blank for al..., Focused
+                                          Button, 0x10a461400, {{181.0, 575.0}, {670.0, 45.0}}, label: 'Convert to images', Focused
+                            Other, 0x10a461540, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10a461680, {{1026.0, 1346.0}, {3.0, 7.0}}
+                            Other, 0x10a4617c0, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10a461900, {{1022.0, 1350.0}, {7.0, 3.0}}
+                            Other, 0x10a461a40, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10a461b80, {{1026.0, 1346.0}, {3.0, 7.0}}
+                            Other, 0x10a461cc0, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10a461e00, {{1022.0, 1350.0}, {7.0, 3.0}}
+                  Toolbar, 0x10a461f40, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10a462080, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10a4621c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10a462300, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x10a462440, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x10a462580, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x10a4626c0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x10a462800, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x10a462940, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x10a462a80, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x10a462bc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10a462d00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10a462e40, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x109c69cc0, pid: 7428, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10a462f80, pid: 7428, label: 'Local PDF'
+  }

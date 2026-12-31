@@ -1,0 +1,54 @@
+Attributes: Application, 0x10aacc780, pid: 11678, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10aacc780, pid: 11678, label: 'Local PDF'
+    Window (Main), 0x10aacc3c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10aacc500, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10aacc140, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10aacc280, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10aacc000, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10aacdcc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10aacdf40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10aace080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x10aace300, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Scan document'
+                    Button, 0x10aace440, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Local PDF'
+                    Button, 0x10aace580, {{836.0, 36.0}, {54.5, 36.0}}, label: 'Edit', Disabled
+                    Button, 0x10aace6c0, {{910.5, 36.0}, {107.5, 36.0}}, label: 'Add pages'
+                    StaticText, 0x10aacee40, {{453.5, 97.5}, {124.5, 21.0}}, label: 'Scan document'
+                  Other, 0x10aacef80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10aacd900, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Table, 0x10aacda40, {{0.0, 0.0}, {1032.0, 1376.0}}, label: 'Empty list'
+                        Other, 0x10aaccdc0, {{0.0, 175.0}, {1032.0, 30.0}}
+                          StaticText, 0x10aaccf00, {{0.0, 175.0}, {1032.0, 30.0}}, label: 'Scan with the camera or import photos. Tap a page to crop, rotate, or change its color.'
+                        Other, 0x10aacd040, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x10aacd540, {{1026.0, 1220.0}, {3.0, 123.0}}
+                        Other, 0x10aacd680, {{30.0, 1343.0}, {972.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                          Other, 0x10aacd180, {{33.0, 1370.0}, {966.0, 3.0}}
+                        Other, 0x10aacd2c0, {{20.0, 175.0}, {992.0, 30.0}}, label: 'Scan with the camera or import photos. Tap a page to crop, rotate, or change its color.'
+                  Toolbar, 0x10aacd400, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10aaccb40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10aaccc80, {{0.0, 32.0}, {1032.0, 1344.0}}
+                        Other, 0x10aacc8c0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                          Other, 0x10aacca00, {{0.0, 32.0}, {0.0, 0.0}}
+                            Other, 0x10aacc640, {{900.5, 1312.0}, {121.5, 44.0}}
+                              Other, 0x10aacf0c0, {{900.5, 1312.0}, {121.5, 44.0}}
+                                Other, 0x10aacf200, {{904.5, 1316.0}, {113.5, 36.0}}
+                                  Other, 0x10aacf340, {{904.5, 1316.0}, {113.5, 36.0}}
+                                    Button, 0x10aacf840, {{904.5, 1316.0}, {113.5, 36.0}}, label: 'Export PDF', Disabled
+            Other, 0x10aacf980, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10aacfac0, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x10aacfc00, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x10aacfd40, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x10aacfe80, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x10aacf700, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x10aacf480, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x10aacf5c0, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x10aace800, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10aaced00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10aacebc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10aacc780, pid: 11678, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10aacea80, pid: 11678, label: 'Local PDF'
+  }

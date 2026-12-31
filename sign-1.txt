@@ -1,0 +1,47 @@
+Attributes: Application, 0x10aace580, pid: 12451, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10aace580, pid: 12451, label: 'Local PDF'
+    Window (Main), 0x10aace440, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10aacd180, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10aacd2c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10aacca00, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10aacc640, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10aacef80, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10aacd900, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10aacf340, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x10aacd680, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Sign PDF'
+                    Button, 0x10aacd040, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                    StaticText, 0x10aacd540, {{480.0, 97.5}, {72.0, 21.0}}, label: 'Sign PDF'
+                  Other, 0x10aaccdc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10aaccf00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10aace300, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x10aacee40, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x10aace6c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            Other, 0x10aacc500, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10aacf840, {{1026.0, 1346.0}, {3.0, 7.0}}
+                            Other, 0x10aacf0c0, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10aacf200, {{1022.0, 1350.0}, {7.0, 3.0}}
+                            Other, 0x10aacf700, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10aacfc00, {{1026.0, 1346.0}, {3.0, 7.0}}
+                            Other, 0x10aacfd40, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10aacdcc0, {{1022.0, 1350.0}, {7.0, 3.0}}
+                  Toolbar, 0x10aacdf40, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10aace080, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10aacd400, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10aaccb40, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x10aaccc80, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x10aacc8c0, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x10aacebc0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x10aacc3c0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x10aacc140, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x10aacfe80, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x10aacf480, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10aacf5c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10aacf980, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10aace580, pid: 12451, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10aacfac0, pid: 12451, label: 'Local PDF'
+  }
