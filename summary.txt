@@ -1,0 +1,15 @@
+2026-12-31 08:38:01.354562+0000 StoreMedia-Runner[6048:24413] MISSING Compress button
+2026-12-31 08:38:47.753674+0000 StoreMedia-Runner[6048:24413] MISSING Compress PDF
+2026-12-31 08:39:29.838773+0000 StoreMedia-Runner[6048:24413] SAVE compress NONE
+Test Case '-[StoreMedia.StoreMedia testCompress]' passed (202.459 seconds).
+Test Case '-[StoreMedia.StoreMedia testDark]' passed (164.989 seconds).
+Test Case '-[StoreMedia.StoreMedia testImages]' passed (57.787 seconds).
+2026-12-31 08:44:56.712265+0000 StoreMedia-Runner[6048:24413] PICKED merge
+2026-12-31 08:45:37.375972+0000 StoreMedia-Runner[6048:24413] SAVE merge sheet
+Test Case '-[StoreMedia.StoreMedia testMerge]' passed (148.513 seconds).
+2026-12-31 08:47:24.222490+0000 StoreMedia-Runner[6048:24413] SAVE ocr sheet
+Test Case '-[StoreMedia.StoreMedia testOCR]' passed (106.154 seconds).
+Test Case '-[StoreMedia.StoreMedia testReader]' passed (19.756 seconds).
+Test Case '-[StoreMedia.StoreMedia testSign]' passed (44.509 seconds).
+Test Case '-[StoreMedia.StoreMedia testTabs]' passed (42.206 seconds).
+** TEST EXECUTE SUCCEEDED **

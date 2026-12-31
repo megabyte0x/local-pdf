@@ -1,0 +1,111 @@
+Attributes: Application, 0x1139de940, pid: 24533, label: 'Local PDF'
+Element subtree:
+ →Application, 0x1139de940, pid: 24533, label: 'Local PDF'
+    Window (Main), 0x1139dc3c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1139dd040, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1139ddf40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1139ddcc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1139de080, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1139dfc00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1139ddb80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1139dcdc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x1139de440, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'OCR PDF'
+                    Button, 0x1139dd680, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Scanned notes.pdf'
+                    StaticText, 0x1139dd540, {{164.7, 73.7}, {72.7, 20.7}}, label: 'OCR PDF'
+                  Other, 0x1139dd400, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1139df200, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1139de1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x1139de6c0, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x1139dde00, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x1139df5c0, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x113e3c3c0, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x113ca9f40, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x10b24bac0, {{0.0, -454.0}, {402.0, 724.0}}
+                                    Other, 0x10b248dc0, {{0.0, -454.0}, {402.0, 1294.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x10b249180, {{33.0, -411.0}, {336.0, 32.0}}, label: 'OCR PDF', value: 1, Focused
+                                        StaticText, 0x10b24ae40, {{33.0, -412.0}, {103.0, 33.0}}, label: 'OCR PDF', value: OCR PDF, Focused
+                                      Other, 0x113cc03c0, {{33.0, -372.0}, {336.0, 25.0}}, Focused
+                                        StaticText, 0x113cc0640, {{33.0, -370.0}, {278.0, 22.0}}, label: 'Make a PDF searchable and copyable.', value: Make a PDF searcha..., Focused
+                                      Other, 0x113cc0000, {{46.0, -311.0}, {310.0, 21.0}}, Focused
+                                        StaticText, 0x113cc0500, {{46.0, -310.0}, {91.0, 20.0}}, label: 'How it works:', value: How it works:, Focused
+                                      Other, 0x113cc0140, {{46.0, -287.0}, {310.0, 173.0}}, Focused
+                                        Other, 0x113cbdcc0, {{46.0, -287.0}, {310.0, 33.0}}, label: 'Extract Text: Uses Tesseract OCR to recognize text from scanned images or PDFs.', Focused
+                                          StaticText, 0x113cbe080, {{45.0, -287.0}, {299.0, 33.0}}, label: '• Extract Text: Uses Tesseract OCR to recognize text from scanned images or PDFs.', value: • Extract Text: Us..., Focused
+                                        Other, 0x113cbc8c0, {{46.0, -251.0}, {310.0, 49.0}}, label: 'Searchable Output: Creates a new PDF with an invisible text layer, making your document fully searchable while preserving the original appearance.', Focused
+                                          StaticText, 0x113cbf700, {{45.0, -251.0}, {293.0, 49.0}}, label: '• Searchable Output: Creates a new PDF with an invisible text layer, making your document fully searchable while preserving the original appearance.', value: • Searchable Outpu..., Focused
+                                        Other, 0x113cbf340, {{46.0, -199.0}, {310.0, 49.0}}, label: 'Character Filtering: Use whitelists to filter out unwanted characters and improve accuracy for specific document types (invoices, forms, etc.).', Focused
+                                          StaticText, 0x113cbdf40, {{45.0, -199.0}, {272.0, 49.0}}, label: '• Character Filtering: Use whitelists to filter out unwanted characters and improve accuracy for specific document types (invoices, forms, etc.).', value: • Character Filter..., Focused
+                                        Other, 0x113cbf840, {{46.0, -147.0}, {310.0, 33.0}}, label: 'Multi-language Support: Select multiple languages for documents containing mixed language content.', Focused
+                                          StaticText, 0x113cbc780, {{45.0, -147.0}, {302.0, 33.0}}, label: '• Multi-language Support: Select multiple languages for documents containing mixed language content.', value: • Multi-language S..., Focused
+                                      StaticText, 0x10727ad00, {{182.0, -30.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x10727b5c0, {{78.0, 18.0}, {246.0, 21.0}}, Focused
+                                        StaticText, 0x10727b700, {{78.0, 19.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x10727af80, {{108.0, 46.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x10727ae40, {{108.0, 46.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x10727b480, {{35.0, -76.0}, {332.0, 189.0}}, label: 'Choose File', value: Scanned notes.pdf, Focused
+                                      Other, 0x10727b200, {{45.0, 142.0}, {124.0, 21.0}}, Focused
+                                        StaticText, 0x113e71540, {{45.0, 143.0}, {124.0, 20.0}}, label: 'Scanned notes.pdf', value: Scanned notes.pdf, Focused
+                                      Other, 0x113e730c0, {{45.0, 166.0}, {124.0, 17.0}}, Focused
+                                        StaticText, 0x113e73340, {{45.0, 166.0}, {46.0, 17.0}}, label: '890.1 KB', value: 890.1 KB, Focused
+                                      Button, 0x113e726c0, {{341.0, 154.0}, {16.0, 17.0}}, Focused
+                                      Other, 0x113e73840, {{33.0, 218.0}, {336.0, 21.0}}, label: 'Languages in Document', Focused
+                                        StaticText, 0x113e73700, {{33.0, 219.0}, {159.0, 20.0}}, label: 'Languages in Document', value: Languages in Docum..., Focused
+                                      TextField, 0x113e735c0, {{33.0, 246.0}, {336.0, 47.0}}, placeholderValue: 'Search for languages...', value: Search for languag..., Focused
+                                      Other, 0x113e71b80, {{42.0, 309.0}, {318.0, 41.0}}, Focused
+                                        Switch, 0x113e70c80, {{42.0, 309.0}, {318.0, 41.0}}, label: 'English', value: 1, Focused
+                                        StaticText, 0x113e72e40, {{74.0, 319.0}, {52.0, 22.0}}, label: 'English', value: English, Focused
+                                      Other, 0x113e71f40, {{42.0, 349.0}, {318.0, 41.0}}, Focused
+                                        Switch, 0x113e70b40, {{42.0, 349.0}, {318.0, 41.0}}, label: 'German', value: 0, Focused
+                                        StaticText, 0x113e72080, {{74.0, 359.0}, {60.0, 22.0}}, label: 'German', value: German, Focused
+                                      Other, 0x113e71cc0, {{42.0, 389.0}, {318.0, 41.0}}, Focused
+                                        Switch, 0x113e70780, {{42.0, 389.0}, {318.0, 41.0}}, label: 'French', value: 0, Focused
+                                        StaticText, 0x113e71a40, {{74.0, 399.0}, {51.0, 22.0}}, label: 'French', value: French, Focused
+                                      Other, 0x113e71900, {{42.0, 429.0}, {318.0, 41.0}}, Focused
+                                        Switch, 0x113e70140, {{42.0, 429.0}, {318.0, 41.0}}, label: 'Hindi', value: 0, Focused
+                                        StaticText, 0x113e712c0, {{74.0, 439.0}, {38.0, 22.0}}, label: 'Hindi', value: Hindi, Focused
+                                      Other, 0x113e71180, {{42.0, 469.0}, {318.0, 41.0}}, Focused
+                                        Switch, 0x113e71040, {{42.0, 469.0}, {318.0, 41.0}}, label: 'Indonesian', value: 0, Focused
+                                        StaticText, 0x113e70a00, {{74.0, 479.0}, {81.0, 22.0}}, label: 'Indonesian', value: Indonesian, Focused
+                                      Other, 0x113e70640, {{42.0, 509.0}, {318.0, 41.0}}, Focused
+                                        Switch, 0x113e71400, {{42.0, 509.0}, {318.0, 41.0}}, label: 'Italian', value: 0, Focused
+                                        StaticText, 0x113e721c0, {{74.0, 519.0}, {45.0, 22.0}}, label: 'Italian', value: Italian, Focused
+                                      Other, 0x113e73200, {{42.0, 549.0}, {318.0, 41.0}}, Focused
+                                        Switch, 0x113e72800, {{42.0, 549.0}, {318.0, 41.0}}, label: 'Portuguese', value: 0, Focused
+                                        StaticText, 0x113e72d00, {{74.0, 559.0}, {84.0, 22.0}}, label: 'Portuguese', value: Portuguese, Focused
+                                      Other, 0x113e72940, {{42.0, 589.0}, {318.0, 41.0}}, Focused
+                                        Switch, 0x113e70000, {{42.0, 589.0}, {318.0, 41.0}}, label: 'Spanish; Castilian', value: 0, Focused
+                                        StaticText, 0x113e70dc0, {{74.0, 599.0}, {130.0, 22.0}}, label: 'Spanish; Castilian', value: Spanish; Castilian, Focused
+                                      Other, 0x113e70f00, {{33.0, 496.0}, {336.0, 17.0}}, Focused
+                                        StaticText, 0x113e72bc0, {{33.0, 496.0}, {96.0, 17.0}}, label: 'Selected: English', value: Selected: English, Focused
+                                      Other, 0x113e703c0, {{33.0, 520.0}, {336.0, 33.0}}, Focused
+                                        StaticText, 0x113e73ac0, {{33.0, 520.0}, {328.0, 33.0}}, label: 'This deployment bundles OCR for: English, German, French, Hindi, Indonesian, Italian, Portuguese, Spanish; Castilian.', value: This deployment bu..., Focused
+                                      Other, 0x113e70500, {{33.0, 568.0}, {336.0, 127.0}}, Focused
+                                        Button, 0x113e708c0, {{33.0, 568.0}, {336.0, 126.0}}, label: 'Advanced Settings (Recommended to improve accuracy)', Focused
+                                          Button, 0x113e72f80, {{57.0, 592.0}, {233.0, 79.0}}, label: 'Advanced Settings (Recommended to improve accuracy)', value: Advanced Settings ..., Focused
+                                        Other, 0x113e70280, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                        Other, 0x113e72440, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                      Button, 0x113e72580, {{33.0, 710.0}, {336.0, 49.0}}, label: 'Start OCR', Focused
+                            Other, 0x113e73e80, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                              Other, 0x113e72a80, {{396.0, 423.0}, {3.0, 386.0}}
+                            Other, 0x113e717c0, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x113e71e00, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x113e73d40, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                              Other, 0x113e73c00, {{396.0, 423.0}, {3.0, 386.0}}
+                            Other, 0x113e73980, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x113e73480, {{31.0, 834.0}, {340.0, 3.0}}
+                  Toolbar, 0x113e72300, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x113e08c80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113e0b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x113e08b40, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x113e08500, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113e092c0, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x113e09cc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113e088c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113e09a40, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1139de940, pid: 24533, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x113e0a1c0, pid: 24533, label: 'Local PDF'
+  }
