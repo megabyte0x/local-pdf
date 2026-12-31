@@ -1,0 +1,169 @@
+Attributes: Application, 0x10a5a3700, pid: 12206, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10a5a3700, pid: 12206, label: 'Local PDF'
+    Window (Main), 0x10a5a3840, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a5a3980, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a5a3ac0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10a5a3c00, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x10a5a3d40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10a5a3e80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10a5c7480, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10a5c75c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x10a5c7700, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Delete pages'
+                    Button, 0x10a5c5040, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x10a5c6a80, {{148.7, 73.7}, {104.3, 20.7}}, label: 'Delete pages'
+                  Other, 0x10a5c6bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10a5c6d00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10a5c7200, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x10a5c7340, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x10a5c6e40, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x10a5c6f80, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x10a5c70c0, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x10a5c5180, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x10a5c52c0, {{0.0, 116.0}, {402.0, 724.0}}
+                                    Other, 0x10a5c5400, {{0.0, 116.0}, {402.0, 724.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x10a5c5f40, {{33.0, 158.0}, {336.0, 32.0}}, label: 'Delete Pages', value: 1, Focused
+                                        StaticText, 0x10a5c6080, {{33.0, 158.0}, {152.0, 32.0}}, label: 'Delete Pages', value: Delete Pages, Focused
+                                      Other, 0x10a5c6300, {{33.0, 198.0}, {336.0, 24.0}}, Focused
+                                        StaticText, 0x10a5c6940, {{33.0, 199.0}, {330.0, 21.0}}, label: 'Remove specific pages from your document.', value: Remove specific pa..., Focused
+                                      StaticText, 0x10a5c6440, {{182.0, 293.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x10a5c6800, {{78.0, 342.0}, {246.0, 21.0}}, Focused
+                                        StaticText, 0x10a5c6580, {{78.0, 342.0}, {133.0, 20.0}}, label: 'Click to select a file', value: Click to select a ..., Focused
+                                        StaticText, 0x10a5c66c0, {{213.0, 342.0}, {111.0, 20.0}}, label: 'or drag and drop', value: or drag and drop, Focused
+                                      Other, 0x10a5c61c0, {{156.0, 369.0}, {90.0, 17.0}}, Focused
+                                        StaticText, 0x10a5c5680, {{156.0, 369.0}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents, Focused
+                                      Button, 0x10a5c5cc0, {{35.0, 248.0}, {332.0, 188.0}}, label: 'Choose File', value: no file selected, Focused
+                            Other, 0x10a5c5e00, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10a5c5a40, {{396.0, 119.0}, {3.0, 197.3}}
+                            Other, 0x10a5c5b80, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10a5c57c0, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x10a5c5900, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10a5c5540, {{396.0, 119.0}, {3.0, 197.3}}
+                            Other, 0x10a5c4dc0, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10a5c4f00, {{31.0, 834.0}, {340.0, 3.0}}
+                  Other, 0x10a5c4780, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10a5c48c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10a5c4c80, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x10a5c4b40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10a5c4a00, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x10a5c4500, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a5c4640, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x10a5c4280, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10a5c43c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10a5c4000, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10a5c4140, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x117ff9900, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117ff9b80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117ff9e00, {{291.3, 92.0}, {36.7, 36.0}}, label: 'Cancel'
+                  Other, 0x117ff9f40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117ffa080, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x117ffa1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x117ffae40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x117ffa940, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x117ffabc0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x117ffaa80, {{0.0, 72.0}, {402.0, 802.0}}
+                                Image, 0x117ffa800, {{-150.0, -78.0}, {702.0, 1102.0}}
+                                Other, 0x117ffa580, {{0.0, 72.0}, {402.0, 802.0}}
+                                  Other, 0x117ffa6c0, {{0.0, 72.0}, {402.0, 802.0}}
+                                    Other, 0x117ffa440, {{0.0, 72.0}, {402.0, 802.0}}
+                                      Other, 0x117ffa300, {{0.0, 72.0}, {402.0, 802.0}}
+                                        Other, 0x117ffaf80, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x117ffad00, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x117ff9a40, {{0.0, 72.0}, {402.0, 802.0}}
+                                            Other, 0x117ff9540, {{0.0, 72.0}, {402.0, 802.0}}
+                                              Other, 0x117ff97c0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                Other, 0x117ff9680, {{0.0, 72.0}, {402.0, 802.0}}
+                                                  Other, 0x117ff92c0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                  Other, 0x117ff9400, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'DOC.browsingRoot Source: com.apple.DocumentManager.RecentDocuments, Title: Recents'
+                                                    NavigationBar, 0x117ff9040, {{0.0, 88.0}, {402.0, 114.0}}, identifier: 'FullDocumentManagerViewControllerNavigationBar'
+                                                      StaticText, 0x117ff9180, {{168.7, 99.7}, {64.7, 20.7}}, label: 'Recents'
+                                                      Button, 0x117ff8dc0, {{291.3, 92.0}, {36.7, 36.0}}, label: 'Cancel'
+                                                      Button, 0x117ff8f00, {{344.0, 92.0}, {38.0, 36.0}}, identifier: 'OverflowBarButtonItem', label: 'More'
+                                                      SearchField, 0x117ff8b40, {{16.0, 143.0}, {370.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                                                        Image, 0x117ff8c80, {{28.0, 155.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                                                    Other, 0x117ffbd40, {{0.0, 72.0}, {402.0, 802.0}}
+                                                      Other, 0x117ffbe80, {{0.0, 72.0}, {402.0, 802.0}}
+                                                        Other, 0x117ffbc00, {{0.0, 72.0}, {402.0, 802.0}}
+                                                          Other, 0x117ffb980, {{0.0, 72.0}, {402.0, 802.0}}
+                                                            ScrollView, 0x117ffbac0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                              Other, 0x117ffb5c0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                                Other, 0x117ffb840, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                Other, 0x117ffb700, {{0.0, 726.2}, {402.0, 147.8}}
+                                                              Other, 0x117ffb480, {{0.0, 72.0}, {402.0, 802.0}}
+                                                                Other, 0x117ffb200, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                  Image, 0x117ffb340, {{-120.0, -103.0}, {642.0, 350.0}}, identifier: 'AdditionalDimmingOverlay'
+                                                                  Other, 0x117ff9cc0, {{0.0, 72.0}, {402.0, 115.0}}
+                                                                  Other, 0x117ffb0c0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                    Other, 0x10a5a7340, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                  Other, 0x10a5a48c0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                    Other, 0x10a5a66c0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                  Other, 0x10a5a6800, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                    Other, 0x10a5a5040, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                    Other, 0x10a5a4780, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                Other, 0x10a5a4dc0, {{0.0, 726.2}, {402.0, 147.8}}
+                                                                  Image, 0x10a5a4b40, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay'
+                                                                  Other, 0x10a5a4f00, {{0.0, 726.2}, {402.0, 147.8}}
+                                                                    Other, 0x10a5a6580, {{0.0, 726.2}, {402.0, 147.8}}
+                                                                  Other, 0x10a5a52c0, {{0.0, 726.2}, {402.0, 147.8}}
+                                                                    Other, 0x10a5a7700, {{0.0, 726.2}, {402.0, 147.8}}
+                                                                    Other, 0x10a5a7840, {{0.0, 726.2}, {402.0, 147.8}}
+                                                              CollectionView, 0x10a5a7980, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'File View', value: Icon Mode
+                                                                Other, 0x10a5a7ac0, {{0.0, 747.0}, {402.0, 44.0}}
+                                                                Other, 0x10a5a7c00, {{369.0, 202.0}, {30.0, 589.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                  Other, 0x10a5a7d40, {{396.0, 750.0}, {3.0, 38.0}}
+                                                                Other, 0x10a5a7e80, {{369.0, 202.0}, {30.0, 589.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                  Other, 0x10a5a4c80, {{396.0, 750.0}, {3.0, 38.0}}
+                                                              Other, 0x10a5a4640, {{369.0, 202.0}, {30.0, 589.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                Other, 0x10a5a5180, {{396.0, 781.0}, {3.0, 7.0}}
+                                                              Other, 0x10a5a5a40, {{56.0, 758.0}, {290.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                Other, 0x10a5d8000, {{392.0, 785.0}, {7.0, 3.0}}
+                                                              Other, 0x10a5d8140, {{369.0, 202.0}, {30.0, 589.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                Other, 0x10a5d8280, {{396.0, 781.0}, {3.0, 7.0}}
+                                                              Other, 0x10a5d83c0, {{56.0, 758.0}, {290.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                Other, 0x10a5d8500, {{392.0, 785.0}, {7.0, 3.0}}
+                                                            Other, 0x10a5d8640, {{0.0, 72.0}, {402.0, 802.0}}
+                                                              Other, 0x10a5d8780, {{0.0, 72.0}, {402.0, 802.0}}
+                                                                Image, 0x10a5d88c0, {{172.7, 438.0}, {56.7, 54.7}}, identifier: 'clock.fill', label: 'clock'
+                                                                StaticText, 0x10a5d8a00, {{142.0, 507.7}, {118.0, 26.3}}, label: 'No Recents'
+                                                                StaticText, 0x10a5d8b40, {{44.7, 537.0}, {312.7, 18.0}}, label: 'Recently opened documents will appear here.'
+                                                    Other, 0x10a5d8c80, {{0.0, 72.0}, {402.0, 802.0}}
+                                                      Other, 0x10a5d8dc0, {{0.0, 72.0}, {402.0, 802.0}}
+                                            Other, 0x10a5d8f00, {{0.0, 791.0}, {402.0, 83.0}}
+                                              Other, 0x10a5d9040, {{0.0, 72.0}, {402.0, 802.0}}
+                                                TabBar, 0x10a5d9180, {{0.0, 791.0}, {402.0, 83.0}}, identifier: 'DOC.browsingModeTabBar', label: 'Tab Bar'
+                                                  Other, 0x10a5d92c0, {{64.0, 791.0}, {274.0, 62.0}}
+                                                    Other, 0x10a5d9400, {{64.0, 791.0}, {94.0, 54.0}}
+                                                    Other, 0x10a5d9540, {{64.0, 791.0}, {274.0, 62.0}}
+                                                      Button, 0x10a5d9680, {{68.0, 795.0}, {94.0, 54.0}}, label: 'Recents', Selected
+                                                        Image, 0x10a5d97c0, {{101.0, 801.3}, {27.3, 27.3}}, identifier: 'clock.fill', label: 'clock'
+                                                      Button, 0x10a5d9900, {{154.0, 795.0}, {94.0, 54.0}}, label: 'Shared'
+                                                        Image, 0x10a5d9a40, {{185.0, 800.3}, {35.0, 27.0}}, identifier: 'folder.fill.badge.person.crop', label: 'Shared Folder'
+                                                      Button, 0x10a5d9b80, {{240.0, 795.0}, {94.0, 54.0}}, label: 'Browse'
+                                                        Image, 0x10a5d9cc0, {{271.0, 802.3}, {32.0, 25.0}}, identifier: 'folder.fill', label: 'move'
+                                                    Other, 0x10a5d9e00, {{68.0, 795.0}, {94.0, 54.0}}
+                                                      Other, 0x10a5d9f40, {{68.0, 795.0}, {94.0, 54.0}}
+                                                        Other, 0x10a5da080, {{68.0, 795.0}, {94.0, 54.0}}
+                                                        Other, 0x10a5da1c0, {{68.0, 795.0}, {94.0, 54.0}}
+                                                          Other, 0x10a5da300, {{68.0, 795.0}, {94.0, 54.0}}
+                                                            Other, 0x10a5da440, {{68.0, 795.0}, {94.0, 54.0}}
+                                                              Other, 0x10a5da580, {{68.0, 795.0}, {94.0, 54.0}}
+                                                            Other, 0x10a5da6c0, {{68.0, 795.0}, {94.0, 54.0}}
+                                                          Other, 0x10a5da800, {{68.0, 795.0}, {94.0, 54.0}}
+                                              Other, 0x10a5da940, {{0.0, 791.0}, {402.0, 83.0}}
+                                                Other, 0x10a5daa80, {{0.0, 791.0}, {402.0, 83.0}}
+                                                  Other, 0x10a5dabc0, {{0.0, 791.0}, {402.0, 83.0}}
+                                                    Other, 0x10a5dad00, {{0.0, 791.0}, {402.0, 83.0}}
+                                                      Other, 0x10a5dae40, {{0.0, 791.0}, {402.0, 83.0}}
+                                                        Other, 0x10a5daf80, {{0.0, 791.0}, {402.0, 83.0}}
+                                                    Other, 0x10a5db0c0, {{0.0, 791.0}, {402.0, 83.0}}
+                                                      Other, 0x10a5db200, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x10a5db340, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a5db480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a5db5c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10a5a3700, pid: 12206, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10a5db700, pid: 12206, label: 'Local PDF'
+  }
