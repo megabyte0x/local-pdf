@@ -48,8 +48,7 @@ python3 -m unittest discover -s landing
   `STORE_URLS.android` and update the same places. No store IDs are guessed, and no APK download is
   promised: no GitHub releases existed when this page was created.
 - **App screens:** `assets/screen-*.webp` are real iPhone simulator captures of version 1.1, scaled to
-  780 px wide and otherwise unmodified. The note under the five jobs says that 1.1 is on its way to
-  the App Store; remove that sentence once it is out. The old Android 1.0.3 and first iOS captures
+  780 px wide and otherwise unmodified. The page doesn’t name the version. The old Android 1.0.3 and first iOS captures
   are gone from the page because the app no longer looks like that.
 - **Sample pages:** `assets/page-*.jpg` are pages of the sample PDFs made for the store pictures. Nobody's
   real documents are shown. They must stay baseline or progressive RGB JPEGs of 640 × 906 px: the
