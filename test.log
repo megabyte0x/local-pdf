@@ -1,0 +1,136 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=42A87F68-C620-430F-A4BD-F576886AA64D -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testLookLight" "-only-testing:StoreMedia/StoreMedia/testLookDark" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 15:55:38.032509+0000 StoreMedia-Runner[16561:53549] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 15:55:52.734.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 15:55:52.739.
+Test Suite 'StoreMedia' started at 2026-12-31 15:55:52.739.
+Test Case '-[StoreMedia.StoreMedia testLookDark]' started.
+    t =     0.02s Start Test at 2026-12-31 15:55:52.756
+objc[16561]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.4zQmAS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x103cd0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.4zQmAS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x103d04398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.16s Set Up
+    t =     1.16s Open com.megabyte0x.localpdf
+    t =     1.16s     Launch com.megabyte0x.localpdf
+2026-12-31 15:55:56.142 xcodebuild[15045:49671] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:55:56.142 xcodebuild[15045:49671] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.90s         Setting up automation session
+    t =    17.09s         Wait for com.megabyte0x.localpdf to idle
+    t =    19.41s Waiting 8.0s for Any (First Match) to exist
+    t =    20.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.46s         Checking existence of `Any (First Match)`
+    t =    20.72s Tap Any (First Match)
+    t =    20.72s     Wait for com.megabyte0x.localpdf to idle
+    t =    20.73s     Find the Any (First Match)
+    t =    20.97s     Check for interrupting elements affecting "Settings" Button
+    t =    21.28s     Synthesize event
+    t =    21.79s     Wait for com.megabyte0x.localpdf to idle
+    t =    24.93s Waiting 8.0s for Any (First Match) to exist
+    t =    25.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.99s         Checking existence of `Any (First Match)`
+    t =    26.34s Tap Any (First Match)
+    t =    26.34s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.34s     Find the Any (First Match)
+    t =    26.58s     Check for interrupting elements affecting "Dark" Button
+    t =    26.78s     Synthesize event
+    t =    27.13s     Wait for com.megabyte0x.localpdf to idle
+    t =    31.09s Requesting snapshot of accessibility hierarchy for app with pid 17248
+    t =    31.89s Requesting snapshot of accessibility hierarchy for app with pid 17248
+    t =    31.95s Checking existence of `Any (First Match)`
+    t =    32.13s Tap Any (First Match)[0.50, 0.50]
+    t =    32.13s     Wait for com.megabyte0x.localpdf to idle
+    t =    32.14s     Find the Any (First Match)
+    t =    32.49s     Check for interrupting elements affecting "7 days left" StaticText
+    t =    32.74s     Synthesize event
+    t =    32.76s         Find the "7 days left" StaticText
+    t =    33.58s         Find the "7 days left" StaticText
+    t =    33.90s         Find the "7 days left" StaticText
+    t =    34.39s     Wait for com.megabyte0x.localpdf to idle
+    t =    38.83s Requesting snapshot of accessibility hierarchy for app with pid 17248
+    t =    38.93s Requesting snapshot of accessibility hierarchy for app with pid 17248
+    t =    38.96s Tap Button (First Match)
+    t =    38.96s     Wait for com.megabyte0x.localpdf to idle
+    t =    38.96s     Find the Button (First Match)
+    t =    40.01s         Find the Button (First Match) (retry 1)
+    t =    41.05s         Find the Button (First Match) (retry 2)
+    t =    41.10s Requesting snapshot of accessibility hierarchy for app with pid 17248
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:42: error: -[StoreMedia.StoreMedia testLookDark] : Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type NavigationBar` -> `Descendants matching type Button`, given input App element pid: 17248
+    t =    41.63s Tear Down
+Test Case '-[StoreMedia.StoreMedia testLookDark]' failed (41.907 seconds).
+Test Case '-[StoreMedia.StoreMedia testLookLight]' started.
+    t =     0.00s Start Test at 2026-12-31 15:56:34.666
+    t =     0.05s Set Up
+    t =     0.05s Open com.megabyte0x.localpdf
+    t =     0.05s     Launch com.megabyte0x.localpdf
+    t =     0.05s         Terminate com.megabyte0x.localpdf:17248
+2026-12-31 15:56:35.770 xcodebuild[15045:49671] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 15:56:35.770 xcodebuild[15045:49671] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.42s         Setting up automation session
+    t =     8.24s         Wait for com.megabyte0x.localpdf to idle
+    t =    10.11s Waiting 8.0s for Any (First Match) to exist
+    t =    11.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.16s         Checking existence of `Any (First Match)`
+    t =    11.33s Tap Any (First Match)
+    t =    11.33s     Wait for com.megabyte0x.localpdf to idle
+    t =    11.33s     Find the Any (First Match)
+    t =    11.49s     Check for interrupting elements affecting "Settings" Button
+    t =    11.60s     Synthesize event
+    t =    11.90s     Wait for com.megabyte0x.localpdf to idle
+    t =    14.82s Waiting 8.0s for Any (First Match) to exist
+    t =    15.84s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.84s         Checking existence of `Any (First Match)`
+    t =    16.00s Tap Any (First Match)
+    t =    16.00s     Wait for com.megabyte0x.localpdf to idle
+    t =    16.01s     Find the Any (First Match)
+    t =    16.17s     Check for interrupting elements affecting "Light" Button
+    t =    16.31s     Synthesize event
+    t =    16.64s     Wait for com.megabyte0x.localpdf to idle
+    t =    20.50s Requesting snapshot of accessibility hierarchy for app with pid 18705
+    t =    20.90s Requesting snapshot of accessibility hierarchy for app with pid 18705
+    t =    20.97s Checking existence of `Any (First Match)`
+    t =    21.06s Tap Any (First Match)[0.50, 0.50]
+    t =    21.06s     Wait for com.megabyte0x.localpdf to idle
+    t =    21.07s     Find the Any (First Match)
+    t =    21.17s     Check for interrupting elements affecting "7 days left" StaticText
+    t =    21.25s     Synthesize event
+    t =    21.26s         Find the "7 days left" StaticText
+    t =    21.38s         Find the "7 days left" StaticText
+    t =    21.51s         Find the "7 days left" StaticText
+    t =    21.90s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.79s Requesting snapshot of accessibility hierarchy for app with pid 18705
+    t =    26.91s Requesting snapshot of accessibility hierarchy for app with pid 18705
+    t =    26.94s Tap Button (First Match)
+    t =    26.94s     Wait for com.megabyte0x.localpdf to idle
+    t =    26.95s     Find the Button (First Match)
+    t =    28.13s         Find the Button (First Match) (retry 1)
+    t =    29.46s         Find the Button (First Match) (retry 2)
+    t =    29.56s Requesting snapshot of accessibility hierarchy for app with pid 18705
+/Users/runner/work/local-pdf/local-pdf/store-media/StoreMedia.swift:42: error: -[StoreMedia.StoreMedia testLookLight] : Failed to tap Button (First Match): No matches found for first query match sequence: `Descendants matching type NavigationBar` -> `Descendants matching type Button`, given input App element pid: 18705
+    t =    29.61s Tear Down
+Test Case '-[StoreMedia.StoreMedia testLookLight]' failed (29.935 seconds).
+Test Suite 'StoreMedia' failed at 2026-12-31 15:57:04.601.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 71.842 (71.862) seconds
+Test Suite 'StoreMedia.xctest' failed at 2026-12-31 15:57:04.602.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 71.842 (71.863) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 15:57:04.602.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 71.842 (71.868) seconds
+2026-12-31 15:57:45.699 xcodebuild[15045:49671] [MT] IDETestOperationsObserverDebug: 156.140 elapsed -- Testing started completed.
+2026-12-31 15:57:45.704 xcodebuild[15045:49671] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 15:57:45.704 xcodebuild[15045:49671] [MT] IDETestOperationsObserverDebug: 156.140 sec, +156.140 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_15-55-08-+0000.xcresult
+
+Failing tests:
+	StoreMedia.testLookDark()
+	StoreMedia.testLookLight()
+
+** TEST EXECUTE FAILED **
+
+Testing started
