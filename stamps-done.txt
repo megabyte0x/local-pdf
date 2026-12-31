@@ -1,0 +1,87 @@
+Attributes: Application, 0x1144cef80, pid: 32852, label: 'Local PDF'
+Element subtree:
+ →Application, 0x1144cef80, pid: 32852, label: 'Local PDF'
+    Window (Main), 0x1144cd400, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1144cfe80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aaaaa80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10aaa9e00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10aaa8780, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10aaa9cc0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10aaaa940, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10aaa8000, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x1144c6580, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Add stamps'
+                    Button, 0x1144c5cc0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x1144c6080, {{153.3, 73.7}, {95.0, 20.7}}, label: 'Add stamps'
+                  Other, 0x1144c6d00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1144c7200, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1144c6800, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x1144c5040, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x1144c5a40, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x1144c6440, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x1144c61c0, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x1144c7980, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x1144c7e80, {{0.0, -456.0}, {402.0, 724.0}}
+                                    Other, 0x1144c70c0, {{0.0, -456.0}, {402.0, 1296.0}}, label: 'Local PDF - PDF Tools'
+                                      Other, 0x1144c66c0, {{33.0, -413.0}, {336.0, 32.0}}, label: 'Add Stamps', value: 1
+                                        StaticText, 0x1144c57c0, {{33.0, -414.0}, {144.0, 33.0}}, label: 'Add Stamps', value: Add Stamps
+                                      Other, 0x1144c5900, {{33.0, -374.0}, {336.0, 49.0}}
+                                        StaticText, 0x1144c5540, {{33.0, -372.0}, {301.0, 46.0}}, label: 'Add image stamps to your PDF using the annotation toolbar.', value: Add image stamps t...
+                                      Other, 0x1144c7480, {{33.0, -302.0}, {336.0, 21.0}}, label: 'Stamp Username'
+                                        StaticText, 0x1144c7840, {{33.0, -301.0}, {114.0, 20.0}}, label: 'Stamp Username', value: Stamp Username
+                                      TextField, 0x1144c6940, {{33.0, -274.0}, {336.0, 43.0}}, label: 'Stamp Username', placeholderValue: 'Enter your name (for stamps)', value: Enter your name (f...
+                                      Other, 0x1144c7c00, {{33.0, -228.0}, {336.0, 17.0}}
+                                        StaticText, 0x1144c6a80, {{33.0, -228.0}, {246.0, 17.0}}, label: 'This name will appear on stamps you create.', value: This name will app...
+                                      StaticText, 0x1144c7340, {{182.0, -156.0}, {37.0, 38.0}}, label: ''
+                                      Other, 0x1144c7d40, {{78.0, -108.0}, {246.0, 21.0}}
+                                        StaticText, 0x1144c5180, {{78.0, -107.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ...
+                                      Other, 0x1144c7700, {{180.0, -80.0}, {42.0, 17.0}}
+                                        StaticText, 0x1144c52c0, {{180.0, -80.0}, {42.0, 17.0}}, label: 'PDF file', value: PDF file
+                                      Other, 0x1144c6f80, {{108.0, -64.0}, {187.0, 17.0}}
+                                        StaticText, 0x1144c5e00, {{108.0, -64.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l...
+                                      Button, 0x1144c5b80, {{35.0, -194.0}, {332.0, 189.0}}, label: 'Choose File', value: Studio ren…ement.pdf
+                                      Other, 0x1144c7ac0, {{46.0, 25.0}, {270.0, 21.0}}
+                                        StaticText, 0x1144c6e40, {{46.0, 26.0}, {186.0, 20.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre...
+                                      Other, 0x1144c75c0, {{46.0, 45.0}, {270.0, 21.0}}
+                                        StaticText, 0x1144c5680, {{46.0, 46.0}, {50.0, 20.0}}, label: '50.4 KB', value: 50.4 KB
+                                      Button, 0x1144c6300, {{324.0, 29.0}, {32.0, 33.0}}, label: 'Remove file'
+                                      Other, 0x1144c5400, {{50.0, 115.0}, {86.0, 57.0}}, label: 'Stamp Editor', value: 2
+                                        StaticText, 0x1144c6bc0, {{50.0, 117.0}, {57.0, 53.0}}, label: 'Stamp Editor', value: Stamp Editor
+                                      Other, 0x1144c5f40, {{135.0, 127.0}, {218.0, 33.0}}
+                                        StaticText, 0x11479b980, {{135.0, 127.0}, {209.0, 33.0}}, label: 'Use the toolbar's image stamp tool to place stamps.', value: Use the toolbar's ...
+                                      Other, 0x11479b480, {{34.0, 184.0}, {334.0, 502.0}}
+                                        Other, 0x11479bac0, {{34.0, 184.0}, {334.0, 501.0}}
+                                          Other, 0x114799cc0, {{34.0, 184.0}, {350.0, 501.5}}
+                                            Other, 0x114799540, {{42.0, 292.1}, {318.0, 184.2}}, label: 'web dialog'
+                                              Other, 0x114799a40, {{42.0, 292.1}, {318.0, 160.2}}
+                                                Button, 0x11479a800, {{316.0, 304.1}, {32.0, 32.0}}, label: 'Close'
+                                                Image, 0x11479a580, {{66.0, 313.1}, {22.0, 22.0}}, label: 'check-circle'
+                                                StaticText, 0x11479b0c0, {{100.0, 314.1}, {51.0, 20.0}}, label: 'Export', value: Export
+                                                Other, 0x11479b700, {{100.0, 344.2}, {236.0, 44.0}}
+                                                  StaticText, 0x114799b80, {{100.0, 345.2}, {177.0, 41.0}}, label: 'File has been successfully generated and downloaded', value: File has been succ...
+                                                Other, 0x11479a6c0, {{66.0, 399.2}, {270.0, 33.0}}
+                                                  Button, 0x114799680, {{284.0, 399.2}, {52.0, 33.0}}, label: 'OK', Focused
+                                      Button, 0x11479ae40, {{33.0, 710.0}, {336.0, 49.0}}, label: 'Save Stamped PDF'
+                            Other, 0x11479ad00, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                              Other, 0x11479a1c0, {{396.0, 423.7}, {3.0, 385.3}}
+                            Other, 0x11479abc0, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x11479bd40, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x114799e00, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 100%
+                              Other, 0x11479b5c0, {{396.0, 423.7}, {3.0, 385.3}}
+                            Other, 0x114799400, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x11479a440, {{31.0, 834.0}, {340.0, 3.0}}
+                  Toolbar, 0x114799900, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x11479a940, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1147992c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11479a080, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x11479be80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11479a300, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1147997c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11479b340, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11479b200, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1144cef80, pid: 32852, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x11479b840, pid: 32852, label: 'Local PDF'
+  }
