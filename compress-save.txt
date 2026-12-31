@@ -1,0 +1,245 @@
+Attributes: Application, 0x11550a940, pid: 7998, label: 'Local PDF'
+Element subtree:
+ →Application, 0x11550a940, pid: 7998, label: 'Local PDF'
+    Window (Main), 0x11550aa80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11550abc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11550ad00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11550ae40, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x11550af80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11550b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11550b200, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11550b340, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x11550b480, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Compress PDF'
+                    Button, 0x11550b5c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Mountain photo book.pdf'
+                    StaticText, 0x11550b700, {{142.0, 73.7}, {117.7, 20.7}}, label: 'Compress PDF'
+                  Other, 0x11550b840, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11550b980, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11550bac0, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x11550bc00, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x11550bd40, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x11550be80, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x11595f840, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x11595df40, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x115500000, {{0.0, -335.0}, {402.0, 724.0}}
+                                    Other, 0x115500140, {{0.0, -335.0}, {402.0, 1550.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x115500280, {{33.0, -293.0}, {336.0, 32.0}}, label: 'Compress PDF', value: 1, Focused
+                                        StaticText, 0x1155003c0, {{33.0, -293.0}, {171.0, 32.0}}, label: 'Compress PDF', value: Compress PDF, Focused
+                                      Other, 0x115500500, {{33.0, -253.0}, {336.0, 24.0}}, Focused
+                                        StaticText, 0x115500640, {{33.0, -252.0}, {235.0, 21.0}}, label: 'Reduce the file size of your PDF.', value: Reduce the file si..., Focused
+                                      StaticText, 0x115500780, {{182.0, -165.0}, {37.0, 37.0}}, label: '', Focused
+                                      Other, 0x1155008c0, {{78.0, -116.0}, {246.0, 20.0}}, Focused
+                                        StaticText, 0x115500a00, {{78.0, -116.0}, {133.0, 19.0}}, label: 'Click to select a file', value: Click to select a ..., Focused
+                                        StaticText, 0x115500b40, {{213.0, -116.0}, {111.0, 19.0}}, label: 'or drag and drop', value: or drag and drop, Focused
+                                      Other, 0x115500c80, {{140.0, -89.0}, {121.0, 16.0}}, Focused
+                                        StaticText, 0x115500dc0, {{140.0, -89.0}, {122.0, 16.0}}, label: 'One or more PDF files', value: One or more PDF fi..., Focused
+                                      Other, 0x115500f00, {{108.0, -74.0}, {187.0, 16.0}}, Focused
+                                        StaticText, 0x115501040, {{108.0, -74.0}, {186.0, 16.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x115501180, {{35.0, -203.0}, {332.0, 188.0}}, label: 'Choose Files', value: Mountain photo boo..., Focused
+                                      Other, 0x1155012c0, {{45.0, 15.0}, {280.0, 20.0}}, Focused
+                                        StaticText, 0x115501400, {{45.0, 15.0}, {167.0, 19.0}}, label: 'Mountain photo book.pdf', value: Mountain photo boo..., Focused
+                                      Other, 0x115501540, {{45.0, 38.0}, {280.0, 16.0}}, Focused
+                                        StaticText, 0x115501680, {{45.0, 38.0}, {38.0, 16.0}}, label: '3.3 MB', value: 3.3 MB, Focused
+                                      Button, 0x1155017c0, {{341.0, 24.0}, {16.0, 21.0}}, label: 'Remove Mountain photo book.pdf', Focused
+                                      Other, 0x115501900, {{33.0, 90.0}, {336.0, 20.0}}, label: 'Compression Level', Focused
+                                        StaticText, 0x115501a40, {{33.0, 90.0}, {126.0, 19.0}}, label: 'Compression Level', value: Compression Level, Focused
+                                      Other, 0x115501b80, {{33.0, 118.0}, {336.0, 43.0}}, label: 'Compression Level', value: Medium (Recommended), Focused
+                                      Other, 0x115501cc0, {{33.0, 168.0}, {336.0, 61.0}}, Focused
+                                        StaticText, 0x115501e00, {{33.0, 168.0}, {336.0, 61.0}}, label: 'Powered by Hyper Compress: it recompresses images, subsets and merges fonts, and strips dead weight while text, links, and forms keep working. For image-only scans, turn on Rasterize pages under Custom Settings.', value: Powered by Hyper C..., Focused
+                                      Other, 0x115501f40, {{33.0, 253.0}, {336.0, 20.0}}, label: 'Target File Size (Optional)', Focused
+                                        StaticText, 0x115502080, {{33.0, 253.0}, {168.0, 19.0}}, label: 'Target File Size (Optional)', value: Target File Size (..., Focused
+                                      TextField, 0x1155021c0, {{33.0, 281.0}, {265.0, 46.0}}, label: 'Target File Size (Optional)', placeholderValue: 'No target', value: No target, Focused
+                                      Other, 0x115502300, {{306.0, 281.0}, {63.0, 46.0}}, label: 'Target file size unit', value: MB, Focused
+                                      Other, 0x115502440, {{33.0, 330.0}, {336.0, 31.0}}, Focused
+                                        StaticText, 0x115502580, {{33.0, 330.0}, {310.0, 31.0}}, label: 'Hyper Compress finds the best quality that fits. Leave it empty to use the level as is.', value: Hyper Compress fin..., Focused
+                                      Button, 0x1155026c0, {{33.0, 385.0}, {158.0, 20.0}}, label: 'Custom Settings', Focused
+                                      Button, 0x115502800, {{33.0, 445.0}, {336.0, 48.0}}, label: 'Compress PDF', Focused
+                                      Other, 0x115502940, {{34.0, 404.0}, {334.0, 28.0}}, label: 'Compression Complete', value: 3, Focused
+                                        StaticText, 0x115502a80, {{34.0, 404.0}, {232.0, 27.0}}, label: 'Compression Complete', value: Compression Complete, Focused
+                                      Other, 0x115502bc0, {{34.0, 440.0}, {334.0, 48.0}}, Focused
+                                        StaticText, 0x115502d00, {{34.0, 441.0}, {301.0, 45.0}}, label: 'File size reduced from 3.3 MB to 123.3 KB (Saved 96.4%).', value: File size reduced ..., Focused
+                                      Button, 0x115502e40, {{34.0, 512.0}, {334.0, 40.0}}, label: 'OK', Focused
+                                      Other, 0x115502f80, {{16.0, 621.0}, {370.0, 32.0}}, label: 'Compress to a Specific Size', value: 2, Focused
+                                        StaticText, 0x1155030c0, {{39.0, 621.0}, {324.0, 32.0}}, label: 'Compress to a Specific Size', value: Compress to a Spec..., Focused
+                                      Link, 0x115503200, {{16.0, 677.0}, {177.0, 146.0}}, label: 'Compress PDF to 100KB Get your PDF under 100KB for portals with strict upload limits.', Focused
+                                        Link, 0x115503340, {{33.0, 695.0}, {133.0, 45.0}}, label: 'Compress PDF to 100KB', value: 3, Focused
+                                          StaticText, 0x115503480, {{33.0, 695.0}, {133.0, 45.0}}, label: 'Compress PDF to 100KB', value: Compress PDF to 10..., Focused
+                                        Link, 0x1155035c0, {{33.0, 746.0}, {143.0, 59.0}}, Focused
+                                          StaticText, 0x115503700, {{33.0, 746.0}, {143.0, 59.0}}, label: 'Get your PDF under 100KB for portals with strict upload limits.', value: Get your PDF under..., Focused
+                                      Link, 0x115503840, {{209.0, 677.0}, {177.0, 146.0}}, label: 'Compress PDF to 200KB Reduce your PDF below 200KB without losing readability.', Focused
+                                        Link, 0x115503980, {{226.0, 695.0}, {133.0, 45.0}}, label: 'Compress PDF to 200KB', value: 3, Focused
+                                          StaticText, 0x115503ac0, {{226.0, 695.0}, {133.0, 45.0}}, label: 'Compress PDF to 200KB', value: Compress PDF to 20..., Focused
+                                        Link, 0x115503c00, {{226.0, 746.0}, {140.0, 59.0}}, Focused
+                                          StaticText, 0x115503d40, {{226.0, 746.0}, {140.0, 59.0}}, label: 'Reduce your PDF below 200KB without losing readability.', value: Reduce your PDF be..., Focused
+                                      Link, 0x115503e80, {{16.0, 839.0}, {177.0, 166.0}}, label: 'Compress PDF to 500KB Bring your PDF under 500KB while keeping images sharp.', Focused
+                                        Link, 0x1159c0000, {{33.0, 857.0}, {133.0, 45.0}}, label: 'Compress PDF to 500KB', value: 3, Focused
+                                          StaticText, 0x1159c0140, {{33.0, 857.0}, {133.0, 45.0}}, label: 'Compress PDF to 500KB', value: Compress PDF to 50..., Focused
+                                        Link, 0x1159c0280, {{33.0, 908.0}, {136.0, 59.0}}, Focused
+                                          StaticText, 0x1159c03c0, {{33.0, 908.0}, {136.0, 59.0}}, label: 'Bring your PDF under 500KB while keeping images sharp.', value: Bring your PDF und..., Focused
+                                      Link, 0x1159c0500, {{209.0, 839.0}, {177.0, 166.0}}, label: 'Compress PDF to 1MB Reduce large PDFs below the most common 1MB upload limit.', Focused
+                                        Link, 0x1159c0640, {{226.0, 857.0}, {133.0, 45.0}}, label: 'Compress PDF to 1MB', value: 3, Focused
+                                          StaticText, 0x1159c0780, {{226.0, 857.0}, {133.0, 45.0}}, label: 'Compress PDF to 1MB', value: Compress PDF to 1MB, Focused
+                                        Link, 0x1159c08c0, {{226.0, 908.0}, {135.0, 79.0}}, Focused
+                                          StaticText, 0x1159c0a00, {{226.0, 908.0}, {135.0, 79.0}}, label: 'Reduce large PDFs below the most common 1MB upload limit.', value: Reduce large PDFs ..., Focused
+                                      Link, 0x1159c0b40, {{16.0, 1021.0}, {177.0, 146.0}}, label: 'Compress PDF to 2MB Meet 2MB portal limits while keeping high image quality.', Focused
+                                        Link, 0x1159c0c80, {{33.0, 1039.0}, {133.0, 45.0}}, label: 'Compress PDF to 2MB', value: 3, Focused
+                                          StaticText, 0x1159c0dc0, {{33.0, 1039.0}, {133.0, 45.0}}, label: 'Compress PDF to 2MB', value: Compress PDF to 2MB, Focused
+                                        Link, 0x1159c0f00, {{33.0, 1090.0}, {126.0, 59.0}}, Focused
+                                          StaticText, 0x1159c1040, {{33.0, 1090.0}, {126.0, 59.0}}, label: 'Meet 2MB portal limits while keeping high image quality.', value: Meet 2MB portal li..., Focused
+                                      Link, 0x1159c1180, {{209.0, 1021.0}, {177.0, 146.0}}, label: 'Compress PDF for Email Shrink PDFs to fit any email attachment limit.', Focused
+                                        Link, 0x1159c12c0, {{226.0, 1039.0}, {138.0, 45.0}}, label: 'Compress PDF for Email', value: 3, Focused
+                                          StaticText, 0x1159c1400, {{226.0, 1039.0}, {138.0, 45.0}}, label: 'Compress PDF for Email', value: Compress PDF for E..., Focused
+                                        Link, 0x1159c1540, {{226.0, 1090.0}, {137.0, 59.0}}, Focused
+                                          StaticText, 0x1159c1680, {{226.0, 1090.0}, {137.0, 59.0}}, label: 'Shrink PDFs to fit any email attachment limit.', value: Shrink PDFs to fit..., Focused
+                            Other, 0x1159c17c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 55%
+                              Other, 0x1159c1900, {{396.0, 319.7}, {3.0, 322.3}}
+                            Other, 0x1159c1a40, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x1159c1b80, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x1159c1cc0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 55%
+                              Other, 0x1159c1e00, {{396.0, 319.7}, {3.0, 322.3}}
+                            Other, 0x1159c1f40, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x1159c2080, {{31.0, 834.0}, {340.0, 3.0}}
+                  Other, 0x1159c21c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1159c2300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1159c2440, {{0.0, 791.0}, {402.0, 83.0}}
+              Other, 0x1159c2580, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1159c26c0, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x1159c2800, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1159c2940, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x1159c2a80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1159c2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1159c2d00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1159c2e40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1159c2f80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1159c30c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1159c3200, {{263.7, 92.0}, {36.0, 36.0}}, label: 'Cancel'
+                  Other, 0x1159c3340, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1159c3480, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1159c35c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1159c3700, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1159c3840, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x1159c3980, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x1159c3ac0, {{0.0, 72.0}, {402.0, 802.0}}
+                                Image, 0x1159c3c00, {{-150.0, -78.0}, {702.0, 1102.0}}
+                                Other, 0x1159c3d40, {{0.0, 72.0}, {402.0, 802.0}}
+                                  Other, 0x1159c3e80, {{0.0, 72.0}, {402.0, 802.0}}
+                                    Other, 0x1159c4000, {{0.0, 72.0}, {402.0, 802.0}}
+                                      Other, 0x1159c4140, {{0.0, 72.0}, {402.0, 802.0}}
+                                        Other, 0x1159c4280, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x1159c43c0, {{0.0, 72.0}, {402.0, 802.0}}
+                                          Other, 0x1159c4500, {{0.0, 72.0}, {402.0, 802.0}}
+                                            Other, 0x1159c4640, {{0.0, 72.0}, {402.0, 802.0}}
+                                              Other, 0x1159c4780, {{0.0, 72.0}, {402.0, 802.0}}
+                                                Other, 0x1159c48c0, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'Browse View (Picker)'
+                                                  Other, 0x1159c4a00, {{0.0, 72.0}, {402.0, 802.0}}
+                                                    Other, 0x1159c4b40, {{0.0, 72.0}, {402.0, 802.0}}
+                                                      Other, 0x1159c4c80, {{0.0, 72.0}, {402.0, 802.0}}
+                                                        Other, 0x1159c4dc0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                        Other, 0x1159c4f00, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: On My iPhone'
+                                                          NavigationBar, 0x1159c5040, {{0.0, 88.0}, {402.0, 114.0}}, identifier: 'FullDocumentManagerViewControllerNavigationBar'
+                                                            Button, 0x1159c5180, {{16.0, 88.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Browse'
+                                                            StaticText, 0x1159c52c0, {{72.0, 99.7}, {109.7, 20.7}}, label: 'On My iPhone'
+                                                            Button, 0x1159c5400, {{263.7, 92.0}, {36.0, 36.0}}, identifier: 'OverflowBarButtonItem', label: 'More'
+                                                            Button, 0x1159c5540, {{319.7, 92.0}, {62.3, 36.0}}, label: 'Save'
+                                                            SearchField, 0x1159c5680, {{16.0, 143.0}, {370.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                                                              Image, 0x1159c57c0, {{28.0, 155.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                                                          Other, 0x1159c5900, {{0.0, 72.0}, {402.0, 802.0}}
+                                                            Other, 0x1159c5a40, {{0.0, 72.0}, {402.0, 802.0}}
+                                                              Other, 0x1159c5b80, {{0.0, 72.0}, {402.0, 802.0}}
+                                                                Other, 0x1159c5cc0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                                  ScrollView, 0x1159c5e00, {{0.0, 72.0}, {402.0, 802.0}}
+                                                                    Other, 0x1159c5f40, {{0.0, 72.0}, {402.0, 802.0}}
+                                                                      Other, 0x1159c6080, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                    Other, 0x1159c61c0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                                      Other, 0x1159c6300, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                        Image, 0x1159c6440, {{-120.0, -103.0}, {642.0, 350.0}}, identifier: 'AdditionalDimmingOverlay'
+                                                                        Other, 0x1159c6580, {{0.0, 72.0}, {402.0, 115.0}}
+                                                                        Other, 0x1159c66c0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                          Other, 0x1159c6800, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                        Other, 0x1159c6940, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                          Other, 0x1159c6a80, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                        Other, 0x1159c6bc0, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                          Other, 0x1159c6d00, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                          Other, 0x1159c6e40, {{0.0, 72.0}, {402.0, 179.8}}
+                                                                    CollectionView, 0x1159c6f80, {{0.0, 72.0}, {402.0, 802.0}}, identifier: 'File View', value: Icon Mode
+                                                                      Cell, 0x1159c70c0, {{10.0, 212.0}, {122.0, 189.7}}, identifier: 'Bakery report, pdf', label: 'Bakery report, pdf, 7:59 AM, 59 KB', Disabled
+                                                                        Other, 0x1159c7200, {{10.0, 212.0}, {122.0, 189.7}}
+                                                                        Other, 0x1159c7340, {{10.0, 212.0}, {122.0, 189.7}}
+                                                                          Other, 0x1159c7480, {{29.0, 216.0}, {84.0, 84.0}}
+                                                                            Image, 0x1159c75c0, {{41.3, 216.0}, {59.7, 84.0}}
+                                                                            Other, 0x1159c7700, {{41.3, 216.0}, {59.7, 84.0}}
+                                                                          Other, 0x1159c7840, {{13.0, 305.0}, {116.0, 55.7}}
+                                                                            StaticText, 0x1159c7980, {{13.0, 305.0}, {116.0, 20.0}}, label: 'Bakery report'
+                                                                            StaticText, 0x1159c7ac0, {{13.0, 328.0}, {116.0, 14.3}}, label: '7:59 AM'
+                                                                            StaticText, 0x1159c7c00, {{13.0, 346.3}, {116.0, 14.3}}, label: '59 KB'
+                                                                      Cell, 0x1159c7d40, {{140.0, 212.0}, {122.0, 189.7}}, identifier: 'Balcony garden guide, pdf', label: 'Balcony garden guide, pdf, 7:59 AM, 57 KB', Disabled
+                                                                        Other, 0x1159c7e80, {{140.0, 212.0}, {122.0, 189.7}}
+                                                                        Other, 0x1159cc000, {{140.0, 212.0}, {122.0, 189.7}}
+                                                                          Other, 0x1159cc140, {{159.0, 216.0}, {84.0, 84.0}}
+                                                                            Image, 0x1159cc280, {{171.3, 216.0}, {59.7, 84.0}}
+                                                                            Other, 0x1159cc3c0, {{171.3, 216.0}, {59.7, 84.0}}
+                                                                          Other, 0x1159cc500, {{143.0, 305.0}, {116.0, 75.7}}
+                                                                            StaticText, 0x1159cc640, {{143.0, 305.0}, {116.0, 40.0}}, label: 'Balcony garden guide'
+                                                                            StaticText, 0x1159cc780, {{143.0, 348.0}, {116.0, 14.3}}, label: '7:59 AM'
+                                                                            StaticText, 0x1159cc8c0, {{143.0, 366.3}, {116.0, 14.3}}, label: '57 KB'
+                                                                      Cell, 0x1159cca00, {{270.0, 212.0}, {122.0, 189.7}}, identifier: 'Mountain photo book, pdf', label: 'Mountain photo book, pdf, 7:59 AM, 3.5 MB', Disabled
+                                                                        Other, 0x1159ccb40, {{270.0, 212.0}, {122.0, 189.7}}
+                                                                        Other, 0x1159ccc80, {{270.0, 212.0}, {122.0, 189.7}}
+                                                                          Other, 0x1159ccdc0, {{289.0, 216.0}, {84.0, 84.0}}
+                                                                            Image, 0x1159ccf00, {{301.3, 216.0}, {59.7, 84.0}}
+                                                                            Other, 0x1159cd040, {{301.3, 216.0}, {59.7, 84.0}}
+                                                                          Other, 0x1159cd180, {{273.0, 305.0}, {116.0, 75.7}}
+                                                                            StaticText, 0x1159cd2c0, {{273.0, 305.0}, {116.0, 40.0}}, label: 'Mountain photo book'
+                                                                            StaticText, 0x1159cd400, {{273.0, 348.0}, {116.0, 14.3}}, label: '7:59 AM'
+                                                                            StaticText, 0x1159cd540, {{273.0, 366.3}, {116.0, 14.3}}, label: '3.5 MB'
+                                                                      Cell, 0x1159cd680, {{10.0, 409.7}, {122.0, 189.7}}, identifier: 'Scanned notes, pdf', label: 'Scanned notes, pdf, 7:59 AM, 911 KB', Disabled
+                                                                        Other, 0x1159cd7c0, {{10.0, 409.7}, {122.0, 189.7}}
+                                                                        Other, 0x1159cd900, {{10.0, 409.7}, {122.0, 189.7}}
+                                                                          Other, 0x1159cda40, {{29.0, 413.7}, {84.0, 84.0}}
+                                                                            Image, 0x1159cdb80, {{41.3, 413.7}, {59.7, 84.0}}
+                                                                            Other, 0x1159cdcc0, {{41.3, 413.7}, {59.7, 84.0}}
+                                                                          Other, 0x1159cde00, {{13.0, 502.7}, {116.0, 55.7}}
+                                                                            StaticText, 0x1159cdf40, {{13.0, 502.7}, {116.0, 20.0}}, label: 'Scanned notes'
+                                                                            StaticText, 0x1159ce080, {{13.0, 525.7}, {116.0, 14.3}}, label: '7:59 AM'
+                                                                            StaticText, 0x1159ce1c0, {{13.0, 544.0}, {116.0, 14.3}}, label: '911 KB'
+                                                                      Cell, 0x1159ce300, {{140.0, 409.7}, {122.0, 189.7}}, identifier: 'Studio rental agreement, pdf', label: 'Studio rental agreement, pdf, 7:59 AM, 45 KB', Disabled
+                                                                        Other, 0x1159ce440, {{140.0, 409.7}, {122.0, 189.7}}
+                                                                        Other, 0x1159ce580, {{140.0, 409.7}, {122.0, 189.7}}
+                                                                          Other, 0x1159ce6c0, {{159.0, 413.7}, {84.0, 84.0}}
+                                                                            Image, 0x1159ce800, {{171.3, 413.7}, {59.7, 84.0}}
+                                                                            Other, 0x1159ce940, {{171.3, 413.7}, {59.7, 84.0}}
+                                                                          Other, 0x1159cea80, {{143.0, 502.7}, {116.0, 75.7}}
+                                                                            StaticText, 0x1159cebc0, {{143.0, 502.7}, {116.0, 40.0}}, label: 'Studio rental agreement'
+                                                                            StaticText, 0x1159ced00, {{143.0, 545.7}, {116.0, 14.3}}, label: '7:59 AM'
+                                                                            StaticText, 0x1159cee40, {{143.0, 564.0}, {116.0, 14.3}}, label: '45 KB'
+                                                                      Other, 0x1159cef80, {{0.0, 802.0}, {402.0, 38.0}}
+                                                                        Other, 0x1159cf0c0, {{0.0, 802.0}, {402.0, 38.0}}, identifier: 'DOCItemCollectionViewFooterViewIdentifier'
+                                                                          StaticText, 0x1159cf200, {{174.0, 802.0}, {54.3, 18.0}}, label: '5 items'
+                                                                      Other, 0x1159cf340, {{369.0, 202.0}, {30.0, 672.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                        Other, 0x1159cf480, {{396.0, 381.7}, {3.0, 489.3}}
+                                                                      Other, 0x1159cf5c0, {{369.0, 202.0}, {30.0, 672.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                        Other, 0x1159cf700, {{396.0, 381.7}, {3.0, 489.3}}
+                                                                    Other, 0x1159cf840, {{369.0, 202.0}, {30.0, 616.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                      Other, 0x1159cf980, {{396.0, 830.0}, {3.0, 7.0}}
+                                                                    Other, 0x1159cfac0, {{56.0, 807.0}, {290.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                      Other, 0x1159cfc00, {{392.0, 834.0}, {7.0, 3.0}}
+                                                                    Other, 0x1159cfd40, {{369.0, 202.0}, {30.0, 616.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                                      Other, 0x1159cfe80, {{396.0, 830.0}, {3.0, 7.0}}
+                                                                    Other, 0x1159d0000, {{56.0, 807.0}, {290.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                      Other, 0x1159d0140, {{392.0, 834.0}, {7.0, 3.0}}
+                                                          Other, 0x1159d0280, {{0.0, 72.0}, {402.0, 802.0}}
+                                                            Other, 0x1159d03c0, {{0.0, 72.0}, {402.0, 802.0}}
+                                                  Other, 0x1159d0500, {{0.0, 72.0}, {402.0, 802.0}}
+                                                    Other, 0x1159d0640, {{0.0, 72.0}, {402.0, 802.0}}
+                                            Other, 0x1159d0780, {{0.0, 791.0}, {402.0, 83.0}}
+                                              Other, 0x1159d08c0, {{0.0, 72.0}, {402.0, 802.0}}
+                                              Other, 0x1159d0a00, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1159d0b40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1159d0c80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1159d0dc0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11550a940, pid: 7998, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x1159d0f00, pid: 7998, label: 'Local PDF'
+  }
