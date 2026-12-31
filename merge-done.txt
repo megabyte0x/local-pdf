@@ -1,0 +1,130 @@
+Attributes: Application, 0x113ce9cc0, pid: 11077, label: 'Local PDF'
+Element subtree:
+ →Application, 0x113ce9cc0, pid: 11077, label: 'Local PDF'
+    Window (Main), 0x113ce9540, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x113ce9b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x113ce9a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x113ce9040, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x113ce9400, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x113ce92c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x113ce9180, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x113ce8f00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x113ce8b40, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Merge PDFs'
+                    Button, 0x113ce8c80, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Balcony garden guide.pdf'
+                    StaticText, 0x113ce9e00, {{467.5, 97.5}, {96.5, 21.0}}, label: 'Merge PDFs'
+                  Other, 0x113ce9f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x113cea080, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x113cea1c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x113cea300, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x113cea440, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x113cea580, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x113cebe80, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x113cebc00, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x113cebd40, {{0.0, 140.0}, {1032.0, 1216.0}}
+                                    Other, 0x113cebac0, {{0.0, 140.0}, {1032.0, 1216.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x113ceb980, {{49.0, 183.0}, {934.0, 32.0}}, label: 'Merge PDF', value: 1, Focused
+                                        StaticText, 0x113ceb840, {{49.0, 182.0}, {125.0, 33.0}}, label: 'Merge PDF', value: Merge PDF, Focused
+                                      Other, 0x113ceb700, {{49.0, 222.0}, {934.0, 25.0}}, Focused
+                                        StaticText, 0x113ceb5c0, {{49.0, 224.0}, {432.0, 22.0}}, label: 'Combine multiple PDFs into one file. Preserves Bookmarks.', value: Combine multiple P..., Focused
+                                      StaticText, 0x113ceb480, {{497.0, 342.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x113ceb200, {{393.0, 391.0}, {245.0, 20.0}}, Focused
+                                        StaticText, 0x113ceb340, {{393.0, 391.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x113ceaf80, {{473.0, 419.0}, {86.0, 16.0}}, Focused
+                                        StaticText, 0x113ceb0c0, {{473.0, 418.0}, {86.0, 17.0}}, label: 'PDFs or Images', value: PDFs or Images, Focused
+                                      Other, 0x113cead00, {{423.0, 434.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x113ceae40, {{423.0, 434.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x113ceabc0, {{51.0, 272.0}, {930.0, 253.0}}, label: 'Choose Files', value: Bakery report.pdf, Focused
+                                      Button, 0x113cea940, {{49.0, 542.0}, {178.0, 41.0}}, label: 'Add More Files', Focused
+                                      Button, 0x113ceaa80, {{238.0, 542.0}, {129.0, 41.0}}, label: 'Clear All', Focused
+                                      Other, 0x113cea6c0, {{917.0, 542.0}, {66.0, 41.0}}, label: 'Sort by', Focused
+                                      Button, 0x113cea800, {{54.0, 611.0}, {458.0, 41.0}}, label: 'File Mode', Focused
+                                      Button, 0x113ce9680, {{520.0, 611.0}, {458.0, 41.0}}, label: 'Page Mode', Focused
+                                      Other, 0x113ce9900, {{62.0, 685.0}, {908.0, 21.0}}, Focused
+                                        StaticText, 0x113ce97c0, {{62.0, 686.0}, {91.0, 20.0}}, label: 'How it works:', value: How it works:, Focused
+                                      Other, 0x113ce8dc0, {{62.0, 709.0}, {908.0, 37.0}}, Focused
+                                        Other, 0x1092a1f40, {{62.0, 709.0}, {908.0, 17.0}}, label: 'All pages from your uploaded PDFs are shown below.', Focused
+                                          StaticText, 0x1092a2080, {{61.0, 709.0}, {305.0, 17.0}}, label: '• All pages from your uploaded PDFs are shown below.', value: • All pages from y..., Focused
+                                        Other, 0x1092a1540, {{62.0, 729.0}, {908.0, 17.0}}, label: 'Simply drag and drop the individual page thumbnails to create the exact order you want for your new file.', Focused
+                                          StaticText, 0x1092a1680, {{61.0, 729.0}, {596.0, 17.0}}, label: '• Simply drag and drop the individual page thumbnails to create the exact order you want for your new file.', value: • Simply drag and ..., Focused
+                                      Image, 0x1092a21c0, {{76.0, 797.0}, {95.0, 136.0}}, Focused
+                                      Other, 0x1092a1cc0, {{80.0, 801.0}, {20.0, 25.0}}, Focused
+                                        StaticText, 0x1092a1e00, {{88.0, 805.0}, {5.0, 17.0}}, label: '1', value: 1, Focused
+                                      Other, 0x1092a1b80, {{76.0, 936.0}, {95.0, 17.0}}, label: 'Balcony garden guide.pdf (page 1)', Focused
+                                        StaticText, 0x1092a17c0, {{78.0, 936.0}, {91.0, 17.0}}, label: 'Balcony ga... (p1)', value: Balcony ga... (p1), Focused
+                                      Button, 0x1092a1a40, {{146.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x1092a1400, {{206.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x1092a1900, {{210.0, 801.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x1092a12c0, {{218.0, 805.0}, {8.0, 17.0}}, label: '2', value: 2, Focused
+                                      Other, 0x1092a1180, {{206.0, 936.0}, {96.0, 17.0}}, label: 'Balcony garden guide.pdf (page 2)', Focused
+                                        StaticText, 0x1092a0dc0, {{207.0, 936.0}, {95.0, 17.0}}, label: 'Balcony ga... (p2)', value: Balcony ga... (p2), Focused
+                                      Button, 0x1092a1040, {{277.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x1092a0c80, {{337.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x1092a0f00, {{341.0, 801.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x1092a0b40, {{349.0, 805.0}, {8.0, 17.0}}, label: '3', value: 3, Focused
+                                      Other, 0x1092a0a00, {{337.0, 936.0}, {96.0, 17.0}}, label: 'Balcony garden guide.pdf (page 3)', Focused
+                                        StaticText, 0x1092a0780, {{338.0, 936.0}, {95.0, 17.0}}, label: 'Balcony ga... (p3)', value: Balcony ga... (p3), Focused
+                                      Button, 0x1092a08c0, {{408.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x1092a0500, {{468.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x1092a03c0, {{472.0, 801.0}, {25.0, 25.0}}, Focused
+                                        StaticText, 0x1092a0640, {{480.0, 805.0}, {9.0, 17.0}}, label: '4', value: 4, Focused
+                                      Other, 0x1092a0140, {{468.0, 936.0}, {96.0, 17.0}}, label: 'Balcony garden guide.pdf (page 4)', Focused
+                                        StaticText, 0x1092a0000, {{468.0, 936.0}, {96.0, 17.0}}, label: 'Balcony ga... (p4)', value: Balcony ga... (p4), Focused
+                                      Button, 0x1092a0280, {{539.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x1122a3700, {{599.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x1122a2300, {{603.0, 801.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x1122a2f80, {{611.0, 805.0}, {8.0, 17.0}}, label: '5', value: 5, Focused
+                                      Other, 0x1122a2580, {{599.0, 936.0}, {96.0, 17.0}}, label: 'Balcony garden guide.pdf (page 5)', Focused
+                                        StaticText, 0x1122a1f40, {{599.0, 936.0}, {96.0, 17.0}}, label: 'Balcony ga... (p5)', value: Balcony ga... (p5), Focused
+                                      Button, 0x1122a1e00, {{670.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Image, 0x1122a1900, {{730.0, 797.0}, {96.0, 136.0}}, Focused
+                                      Other, 0x1122a2080, {{734.0, 801.0}, {21.0, 25.0}}, Focused
+                                        StaticText, 0x1122a30c0, {{742.0, 805.0}, {5.0, 17.0}}, label: '1', value: 1, Focused
+                                      Other, 0x1122a08c0, {{730.0, 936.0}, {96.0, 17.0}}, label: 'Bakery report.pdf (page 1)', Focused
+                                        StaticText, 0x1122a3980, {{733.0, 936.0}, {90.0, 17.0}}, label: 'Bakery rep... (p1)', value: Bakery rep... (p1), Focused
+                                      Button, 0x1122a3200, {{801.0, 928.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Other, 0x1122a0140, {{912.0, 801.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x1122a0b40, {{920.0, 805.0}, {7.0, 17.0}}, label: '2', value: 2, Focused
+                                      Other, 0x1122a26c0, {{861.0, 802.0}, {96.0, 17.0}}, label: 'Bakery report.pdf (page 2)', Focused
+                                        StaticText, 0x1122a3480, {{862.0, 802.0}, {93.0, 17.0}}, label: 'Bakery rep... (p2)', value: Bakery rep... (p2), Focused
+                                      Button, 0x1122a2e40, {{932.0, 928.0}, {28.0, 29.0}}, label: 'Preview', Focused
+                                      Other, 0x112f74280, {{117.0, 992.0}, {24.0, 25.0}}, Focused
+                                        StaticText, 0x112f3cc80, {{125.0, 996.0}, {8.0, 17.0}}, label: '3', value: 3, Focused
+                                      Other, 0x112f3c500, {{76.0, 1012.0}, {95.0, 17.0}}, label: 'Bakery report.pdf (page 3)', Focused
+                                        StaticText, 0x112f3d040, {{76.0, 1012.0}, {94.0, 17.0}}, label: 'Bakery rep... (p3)', value: Bakery rep... (p3), Focused
+                                      Button, 0x112f3c000, {{146.0, 1004.0}, {29.0, 29.0}}, label: 'Preview', Focused
+                                      Other, 0x112f3c780, {{49.0, 1071.0}, {934.0, 39.0}}, Focused
+                                        Switch, 0x112f3c140, {{49.0, 1071.0}, {934.0, 39.0}}, label: 'Keep original page labels from each file Off (default): the merged PDF uses natural page numbering 1–N. On: each file's original page labels are preserved (may produce duplicate labels).', value: 0, Focused
+                                        StaticText, 0x112f3ca00, {{73.0, 1071.0}, {257.0, 20.0}}, label: 'Keep original page labels from each file', value: Keep original page..., Focused
+                                        StaticText, 0x112f3c640, {{73.0, 1093.0}, {800.0, 17.0}}, label: 'Off (default): the merged PDF uses natural page numbering 1–N. On: each file's original page labels are preserved (may produce duplicate labels).', value: Off (default): the..., Focused
+                                      Other, 0x112f3c3c0, {{49.0, 1125.0}, {934.0, 21.0}}, Focused
+                                        Switch, 0x112f3cf00, {{49.0, 1125.0}, {934.0, 21.0}}, label: 'Remove duplicate fonts', value: 0, Focused
+                                        StaticText, 0x112f3cdc0, {{73.0, 1125.0}, {156.0, 20.0}}, label: 'Remove duplicate fonts', value: Remove duplicate f..., Focused
+                                      Button, 0x112f3cb40, {{49.0, 1169.0}, {934.0, 49.0}}, label: 'Merge PDFs', Focused
+                            Other, 0x112f3c8c0, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x112f3c280, {{1026.0, 143.0}, {3.0, 1200.0}}
+                            Other, 0x107c77480, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c77e80, {{13.0, 1350.0}, {1006.0, 3.0}}
+                            Other, 0x107c75a40, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x107c77ac0, {{1026.0, 143.0}, {3.0, 1200.0}}
+                            Other, 0x107c77200, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c76940, {{13.0, 1350.0}, {1006.0, 3.0}}
+                  Toolbar, 0x107c775c0, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x107c74f00, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x107c77d40, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x107c77840, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x107c77c00, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x107c77980, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x107c76440, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x107c75180, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x107c76a80, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x107c76d00, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x107c76080, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x107c757c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x107c76e40, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x113ce9cc0, pid: 11077, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x107c76800, pid: 11077, label: 'Local PDF'
+  }

@@ -1,0 +1,70 @@
+Attributes: Application, 0x112f6ad00, pid: 14083, label: 'Local PDF'
+Element subtree:
+ →Application, 0x112f6ad00, pid: 14083, label: 'Local PDF'
+    Window (Main), 0x112f6a440, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x112f6abc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x112f45f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x112f45e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x112f46080, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x112f47d40, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x112f47ac0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x112f47c00, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x112f47840, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Scan document'
+                    Button, 0x112f47980, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Local PDF'
+                    Button, 0x112f470c0, {{836.0, 36.0}, {54.5, 36.0}}, label: 'Edit'
+                    Button, 0x112f46f80, {{910.5, 36.0}, {107.5, 36.0}}, label: 'Add pages'
+                    StaticText, 0x112f46d00, {{453.5, 97.5}, {124.5, 21.0}}, label: 'Scan document'
+                  Other, 0x112f46a80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x112f46940, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Table, 0x112f46800, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Cell, 0x112f46580, {{20.0, 175.0}, {992.0, 91.0}}
+                          Other, 0x112f46440, {{20.0, 175.0}, {992.0, 91.0}}
+                            Other, 0x112f457c0, {{20.0, 175.0}, {992.0, 91.0}}
+                          Image, 0x112f45cc0, {{40.0, 190.5}, {45.0, 60.0}}
+                          StaticText, 0x112f45b80, {{101.0, 201.5}, {50.0, 20.5}}, label: 'Page 1'
+                          StaticText, 0x112f45a40, {{101.0, 222.0}, {34.0, 18.0}}, label: 'B&W'
+                          Other, 0x112f45900, {{101.0, 265.0}, {891.0, 1.0}}
+                          Button, 0x112f45180, {{981.5, 213.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Cell, 0x112f44dc0, {{20.0, 266.0}, {992.0, 91.0}}
+                          Other, 0x112f466c0, {{20.0, 266.0}, {992.0, 91.0}}
+                            Other, 0x112f46e40, {{20.0, 266.0}, {992.0, 91.0}}
+                          Other, 0x112f47200, {{20.0, 356.0}, {992.0, 1.0}}
+                          Image, 0x112f47340, {{40.0, 281.5}, {45.0, 60.0}}
+                          StaticText, 0x112f47480, {{101.0, 292.5}, {52.5, 20.5}}, label: 'Page 2'
+                          StaticText, 0x112f46300, {{101.0, 313.0}, {37.0, 18.0}}, label: 'Color'
+                          Button, 0x112f461c0, {{981.5, 304.5}, {10.5, 14.0}}, label: 'chevron', Disabled
+                        Other, 0x112f46bc0, {{0.0, 357.0}, {1032.0, 30.0}}
+                          StaticText, 0x112f47700, {{0.0, 357.0}, {1032.0, 30.0}}, label: 'Scan with the camera or import photos. Tap a page to crop, rotate, or change its color.'
+                        Other, 0x112f475c0, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                          Other, 0x113e30000, {{1026.0, 1038.0}, {3.0, 305.0}}
+                        Other, 0x113e30140, {{30.0, 1343.0}, {972.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                          Other, 0x113e30280, {{33.0, 1370.0}, {966.0, 3.0}}
+                        Other, 0x113e303c0, {{20.0, 357.0}, {992.0, 30.0}}, label: 'Scan with the camera or import photos. Tap a page to crop, rotate, or change its color.'
+                  Toolbar, 0x113e30500, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x113e30640, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x113e30780, {{0.0, 32.0}, {1032.0, 1344.0}}
+                        Other, 0x113e308c0, {{0.0, 32.0}, {1032.0, 1344.0}}
+                          Other, 0x113e30a00, {{0.0, 32.0}, {0.0, 0.0}}
+                            Other, 0x113e30b40, {{900.5, 1312.0}, {121.5, 44.0}}
+                              Other, 0x113e30c80, {{900.5, 1312.0}, {121.5, 44.0}}
+                                Other, 0x113e30dc0, {{904.5, 1316.0}, {113.5, 36.0}}
+                                  Other, 0x113e30f00, {{904.5, 1316.0}, {113.5, 36.0}}
+                                    Button, 0x113e31040, {{904.5, 1316.0}, {113.5, 36.0}}, label: 'Export PDF'
+            Other, 0x113e31180, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x113e312c0, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x113e31400, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x113e31540, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x113e31680, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x113e317c0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x113e31900, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x113e31a40, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x113e31b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x113e31cc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x113e31e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x112f6ad00, pid: 14083, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x113e31f40, pid: 14083, label: 'Local PDF'
+  }

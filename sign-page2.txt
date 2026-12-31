@@ -1,0 +1,116 @@
+Attributes: Application, 0x107c74a00, pid: 18785, label: 'Local PDF'
+Element subtree:
+ →Application, 0x107c74a00, pid: 18785, label: 'Local PDF'
+    Window (Main), 0x107c75f40, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x107c76bc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x107c75e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x107c77700, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x107c75cc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x107c76800, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x113e3ae40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x113e39040, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x113e3b200, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Sign PDF'
+                    Button, 0x113e38f00, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                    StaticText, 0x113e38b40, {{480.0, 97.5}, {72.0, 21.0}}, label: 'Sign PDF'
+                  Other, 0x113e3a6c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x113e39680, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x113e39a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x113e3b5c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x113e3a800, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x113e3a080, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x113e39cc0, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x113e39b80, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x113e39180, {{0.0, 140.0}, {1032.0, 1216.0}}
+                                    Other, 0x113e3b340, {{0.0, 140.0}, {1032.0, 1706.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x113e3a440, {{49.0, 183.0}, {934.0, 32.0}}, label: 'Sign PDF', value: 1, Focused
+                                        StaticText, 0x113e3a300, {{49.0, 182.0}, {101.0, 33.0}}, label: 'Sign PDF', value: Sign PDF, Focused
+                                      Other, 0x113e3be80, {{49.0, 222.0}, {934.0, 25.0}}, Focused
+                                        StaticText, 0x113e3b480, {{49.0, 224.0}, {270.0, 22.0}}, label: 'Draw, type, or upload your signature.', value: Draw, type, or upl..., Focused
+                                      StaticText, 0x113e3a1c0, {{497.0, 342.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x113e3b840, {{393.0, 391.0}, {245.0, 20.0}}, Focused
+                                        StaticText, 0x113e38c80, {{393.0, 391.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x113e397c0, {{471.0, 419.0}, {90.0, 16.0}}, Focused
+                                        StaticText, 0x113e38780, {{471.0, 418.0}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents, Focused
+                                      Other, 0x113e3af80, {{423.0, 434.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x113e38280, {{423.0, 434.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x113e39e00, {{51.0, 272.0}, {930.0, 253.0}}, label: 'Choose File', value: Studio rental agre..., Focused
+                                      Other, 0x113e38500, {{61.0, 554.0}, {878.0, 21.0}}, Focused
+                                        StaticText, 0x113e3ad00, {{61.0, 555.0}, {186.0, 20.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre..., Focused
+                                      Other, 0x113e3bc00, {{61.0, 578.0}, {878.0, 17.0}}, Focused
+                                        StaticText, 0x113e38dc0, {{61.0, 578.0}, {93.0, 17.0}}, label: '43.6 KB • 1 pages', value: 43.6 KB • 1 pages, Focused
+                                      Button, 0x113e3b0c0, {{955.0, 566.0}, {16.0, 17.0}}, Focused
+                                      Other, 0x113e388c0, {{17.0, 664.0}, {998.0, 1033.0}}, Focused
+                                        Other, 0x113e39540, {{17.0, 664.0}, {998.0, 1032.0}}, Focused
+                                          Other, 0x113e3bd40, {{17.0, 664.0}, {998.0, 1033.0}}, Focused
+                                            Other, 0x113e39f40, {{17.0, 664.0}, {998.0, 10.0}}, label: 'alert', Focused
+                                            Other, 0x113e3bac0, {{17.0, 664.0}, {998.0, 32.0}}, Focused
+                                              Other, 0x113e383c0, {{18.0, 666.0}, {28.0, 28.0}}, label: 'Toggle Sidebar', Focused
+                                              Button, 0x113e392c0, {{78.0, 666.0}, {28.0, 28.0}}, label: 'Find', Focused
+                                              Button, 0x113e38a00, {{107.0, 666.0}, {28.0, 28.0}}, label: 'Previous', Focused, Disabled
+                                              Button, 0x113e3abc0, {{138.0, 666.0}, {28.0, 28.0}}, label: 'Next', Focused, Disabled
+                                              TextField, 0x113e39400, {{167.0, 666.0}, {56.0, 28.0}}, label: 'Page', value: 1, Focused
+                                              StaticText, 0x113e3a580, {{229.0, 672.0}, {21.0, 16.0}}, label: 'of ⁨1⁩', value: of ⁨1⁩, Focused
+                                              Button, 0x113e3b700, {{413.0, 666.0}, {29.0, 28.0}}, label: 'Zoom Out', Focused
+                                              Button, 0x113e3aa80, {{444.0, 666.0}, {29.0, 28.0}}, label: 'Zoom In', Focused
+                                              Other, 0x113e39900, {{473.0, 666.0}, {141.0, 28.0}}, label: 'Zoom', value: Automatic Zoom, Focused
+                                                Other, 0x113e38640, {{0.0, 0.0}, {0.0, 0.0}}, Focused
+                                              Other, 0x113e3b980, {{771.0, 666.0}, {144.0, 28.0}}, Focused
+                                                Other, 0x1092a35c0, {{771.0, 666.0}, {28.0, 28.0}}, label: 'Add signature', value: 0, Focused
+                                                Other, 0x104e3b5c0, {{800.0, 666.0}, {28.0, 28.0}}, label: 'Highlight', value: 0, Focused
+                                                Other, 0x112f44640, {{829.0, 666.0}, {28.0, 28.0}}, label: 'Text', value: 0, Focused
+                                                Other, 0x112f692c0, {{858.0, 666.0}, {28.0, 28.0}}, label: 'Draw', value: 0, Focused
+                                                Other, 0x112f69680, {{887.0, 666.0}, {28.0, 28.0}}, label: 'Add or edit images', value: 0, Focused
+                                              Button, 0x112f69e00, {{922.0, 666.0}, {28.0, 28.0}}, label: 'Print', Focused
+                                              Button, 0x112f69cc0, {{951.0, 666.0}, {28.0, 28.0}}, label: 'Save', Focused
+                                              Other, 0x112f68dc0, {{986.0, 666.0}, {28.0, 28.0}}, label: 'Tools', Focused
+                                            Other, 0x112f6a940, {{17.0, 696.0}, {998.0, 1001.0}}, Focused
+                                              Other, 0x112f6b200, {{28.0, 322.7}, {976.0, 1374.4}}, label: 'Page ⁨1⁩, region', Focused
+                                                Other, 0x112f6a580, {{37.0, 331.7}, {958.0, 1356.4}}, Focused
+                                                  StaticText, 0x112f68640, {{127.0, 415.8}, {402.0, 81.1}}, label: 'Studio rental', value: Studio rental, Focused
+                                                  StaticText, 0x112f69b80, {{127.0, 489.8}, {342.0, 81.1}}, label: 'agreement', value: agreement, Focused
+                                                  StaticText, 0x112f68c80, {{127.0, 622.0}, {168.0, 35.0}}, label: '1. The studio', value: 1. The studio, Focused
+                                                  StaticText, 0x112f6b980, {{127.0, 664.0}, {756.0, 30.0}}, label: 'A ground floor room of 24 square metres with north light, one sink', value: A ground floor roo..., Focused
+                                                  StaticText, 0x112f69540, {{127.0, 701.0}, {229.0, 30.0}}, label: 'and shared storage.', value: and shared storage., Focused
+                                                  StaticText, 0x112f68500, {{127.0, 758.1}, {110.0, 35.0}}, label: '2. Dates', value: 2. Dates, Focused
+                                                  StaticText, 0x112f6b700, {{127.0, 800.1}, {745.0, 30.0}}, label: 'From 1 March to 31 August. Either side can end it with four weeks', value: From 1 March to 31..., Focused
+                                                  StaticText, 0x112f6bc00, {{127.0, 837.2}, {108.0, 30.0}}, label: 'of notice.', value: of notice., Focused
+                                                  StaticText, 0x112f68780, {{127.0, 893.2}, {97.0, 35.0}}, label: '3. Care', value: 3. Care, Focused
+                                                  StaticText, 0x112f6b840, {{127.0, 936.3}, {761.0, 30.0}}, label: 'Leave the room clean and tell the owner early if something breaks.', value: Leave the room cle..., Focused
+                                                  StaticText, 0x112f688c0, {{127.0, 992.3}, {101.0, 35.0}}, label: '4. Keys', value: 4. Keys, Focused
+                                                  StaticText, 0x112f697c0, {{127.0, 1034.4}, {770.0, 30.0}}, label: 'Two keys are handed over on the first day and returned on the last.', value: Two keys are hande..., Focused
+                                                  StaticText, 0x112f6b5c0, {{127.0, 1292.6}, {223.0, 29.0}}, label: 'Signed by the tenant', value: Signed by the tenant, Focused
+                                                  StaticText, 0x112f69180, {{127.0, 1490.8}, {95.0, 27.0}}, label: 'Signature', value: Signature, Focused
+                                                  StaticText, 0x112f68a00, {{648.0, 1490.8}, {47.0, 27.0}}, label: 'Date', value: Date, Focused
+                                                  Other, 0x112f69400, {{37.0, 331.7}, {958.0, 10.0}}, Focused
+                                      Other, 0x112f68b40, {{16.0, 1713.0}, {289.0, 21.0}}, Focused
+                                        Switch, 0x112f6b480, {{16.0, 1713.0}, {289.0, 21.0}}, label: 'Flatten PDF (use the Save button below)', value: 0, Focused
+                                        StaticText, 0x112f6ae40, {{40.0, 1714.0}, {265.0, 20.0}}, label: 'Flatten PDF (use the Save button below)', value: Flatten PDF (use t..., Focused
+                                      Button, 0x112f68280, {{16.0, 1749.0}, {1000.0, 49.0}}, label: 'Save & Download Signed PDF', Focused
+                            Other, 0x112f6af80, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x112f68f00, {{1026.0, 143.0}, {3.0, 855.5}}
+                            Other, 0x112f6b0c0, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x112f6a300, {{13.0, 1350.0}, {1006.0, 3.0}}
+                            Other, 0x113ce8a00, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x113ce8000, {{1026.0, 143.0}, {3.0, 855.5}}
+                            Other, 0x113ce8280, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x113ce83c0, {{13.0, 1350.0}, {1006.0, 3.0}}
+                  Toolbar, 0x113ce88c0, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x113ce8780, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x113ce8640, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x113ce8140, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x113ce8500, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x112286800, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x112285900, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x112284dc0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x112285040, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x112284b40, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x112286580, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x112285400, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x112286940, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x107c74a00, pid: 18785, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x1122866c0, pid: 18785, label: 'Local PDF'
+  }
