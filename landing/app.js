@@ -1,3 +1,5 @@
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
 /* Set these URLs only once the public store listings exist. Null opens an
  * honest coming-soon dialog; it must never link to an unrelated app.
  * The App Store URL has no country, so Apple opens the visitor's own store. */
@@ -158,6 +160,7 @@ function renderCharts(category) {
             bar.className = 'bar';
             const widthPercent = (time / timeMax) * 100;
             bar.style.setProperty('--bar-width', `${widthPercent}%`);
+            bar.dataset.share = String(time / timeMax);
             track.append(bar);
             const number = document.createElement('span');
             number.className = 'bar-value';
@@ -167,38 +170,46 @@ function renderCharts(category) {
         }
         panel.append(chart);
     }
+    race();
 }
 
-function activateTab(tab, tabs, isPlatform) {
+/* Every bar grows at the same speed, so the shorter time finishes first: the picture is the race
+ * itself. Bars wait for the panel to be on screen the first time. */
+const RACE_MS = 1800;
+let raceSeen = false;
+let raceBars = [];
+
+function race() {
+    if (reducedMotion.matches) return;
+    raceBars = Array.from(document.querySelectorAll('#chart-results .bar'), (bar) =>
+        bar.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], {
+            duration: RACE_MS * Number(bar.dataset.share),
+            easing: 'linear',
+            fill: 'backwards',
+        }),
+    );
+    if (!raceSeen) raceBars.forEach((animation) => animation.pause());
+}
+
+function activateTab(tab, tabs) {
     assert(tabs.includes(tab), 'Cannot activate a tab outside its own tablist');
     for (const sibling of tabs) {
         const selected = sibling === tab;
         sibling.setAttribute('aria-selected', String(selected));
         sibling.tabIndex = selected ? 0 : -1;
-        if (isPlatform) {
-            const panel = document.getElementById(sibling.getAttribute('aria-controls'));
-            assert(
-                panel?.getAttribute('aria-labelledby') === sibling.id,
-                'Mismatched platform panel',
-            );
-            panel.hidden = !selected;
-        }
     }
-    if (!isPlatform) {
-        renderCharts(tab.dataset.category);
-    }
+    renderCharts(tab.dataset.category);
 }
 
 for (const tablist of document.querySelectorAll('[role="tablist"]')) {
     const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-    const isPlatform = tablist.classList.contains('platform-tabs');
     assert(tabs.length > 0, 'A tablist must contain at least one tab');
     assert(
         tabs.filter((tab) => tab.getAttribute('aria-selected') === 'true').length === 1,
         'A tablist must start with exactly one selected tab',
     );
     for (const tab of tabs) {
-        tab.addEventListener('click', () => activateTab(tab, tabs, isPlatform));
+        tab.addEventListener('click', () => activateTab(tab, tabs));
         tab.addEventListener('keydown', (event) => {
             const tabIndex = tabs.indexOf(tab);
             const tabCount = tabs.length;
@@ -209,7 +220,7 @@ for (const tablist of document.querySelectorAll('[role="tablist"]')) {
             if (event.key === 'End') nextIndex = tabCount - 1;
             if (nextIndex === undefined) return;
             event.preventDefault();
-            activateTab(tabs[nextIndex], tabs, isPlatform);
+            activateTab(tabs[nextIndex], tabs);
             tabs[nextIndex].focus();
         });
     }
@@ -232,8 +243,6 @@ for (const link of document.querySelectorAll('[data-store]')) {
         link.href = STORE_URLS[platform];
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.querySelector('small').textContent =
-            platform === 'ios' ? 'DOWNLOAD ON THE' : 'GET IT ON';
     } else {
         link.setAttribute('aria-haspopup', 'dialog');
         link.addEventListener('click', (event) => {
@@ -241,7 +250,7 @@ for (const link of document.querySelectorAll('[data-store]')) {
             const storeName = platform === 'ios' ? 'App Store' : 'Google Play';
             downloadMessage.textContent =
                 `The ${storeName} release is coming soon. ` +
-                'In the meantime, explore the open-source project on GitHub.';
+                'Until then, you can build the app yourself from its source.';
             downloadDialog.showModal();
         });
     }
@@ -254,4 +263,364 @@ downloadDialog.addEventListener('click', (event) => {
     const outsideY = event.clientY < bounds.top || event.clientY > bounds.bottom;
     if (outsideX || outsideY) downloadDialog.close();
 });
+
 renderCharts('pdf');
+document.getElementById('chart-replay').addEventListener('click', race);
+new IntersectionObserver(
+    (entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        raceSeen = true;
+        raceBars.forEach((animation) => animation.play());
+        observer.disconnect();
+    },
+    { threshold: 0.35 },
+).observe(document.getElementById('chart-results'));
+
+setUpFan(document.getElementById('stage'));
+setUpDemo(document.getElementById('tray'));
+setUpJobs(document.querySelector('.job-list'), document.querySelector('.job-stage'));
+
+/* The hero: sample pages fan out from behind the phone, follow a sideways drag, and fold back
+ * into it as the page scrolls on. Each page is a small spring, so a drag can interrupt it. */
+function setUpFan(stage) {
+    const SPREAD_MAX = 1.3;
+    const STIFFNESS = 130;
+    const DAMPING = 19;
+    const STEP_S = 1 / 120;
+    const pages = Array.from(stage.querySelectorAll('.fan-page'), (element) => ({
+        element,
+        value: 0,
+        speed: 0,
+        // The outer pages leave first, and the gaps shrink towards the phone.
+        startsAt: [0, 210, 150, 80, 0][Math.abs(Number(element.dataset.offset))],
+    }));
+    assert(pages.length > 0, 'The hero needs its pages');
+    let open = 1;
+    let fold = 1;
+    let drag = null;
+    let frame = 0;
+    let last = 0;
+    let introStart = null;
+
+    const place = (page) => page.element.style.setProperty('--spread', page.value.toFixed(4));
+
+    function tick(now) {
+        introStart ??= now;
+        let elapsed = Math.min((now - (last || now)) / 1000, 0.05);
+        last = now;
+        const target = open * fold;
+        let moving = false;
+        for (; elapsed > 0; elapsed -= STEP_S) {
+            for (const page of pages) {
+                if (now - introStart < page.startsAt) continue;
+                page.speed += (STIFFNESS * (target - page.value) - DAMPING * page.speed) * STEP_S;
+                page.value += page.speed * STEP_S;
+            }
+        }
+        for (const page of pages) {
+            const waiting = now - introStart < page.startsAt;
+            if (waiting || Math.abs(target - page.value) > 0.001 || Math.abs(page.speed) > 0.01) {
+                moving = true;
+            } else {
+                page.value = target;
+                page.speed = 0;
+            }
+            place(page);
+        }
+        frame = moving ? requestAnimationFrame(tick) : 0;
+        if (!moving) last = 0;
+    }
+
+    function wake() {
+        if (reducedMotion.matches) {
+            for (const page of pages) {
+                page.value = open;
+                place(page);
+            }
+        } else if (!frame) {
+            frame = requestAnimationFrame(tick);
+        }
+    }
+
+    function followScroll() {
+        const bounds = stage.getBoundingClientRect();
+        if (bounds.bottom < -200) return;
+        const middle = bounds.top + bounds.height * 0.6;
+        const next = Math.min(Math.max(middle / (innerHeight * 0.45), 0), 1);
+        if (next === fold) return;
+        fold = next;
+        wake();
+    }
+
+    stage.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        const bounds = stage.getBoundingClientRect();
+        // Pulling away from the phone opens the fan, on either side of it.
+        const side = event.clientX < bounds.left + bounds.width / 2 ? -1 : 1;
+        drag = { x: event.clientX, open, side, reach: bounds.width * 0.4 };
+        stage.setPointerCapture(event.pointerId);
+        stage.classList.add('is-dragging');
+    });
+    stage.addEventListener('pointermove', (event) => {
+        if (!drag) return;
+        const pulled = ((event.clientX - drag.x) * drag.side) / drag.reach;
+        open = Math.min(Math.max(drag.open + pulled, 0), SPREAD_MAX);
+        wake();
+    });
+    const release = () => {
+        drag = null;
+        stage.classList.remove('is-dragging');
+    };
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    addEventListener('scroll', followScroll, { passive: true });
+    followScroll();
+    wake();
+}
+
+/* The demo: put sample pages in order and save them as a real PDF, built here from the pictures
+ * that the page already loaded. */
+function setUpDemo(tray) {
+    const save = document.getElementById('demo-save');
+    const reset = document.getElementById('demo-reset');
+    const status = document.getElementById('demo-status');
+    const sheets = Array.from(tray.querySelectorAll('.sheet'));
+    const BIND_MS = 700;
+    let order = [...sheets];
+    let bound = false;
+
+    const kept = () => order.filter((sheet) => !sheet.classList.contains('is-out'));
+    const pitch = () => (tray.clientWidth - sheets[0].offsetWidth) / (sheets.length - 1);
+    const count = (total) => `${total} ${total === 1 ? 'page' : 'pages'}`;
+
+    function layout() {
+        const step = pitch();
+        const pages = kept();
+        order.forEach((sheet, index) => {
+            const isOut = sheet.classList.contains('is-out');
+            const number = pages.indexOf(sheet) + 1;
+            const { name } = sheet.dataset;
+            sheet.style.zIndex = String(bound ? order.length - index : index + 1);
+            if (!sheet.classList.contains('is-held')) {
+                sheet.style.transform = bound
+                    ? `translate(${Math.max(number - 1, 0) * 5}px, ${Math.max(number - 1, 0) * 3}px)`
+                    : `translate(${index * step}px, ${isOut ? 14 : 0}px)`;
+            }
+            sheet.querySelector('.sheet-number').textContent = isOut ? 'Left out' : String(number);
+            sheet
+                .querySelector('.sheet-page')
+                .setAttribute('aria-label', isOut ? `${name}, left out` : `Page ${number}, ${name}`);
+        });
+        save.disabled = pages.length === 0;
+    }
+
+    function move(sheet, index) {
+        const from = order.indexOf(sheet);
+        const to = Math.min(Math.max(index, 0), order.length - 1);
+        if (from === to) return false;
+        order.splice(from, 1);
+        order.splice(to, 0, sheet);
+        layout();
+        return true;
+    }
+
+    for (const sheet of sheets) {
+        const { name } = sheet.dataset;
+        const page = sheet.querySelector('.sheet-page');
+        const toggle = sheet.querySelector('.sheet-toggle');
+        let hold = null;
+
+        page.addEventListener('pointerdown', (event) => {
+            if (event.button !== 0) return;
+            hold = { x: event.clientX, y: event.clientY, left: order.indexOf(sheet) * pitch() };
+            page.setPointerCapture(event.pointerId);
+        });
+        page.addEventListener('pointermove', (event) => {
+            if (!hold) return;
+            const x = event.clientX - hold.x;
+            if (!sheet.classList.contains('is-held') && Math.abs(x) < 4) return;
+            sheet.classList.add('is-held');
+            const left = Math.min(Math.max(hold.left + x, -20), pitch() * (order.length - 1) + 20);
+            const lift = Math.min(Math.max((event.clientY - hold.y) * 0.3, -28), 28);
+            sheet.style.transform = `translate(${left}px, ${lift}px)`;
+            move(sheet, Math.round(left / pitch()));
+        });
+        const drop = () => {
+            if (!hold) return;
+            hold = null;
+            if (!sheet.classList.contains('is-held')) return;
+            sheet.classList.remove('is-held');
+            layout();
+            status.textContent = `${name} is now in place ${order.indexOf(sheet) + 1}`;
+        };
+        page.addEventListener('pointerup', drop);
+        page.addEventListener('pointercancel', drop);
+        page.addEventListener('keydown', (event) => {
+            const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+            if (!direction) return;
+            event.preventDefault();
+            if (move(sheet, order.indexOf(sheet) + direction)) {
+                status.textContent = `${name} is now in place ${order.indexOf(sheet) + 1}`;
+            }
+        });
+        toggle.addEventListener('click', () => {
+            const isOut = sheet.classList.toggle('is-out');
+            label(toggle, name, isOut);
+            layout();
+            const total = kept().length;
+            status.textContent = total > 0 ? count(total) : 'Put back at least one page to save';
+        });
+    }
+
+    function label(toggle, name, isOut) {
+        const action = isOut ? 'Put back' : 'Leave out';
+        toggle.setAttribute('aria-pressed', String(isOut));
+        toggle.setAttribute('aria-label', `${action} ${name}`);
+        toggle.title = action;
+        toggle.querySelector('use').setAttribute('href', isOut ? '#icon-put-back' : '#icon-leave-out');
+    }
+
+    async function build() {
+        const pages = kept().map((sheet) => sheet.querySelector('img'));
+        bound = true;
+        tray.classList.add('is-bound');
+        tray.inert = true;
+        save.disabled = true;
+        layout();
+        save.disabled = true;
+        status.textContent = 'Building your PDF';
+        try {
+            const [pictures] = await Promise.all([
+                Promise.all(pages.map(readPicture)),
+                new Promise((resolve) => setTimeout(resolve, reducedMotion.matches ? 0 : BIND_MS)),
+            ]);
+            const pdf = pdfFromJpegs(pictures);
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(pdf);
+            link.download = 'local-pdf-demo.pdf';
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+            const size = `${Math.round(pdf.size / 1000)} KB`;
+            status.textContent = `Saved local-pdf-demo.pdf: ${count(pages.length)}, ${size}, no upload.`;
+        } catch {
+            status.textContent = 'The sample pages didn’t load. Reload this page and try again.';
+        }
+        reset.hidden = false;
+        save.hidden = true;
+        reset.focus({ preventScroll: true });
+    }
+
+    save.addEventListener('click', build);
+    reset.addEventListener('click', () => {
+        bound = false;
+        order = [...sheets];
+        tray.classList.remove('is-bound');
+        tray.inert = false;
+        for (const sheet of sheets) {
+            sheet.classList.remove('is-out');
+            label(sheet.querySelector('.sheet-toggle'), sheet.dataset.name, false);
+        }
+        layout();
+        save.hidden = false;
+        reset.hidden = true;
+        status.textContent = `${sheets.length} sample pages`;
+        save.focus({ preventScroll: true });
+    });
+    new ResizeObserver(layout).observe(tray);
+    layout();
+}
+
+async function readPicture(image) {
+    const response = await fetch(image.src, { cache: 'force-cache' });
+    if (!response.ok) throw new Error(`Could not read ${image.src}`);
+    const width = Number(image.getAttribute('width'));
+    const height = Number(image.getAttribute('height'));
+    return { bytes: new Uint8Array(await response.arrayBuffer()), width, height };
+}
+
+/* A PDF can hold JPEG data as it is, so each page is one picture drawn to fill an A4 sheet. */
+function pdfFromJpegs(pictures) {
+    assert(pictures.length > 0, 'A PDF needs at least one page');
+    const A4 = [595, 842];
+    const encoder = new TextEncoder();
+    const parts = [];
+    const offsets = [];
+    let length = 0;
+    const write = (part) => {
+        const bytes = typeof part === 'string' ? encoder.encode(part) : part;
+        parts.push(bytes);
+        length += bytes.length;
+    };
+    const object = (...content) => {
+        offsets.push(length);
+        write(`${offsets.length} 0 obj\n`);
+        content.forEach(write);
+        write('\nendobj\n');
+    };
+    const pageId = (index) => 3 + index * 3;
+
+    write('%PDF-1.4\n');
+    object('<< /Type /Catalog /Pages 2 0 R >>');
+    const kids = pictures.map((_, index) => `${pageId(index)} 0 R`).join(' ');
+    object(`<< /Type /Pages /Count ${pictures.length} /Kids [${kids}] >>`);
+    pictures.forEach(({ bytes, width, height }, index) => {
+        const id = pageId(index);
+        const draw = `q ${A4[0]} 0 0 ${A4[1]} 0 0 cm /Im0 Do Q`;
+        object(
+            `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${A4[0]} ${A4[1]}] ` +
+                `/Resources << /XObject << /Im0 ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`,
+        );
+        object(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
+        object(
+            `<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} ` +
+                '/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode ' +
+                `/Length ${bytes.length} >>\nstream\n`,
+            bytes,
+            '\nendstream',
+        );
+    });
+    const tableStart = length;
+    write(`xref\n0 ${offsets.length + 1}\n0000000000 65535 f \n`);
+    offsets.forEach((offset) => write(`${String(offset).padStart(10, '0')} 00000 n \n`));
+    write(`trailer\n<< /Size ${offsets.length + 1} /Root 1 0 R >>\nstartxref\n${tableStart}\n%%EOF\n`);
+    return new Blob(parts, { type: 'application/pdf' });
+}
+
+/* Five jobs: the phone keeps still, and the next screen wipes in from the side it scrolled from. */
+function setUpJobs(list, stage) {
+    const jobs = Array.from(list.children);
+    const screens = Array.from(stage.querySelectorAll('img'));
+    assert(
+        jobs.every((job, index) => job.dataset.job === screens[index]?.dataset.job),
+        'Each job needs its screen, in the same order',
+    );
+    let current = -1;
+
+    function show(next) {
+        if (next === current) return;
+        const forward = next > current;
+        screens.forEach((screen, index) => {
+            screen.classList.toggle('is-below', index === current);
+            screen.classList.toggle('is-current', index === next);
+        });
+        jobs.forEach((job, index) => job.classList.toggle('is-current', index === next));
+        if (current >= 0 && !reducedMotion.matches) {
+            const from = forward ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)';
+            screens[next].animate([{ clipPath: from }, { clipPath: 'inset(0)' }], {
+                duration: 560,
+                easing: 'cubic-bezier(0.77, 0, 0.175, 1)',
+            });
+        }
+        current = next;
+    }
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            const entry = entries.find((candidate) => candidate.isIntersecting);
+            if (entry) show(jobs.indexOf(entry.target));
+        },
+        { rootMargin: '-50% 0px -50% 0px' },
+    );
+    jobs.forEach((job) => observer.observe(job));
+    show(0);
+}
