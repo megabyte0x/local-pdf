@@ -32,7 +32,8 @@ export TEST_RUNNER_SHOTS=$out TEST_RUNNER_SAMPLES=/tmp/samples
 only=(); for t in $tests; do only+=("-only-testing:StoreMedia/StoreMedia/$t"); done
 ( while sleep 25; do publish; done ) & pusher=$!
 if [[ "$tests" == *Film* ]]; then
-  xcrun simctl io "$udid" recordVideo --codec h264 --force /tmp/film.mov > /tmp/rec.log 2>&1 & rec=$!; say "recording"
+  xcrun simctl io "$udid" recordVideo --codec h264 --force /tmp/film.mov > /tmp/rec.log 2>&1 & rec=$!
+  for _ in $(seq 40); do grep -qi "recording started" /tmp/rec.log && break; sleep 0.25; done; say "recording $(date -u +%s.%N)"
 fi
 say "tests: $tests"
 xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug \
