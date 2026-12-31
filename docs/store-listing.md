@@ -4,7 +4,7 @@ These are drafts for the App Store and Google Play, not published listings. Veri
 
 ## Apple App Store
 
-The text for the next version (suggested number: 1.1.0) lives in [`store.config.json`](../store.config.json),
+The text for version 1.1.0 lives in [`store.config.json`](../store.config.json),
 in the form that `eas metadata:push` reads. Nothing is pushed by a build or a merge.
 
 | Field | Limit | Used |
