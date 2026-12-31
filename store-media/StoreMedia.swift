@@ -219,4 +219,16 @@ final class StoreMedia: XCTestCase {
     func testOpenedSign() { opened("Sign", "Sign PDF") }
     func testOpenedMerge() { opened("Merge with another PDF", "Merge PDF") }
     func testOpenedOCR() { opened("Make text searchable", "OCR PDF") }
+    func file(_ title: String, _ doc: String, _ name: String) {
+        tool(title)
+        let input = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Choose File'")).firstMatch
+        guard reveal(input, "file input") else { return }
+        let many = input.label == "Choose Files"; pause(2); press(input)
+        pick([doc], name, many: many); pause(5); shot(name + "-ready", tree: true)
+    }
+    func testExtract() { file("Extract pages", "Balcony garden guide", "extract"); fill("2-3"); tapWeb("Extract & Download ZIP"); save("extract") }
+    func testSplit() { file("Split PDF", "Balcony garden guide", "split"); fill("1-2"); tapWeb("Split PDF"); save("split") }
+    func testRotate() { file("Rotate pages", "Bakery report", "rotate"); tapWeb("Right"); tapWeb("Apply Rotations"); save("rotate") }
+    func testDelete() { file("Delete pages", "Balcony garden guide", "delete"); fill("2"); shot("delete-typed", tree: true); tapWeb("Delete Pages & Download"); save("delete") }
+    func testWatermark() { file("Add watermark", "Bakery report", "watermark") }
 }

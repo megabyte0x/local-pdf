@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: store-media-14
+  group: store-media-15
   cancel-in-progress: true
 jobs:
   web:
