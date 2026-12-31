@@ -1,8 +1,9 @@
 //! Page selection, splitting, mirroring, rotation and labelling with `pdfc-ops`.
 //!
 //! Every operation writes a fresh document that holds only the pages and what they reach, as
-//! copying pages into a new `pdf-lib` document does: bookmarks, form dictionaries and names are
-//! left behind. Encrypted input is refused so the caller can fall back.
+//! copying pages into a new `pdf-lib` document does. Title, author, tags and the bookmarks of
+//! tagged files go along; form dictionaries, names and other bookmarks are left behind. Encrypted
+//! and signed input is refused so the caller can fall back.
 
 use std::collections::HashSet;
 
@@ -11,7 +12,8 @@ use pdfc_ops::OpsError;
 use pdfc_ops::boxes::transform_page;
 use pdfc_ops::doc::{self, add_content_stream, add_resource, wrap_contents};
 use pdfc_ops::geom::{Matrix, Rect};
-use pdfc_ops::metadata::{read_info, read_xmp, set_info, set_xmp};
+use pdfc_ops::labels::write_page_labels;
+use pdfc_ops::merge::{MergeError, MergeOptions, merge_pdfs_with, unpack_inputs};
 use pdfc_ops::std14::StandardFont;
 use pdfc_ops::subset::PageSubsetter;
 
@@ -26,8 +28,8 @@ use super::{
 const PARTS_MAX: usize = 65_536;
 /// Upper bound on page indices per call, repeats included.
 const SELECTED_PAGES_MAX: usize = 1 << 20;
-/// Catalog entries that page copies either carry over or can do without.
-const COPYABLE_CATALOG_KEYS: [&[u8]; 7] = [
+/// Catalog entries that page copies carry over or can do without.
+const COPYABLE_CATALOG_KEYS: [&[u8]; 10] = [
     b"Type",
     b"Pages",
     b"Version",
@@ -35,7 +37,12 @@ const COPYABLE_CATALOG_KEYS: [&[u8]; 7] = [
     b"Metadata",
     b"PageLayout",
     b"PageMode",
+    b"Lang",
+    b"ViewerPreferences",
+    b"OpenAction",
 ];
+/// Further entries that page copies carry over when the source is tagged.
+const TAGGED_CATALOG_KEYS: [&[u8]; 4] = [b"StructTreeRoot", b"MarkInfo", b"Outlines", b"Dests"];
 /// Upper bound on one page's decoded drawing commands.
 const PAGE_CONTENT_BYTES_MAX: usize = 64 << 20;
 const RIGHT_ANGLE_DEGREES: i32 = 90;
@@ -107,23 +114,20 @@ fn open_source(pdf: &[u8]) -> Result<PageSubsetter<'_>, i32> {
     Ok(source)
 }
 
-/// Copies title, author, XMP and the like. Refuses a document with anything else that belongs
-/// to the whole file, such as bookmarks, form fields or tags, which page copies would lose.
-fn copy_document_information(source: &Document<'_>, target: &mut Document<'_>) -> Result<(), i32> {
+/// Whether page copies keep everything that belongs to the whole file. They lose form fields,
+/// layers and attachments, and the bookmarks of a file without tags.
+fn copies_keep_document(source: &Document<'_>) -> Result<bool, i32> {
     let catalog = source.catalog().map_err(|_| STATUS_INVALID)?;
-    if !catalog
-        .iter()
-        .all(|(key, _)| COPYABLE_CATALOG_KEYS.contains(&key))
-    {
-        return Err(STATUS_UNSUPPORTED);
-    }
-    for (key, value) in read_info(source) {
-        set_info(target, &key, Some(&value));
-    }
-    if let Some(xmp) = read_xmp(source) {
-        set_xmp(target, &xmp).map_err(|e| status_of(&e))?;
-    }
-    Ok(())
+    let is_tagged = has_tags(source);
+    Ok(catalog.iter().all(|(key, _)| {
+        COPYABLE_CATALOG_KEYS.contains(&key) || (is_tagged && TAGGED_CATALOG_KEYS.contains(&key))
+    }))
+}
+
+fn has_tags(document: &Document<'_>) -> bool {
+    document
+        .catalog()
+        .is_ok_and(|catalog| catalog.get_optional(b"StructTreeRoot").is_some())
 }
 
 /// Every `/Name` in a content stream. Names inside strings count too, which is harmless here.
@@ -166,8 +170,7 @@ fn uses_all_resources(document: &Document<'_>, page: ObjectId) -> Result<bool, i
     }))
 }
 
-/// Input: `u32` (1 keeps document information and refuses what can't be kept, 0 copies pages
-/// only), `u32 group count`, the selections, then the PDF. Output: one part per selection.
+/// Input: `u32` (1 refuses files whose copies would lose something, 0 copies pages anyway), `u32 group count`, the selections, then the PDF. Output: one part per selection.
 fn extract_groups(packed: &[u8]) -> Result<Vec<u8>, i32> {
     let mut offset_bytes = 0;
     let keep_document = match read_u32_le(packed, &mut offset_bytes) {
@@ -188,16 +191,22 @@ fn extract_groups(packed: &[u8]) -> Result<Vec<u8>, i32> {
     assert!(groups.len() == group_count);
 
     let source = open_source(&packed[offset_bytes..])?;
+    if keep_document && !copies_keep_document(source.document())? {
+        return Err(STATUS_UNSUPPORTED);
+    }
     let mut output = Vec::new();
     for group in &groups {
-        let mut document = source.subset_document(group).map_err(|e| status_of(&e))?;
+        let document = source.subset_document(group).map_err(|e| status_of(&e))?;
         if keep_document {
             for page in document.page_ids() {
                 if !uses_all_resources(&document, page)? {
                     return Err(STATUS_UNSUPPORTED);
                 }
             }
-            copy_document_information(source.document(), &mut document)?;
+            // A damaged tag tree is left out of the copy.
+            if has_tags(source.document()) != has_tags(&document) {
+                return Err(STATUS_UNSUPPORTED);
+            }
         }
         push_part(&mut output, &doc::save(&document))?;
     }
@@ -390,6 +399,43 @@ fn label_annexure(packed: &[u8]) -> Result<Vec<u8>, i32> {
     Ok(doc::save(&document))
 }
 
+/// Whether a merged file still shows page labels. A catalog that can't be read alone counts as one
+/// that does, so the caller looks at the whole file.
+fn shows_page_labels(pdf: &[u8]) -> bool {
+    Document::load_catalog(pdf, &[]).is_none_or(|document| {
+        document.catalog().map_or(true, |catalog| {
+            catalog.get_optional(b"PageLabels").is_some()
+        })
+    })
+}
+
+/// Input: `u32` (1 keeps every file's page labels, 0 numbers the pages from 1), then the files as
+/// `unpack_inputs` reads them. Files with a rebuilt cross-reference table are refused, as in
+/// `open_source`.
+fn merge_files(packed: &[u8]) -> Result<Vec<u8>, i32> {
+    let mut offset_bytes = 0;
+    let keep_labels = match read_u32_le(packed, &mut offset_bytes) {
+        Some(0) => false,
+        Some(1) => true,
+        _ => return Err(STATUS_INVALID),
+    };
+    let inputs = unpack_inputs(&packed[offset_bytes..]).map_err(|_| STATUS_INVALID)?;
+    let options = MergeOptions {
+        allow_recovered: false,
+        ..MergeOptions::default()
+    };
+    let merged = merge_pdfs_with(&inputs, &options).map_err(|error| match error {
+        MergeError::Unsupported(_) => STATUS_UNSUPPORTED,
+        MergeError::Invalid(_) => STATUS_INVALID,
+    })?;
+    if keep_labels || !shows_page_labels(&merged.bytes) {
+        return Ok(merged.bytes);
+    }
+    let mut document = doc::open(&merged.bytes).map_err(|e| status_of(&e))?;
+    write_page_labels(&mut document, &[]).map_err(|e| status_of(&e))?;
+    Ok(doc::save(&document))
+}
+
 /// Input: a PDF. Output: its `u32` page count.
 fn count_pages(pdf: &[u8]) -> Result<Vec<u8>, i32> {
     let count = u32::try_from(open_source(pdf)?.page_count()).map_err(|_| STATUS_INVALID)?;
@@ -443,6 +489,7 @@ macro_rules! export_packed_operation {
     };
 }
 
+export_packed_operation!(pages_merge_run, merge_files);
 export_packed_operation!(pages_extract_run, extract_groups);
 export_packed_operation!(pages_split_size_run, split_by_size);
 export_packed_operation!(pages_flip_run, flip_pages);

@@ -386,10 +386,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "pdfc-build"
-version = "0.1.0"
+name = "pdfc-brotli"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "531118b3d7d49f21d0cc0666a5f93388eb6e3e219199ab0f97477200b071717d"
+checksum = "6ce7910ac60ae7e29413dab07d7ca55750a2b18e9f13866bf338e31b2b12cd9a"
+
+[[package]]
+name = "pdfc-build"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "90bdda6acfd713f67008f4b72bb342b35bc411c7721532f899af6013ad818d55"
 dependencies = [
  "pdfc-core",
  "pdfc-font",
@@ -403,9 +409,9 @@ dependencies = [
 
 [[package]]
 name = "pdfc-content"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1e9e62d7160cb88169dae9ef343090453ee20b24ac5605acb367f9f1420d637"
+checksum = "3661643d9c3c8fe13d8a3b7b7e7ca1013becdbf29f1a5fd9c5f2500bfcf4ed74"
 dependencies = [
  "pdfc-core",
  "pdfc-raster",
@@ -413,9 +419,9 @@ dependencies = [
 
 [[package]]
 name = "pdfc-core"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "76006fa645870988e8c491b909e41dfe59dcd925aa1c78c9b76f1ba16afb6793"
+checksum = "2a51162bf9a8b176b12bde4b47655639c156d3ad354cb3c440979be09ee37747"
 dependencies = [
  "pdfc-crypto",
  "pdfc-flate",
@@ -423,42 +429,43 @@ dependencies = [
 
 [[package]]
 name = "pdfc-crypto"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "745352645d4bf638d02a0e3f31903fe2b0570a1f1f878fa3dcdb9984ae85e6c9"
+checksum = "44496d6700ab454339405bb1c080091dbe54eae9c8ab6d13f0d17dc9f8e2be20"
 
 [[package]]
 name = "pdfc-encoding"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be6e40285346380217d93a26d42b8265f4ca82d6de8bdf68c3c0dee3e2dbbdeb"
+checksum = "c1c9bb1492d763884560c776bdddddf32598a3778591f54b4b224436e9ad3604"
 
 [[package]]
 name = "pdfc-flate"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4bef9b65f2b2134ac74021911bab1c1f91473ecd4892afa20fd7e1ed34593dc"
+checksum = "85aaf341dc70c1c061c26e48aadada24550d5c9d1a92637854f7e095b7392081"
 
 [[package]]
 name = "pdfc-font"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e0983e4f7e72b3fa9cc83e67ed2db1b321dd187868edd6491cf7fdfb7586f46"
+checksum = "c37ca3db991d296ce95e84f8864c3c003d56572b9e3980ebcb4ebbc0e8039d0e"
 dependencies = [
+ "pdfc-brotli",
  "pdfc-flate",
 ]
 
 [[package]]
 name = "pdfc-jpeg"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "79ed9ff7ca415107bebca077e2fcfdeb5eee07c92855d719a610deeffbb2dc37"
+checksum = "173bf3adc2b94687a28b2adda22f3769a3e1b12fabd6f52a2b8bc30db0bf676f"
 
 [[package]]
 name = "pdfc-ocr"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "faaebaa70fc20eef5b40b7d14588cb22bef632a483dd20793e5460bd723f306f"
+checksum = "dc40cbce7037a9e4190fc296384803e9a3553d45ee243ac6a23b28916b2a0dca"
 dependencies = [
  "pdfc-flate",
  "pdfc-jpeg",
@@ -466,28 +473,29 @@ dependencies = [
 
 [[package]]
 name = "pdfc-ops"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2744e97f38f1fe61e9367eb37a4c3eb10fc35163d31bef884ef33beda2dbb12a"
+checksum = "c1d6077f639696ea18dbe7dc0ddc5515142732dc4f715db4d948bdf51f3898cb"
 dependencies = [
  "pdfc-core",
+ "pdfc-encoding",
  "pdfc-flate",
 ]
 
 [[package]]
 name = "pdfc-png"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41ff47d3b69ed48bd95dd0b2fb21dfa64dc765b6b3d9f8125bf2c89de4d931d2"
+checksum = "bac13e3e1409fdb83760c4bd5ef192c4daf707a5744ae851a1fb4ec6de294c4f"
 dependencies = [
  "pdfc-flate",
 ]
 
 [[package]]
 name = "pdfc-pptx"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "45abe861fb28cba505bbd183d6b3a49b18b211b7b66e3fb51a713bf8b7599b03"
+checksum = "bb95b761559c05a933f6b45964b742fddaeabbb30a167afb1bdd517c3a52eaa5"
 dependencies = [
  "pdfc-flate",
  "pdfc-zip",
@@ -495,30 +503,30 @@ dependencies = [
 
 [[package]]
 name = "pdfc-raster"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "912c490f1c9874c3bce5ddd118c0ce5e7e50192c18614bda8c83e9593bf69821"
+checksum = "8160e0ebd921a74fa87d20e425a707a374cdceab627dea4f57380362b705ccfd"
 
 [[package]]
 name = "pdfc-sanitize"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a26035f5aa76bd2f117fe62630c1ff207f0e566463c2eceaba3e2f994fd7cd09"
+checksum = "13f1181ed0edfec305755498a923e7006e9d9192eb7ce963a57ed9a707cac8bd"
 
 [[package]]
 name = "pdfc-shape"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "755ccdfcbd2e5c13619a01adf3540ac217a9c6065b76ae63d089ee86d2d7bd47"
+checksum = "6a89dbba8fe7aec805aa2c3b27bfed5544c805eded0c83af84c41940c383241b"
 dependencies = [
  "pdfc-font",
 ]
 
 [[package]]
 name = "pdfc-text"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e2021ecf1aef03b8c7d702b317752ba7f32c8641aac4aff2c86dc44657e0428c"
+checksum = "6775708e10c839fbdddb6a2b78b894503dc025bc765a84008c27da0d199044bb"
 dependencies = [
  "pdfc-content",
  "pdfc-core",
@@ -530,9 +538,9 @@ dependencies = [
 
 [[package]]
 name = "pdfc-wasm"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a34133815b967f891e033ff5866a8757234abd78b85d3f097abff9aee81ce651"
+checksum = "0060ee89fe32133ac5154155b275ab707fa694b6393d8f51bc785a188763e574"
 dependencies = [
  "pdfc-core",
  "pdfc-ops",
@@ -540,15 +548,15 @@ dependencies = [
 
 [[package]]
 name = "pdfc-webp"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e62b334409fae00d13ccc8141a92ce8d1360ea1026568289b7e0919765a0d081"
+checksum = "abdafe9f14ab11223d9c6d87d124807d283d107dfbb7c14599bf3ae15d412d8b"
 
 [[package]]
 name = "pdfc-zip"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "137000c58bc180f7cc682f33b448edbc3c6654d677e6dc0f17c2cd076571146b"
+checksum = "bc626554ac57b9ee965efaea165529f60bf2b2dbcd08f46d1c32e15daa00b573"
 dependencies = [
  "pdfc-flate",
 ]
