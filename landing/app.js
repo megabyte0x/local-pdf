@@ -241,7 +241,7 @@ for (const link of document.querySelectorAll('[data-store]')) {
             const storeName = platform === 'ios' ? 'App Store' : 'Google Play';
             downloadMessage.textContent =
                 `The ${storeName} release is coming soon. ` +
-                'In the meantime, explore the free, open-source project on GitHub.';
+                'In the meantime, explore the open-source project on GitHub.';
             downloadDialog.showModal();
         });
     }
