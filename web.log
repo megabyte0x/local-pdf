@@ -1,0 +1,115 @@
+Filtering the log data using "composedMessage CONTAINS "WEBDBG""
+Timestamp               Ty Process[PID:TID]
+2026-12-31 15:52:01.489 Df LocalPDF[26864:1324d] (Foundation) WEBDBG form-filler.html 1911ms fetch /config.json
+2026-12-31 15:52:01.490 Df LocalPDF[26864:1324d] (Foundation) WEBDBG form-filler.html 1938ms fetched /config.json 200
+2026-12-31 15:53:04.058 Df LocalPDF[26864:1324d] (Foundation) WEBDBG form-filler.html 65689ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 15:53:04.249 Df LocalPDF[26864:1324d] (Foundation) WEBDBG form-filler.html 65881ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 15:53:04.358 Df LocalPDF[26864:1324d] (Foundation) WEBDBG form-filler.html 65990ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 15:53:04.487 Df LocalPDF[26864:1324d] (Foundation) WEBDBG form-filler.html 66119ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 15:53:06.615 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 416ms fetch http://127.0.0.1:48765/pdfjs-viewer/locale/locale.json
+2026-12-31 15:53:06.618 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 472ms REJECT PDFViewer@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:12816:22
+_initializeViewerComponents@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16267:53
+initialize@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16107:43
+async run@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16424:26
+2026-12-31 15:53:06.619 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 478ms fetched http://127.0.0.1:48765/pdfjs-viewer/locale/locale.json 200
+2026-12-31 15:53:06.635 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 478ms fetch http://127.0.0.1:48765/pdfjs-viewer/locale/en-US/viewer.ftl
+2026-12-31 15:53:06.637 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 496ms fetched http://127.0.0.1:48765/pdfjs-viewer/locale/en-US/viewer.ftl 200
+2026-12-31 15:53:10.991 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 6010ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:53:16.988 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 12006ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:53:22.987 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 18007ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:53:28.993 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 24013ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:53:34.997 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 30016ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:53:40.999 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 36019ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:53:47.004 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 42024ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:53:53.008 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 48027ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:53:59.016 Df LocalPDF[26864:1324d] (Foundation) WEBDBG viewer.html (frame) 54034ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:56:01.773 Df LocalPDF[35018:17d63] (Foundation) WEBDBG add-stamps.html 1058ms fetch /config.json
+2026-12-31 15:56:01.853 Df LocalPDF[35018:17d63] (Foundation) WEBDBG add-stamps.html 1084ms fetched /config.json 200
+2026-12-31 15:56:43.912 Df LocalPDF[35018:17d63] (Foundation) WEBDBG add-stamps.html 43197ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 15:56:44.024 Df LocalPDF[35018:17d63] (Foundation) WEBDBG add-stamps.html 43310ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 15:56:44.071 Df LocalPDF[35018:17d63] (Foundation) WEBDBG add-stamps.html 43357ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 15:56:44.184 Df LocalPDF[35018:17d63] (Foundation) WEBDBG add-stamps.html 43470ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 15:56:47.364 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 2237ms fetch http://127.0.0.1:48765/pdfjs-annotation-viewer/web/locale/locale.json
+2026-12-31 15:56:47.364 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 2297ms worker ../build/pdf.worker.mjs module
+2026-12-31 15:56:47.366 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 2638ms warn HASH_PARAMS is undefined
+2026-12-31 15:56:47.367 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 2643ms fetched http://127.0.0.1:48765/pdfjs-annotation-viewer/web/locale/locale.json 200
+2026-12-31 15:56:47.368 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 2644ms fetch http://127.0.0.1:48765/pdfjs-annotation-viewer/web/locale/en-US/viewer.ftl
+2026-12-31 15:56:47.373 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 2825ms fetched http://127.0.0.1:48765/pdfjs-annotation-viewer/web/locale/en-US/viewer.ftl 200
+2026-12-31 15:56:47.620 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 3317ms worker first message ../build/pdf.worker.mjs
+2026-12-31 15:56:47.758 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 3454ms xhr blob:http://127.0.0.1:48765/559b9d3f-9f71-4841-a3d3-37c56860008f
+2026-12-31 15:56:47.772 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 3469ms xhr end blob:http://127.0.0.1:48765/559b9d3f-9f71-4841-a3d3-37c56860008f 200
+2026-12-31 15:56:50.308 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 6004ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:56:56.311 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 12006ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:57:02.323 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 18016ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:57:08.315 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 24011ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:57:14.319 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 30014ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:57:20.321 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 36016ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:57:26.323 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 42019ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:57:32.334 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 48029ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:57:38.334 Df LocalPDF[35018:17d63] (Foundation) WEBDBG viewer.html (frame) 54030ms STATE ready=complete initialized=true doc=true task=true pages=1 visible=visible pending=
+2026-12-31 15:58:12.079 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG sign-pdf.html 505ms fetch /config.json
+2026-12-31 15:58:12.101 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG sign-pdf.html 506ms fetch /preset-source.pdf
+2026-12-31 15:58:12.155 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG sign-pdf.html 533ms fetched /config.json 200
+2026-12-31 15:58:12.202 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG sign-pdf.html 836ms fetched /preset-source.pdf 200
+2026-12-31 15:58:12.242 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG sign-pdf.html 887ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 15:58:12.420 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG sign-pdf.html 1065ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 15:58:12.510 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 170ms fetch http://127.0.0.1:48765/pdfjs-viewer/locale/locale.json
+2026-12-31 15:58:12.522 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 183ms REJECT PDFViewer@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:12816:22
+_initializeViewerComponents@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16267:53
+initialize@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16107:43
+async run@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16424:26
+2026-12-31 15:58:12.533 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 194ms fetched http://127.0.0.1:48765/pdfjs-viewer/locale/locale.json 200
+2026-12-31 15:58:12.536 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 196ms fetch http://127.0.0.1:48765/pdfjs-viewer/locale/en-US/viewer.ftl
+2026-12-31 15:58:12.546 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 207ms fetched http://127.0.0.1:48765/pdfjs-viewer/locale/en-US/viewer.ftl 200
+2026-12-31 15:58:18.344 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 6004ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:58:24.346 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 12006ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:58:30.347 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 18008ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:58:36.349 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 24010ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:58:42.352 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 30012ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:58:48.353 Df LocalPDF[44473:1d3a4] (Foundation) WEBDBG viewer.html (frame) 36014ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 15:59:32.310 Df LocalPDF[47834:1f217] (Foundation) WEBDBG form-filler.html 413ms fetch /config.json
+2026-12-31 15:59:32.322 Df LocalPDF[47834:1f217] (Foundation) WEBDBG form-filler.html 443ms fetched /config.json 200
+2026-12-31 15:59:53.313 Df LocalPDF[47834:1f217] (Foundation) WEBDBG form-filler.html 21431ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 15:59:53.432 Df LocalPDF[47834:1f217] (Foundation) WEBDBG form-filler.html 21553ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 15:59:53.495 Df LocalPDF[47834:1f217] (Foundation) WEBDBG form-filler.html 21616ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 15:59:53.796 Df LocalPDF[47834:1f217] (Foundation) WEBDBG form-filler.html 21917ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 15:59:54.953 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 634ms fetch http://127.0.0.1:48765/pdfjs-viewer/locale/locale.json
+2026-12-31 15:59:54.977 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 659ms REJECT PDFViewer@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:12816:22
+_initializeViewerComponents@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16267:53
+initialize@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16107:43
+async run@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16424:26
+2026-12-31 15:59:55.031 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 712ms fetched http://127.0.0.1:48765/pdfjs-viewer/locale/locale.json 200
+2026-12-31 15:59:55.038 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 719ms fetch http://127.0.0.1:48765/pdfjs-viewer/locale/en-US/viewer.ftl
+2026-12-31 15:59:55.063 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 744ms fetched http://127.0.0.1:48765/pdfjs-viewer/locale/en-US/viewer.ftl 200
+2026-12-31 16:00:00.328 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 6008ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:00:06.325 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 12005ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:00:12.325 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 18005ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:00:18.324 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 24006ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:00:24.328 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 30009ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:00:30.331 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 36012ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:00:36.335 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 42014ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:00:42.337 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 48017ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:00:48.340 Df LocalPDF[47834:1f217] (Foundation) WEBDBG viewer.html (frame) 54021ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:01:52.823 Df LocalPDF[53727:2277d] (Foundation) WEBDBG form-filler.html 470ms fetch /config.json
+2026-12-31 16:01:52.829 Df LocalPDF[53727:2277d] (Foundation) WEBDBG form-filler.html 481ms fetched /config.json 200
+2026-12-31 16:02:34.823 Df LocalPDF[53727:2277d] (Foundation) WEBDBG form-filler.html 43494ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 16:02:34.948 Df LocalPDF[53727:2277d] (Foundation) WEBDBG form-filler.html 43619ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 16:02:34.980 Df LocalPDF[53727:2277d] (Foundation) WEBDBG form-filler.html 43651ms worker /assets/pdf.worker-Cm5pRtDN.js module
+2026-12-31 16:02:35.525 Df LocalPDF[53727:2277d] (Foundation) WEBDBG form-filler.html 44196ms worker first message /assets/pdf.worker-Cm5pRtDN.js
+2026-12-31 16:02:36.024 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 253ms fetch http://127.0.0.1:48765/pdfjs-viewer/locale/locale.json
+2026-12-31 16:02:36.032 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 262ms REJECT PDFViewer@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:12816:22
+_initializeViewerComponents@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16267:53
+initialize@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16107:43
+async run@http://127.0.0.1:48765/pdfjs-viewer/viewer.mjs:16424:26
+2026-12-31 16:02:36.056 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 286ms fetched http://127.0.0.1:48765/pdfjs-viewer/locale/locale.json 200
+2026-12-31 16:02:36.061 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 288ms fetch http://127.0.0.1:48765/pdfjs-viewer/locale/en-US/viewer.ftl
+2026-12-31 16:02:36.074 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 303ms fetched http://127.0.0.1:48765/pdfjs-viewer/locale/en-US/viewer.ftl 200
+2026-12-31 16:02:41.775 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 6004ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:02:47.777 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 12006ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:02:53.779 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 18009ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:02:59.781 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 24010ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:03:05.784 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 30013ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:03:11.785 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 36015ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:03:17.789 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 42019ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:03:23.793 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 48023ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
+2026-12-31 16:03:29.797 Df LocalPDF[53727:2277d] (Foundation) WEBDBG viewer.html (frame) 54027ms STATE ready=complete initialized=false doc=false task=false pages=0 visible=visible pending=
