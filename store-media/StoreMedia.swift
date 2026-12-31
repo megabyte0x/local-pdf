@@ -197,8 +197,11 @@ final class StoreMedia: XCTestCase {
         for i in [2, 1, 0] { press(photos.element(boundBy: i)); pause(0.8) }
         shot(name + "-chosen", tree: true)
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.width - 38, dy: 110)).tap()
-        for label in ["Add", "Done"] where app.buttons[label].exists { app.buttons[label].firstMatch.tap() }
-        _ = app.staticTexts["Page 3"].waitForExistence(timeout: 40); pause(2)
+        if !app.staticTexts["Page 1"].waitForExistence(timeout: 30) {
+            for label in ["Add", "Done"] { let b = app.buttons[label].firstMatch; if b.exists && b.isHittable { b.tap(); break } }
+            _ = app.staticTexts["Page 1"].waitForExistence(timeout: 30)
+        }
+        pause(3)
         NSLog("CUT %@ pages", name); shot(name + "-pages", tree: true)
     }
     func testScan() {
