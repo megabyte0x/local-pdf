@@ -1,0 +1,22 @@
+--- a/src/js/logic/sign-pdf-page.ts
++++ b/src/js/logic/sign-pdf-page.ts
+@@ -317,18 +317,8 @@
+       downloadFile(blob, signState.file?.name || 'document.pdf');
+ 
++      // The save screen tells how it went. The page keeps the signature for another try.
+       hideLoader();
+-      showAlert('Success', 'Signed PDF saved successfully!', 'success', () => {
+-        resetState();
+-      });
+     } else {
+       app.eventBus?.dispatch('download', { source: app });
+-      showAlert(
+-        'Success',
+-        'Signed PDF downloaded successfully!',
+-        'success',
+-        () => {
+-          resetState();
+-        }
+-      );
+     }
+   } catch (error) {

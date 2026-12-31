@@ -67,6 +67,23 @@
     }
 
     window.stageLocalPdfImage = (blob, name) => save(blob, name, true);
+    window.saveLocalPdfFile = (blob, name) => save(blob, name);
+
+    // Sign and Fill PDF forms save from a viewer frame inside the page. On iOS only the page can
+    // reach the app, so a frame hands the page its bytes.
+    async function saveFile(source, name) {
+        if (window === window.top) return save(source, name);
+        const blob = typeof source === 'string' ? await (await fetch(source)).blob() : source;
+        return window.top.saveLocalPdfFile(blob, name);
+    }
+
+    const reportFailure = (error) => alert(error.message || 'Could not export this file.');
+
+    // FileSaver, which Add stamps bundles, uses a saveAs that is already there. Its own way clicks
+    // a link outside the document, or opens a window, and neither reaches the app.
+    window.saveAs = (source, name) => {
+        saveFile(source, name || source.name || 'document').catch(reportFailure);
+    };
 
     function isLocalHref(href) {
         return href.startsWith('blob:')
@@ -79,8 +96,7 @@
         const href = anchor.href;
         if (!isLocalHref(href)) return false;
         const name = anchor.download || new URL(href).pathname.split('/').pop() || 'document';
-        save(urls.get(href) ?? href, name)
-            .catch((error) => alert(error.message || 'Could not export this file.'));
+        saveFile(urls.get(href) ?? href, name).catch(reportFailure);
         return true;
     }
 
