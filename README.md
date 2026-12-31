@@ -38,7 +38,7 @@ To build a signed Android App Bundle locally, install `unzip` and run `bash buil
 
 ## Build for iOS
 
-Use macOS with Xcode 26, Node.js 24, Python 3, OpenSSL, curl, tar, rsync, XcodeGen, and Rust via rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Run `bash build-ios.sh`, then open `ios/LocalPDF.xcodeproj` using the LocalPDF scheme. The app targets iOS and iPadOS 17 or later. The camera scanner requires a supported device. Simulator users can import photos.
+Use macOS with Xcode 27, Node.js 24, Python 3, OpenSSL, curl, tar, rsync, XcodeGen, and Rust via rustup (the repository pins the toolchain and `wasm32-unknown-unknown` target in `rust-toolchain.toml`). Run `bash build-ios.sh`, then open `ios/LocalPDF.xcodeproj` using the LocalPDF scheme. The app targets iOS and iPadOS 17 or later. The camera scanner requires a supported device. Simulator users can import photos.
 
 To build from the shell:
 
@@ -63,7 +63,7 @@ The [Mobile releases workflow](.github/workflows/release.yml) runs automatically
   gh secret set LOCALPDF_ANDROID_KEY_PASSWORD < ~/.config/local-pdf/signing.jks.password
   ```
 
-- iOS uses Expo EAS with Xcode 26.6. Add an Expo access token with build and submit access to this project as the GitHub Actions secret `LOCALPDF_EXPO_TOKEN`. Set the GitHub Actions variable `LOCALPDF_ASC_APP_ID` to the numeric Apple ID of the App Store Connect record for `com.megabyte0x.localpdf`. Run `npx eas-cli@23.2.0 credentials --platform ios` and select `testflight` to configure the Apple distribution certificate, provisioning profile, and App Store Connect API key on EAS.
+- iOS uses Expo EAS with Xcode 27.2. Add an Expo access token with build and submit access to this project as the GitHub Actions secret `LOCALPDF_EXPO_TOKEN`. Set the GitHub Actions variable `LOCALPDF_ASC_APP_ID` to the numeric Apple ID of the App Store Connect record for `com.megabyte0x.localpdf`. Run `npx eas-cli@23.2.0 credentials --platform ios` and select `testflight` to configure the Apple distribution certificate, provisioning profile, and App Store Connect API key on EAS.
 
 ### Cut a release
 
