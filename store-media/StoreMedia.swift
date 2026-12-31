@@ -39,7 +39,7 @@ final class StoreMedia: XCTestCase {
     func look(_ style: String) {
         let p = "look-" + style.lowercased()
         app.launch(); tap("Settings"); pause(1); tap(style); pause(2); shot(p + "-settings", tree: true)
-        if text("days left").exists { press(text("days left")); pause(4); shot(p + "-pro", tree: true); app.navigationBars.buttons.firstMatch.tap(); pause(1) }
+        if text("days left").exists { press(text("days left")); pause(4); shot(p + "-pro", tree: true); tap("Done"); pause(1.5) }
         tap("Home"); pause(1.5); shot(p + "-home", tree: true)
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Scan'")).firstMatch.tap(); pause(3); shot(p + "-scan")
         app.navigationBars.buttons.firstMatch.tap(); pause(1)
