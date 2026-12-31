@@ -2,11 +2,11 @@
 name: Store media
 on:
   push:
-    branches: ['claude/app-store-media']
+    branches: ['claude/app-store-media-4']
 permissions:
   contents: read
 concurrency:
-  group: store-media-23
+  group: store-media-d1
   cancel-in-progress: true
 jobs:
   web:
@@ -36,140 +36,6 @@ jobs:
           path: build/ios-assets.tar.gz
           compression-level: 0
           retention-days: 2
-  sdk27:
-    needs: web
-    runs-on: xcode-27
-    timeout-minutes: 30
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
-    steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: ios-assets
-          path: build
-      - name: Build the release app and the simulator app
-        run: |
-          xcodebuild -version; tar -xzf build/ios-assets.tar.gz -C build
-          xcodebuild build -project ios/LocalPDF.xcodeproj -scheme LocalPDF -configuration Release -destination 'generic/platform=iOS' \
-            -derivedDataPath /tmp/rel CODE_SIGNING_ALLOWED=NO > /tmp/rel.log 2>&1 || { grep -E 'error:' /tmp/rel.log; tail -20 /tmp/rel.log; exit 1; }
-          echo "== release warnings"; grep -E 'warning:' /tmp/rel.log | sort -u | head -40; echo "== end"
-          for k in DTSDKName DTXcode DTXcodeBuild MinimumOSVersion CFBundleShortVersionString; do echo "$k $(plutil -extract $k raw /tmp/rel/Build/Products/Release-iphoneos/*.app/Info.plist)"; done
-          xcodebuild build -project ios/LocalPDF.xcodeproj -scheme LocalPDF -configuration Debug -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
-            -derivedDataPath /tmp/sim CODE_SIGNING_ALLOWED=NO > /tmp/sim.log 2>&1 || { tail -20 /tmp/sim.log; exit 1; }
-          ls /tmp/sim/Build/Products/*; tar -czf /tmp/sim-app.tar.gz -C /tmp/sim/Build/Products/Debug-iphonesimulator .
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sim-app
-          path: /tmp/sim-app.tar.gz
-          compression-level: 0
-          retention-days: 2
-  older:
-    needs: sdk27
-    runs-on: macos-15
-    permissions:
-      contents: write
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: ios-assets
-          path: build
-      - uses: actions/download-artifact@v4
-        with:
-          name: sim-app
-          path: /tmp/app27
-      - name: Build the tests and put the Xcode 27 app under them
-        run: |
-          xcrun simctl list runtimes | grep iOS; ls -d /Applications/Xcode_26*.app
-          tar -xzf build/ios-assets.tar.gz -C build
-          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer; xcodebuild -version
-          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
-          ruby store-media/add-tests.rb
-          xcodebuild build-for-testing -project ios/LocalPDF.xcodeproj -scheme StoreMedia \
-            -configuration Debug -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
-            -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > /tmp/build.log 2>&1 \
-            || { grep -E 'error:|FAILED' /tmp/build.log | head -40; tail -20 /tmp/build.log; exit 1; }
-          P=/tmp/dd/Build/Products/Debug-iphonesimulator; A=$(cd $P; ls -d *.app | grep -v Runner)
-          mkdir -p /tmp/new; tar -xzf /tmp/app27/sim-app.tar.gz -C /tmp/new; ditto "/tmp/new/$A" "/tmp/swap/$A"; mv "$P/$A" /tmp/old-app; mv "/tmp/swap/$A" "$P/$A"
-          plutil -extract DTSDKName raw "$P/$A/Info.plist"
-      - name: Take the pictures
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUNTIME: '18'
-        run: bash store-media/run.sh 'iPhone 16 Pro' u-e 'testLookLight testLookDark testForms testStamps testSign'
-  app26:
-    needs: web
-    runs-on: macos-26
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: ios-assets
-          path: build
-      - name: Build the simulator app with the SDK of build 10
-        run: |
-          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer; xcodebuild -version
-          tar -xzf build/ios-assets.tar.gz -C build
-          xcodebuild build -project ios/LocalPDF.xcodeproj -scheme LocalPDF -configuration Debug -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
-            -derivedDataPath /tmp/sim CODE_SIGNING_ALLOWED=NO > /tmp/sim.log 2>&1 || { tail -20 /tmp/sim.log; exit 1; }
-          tar -czf /tmp/sim-app.tar.gz -C /tmp/sim/Build/Products/Debug-iphonesimulator .
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sim-app-26
-          path: /tmp/sim-app.tar.gz
-          compression-level: 0
-          retention-days: 2
-  before:
-    needs: app26
-    runs-on: xcode-27
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { key: u-f, device: 'iPhone 17 Pro' }
-          - { key: u-g, device: 'iPad Pro 13-inch (M5)' }
-    permissions:
-      contents: write
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: ios-assets
-          path: build
-      - uses: actions/download-artifact@v4
-        with:
-          name: sim-app-26
-          path: /tmp/app27
-      - name: Build the tests and put the Xcode 26 app under them
-        run: |
-          xcrun simctl list runtimes | grep iOS; ls /Applications | grep Xcode
-          tar -xzf build/ios-assets.tar.gz -C build
-          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_27.2.app | sort -V | tail -1)/Contents/Developer; xcodebuild -version
-          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
-          ruby store-media/add-tests.rb
-          xcodebuild build-for-testing -project ios/LocalPDF.xcodeproj -scheme StoreMedia \
-            -configuration Debug -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
-            -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO > /tmp/build.log 2>&1 \
-            || { grep -E 'error:|FAILED' /tmp/build.log | head -40; tail -20 /tmp/build.log; exit 1; }
-          P=/tmp/dd/Build/Products/Debug-iphonesimulator; A=$(cd $P; ls -d *.app | grep -v Runner)
-          mkdir -p /tmp/new; tar -xzf /tmp/app27/sim-app.tar.gz -C /tmp/new; ditto "/tmp/new/$A" "/tmp/swap/$A"; mv "$P/$A" /tmp/old-app; mv "/tmp/swap/$A" "$P/$A"
-          plutil -extract DTSDKName raw "$P/$A/Info.plist"
-      - name: Take the pictures
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash store-media/run.sh '${{ matrix.device }}' '${{ matrix.key }}' 'testLookLight testLookDark'
   pictures:
     needs: web
     runs-on: ${{ matrix.runner }}
@@ -182,10 +48,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { key: u-a, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testLookLight testLookDark testScan' }
-          - { key: u-b, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testLookLight testLookDark testScan' }
-          - { key: u-c, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testForms testStamps testSign testMerge testImages' }
-          - { key: u-d, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testForms testStamps testSign testMerge testImages' }
+          - { key: y-a, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testForms testStamps testSign' }
+          - { key: y-b, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testForms testStamps testSign' }
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
