@@ -187,6 +187,7 @@ final class StoreMedia: XCTestCase {
     func testOrganize() {
         file("Organize pages", "Balcony garden guide", "organize"); pause(15); shot("organize-late", tree: true)
         app.swipeUp(velocity: 400); pause(3); shot("organize-low", tree: true)
+        tapWeb("Save Changes"); save("organize")
     }
     func testFilmOrganize() {
         tool("Organize pages"); pause(2); NSLog("CUT organize page")
@@ -260,6 +261,6 @@ final class StoreMedia: XCTestCase {
     func testExtract() { file("Extract pages", "Balcony garden guide", "extract"); fill("2-3"); tapWeb("Extract & Download ZIP"); save("extract") }
     func testSplit() { file("Split PDF", "Balcony garden guide", "split"); fill("1-2"); tapWeb("Split PDF"); save("split") }
     func testRotate() { file("Rotate pages", "Bakery report", "rotate"); tapWeb("Right"); tapWeb("Apply Rotations"); save("rotate") }
-    func testDelete() { file("Delete pages", "Balcony garden guide", "delete"); fill("2"); shot("delete-typed", tree: true); tapWeb("Delete Pages"); save("delete") }
+    func testDelete() { file("Delete pages", "Balcony garden guide", "delete"); fill("2"); shot("delete-typed", tree: true); tapWeb("Delete Pages & Download"); save("delete") }
     func testWatermark() { file("Add watermark", "Bakery report", "watermark") }
 }
