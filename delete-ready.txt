@@ -1,0 +1,79 @@
+Attributes: Application, 0x1086be800, pid: 17781, label: 'Local PDF'
+Element subtree:
+ →Application, 0x1086be800, pid: 17781, label: 'Local PDF'
+    Window (Main), 0x1086bf0c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1086be440, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1086bfc00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1086bf200, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1086bf340, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1086be6c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1086bed00, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1086bef80, {{0.0, 0.0}, {402.0, 874.0}}
+                  NavigationBar, 0x1086bf840, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Delete pages'
+                    Button, 0x1086bf5c0, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Tools'
+                    StaticText, 0x1086bfe80, {{148.7, 73.7}, {104.3, 20.7}}, label: 'Delete pages'
+                  Other, 0x1086bebc0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1086bee40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1086bd900, {{0.0, 0.0}, {402.0, 874.0}}
+                        WebView, 0x1086bfac0, {{0.0, 116.0}, {402.0, 724.0}}
+                          WebView, 0x1086bf700, {{0.0, 116.0}, {402.0, 724.0}}
+                            WebView, 0x1086bf480, {{0.0, 116.0}, {402.0, 724.0}}
+                              Other, 0x1086bda40, {{0.0, 0.0}, {402.0, 724.0}}
+                                Other, 0x1086bf980, {{0.0, 0.0}, {402.0, 724.0}}
+                                  Other, 0x1086bdf40, {{0.0, 116.0}, {402.0, 724.0}}
+                                    Other, 0x1086be300, {{0.0, 116.0}, {402.0, 966.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x1086be940, {{33.0, 159.0}, {336.0, 32.0}}, label: 'Delete Pages', value: 1, Focused
+                                        StaticText, 0x1086be580, {{33.0, 158.0}, {152.0, 33.0}}, label: 'Delete Pages', value: Delete Pages, Focused
+                                      Other, 0x1086bea80, {{33.0, 198.0}, {336.0, 25.0}}, Focused
+                                        StaticText, 0x1086bdcc0, {{33.0, 200.0}, {330.0, 22.0}}, label: 'Remove specific pages from your document.', value: Remove specific pa..., Focused
+                                      StaticText, 0x1086be080, {{182.0, 294.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x1086bfd40, {{78.0, 342.0}, {246.0, 21.0}}, Focused
+                                        StaticText, 0x1086be1c0, {{78.0, 343.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x1086bdb80, {{156.0, 370.0}, {90.0, 17.0}}, Focused
+                                        StaticText, 0x1086bde00, {{156.0, 370.0}, {90.0, 17.0}}, label: 'PDF Documents', value: PDF Documents, Focused
+                                      Button, 0x104e2f840, {{35.0, 248.0}, {332.0, 189.0}}, label: 'Choose File', value: Balcony ga…guide.pdf, Focused
+                                      Other, 0x108598280, {{45.0, 466.0}, {280.0, 21.0}}, Focused
+                                        StaticText, 0x108598140, {{45.0, 467.0}, {168.0, 20.0}}, label: 'Balcony garden guide.pdf', value: Balcony garden gui..., Focused
+                                      Other, 0x108598000, {{45.0, 490.0}, {280.0, 17.0}}, Focused
+                                        StaticText, 0x1085983c0, {{45.0, 490.0}, {97.0, 17.0}}, label: '55.8 KB • 5 pages', value: 55.8 KB • 5 pages, Focused
+                                      Button, 0x108598a00, {{341.0, 478.0}, {16.0, 17.0}}, Focused
+                                      Other, 0x108598500, {{33.0, 542.0}, {336.0, 25.0}}, Focused
+                                        StaticText, 0x1085988c0, {{33.0, 544.0}, {102.0, 22.0}}, label: 'Total Pages: 5', value: Total Pages: 5, Focused
+                                      Other, 0x108598780, {{33.0, 574.0}, {336.0, 21.0}}, label: 'Enter pages to delete (e.g., 2, 4-6, 9):', Focused
+                                        StaticText, 0x108598640, {{33.0, 575.0}, {241.0, 20.0}}, label: 'Enter pages to delete (e.g., 2, 4-6, 9):', value: Enter pages to del..., Focused
+                                      TextField, 0x107c6db80, {{33.0, 602.0}, {336.0, 47.0}}, label: 'Enter pages to delete (e.g., 2, 4-6, 9):', placeholderValue: 'e.g., 2, 4-6, 9', value: e.g., 2, 4-6, 9, Focused
+                                      Image, 0x107c6e6c0, {{45.0, 690.0}, {77.0, 109.0}}, Focused
+                                      StaticText, 0x107c6e1c0, {{43.0, 694.0}, {4.0, 17.0}}, label: '1', value: 1, Focused
+                                      Image, 0x107c6e580, {{162.0, 690.0}, {78.0, 109.0}}, Focused
+                                      StaticText, 0x107c6d040, {{160.0, 694.0}, {8.0, 17.0}}, label: '2', value: 2, Focused
+                                      Image, 0x107c6ebc0, {{280.0, 690.0}, {77.0, 109.0}}, Focused
+                                      StaticText, 0x107c6e440, {{277.0, 694.0}, {8.0, 17.0}}, label: '3', value: 3, Focused
+                                      Image, 0x107c6cf00, {{45.0, 818.0}, {77.0, 109.0}}, Focused
+                                      StaticText, 0x107c6e080, {{43.0, 822.0}, {8.0, 17.0}}, label: '4', value: 4, Focused
+                                      Image, 0x107c6f0c0, {{162.0, 818.0}, {78.0, 109.0}}, Focused
+                                      StaticText, 0x107c6f480, {{160.0, 822.0}, {8.0, 17.0}}, label: '5', value: 5, Focused
+                                      Button, 0x107c6ef80, {{33.0, 952.0}, {336.0, 49.0}}, label: 'Delete Pages & Download', Focused
+                            Other, 0x107c6e800, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x107c6f340, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x107c6ea80, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x107c6e940, {{31.0, 834.0}, {340.0, 3.0}}
+                            Other, 0x107c6cb40, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                              Other, 0x107c6ee40, {{396.0, 119.0}, {3.0, 690.0}}
+                            Other, 0x1086ad2c0, {{28.0, 807.0}, {346.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x1086ad400, {{31.0, 834.0}, {340.0, 3.0}}
+                  Toolbar, 0x1086ad540, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x1086ad680, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1086ad900, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1086ada40, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x1086adcc0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1086acf00, {{0.0, 791.0}, {402.0, 83.0}}
+    Window, 0x1086ac500, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1086acdc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1086ad040, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1086be800, pid: 17781, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x1086ae300, pid: 17781, label: 'Local PDF'
+  }
