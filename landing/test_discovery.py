@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://localpdf.megabyte.sh/"
+APP_STORE = "https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845"
 SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -112,6 +113,17 @@ class DiscoveryTest(unittest.TestCase):
         urls = {loc.text for loc in sitemap.findall("s:url/s:loc", SITEMAP_NS)}
         self.assertEqual({link for link in llms_links if link.startswith(SITE)}, urls)
         self.assertIn("https://github.com/megabyte0x/local-pdf", llms_links)
+
+    def test_app_store_link_is_the_same_everywhere(self):
+        home = Page(ROOT / "index.html")
+        self.assertEqual(home.links.count(APP_STORE), 2, "Expected the badge and the FAQ to link it")
+        app = home.schemas[0]["@graph"][0]
+        self.assertIn(APP_STORE, [offer["url"] for offer in app["offers"]])
+        for name in ("index.html", "app.js", "llms.txt"):
+            with self.subTest(file=name):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                urls = re.findall(r"https://apps\.apple\.com/[^\s\"')<]+", text)
+                self.assertEqual(set(urls), {APP_STORE})
 
     def test_store_listing_character_limits(self):
         copy = (ROOT.parent / "docs" / "store-listing.md").read_text(encoding="utf-8")

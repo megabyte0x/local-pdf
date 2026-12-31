@@ -41,9 +41,11 @@ python3 -m unittest discover -s landing
 
 ## Content updates
 
-- **Stores:** Set `STORE_URLS.android` / `STORE_URLS.ios` in `app.js` when the listings are
-  public. Badges automatically become download links. Until then they say “Coming soon” and open an
-  explanation, linking to the project source. No store IDs are guessed, and no APK download is
+- **Stores:** The App Store listing is public and linked without a country code, so Apple opens each
+  visitor's own store. Its URL is in `STORE_URLS.ios` in `app.js`, in `index.html` (badge, FAQ and
+  JSON-LD) and in `llms.txt`; change them together. Google Play is not public yet: its badge says
+  “Coming soon” and opens an explanation, linking to the project source. When it is, set
+  `STORE_URLS.android` and update the same places. No store IDs are guessed, and no APK download is
   promised: no GitHub releases existed when this page was created.
 - **Android screenshots:** `assets/android-{home,reader,merge}.png` are unmodified, real Android
   emulator captures supplied by the project owner, Local PDF 1.0.3. Their original names were

@@ -41,13 +41,22 @@
               "@id": "https://github.com/megabyte0x",
               "name": "Megabyte"
             },
-            "offers": {
-              "@type": "Offer",
-              "name": "Build from source",
-              "price": 0,
-              "priceCurrency": "USD",
-              "url": "https://github.com/megabyte0x/local-pdf"
-            }
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "App Store download with an optional in-app purchase",
+                "price": 0,
+                "priceCurrency": "USD",
+                "url": "https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845"
+              },
+              {
+                "@type": "Offer",
+                "name": "Build from source",
+                "price": 0,
+                "priceCurrency": "USD",
+                "url": "https://github.com/megabyte0x/local-pdf"
+              }
+            ]
           },
           {
             "@type": "FAQPage",
@@ -74,7 +83,7 @@
                 "name": "Where can I get Local PDF?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The source code and build instructions are on GitHub. No public App Store or Google Play listing is linked yet."
+                  "text": "Download Local PDF for iPhone and iPad on the App Store. The Google Play release for Android is coming soon. The source code and build instructions are on GitHub."
                 }
               }
             ]
@@ -178,9 +187,14 @@
               ><svg><use href="#icon-play" /></svg
               ><span><small>COMING SOON ON</small><strong>Google Play</strong></span></a
             >
-            <a class="store-button" data-store="ios" href="#downloads"
+            <a
+              class="store-button"
+              data-store="ios"
+              href="https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845"
+              target="_blank"
+              rel="noopener noreferrer"
               ><svg><use href="#icon-apple" /></svg
-              ><span><small>COMING SOON ON THE</small><strong>App Store</strong></span></a
+              ><span><small>DOWNLOAD ON THE</small><strong>App Store</strong></span></a
             >
           </div>
           <a
@@ -556,7 +570,7 @@
         <h3>Which devices does Local PDF support?</h3>
         <p>Local PDF supports Android 9 or later and iPhone and iPad running iOS or iPadOS 17 or later.</p>
         <h3>Where can I get Local PDF?</h3>
-        <p>The <a href="https://github.com/megabyte0x/local-pdf">source code and build instructions</a> are on GitHub. No public App Store or Google Play listing is linked yet.</p>
+        <p>Download Local PDF for iPhone and iPad on the <a href="https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845">App Store</a>. The Google Play release for Android is coming soon. The <a href="https://github.com/megabyte0x/local-pdf">source code and build instructions</a> are on GitHub.</p>
       </section>
     </main>
     <footer class="wrap">
@@ -575,7 +589,7 @@
         ><svg><use href="#icon-logo" /></svg
       ></span>
       <h2 id="download-title">Good things stay local.</h2>
-      <p id="download-message">Our store release is coming soon.</p>
+      <p id="download-message">The Google Play release is coming soon.</p>
       <a
         class="dialog-download"
         href="https://github.com/megabyte0x/local-pdf"

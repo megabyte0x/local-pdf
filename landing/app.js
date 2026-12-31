@@ -1,6 +1,10 @@
 /* Set these URLs only once the public store listings exist. Null opens an
- * honest coming-soon dialog; it must never link to an unrelated app. */
-const STORE_URLS = { android: null, ios: null };
+ * honest coming-soon dialog; it must never link to an unrelated app.
+ * The App Store URL has no country, so Apple opens the visitor's own store. */
+const STORE_URLS = {
+    android: null,
+    ios: 'https://apps.apple.com/app/local-pdf-offline-toolkit/id6840403845',
+};
 
 // From pdf-common/docs/benchmarks/RESULTS-x86.md at tag 0.1.0.
 // Values within a pair use the same units. These are library/desktop results,
