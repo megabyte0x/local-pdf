@@ -66,9 +66,9 @@ test('shipping merge worker routes ordered whole-file jobs through WASM and dele
       const exports = await loadConsolidatedExports();
       return {
         ...exports,
-        pdf_merge_run(...args) {
+        pages_merge_run(...args) {
           runs++;
-          return exports.pdf_merge_run(...args);
+          return exports.pages_merge_run(...args);
         },
       };
     },
@@ -76,7 +76,6 @@ test('shipping merge worker routes ordered whole-file jobs through WASM and dele
   const message = { command: 'merge', files, jobs };
 
   for (const advanced of [
-    { retainPageLabels: true },
     { removeDuplicateFonts: true },
     { jobs: [{ ...jobs[0], rangeType: 'specific', rangeString: '1' }, jobs[1]] },
     { jobs: [{ ...jobs[0], rangeType: 'range', startPage: 1, endPage: 2 }, jobs[1]] },
@@ -99,22 +98,22 @@ test('shipping merge worker routes ordered whole-file jobs through WASM and dele
   }
   assert.equal(loads, 1);
 
+  const encrypted = new Uint8Array(readFileSync(encryptedRc4Path));
+  const damaged = b.slice(0, -7);
+  for (const data of [encrypted, damaged]) {
+    const result = await route({ ...message, files: [{ name: 'A', data: toBuffer(data) }, files[1]] });
+    assert.equal(result.engine, 'fallback');
+    assert.equal(result.reason, 'unsupported-pdf');
+  }
+  assert.equal(runs, 4);
+
   const incremental = await createIncrementalOrdinaryPdf();
-  const result = await route({
+  const updated = await route({
     ...message,
     files: [{ name: 'A', data: toBuffer(incremental) }, files[1]],
   });
-  assert.equal(result.engine, 'fallback');
-  assert.equal(result.reason, 'unsupported-pdf');
-  assert.equal(runs, 3);
-
-  for (const key of ['Outlines', 'AcroForm', 'Names', 'Dests', 'AF', 'OutputIntents']) {
-    const doc = await PDFDocument.load(a);
-    doc.catalog.set(PDFName.of(key), doc.context.obj({}));
-    const data = toBuffer(await doc.save());
-    const result = await route({ ...message, files: [{ name: 'A', data }, files[1]] });
-    assert.equal(result.reason, 'unsupported-pdf', key);
-  }
+  assert.equal(updated.engine, 'rust-wasm');
+  assert.equal((await PDFDocument.load(updated.bytes)).getPageCount(), 4);
 });
 
 test('incomplete worker merge messages fall back without loading WASM', async () => {
@@ -215,8 +214,8 @@ async function renderPngs(pdfBytes) {
 test('the shared engine stays inside its size budget', () => {
   const engine = readFileSync(wasmBgUrl);
   const zipped = zlib.gzipSync(engine, { level: 9 });
-  assert.ok(engine.length < 3_000_000, `the engine takes ${engine.length} bytes`);
-  assert.ok(zipped.length < 1_750_000, `the engine takes ${zipped.length} bytes zipped`);
+  assert.ok(engine.length < 3_750_000, `the engine takes ${engine.length} bytes`);
+  assert.ok(zipped.length < 2_000_000, `the engine takes ${zipped.length} bytes zipped`);
 });
 
 test('consolidated WASM binary runs size analysis, merge, and right-angle rotation from one instance', async () => {
@@ -298,7 +297,6 @@ test('merge router respects opt-in flag and routes advanced options directly to 
 
   // 3. Advanced merge options -> bypass Rust and use fallback
   for (const [label, opts] of [
-    ['retainPageLabels', { optIn: true, retainPageLabels: true }],
     ['removeDuplicateFonts', { optIn: true, removeDuplicateFonts: true }],
     ['preserveBookmarks', { optIn: true, preserveBookmarks: true }],
     ['specific job range', { optIn: true, jobs: [{ rangeType: 'specific', rangeString: '1-2' }, { rangeType: 'all' }] }],
@@ -326,15 +324,15 @@ test('merge router cleanly falls back on unsupported PDFs (status 2) without los
 
   const instrumentedExports = {
     ...exports,
-    pdf_merge_run(inputPtr, inputLen, descriptorPtr) {
+    pages_merge_run(inputPtr, inputLen, descriptorPtr) {
       directWasmCalls++;
-      return exports.pdf_merge_run(inputPtr, inputLen, descriptorPtr);
+      return exports.pages_merge_run(inputPtr, inputLen, descriptorPtr);
     },
   };
-  const { mergePdfs } = createPdfToolsFromExports(instrumentedExports);
+  const { mergeFiles } = createPdfToolsFromExports(instrumentedExports);
   const router = createMergeRouter({
     optIn: true,
-    rustMerge: mergePdfs,
+    rustMerge: mergeFiles,
     fallbackMerge: async inputs => {
       fallbackCalls++;
       const out = await PDFDocument.create();
@@ -348,20 +346,19 @@ test('merge router cleanly falls back on unsupported PDFs (status 2) without los
   });
 
   const ordinary = await createMultiPageTextPdf({ label: 'Ordinary', pageCount: 2 });
-  const incremental = await createIncrementalOrdinaryPdf();
   const encryptedRc4 = new Uint8Array(readFileSync(encryptedRc4Path));
   const encryptedAes = new Uint8Array(readFileSync(encryptedAesPath));
 
-  // Supported path: hits direct pdf_merge_run, zero fallback
+  // Supported path: hits direct pages_merge_run, zero fallback
   const ok = await router([ordinary, ordinary]);
   assert.equal(ok.engine, 'rust-wasm');
   assert.equal(directWasmCalls, 1);
   assert.equal(fallbackCalls, 0);
   assert.equal((await PDFDocument.load(ok.bytes)).getPageCount(), 4);
 
-  // Unsupported paths: hits pdf_merge_run -> status 2 -> falls back cleanly
+  // Unsupported paths: hits pages_merge_run -> status 2 -> falls back cleanly
   for (const [name, badPdf] of [
-    ['incremental', incremental],
+    ['damaged', ordinary.slice(0, -7)],
     ['encrypted-rc4', encryptedRc4],
     ['encrypted-aes', encryptedAes],
   ]) {

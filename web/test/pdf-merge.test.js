@@ -307,13 +307,28 @@ test('Rust merge candidate preserves multi-page text ordering and stays compact'
   assert.ok(rustBytes.length <= pdfLibBytes.length * 1.15, 'merged PDF byte size stays competitive with pdf-lib');
 });
 
-test('Rust merge candidate explicitly rejects encrypted, incremental, repaired-xref, and multi-xref linearized PDFs', async t => {
+test('Rust merge candidate rejects encrypted PDFs and merges incremental, damaged and linearized ones', async t => {
   const ordinary = await createAnnotatedOrdinaryPdf({
     label: 'Plain',
     objectStreams: false,
     compression: false,
   });
   const unsupportedMessage = { message: 'This PDF variant is not supported by the Rust PDF merger.' };
+
+  const assertMerges = async pdf => {
+    const [merged, expected] = [mergeRust([ordinary, pdf]), await mergeWithPdfLib([ordinary, pdf])];
+    const [pages, expectedPages] = await Promise.all([merged, expected].map(async bytes => (
+      summarizePages(await PDFDocument.load(bytes))
+    )));
+    assert.deepEqual(pages, expectedPages);
+    if (existsSync(fileURLToPath(gsJsUrl))) {
+      const [actualPngs, expectedPngs] = [
+        await renderPdfPagesPng(merged), await renderPdfPagesPng(expected),
+      ];
+      assert.equal(actualPngs.length, expectedPngs.length);
+      actualPngs.forEach((png, index) => assert.ok(png.equals(expectedPngs[index])));
+    }
+  };
 
   await t.test('empty-password RC4 encrypted PDF', async () => {
     const encrypted = new Uint8Array(await readFile(encryptedPath));
@@ -330,29 +345,29 @@ test('Rust merge candidate explicitly rejects encrypted, incremental, repaired-x
     assert.throws(() => mergeRust([ordinary, encrypted]), unsupportedMessage);
   });
 
-  await t.test('incremental update PDF', () => {
+  await t.test('incremental update PDF', async () => {
     const incremental = appendIncrementalUpdate(ordinary);
-    assert.throws(() => mergeRust([ordinary, incremental]), unsupportedMessage);
+    await assertMerges(incremental);
   });
 
-  await t.test('repaired xref: missing EOF marker', () => {
+  await t.test('repaired xref: missing EOF marker', async () => {
     const truncated = ordinary.slice(0, -7);
-    assert.throws(() => mergeRust([ordinary, truncated]), unsupportedMessage);
+    await assertMerges(truncated);
   });
 
-  await t.test('repaired xref: invalid startxref offset', () => {
+  await t.test('repaired xref: invalid startxref offset', async () => {
     const damaged = damageStartXref(ordinary);
-    assert.throws(() => mergeRust([ordinary, damaged]), unsupportedMessage);
+    await assertMerges(damaged);
   });
 
-  await t.test('repaired xref: corrupted active xref entry offset', () => {
+  await t.test('repaired xref: corrupted active xref entry offset', async () => {
     const corrupted = corruptXrefEntryOffset(ordinary);
-    assert.throws(() => mergeRust([ordinary, corrupted]), unsupportedMessage);
+    await assertMerges(corrupted);
   });
 
-  await t.test('multi-xref linearized PDF (synthetic)', () => {
+  await t.test('multi-xref linearized PDF (synthetic)', async () => {
     const linearized = createSyntheticMultiXrefLinearizedPdf();
-    assert.throws(() => mergeRust([ordinary, linearized]), unsupportedMessage);
+    await assertMerges(linearized);
   });
 
   if (existsSync(fileURLToPath(qpdfJsUrl))) {
@@ -362,7 +377,7 @@ test('Rust merge candidate explicitly rejects encrypted, incremental, repaired-x
       qpdf.FS.writeFile('/plain.pdf', ordinary);
       assert.equal(qpdf.callMain(['--linearize', '/plain.pdf', '/linearized.pdf']), 0);
       const linearized = new Uint8Array(qpdf.FS.readFile('/linearized.pdf'));
-      assert.throws(() => mergeRust([ordinary, linearized]), unsupportedMessage);
+      await assertMerges(linearized);
     });
   }
 });

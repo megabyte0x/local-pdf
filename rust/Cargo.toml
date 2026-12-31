@@ -3,17 +3,17 @@ members = ["pdf-size-analyzer", "pdf-merge", "pdf-wasm"]
 resolver = "3"
 
 [workspace.dependencies]
-pdfc-build = "=0.1.0"
-pdfc-core = "=0.1.0"
-pdfc-crypto = "=0.1.0"
-pdfc-jpeg = "=0.1.0"
-pdfc-ops = "=0.1.0"
-pdfc-wasm = "=0.1.0"
-pdfc-zip = "=0.1.0"
-pdfc-png = "=0.1.0"
-pdfc-pptx = "=0.1.0"
-pdfc-text = "=0.1.0"
-pdfc-webp = "=0.1.0"
+pdfc-build = "=0.2.0"
+pdfc-core = "=0.2.0"
+pdfc-crypto = "=0.2.0"
+pdfc-jpeg = "=0.2.0"
+pdfc-ops = "=0.2.0"
+pdfc-wasm = "=0.2.0"
+pdfc-zip = "=0.2.0"
+pdfc-png = "=0.2.0"
+pdfc-pptx = "=0.2.0"
+pdfc-text = "=0.2.0"
+pdfc-webp = "=0.2.0"
 
 [profile.release]
 codegen-units = 1
