@@ -104,6 +104,7 @@ final class StoreMedia: XCTestCase {
         let ok = button.waitForExistence(timeout: wait); pause(1.5)
         NSLog("SAVE %@ %@", name, ok ? "sheet" : "NONE"); shot(name + "-save", tree: true)
         if ok { button.tap(); pause(2) }
+        NSLog("ASKED %@ %@", name, app.buttons["Replace"].exists ? "to replace the file" : "nothing")
         if app.buttons["Replace"].exists { app.buttons["Replace"].tap(); pause(1) }
         pause(6); shot(name + "-done", tree: true); keepCopy(name)
     }

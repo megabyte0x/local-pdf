@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: store-media-20
+  group: store-media-21
   cancel-in-progress: true
 jobs:
   web:
@@ -46,8 +46,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { key: r-b, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testFilmSign testForms' }
-          - { key: r-c, device: 'iPad Pro 13-inch (M5)', runner: macos-26, tests: 'testFilmSign' }
+          - { key: s-a, device: 'iPhone 17 Pro', runner: xcode-27, tests: 'testForms testStamps testSign' }
+          - { key: s-b, device: 'iPad Pro 13-inch (M5)', runner: xcode-27, tests: 'testForms testStamps testSign' }
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
