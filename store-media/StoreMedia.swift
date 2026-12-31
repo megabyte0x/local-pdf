@@ -219,6 +219,79 @@ final class StoreMedia: XCTestCase {
     func testOpenedSign() { opened("Sign", "Sign PDF") }
     func testOpenedMerge() { opened("Merge with another PDF", "Merge PDF") }
     func testOpenedOCR() { opened("Make text searchable", "OCR PDF") }
+    func testDark() {
+        app.launch(); tap("Settings"); pause(1); tap("Dark"); pause(1.5); shot("dark-settings")
+        tap("Home"); pause(1.5); shot("dark-home"); tap("Tools"); pause(1.5); shot("dark-tools")
+        open("Mountain photo book"); shot("dark-actions"); tap("Convert to images"); reveal(web("Convert to images"), "dark images"); shot("dark-images")
+        app.terminate(); app.launch(); tap("Settings"); tap("System")
+    }
+    func testOrganize() {
+        file("Organize pages", "Balcony garden guide", "organize"); pause(15); shot("organize-late", tree: true)
+        app.swipeUp(velocity: 400); pause(3); shot("organize-low", tree: true)
+        tapWeb("Save Changes"); save("organize")
+    }
+    func testFilmOrganize() {
+        tool("Organize pages"); pause(2); NSLog("CUT organize page")
+        let input = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Choose File'")).firstMatch
+        guard reveal(input, "file input") else { return }
+        press(input); pick(["Balcony garden guide"], "film-organize"); pause(20); NSLog("CUT organize ready"); pause(6)
+        app.swipeUp(velocity: 300); pause(4); NSLog("CUT organize end")
+    }
+    func testMerge() {
+        start("Balcony garden guide", "Merge with another PDF", "Add More Files"); shot("merge-page", tree: true)
+        tapWeb("Add More Files"); pick(["Bakery report"], "merge", many: true); shot("merge-two", tree: true)
+        tapWeb("Page Mode"); pause(5); reveal(web("Merge PDFs", .button), "merge button")
+        for i in 1...4 { pause(12); shot("merge-pages\(i)", tree: true) }
+        tapWeb("Merge PDFs"); save("merge")
+    }
+    func testImages() {
+        start("Balcony garden guide", "Convert to images", "Convert to images"); shot("images-page", tree: true)
+        tapWeb("Convert to images"); reveal(web("Save all to Photos"), "images result"); pause(4); shot("images-result", tree: true)
+    }
+    func testOCR() {
+        start("Scanned notes", "Make text searchable", "Start OCR"); shot("ocr-page", tree: true)
+        tapWeb("English", .any); pause(1); shot("ocr-language", tree: true); tapWeb("Start OCR"); for i in 1...8 { pause(15); shot("ocr-\(i)", tree: true); if text("Searchable PDF").exists { break } }
+        tapWeb("Download Searchable PDF"); save("ocr")
+    }
+    /// Imports the three sample photos of paper, newest group first in the picker.
+    func importPaper(_ name: String) {
+        app.launch(); pause(2); NSLog("CUT %@ home", name); pause(1.5)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Scan'")).firstMatch.tap()
+        _ = app.buttons["Add pages"].waitForExistence(timeout: 15); pause(1.5); shot(name + "-empty")
+        app.buttons["Add pages"].tap(); pause(1); shot(name + "-menu"); app.buttons["Import Photos"].firstMatch.tap()
+        let photos = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
+        _ = photos.firstMatch.waitForExistence(timeout: 60); pause(4); shot(name + "-picker", tree: true)
+        NSLog("CUT %@ picker", name)
+        for i in [2, 1, 0] { press(photos.element(boundBy: i)); pause(0.8) }
+        shot(name + "-chosen", tree: true)
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.width - 38, dy: 110)).tap()
+        if !app.staticTexts["Page 1"].waitForExistence(timeout: 30) {
+            for label in ["Add", "Done"] { let b = app.buttons[label].firstMatch; if b.exists && b.isHittable { b.tap(); break } }
+            _ = app.staticTexts["Page 1"].waitForExistence(timeout: 30)
+        }
+        pause(3)
+        NSLog("CUT %@ pages", name); shot(name + "-pages", tree: true)
+    }
+    func testScan() {
+        importPaper("scan")
+        app.staticTexts["Page 1"].tap(); pause(3); shot("scan-edit", tree: true); NSLog("CUT scan edit")
+        if app.buttons["B&W"].exists { app.buttons["B&W"].tap(); pause(2.5); shot("scan-bw"); NSLog("CUT scan bw") }
+        app.navigationBars.buttons.firstMatch.tap(); pause(2); shot("scan-pages2")
+        app.buttons["Export PDF"].tap(); save("scan"); NSLog("CUT scan end")
+    }
+    func testFilmOpen() {
+        app.launch(); pause(2); NSLog("CUT open home"); pause(3)
+        open("Balcony garden guide"); NSLog("CUT open actions"); pause(3)
+        tap("Convert to images"); reveal(web("Convert to images"), "convert"); pause(1); NSLog("CUT open convert"); pause(2)
+        tapWeb("Convert to images"); reveal(web("Save all to Photos"), "images"); pause(1.5); NSLog("CUT open images"); pause(2)
+        app.swipeUp(velocity: 500); pause(3); NSLog("CUT open end")
+    }
+    func testFilmCompress() {
+        open("Mountain photo book"); NSLog("CUT compress actions"); pause(2.5)
+        tap("Compress"); reveal(web("Mountain photo book.pdf", .staticText), "compress file"); pause(1); NSLog("CUT compress page"); pause(2.5)
+        app.swipeUp(velocity: 500); pause(1.5); tapWeb("Compress PDF"); NSLog("CUT compress run"); save("film-compress")
+        pause(3); NSLog("CUT compress result"); pause(3); shot("compress-result", tree: true)
+    }
     func file(_ title: String, _ doc: String, _ name: String) {
         tool(title)
         let input = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Choose File'")).firstMatch
