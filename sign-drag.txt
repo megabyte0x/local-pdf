@@ -1,0 +1,133 @@
+Attributes: Application, 0x1093ea800, pid: 28348, label: 'Local PDF'
+Element subtree:
+ →Application, 0x1093ea800, pid: 28348, label: 'Local PDF'
+    Window (Main), 0x1093e9400, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1093eb340, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1093e9e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x1093eae40, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x1093e97c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x1093e8780, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1093e8640, {{0.0, 32.0}, {1032.0, 44.0}}
+                  Button, 0x1093e8c80, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                    Button, 0x1093e8500, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x1093ea440, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                    Button, 0x1093ea580, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x1093e8a00, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                    Button, 0x1093e8b40, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+              Other, 0x1093ebd40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x1093eb200, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x1093eb700, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    NavigationBar, 0x1093eb480, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'Sign PDF'
+                      Button, 0x1093e8000, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Studio rental agreement.pdf'
+                      StaticText, 0x1093e8140, {{480.0, 97.5}, {72.0, 21.0}}, label: 'Sign PDF'
+                    Other, 0x1093e8280, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x1093e83c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x1093e9a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          WebView, 0x1093e9900, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x1093eb5c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              WebView, 0x1093eb0c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                                Other, 0x1093ebe80, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x1093ebc00, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                    Other, 0x1093eaf80, {{0.0, -320.0}, {1032.0, 1216.0}}
+                                      Other, 0x1093ea940, {{0.0, -320.0}, {1032.0, 1704.0}}, label: 'Local PDF - PDF Tools'
+                                        Other, 0x1093eabc0, {{49.0, -278.0}, {934.0, 32.0}}, label: 'Sign PDF', value: 1
+                                          StaticText, 0x1093eaa80, {{49.0, -278.0}, {101.0, 32.0}}, label: 'Sign PDF', value: Sign PDF
+                                        Other, 0x1093eb840, {{49.0, -238.0}, {934.0, 24.0}}
+                                          StaticText, 0x1093ead00, {{49.0, -237.0}, {270.0, 21.0}}, label: 'Draw, type, or upload your signature.', value: Draw, type, or upl...
+                                        StaticText, 0x1093ea1c0, {{497.0, -118.0}, {37.0, 37.0}}, label: ''
+                                        Other, 0x1093ebac0, {{393.0, -69.0}, {245.0, 20.0}}
+                                          StaticText, 0x1093ea6c0, {{393.0, -69.0}, {133.0, 19.0}}, label: 'Click to select a file', value: Click to select a ...
+                                          StaticText, 0x1093ea080, {{528.0, -69.0}, {111.0, 19.0}}, label: 'or drag and drop', value: or drag and drop
+                                        Other, 0x1093e9b80, {{471.0, -42.0}, {90.0, 16.0}}
+                                          StaticText, 0x1093e9f40, {{471.0, -42.0}, {90.0, 16.0}}, label: 'PDF Documents', value: PDF Documents
+                                        Other, 0x1093e9540, {{423.0, -27.0}, {187.0, 16.0}}
+                                          StaticText, 0x1093e9cc0, {{423.0, -27.0}, {186.0, 16.0}}, label: 'Your files never leave your device.', value: Your files never l...
+                                        Button, 0x1092c08c0, {{51.0, -188.0}, {930.0, 252.0}}, label: 'Choose File', value: Studio rental agre...
+                                        Other, 0x105a135c0, {{61.0, 94.0}, {878.0, 20.0}}
+                                          StaticText, 0x105a13700, {{61.0, 94.0}, {186.0, 19.0}}, label: 'Studio rental agreement.pdf', value: Studio rental agre...
+                                        Other, 0x105a13c00, {{61.0, 117.0}, {878.0, 16.0}}
+                                          StaticText, 0x105a13d40, {{61.0, 117.0}, {93.0, 16.0}}, label: '43.6 KB • 1 pages', value: 43.6 KB • 1 pages
+                                        Button, 0x105a13980, {{955.0, 105.0}, {16.0, 17.0}}
+                                        Other, 0x105a13340, {{17.0, 203.0}, {998.0, 1032.0}}
+                                          Other, 0x105a13ac0, {{17.0, 203.0}, {998.0, 1032.0}}
+                                            Other, 0x105a13840, {{17.0, 203.0}, {998.0, 1032.0}}
+                                              Other, 0x105a13e80, {{17.0, 203.0}, {998.0, 10.0}}, label: 'alert'
+                                                StaticText, 0x1093ff980, {{17.0, 203.0}, {998.0, 10.0}}, label: 'Signature added'
+                                              Other, 0x1093ff5c0, {{17.0, 203.0}, {998.0, 32.0}}
+                                                Other, 0x1093ff840, {{18.0, 205.0}, {28.0, 28.0}}, label: 'Toggle Sidebar'
+                                                Button, 0x1093ff700, {{78.0, 205.0}, {28.0, 28.0}}, label: 'Find'
+                                                Button, 0x1093ff480, {{107.0, 205.0}, {28.0, 28.0}}, label: 'Previous', Disabled
+                                                Button, 0x1093ff340, {{138.0, 205.0}, {28.0, 28.0}}, label: 'Next', Disabled
+                                                TextField, 0x1093ff200, {{167.0, 205.0}, {56.0, 28.0}}, label: 'Page', value: 1
+                                                StaticText, 0x1093ff0c0, {{229.0, 211.0}, {21.0, 15.0}}, label: 'of ⁨1⁩', value: of ⁨1⁩
+                                                Button, 0x1093fef80, {{413.0, 205.0}, {29.0, 28.0}}, label: 'Zoom Out'
+                                                Button, 0x1093fee40, {{444.0, 205.0}, {29.0, 28.0}}, label: 'Zoom In'
+                                                Other, 0x1093fcf00, {{473.0, 205.0}, {141.0, 28.0}}, label: 'Zoom', value: ⁨70⁩%
+                                                Other, 0x1093fd040, {{771.0, 205.0}, {144.0, 28.0}}
+                                                  Other, 0x1093fe800, {{771.0, 205.0}, {28.0, 28.0}}, label: 'Add signature', value: 0
+                                                  Other, 0x1093fe940, {{566.0, 247.0}, {220.0, 70.0}}, label: 'Signature controls and saved signatures, region'
+                                                    Button, 0x1093fea80, {{568.0, 249.0}, {176.0, 32.0}}, label: 'Saved signature: ⁨Mira Lane⁩'
+                                                    Button, 0x1093fed00, {{752.0, 249.0}, {32.0, 32.0}}, label: 'Remove saved signature'
+                                                    Button, 0x1093febc0, {{568.0, 289.0}, {216.0, 26.0}}, label: 'Add new signature', Focused
+                                                  Other, 0x1093fd180, {{800.0, 205.0}, {28.0, 28.0}}, label: 'Highlight', value: 0
+                                                  Other, 0x1093fe6c0, {{829.0, 205.0}, {28.0, 28.0}}, label: 'Text', value: 0
+                                                  Other, 0x1093fe580, {{858.0, 205.0}, {28.0, 28.0}}, label: 'Draw', value: 0
+                                                  Other, 0x1093fe440, {{887.0, 205.0}, {28.0, 28.0}}, label: 'Add or edit images', value: 0
+                                                Button, 0x1093fe300, {{922.0, 205.0}, {28.0, 28.0}}, label: 'Print'
+                                                Button, 0x1093fe1c0, {{951.0, 205.0}, {28.0, 28.0}}, label: 'Save'
+                                                Other, 0x1093fdf40, {{986.0, 205.0}, {28.0, 28.0}}, label: 'Tools'
+                                              Other, 0x1093fe080, {{17.0, 235.0}, {998.0, 1000.0}}
+                                                Other, 0x1093fde00, {{229.0, 236.0}, {574.0, 803.0}}, label: 'Page ⁨1⁩, region'
+                                                  Other, 0x1093fdcc0, {{238.0, 245.0}, {556.0, 785.0}}
+                                                    StaticText, 0x1093fdb80, {{290.0, 293.0}, {234.0, 48.0}}, label: 'Studio rental', value: Studio rental
+                                                    StaticText, 0x1093fda40, {{290.0, 336.0}, {199.0, 48.0}}, label: 'agreement', value: agreement
+                                                    StaticText, 0x1093fd900, {{290.0, 411.0}, {98.0, 21.0}}, label: '1. The studio', value: 1. The studio
+                                                    StaticText, 0x1093fd7c0, {{290.0, 436.0}, {439.0, 19.0}}, label: 'A ground floor room of 24 square metres with north light, one sink', value: A ground floor roo...
+                                                    StaticText, 0x1093fd680, {{290.0, 458.0}, {134.0, 19.0}}, label: 'and shared storage.', value: and shared storage.
+                                                    StaticText, 0x1093fd540, {{290.0, 490.0}, {64.0, 21.0}}, label: '2. Dates', value: 2. Dates
+                                                    StaticText, 0x1093fd400, {{290.0, 515.0}, {433.0, 19.0}}, label: 'From 1 March to 31 August. Either side can end it with four weeks', value: From 1 March to 31...
+                                                    StaticText, 0x1093fd2c0, {{290.0, 537.0}, {64.0, 19.0}}, label: 'of notice.', value: of notice.
+                                                    StaticText, 0x1093fcdc0, {{290.0, 569.0}, {57.0, 21.0}}, label: '3. Care', value: 3. Care
+                                                    StaticText, 0x1093fcc80, {{290.0, 594.0}, {442.0, 19.0}}, label: 'Leave the room clean and tell the owner early if something breaks.', value: Leave the room cle...
+                                                    StaticText, 0x1093fcb40, {{290.0, 626.0}, {59.0, 21.0}}, label: '4. Keys', value: 4. Keys
+                                                    StaticText, 0x1093fca00, {{290.0, 651.0}, {447.0, 19.0}}, label: 'Two keys are handed over on the first day and returned on the last.', value: Two keys are hande...
+                                                    Other, 0x1093fc8c0, {{290.0, 801.0}, {131.0, 18.0}}
+                                                      StaticText, 0x1093fc780, {{290.0, 801.0}, {130.0, 18.0}}, label: 'Signed by the tenant', value: Signed by the tenant
+                                                    StaticText, 0x1093fc640, {{290.0, 915.0}, {56.0, 16.0}}, label: 'Signature', value: Signature
+                                                    StaticText, 0x1093fc140, {{592.0, 915.0}, {28.0, 16.0}}, label: 'Date', value: Date
+                                                    Other, 0x1093fc500, {{238.0, 245.0}, {556.0, 10.0}}
+                                                  Other, 0x1093fc3c0, {{238.0, 245.0}, {556.0, 785.0}}
+                                                    Other, 0x1093fc280, {{279.0, 872.0}, {167.0, 39.0}}, label: 'web application'
+                                                      Other, 0x1093fc000, {{275.0, 914.0}, {169.0, 35.0}}
+                                                        Button, 0x1093ffc00, {{278.0, 917.0}, {130.0, 29.0}}, label: 'Edit description'
+                                                        Button, 0x1092b4500, {{412.0, 917.0}, {29.0, 32.0}}, label: 'Remove signature'
+                                              Other, 0x1092b4000, {{0.0, -320.0}, {1.0, 1.0}}, label: 'Cursive (Default)', Selected
+                                              Other, 0x1092b6940, {{0.0, -320.0}, {1.0, 1.0}}, label: 'Kalam'
+                                              Other, 0x1092b5e00, {{0.0, -320.0}, {1.0, 1.0}}, label: 'Sacramento'
+                                              Other, 0x1092b5b80, {{0.0, -320.0}, {1.0, 1.0}}, label: 'AlexBrush'
+                                              Other, 0x1092b5540, {{0.0, -320.0}, {1.0, 1.0}}, label: 'Allura'
+                                              Other, 0x1092b5a40, {{0.0, -320.0}, {1.0, 1.0}}, label: 'Handlee'
+                                        Other, 0x1092b70c0, {{16.0, 1251.0}, {289.0, 21.0}}
+                                          Switch, 0x1092b4a00, {{16.0, 1251.0}, {289.0, 21.0}}, label: 'Flatten PDF (use the Save button below)', value: 0
+                                          StaticText, 0x1092b5400, {{40.0, 1251.0}, {265.0, 20.0}}, label: 'Flatten PDF (use the Save button below)', value: Flatten PDF (use t...
+                                        Button, 0x1092b4b40, {{16.0, 1287.0}, {1000.0, 49.0}}, label: 'Save & Download Signed PDF'
+                              Other, 0x1092b5900, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 94%
+                                Other, 0x1092b52c0, {{1026.0, 467.0}, {3.0, 856.5}}
+                              Other, 0x1092b6e40, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x1092b7e80, {{13.0, 1350.0}, {1006.0, 3.0}}
+                              Other, 0x1092b7d40, {{999.0, 140.0}, {30.0, 1206.0}}, label: 'Vertical scroll bar, 2 pages', value: 94%
+                                Other, 0x1092b4280, {{1026.0, 467.0}, {3.0, 856.5}}
+                              Other, 0x1092b7700, {{10.0, 1323.0}, {1012.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x115c33ac0, {{13.0, 1350.0}, {1006.0, 3.0}}
+                    Other, 0x1093c9b80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x1093c9cc0, {{0.0, 0.0}, {1032.0, 1376.0}}
+    Window, 0x1093c9900, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x1093c9e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x1093ca080, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x1093ea800, pid: 28348, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x1093c8c80, pid: 28348, label: 'Local PDF'
+  }
