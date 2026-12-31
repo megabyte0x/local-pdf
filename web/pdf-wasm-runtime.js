@@ -276,7 +276,7 @@ export function createPdfToolsFromExports(exports) {
 }
 
 const PACKED_OPERATIONS = [
-    'pages_extract_run', 'pages_split_size_run', 'pages_flip_run', 'pages_rotate_run',
+    'pages_merge_run', 'pages_extract_run', 'pages_split_size_run', 'pages_flip_run', 'pages_rotate_run',
     'pages_annexure_run', 'pages_count_run', 'pages_text_run',
     'image_page_run', 'webp_encode_run', 'text_pages_run',
 ];
@@ -365,8 +365,15 @@ function createPageTools(exports) {
             return pages.map(page => utf8Decoder.decode(page.data)
                 .replace(/[\uFB00-\uFB06]/g, ligature => ligature.normalize('NFKC')).trim());
         },
-        // One new PDF per group of zero-based page indices. With keepDocument, title and other
-        // document information is kept, and a PDF with bookmarks, forms or tags is refused.
+        // Joins whole files with their bookmarks, links, forms, attachments, layers and tags.
+        mergeFiles(inputs, { retainPageLabels = false } = {}) {
+            if (inputs.length === 0) throw new Error('At least one input PDF is required.');
+            const files = inputs.map(asBytes).flatMap(bytes => [bytes.byteLength, bytes]);
+            const parts = [retainPageLabels ? 1 : 0, inputs.length, ...files];
+            return runPacked(exports, 'pages_merge_run', parts);
+        },
+        // One new PDF per group of zero-based page indices, with the title, author and tags of the
+        // source. keepDocument refuses a source whose copies would lose something, such as forms.
         extractPages(input, groups, { keepDocument = false } = {}) {
             const selections = groups.flatMap(group => [group.length, ...group]);
             const parts = [keepDocument ? 1 : 0, groups.length, ...selections, asBytes(input)];

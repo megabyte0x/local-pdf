@@ -7,6 +7,41 @@ This product includes software from pdf-common
 The pdfc crates are licensed under the Apache License, Version 2.0, reproduced at the end of this file.
 Notices for data tables inside the crates:
 
+--- pdfc-brotli ---
+
+src/dictionary.bin is the static dictionary of RFC 7932 (Appendix A), and
+src/tables.rs and src/transform.rs hold the tables and word transforms of
+that document. They are code components of RFC 7932, Copyright (c) 2016 IETF
+Trust and the persons identified as the document authors, available under the
+Simplified BSD License described in section 4.e of the Trust Legal Provisions
+(https://trustee.ietf.org/license-info).
+
+Two rules follow the Brotli reference implementation
+(https://github.com/google/brotli) where the RFCs leave the detail open: the
+size of the distance alphabet in the large window format (src/decode.rs) and
+how runs of equal code lengths are written (src/encode.rs). That
+implementation is distributed under this notice:
+
+Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
 --- pdfc-crypto ---
 
 src/sha2/arm.rs runs its SHA-256 rounds in the instruction order of
@@ -15,9 +50,47 @@ sha256_block_armv8 from OpenSSL (https://www.openssl.org):
 Copyright The OpenSSL Project Authors. All Rights Reserved.
 Licensed under the Apache License 2.0. See LICENSE.
 
+tests/data/*.tsv (in the repository only, not in the published crate) are
+test vectors converted by tools/gen_vectors.py from Project Wycheproof
+(https://github.com/C2SP/wycheproof):
+
+Copyright Google LLC and the Wycheproof contributors.
+Licensed under the Apache License 2.0. See LICENSE.
+
+src/ec/curves.rs holds the published domain parameters of the NIST curves
+(FIPS 186-5, SP 800-186) and the Brainpool curves (RFC 5639), which are
+numbers and carry no licence terms.
+
+src/aes/gcm.rs multiplies in GF(2^128) without tables by the method of
+ghash_ctmul64 from BearSSL (https://bearssl.org): integer multiplications of
+operands with spaced-out bits, and bit reversal for the high half. BearSSL
+is distributed under this notice:
+
+Copyright (c) 2016 Thomas Pornin <pornin@bolet.org>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 --- pdfc-encoding ---
 
-src/tables/ contains data from two sources.
+src/tables/ contains data from four sources.
 
 The WHATWG Encoding Standard (https://encoding.spec.whatwg.org/), licensed
 under CC BY 4.0, with portions incorporated into source code licensed under
@@ -52,6 +125,61 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 The Adobe Glyph List. Its notice is reproduced in src/tables/agl.rs and
 src/tables/pdf.rs.
+
+src/tables/saslprep.rs holds normalization data of the Unicode Character
+Database, version 3.2.0, distributed under this notice:
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2023 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+src/tables/saslprep.rs also holds the tables of RFC 3454, "Preparation of
+Internationalized Strings (stringprep)":
+
+Copyright (C) The Internet Society (2002). All Rights Reserved.
+
+This document and translations of it may be copied and furnished to others,
+and derivative works that comment on or otherwise explain it or assist in
+its implementation may be prepared, copied, published and distributed, in
+whole or in part, without restriction of any kind, provided that the above
+copyright notice and this paragraph are included on all such copies and
+derivative works.
 
 --- pdfc-font ---
 
@@ -98,10 +226,8 @@ not be used in advertising or otherwise to promote the sale, use or other
 dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 
-src/brotli/ contains code components of RFC 7932, Copyright (c) 2016 IETF
-Trust and the persons identified as the document authors, available under the
-Simplified BSD License described in section 4.e of the Trust Legal Provisions
-(https://trustee.ietf.org/license-info).
+WOFF2 fonts are decompressed by the pdfc-brotli crate, which carries the
+notices for the Brotli format (RFC 7932) and its built-in dictionary.
 
 --- pdfc-text ---
 

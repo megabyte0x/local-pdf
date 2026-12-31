@@ -13,9 +13,6 @@ export function canUseRustMerge(options = {}, inputCount = null) {
     if (!options || typeof options !== 'object') {
         return { eligible: true, reason: null };
     }
-    if (options.retainPageLabels) {
-        return { eligible: false, reason: 'advanced-option:retainPageLabels' };
-    }
     if (options.removeDuplicateFonts) {
         return { eligible: false, reason: 'advanced-option:removeDuplicateFonts' };
     }
@@ -81,7 +78,7 @@ export function createMergeRouter({ rustMerge = null, fallbackMerge, optIn = fal
         }
 
         try {
-            const bytes = await rustMerge(inputs);
+            const bytes = await rustMerge(inputs, options);
             return { bytes, engine: 'rust-wasm', reason: null };
         } catch (error) {
             const reason = isUnsupportedRustError(error) ? 'unsupported-pdf' : 'rust-error';

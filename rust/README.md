@@ -10,7 +10,7 @@ The manifest pins every `pdfc-*` crate to one exact crates.io version. Update th
 
 Each operation tries the engine first. `tryPdfEngine` in `web/pdf-wasm-loader.js` returns `null` when the engine declines a file, and the caller then uses the library in the second column. BentoPDF's page tools reach the engine through `web/bento-pdfc.patch` and `web/local-pdf-engine.ts`.
 
-Medians in Chromium 158 on a 4-vCPU cloud Linux machine, both sides as WebAssembly or JavaScript on the main thread. These are not phone timings.
+Medians in Chromium 158 on a 4-vCPU cloud Linux machine, both sides as WebAssembly or JavaScript on the main thread. These are not phone timings. They were taken with pdfc 0.1.0; 0.2.0 ran the same jobs within the noise of a repeat run.
 
 | Job | Before (still the fallback) | Test file | Before | pdfc | Speed-up |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -25,6 +25,7 @@ Medians in Chromium 158 on a 4-vCPU cloud Linux machine, both sides as WebAssemb
 | Rotate | pdf-lib | 200 text pages | 93 ms | 11 ms | 8.3× |
 | | | 20 scanned pages | 33 ms | 32 ms | 1.0× |
 | Split into single pages | qpdf | 200 text pages (Node.js) | 2,312 ms | 24 ms | 95× |
+| Merge | CoherentPDF | 1 + 14 pages with a form and comments (Node.js) | 587 ms | 6 ms | 98× |
 | Read page text | PDF.js | 200 text pages | 363 ms | 24 ms | 15× |
 | Text to PDF | pdf-lib, fontkit | 200 paragraphs | 4,233 ms | 9 ms | 455× |
 | Image to PDF | pdf-lib | 9 PNG and WebP pictures | 6 to 469 ms | 3 to 267 ms | 1.5 to 2.6× |
@@ -35,13 +36,17 @@ These stay where they were:
 | Job | Library | Why |
 | --- | --- | --- |
 | Text recognition | Tesseract | pdfc-ocr took 4.8 to 6.2 s on a page that Tesseract read in 3.0 to 3.2 s, both without errors. |
-| Drawing pages | PDF.js | pdfc-render took about twice as long on two of the test pages and refused one PDF. |
+| Drawing pages | PDF.js | pdfc-render took about twice as long on two of the test pages and refused one PDF. pdfc-view 0.2.0 needs a clock and threads, which this WebAssembly build doesn't have. |
 | Cleaning HTML | DOMPurify | pdfc-sanitize drops `<style>`, which changes HTML to PDF. Not timed. |
 | Embedding JFIF photos | pdf-lib | It copies the photo's bytes unchanged. |
 | Text in scripts that need shaping or run right to left | pdf-lib, PDF.js | The engine declines them. |
 | HTML layout, speech, compression, office files | jsPDF, Whisper, Ghostscript, PyMuPDF, LibreOffice | No pdfc crate does the same job. |
 
-Splitting keeps qpdf for PDFs with bookmarks, forms, tags or layers, and for pages that list fonts or images they don't draw, because qpdf drops the unused ones. Images are stored with whichever PNG row filtering is smaller; across the test pictures the PDFs came out between 42% smaller and 8% larger than before. WebP uses quality + 3, which matches libwebp's detail at sizes from 8% smaller to 11% larger.
+Merging uses pdfc for files with bookmarks, links, forms, attachments, layers and tags, and for files that were saved more than once. The merged file takes title and author from the first file that has a title. Page labels are kept only when the user asks. CoherentPDF still merges page ranges, encrypted, signed and damaged files, and removes duplicate fonts.
+
+Splitting keeps qpdf for PDFs with forms, attachments, layers, page labels, or bookmarks without tags, because page copies would lose them. It also keeps qpdf for pages that list fonts or images they don't draw, because qpdf drops the unused ones. Copied pages carry the title, author and tags of their source.
+
+Images are stored with whichever PNG row filtering is smaller; across the test pictures the PDFs came out between 42% smaller and 8% larger than before. WebP uses quality + 3, which matches libwebp's detail at sizes from 8% smaller to 11% larger.
 
 The release profile uses `opt-level = 3`. The larger engine replaces the separate WebP encoders; `pdf-wasm-consolidated.test.js` holds its size budget.
 

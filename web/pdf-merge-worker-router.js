@@ -5,11 +5,11 @@ export function createMergeWorkerRouter({ loadExports }) {
     let merger;
     const merge = createMergeRouter({
         optIn: true,
-        rustMerge: async inputs => {
+        rustMerge: async (inputs, { retainPageLabels }) => {
             merger ??= loadExports().then(exports => (
-                createPdfToolsFromExports(exports).mergePdfs
+                createPdfToolsFromExports(exports).mergeFiles
             ));
-            return (await merger)(inputs);
+            return (await merger)(inputs, { retainPageLabels });
         },
         fallbackMerge: () => null,
     });

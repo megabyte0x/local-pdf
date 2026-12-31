@@ -64,11 +64,13 @@ test('page selection matches pdf-lib, repeats and reorders pages', async () => {
     }
 });
 
-test('keepDocument keeps the title and refuses bookmarks, forms and tags', async () => {
+test('page copies keep the title, and keepDocument refuses what they would lose', async () => {
     const titled = await mixedPdf(2, { edit: pdf => pdf.setTitle('Lease – März') });
-    const [part] = engine.extractPages(titled, [[1]], { keepDocument: true });
-    assert.equal((await PDFDocument.load(part)).getTitle(), 'Lease – März');
-    for (const key of ['Outlines', 'AcroForm', 'StructTreeRoot', 'PageLabels', 'OCProperties']) {
+    for (const keepDocument of [false, true]) {
+        const [part] = engine.extractPages(titled, [[1]], { keepDocument });
+        assert.equal((await PDFDocument.load(part)).getTitle(), 'Lease – März');
+    }
+    for (const key of ['Outlines', 'AcroForm', 'Names', 'PageLabels', 'OCProperties']) {
         const bytes = await mixedPdf(2, {
             edit: pdf => pdf.catalog.set(PDFName.of(key), pdf.context.obj({})),
         });
@@ -77,6 +79,71 @@ test('keepDocument keeps the title and refuses bookmarks, forms and tags', async
         });
         assert.equal(engine.extractPages(bytes, [[0]]).length, 1);
     }
+});
+
+test('keepDocument keeps the tags of a tagged file and refuses a damaged tag tree', async () => {
+    const tag = withTree => pdf => {
+        const { context, catalog } = pdf;
+        const root = context.nextRef();
+        const document = context.nextRef();
+        const page = pdf.getPage(0);
+        const paragraph = context.register(context.obj({
+            Type: 'StructElem', S: 'P', P: document, Pg: page.ref, K: 0,
+        }));
+        context.assign(document, context.obj({
+            Type: 'StructElem', S: 'Document', P: root, K: [paragraph],
+        }));
+        context.assign(root, context.obj({
+            Type: 'StructTreeRoot', K: [document], ParentTree: { Nums: [0, [paragraph]] },
+        }));
+        page.node.set(PDFName.of('StructParents'), context.obj(0));
+        catalog.set(PDFName.of('MarkInfo'), context.obj({ Marked: true }));
+        catalog.set(PDFName.of('StructTreeRoot'), withTree ? root : context.obj(7));
+    };
+    const tagged = await mixedPdf(2, { edit: tag(true) });
+    const [part] = engine.extractPages(tagged, [[0]], { keepDocument: true });
+    const copy = await PDFDocument.load(part);
+    assert.ok(copy.catalog.has(PDFName.of('StructTreeRoot')));
+    assert.ok(copy.catalog.has(PDFName.of('MarkInfo')));
+    const damaged = await mixedPdf(2, { edit: tag(false) });
+    assert.throws(() => engine.extractPages(damaged, [[0]], { keepDocument: true }), {
+        code: 'UNSUPPORTED_PDF',
+    });
+});
+
+test('merging keeps bookmarks and form fields, and page labels only on request', async () => {
+    const withExtras = await mixedPdf(2, {
+        edit: pdf => {
+            const { context, catalog } = pdf;
+            pdf.getForm().createTextField('name').addToPage(pdf.getPage(0));
+            const outline = context.nextRef();
+            const item = context.register(context.obj({
+                Title: PDFString.of('Second page'), Parent: outline,
+                Dest: [pdf.getPage(1).ref, 'Fit'],
+            }));
+            context.assign(outline, context.obj({ First: item, Last: item, Count: 1 }));
+            catalog.set(PDFName.of('Outlines'), outline);
+            catalog.set(PDFName.of('PageLabels'), context.obj({ Nums: [0, { S: 'r' }] }));
+        },
+    });
+    const plain = await mixedPdf(3);
+    const expected = await PDFDocument.create();
+    for (const bytes of [plain, withExtras]) {
+        const source = await PDFDocument.load(bytes);
+        const pages = await expected.copyPages(source, source.getPageIndices());
+        pages.forEach(page => expected.addPage(page));
+    }
+    for (const retainPageLabels of [false, true]) {
+        const merged = engine.mergeFiles([plain, withExtras], { retainPageLabels });
+        await assertSamePages(merged, await expected.save());
+        const { catalog } = await PDFDocument.load(merged);
+        assert.ok(catalog.has(PDFName.of('Outlines')));
+        assert.ok(catalog.has(PDFName.of('AcroForm')));
+        assert.equal(catalog.has(PDFName.of('PageLabels')), retainPageLabels);
+    }
+    assert.throws(() => engine.mergeFiles([plain, plain.slice(0, -7)]), {
+        code: 'UNSUPPORTED_PDF',
+    });
 });
 
 test('keepDocument refuses pages that list fonts they never use', async () => {
