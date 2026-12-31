@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: store-media
+  group: store-media-2
   cancel-in-progress: true
 jobs:
   web:
@@ -38,7 +38,7 @@ jobs:
           retention-days: 2
   pictures:
     needs: web
-    runs-on: xcode-27
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: write
     timeout-minutes: 60
@@ -46,10 +46,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { key: iphone-6.3, device: 'iPhone 17 Pro' }
-          - { key: ipad-13, device: 'iPad Pro 13-inch (M5)' }
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
+          - { key: explore-iphone, device: 'iPhone 17 Pro', runner: macos-26 }
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
@@ -60,6 +57,7 @@ jobs:
           path: build
       - name: Build the app
         run: |
+          ls /Applications | grep Xcode; xcodebuild -version; xcrun simctl list runtimes | grep iOS
           tar -xzf build/ios-assets.tar.gz -C build
           gem list xcodeproj | grep xcodeproj
           ruby store-media/add-tests.rb
