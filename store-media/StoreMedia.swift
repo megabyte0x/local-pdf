@@ -152,12 +152,28 @@ final class StoreMedia: XCTestCase {
     }
     func testOCR() {
         start("Scanned notes", "Make text searchable", "Start OCR"); shot("ocr-page", tree: true)
-        tapWeb("Start OCR"); reveal(web("Download Searchable PDF"), "ocr result", wait: 120); shot("ocr-result", tree: true)
+        tapWeb("Start OCR"); for i in 1...8 { pause(15); shot("ocr-\(i)", tree: true); if text("Searchable PDF").exists { break } }
         tapWeb("Download Searchable PDF"); save("ocr")
     }
     func testScan() {
-        app.launch(); pause(2); tapText("Paper to PDF"); tapText("Scan,"); pause(2); shot("scan-empty", tree: true)
-        tap("Add pages"); pause(1); tap("Import Photos"); pause(8); shot("scan-picker", tree: true)
+        app.launch(); pause(2); tapText("Paper to PDF"); if !app.buttons["Add pages"].waitForExistence(timeout: 4) { tapText("Scan") }
+        pause(2); shot("scan-empty", tree: true)
+        tap("Add pages"); pause(1); tap("Import Photos"); pause(12); shot("scan-picker", tree: true)
+        let photos = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
+        _ = photos.firstMatch.waitForExistence(timeout: 40); pause(2); shot("scan-picker2", tree: true)
+        for i in 0..<min(3, photos.count) { press(photos.element(boundBy: photos.count - 1 - i)); pause(1) }
+        tap("Add"); pause(6); shot("scan-pages", tree: true)
+        app.cells.firstMatch.tap(); pause(4); shot("scan-edit", tree: true)
+        app.navigationBars.buttons.firstMatch.tap(); pause(2); tap("Export PDF"); save("scan")
+    }
+    /// One unhurried take for the preview: open a file, look, turn it into pictures.
+    func testFilmOpen() {
+        app.launch(); pause(4); NSLog("CUT home"); pause(3)
+        tapText("From Files"); pause(1); NSLog("CUT picker"); pick(["Balcony garden guide"], "film")
+        NSLog("CUT actions"); pause(4)
+        tap("Convert to images"); reveal(web("Convert to images"), "convert"); NSLog("CUT convert"); pause(3)
+        tapWeb("Convert to images"); reveal(web("Save all to Photos"), "images"); NSLog("CUT images"); pause(4)
+        app.swipeUp(velocity: 400); pause(3); NSLog("CUT end")
     }
     func file(_ title: String, _ doc: String, _ name: String) {
         tool(title)
