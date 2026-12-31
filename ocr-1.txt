@@ -1,0 +1,150 @@
+Attributes: Application, 0x10b717d40, pid: 19391, label: 'Local PDF'
+Element subtree:
+ →Application, 0x10b717d40, pid: 19391, label: 'Local PDF'
+    Window (Main), 0x10b715540, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10b7152c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10b715040, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10b715180, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x10b714f00, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10b7175c0, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10b716f80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x10b717840, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  NavigationBar, 0x10b717c00, {{0.0, 32.0}, {1032.0, 108.0}}, identifier: 'OCR PDF'
+                    Button, 0x10b716bc0, {{10.0, 32.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Scanned notes.pdf'
+                    StaticText, 0x10b717200, {{479.5, 97.5}, {73.0, 21.0}}, label: 'OCR PDF'
+                  Other, 0x10b716a80, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x10b716e40, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      Other, 0x10b716940, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        WebView, 0x10b717480, {{0.0, 140.0}, {1032.0, 1216.0}}
+                          WebView, 0x10b716580, {{0.0, 140.0}, {1032.0, 1216.0}}
+                            WebView, 0x10b7166c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                              Other, 0x10b7170c0, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                Other, 0x10b716440, {{0.0, 0.0}, {1032.0, 1216.0}}
+                                  Other, 0x10b7161c0, {{0.0, 140.0}, {1032.0, 1216.0}}
+                                    Other, 0x10b716d00, {{0.0, 140.0}, {1032.0, 1216.0}}, label: 'Local PDF - PDF Tools', Focused
+                                      Other, 0x10b715f40, {{49.0, 183.0}, {934.0, 32.0}}, label: 'OCR PDF', value: 1, Focused
+                                        StaticText, 0x10b716080, {{49.0, 182.0}, {103.0, 33.0}}, label: 'OCR PDF', value: OCR PDF, Focused
+                                      Other, 0x10b716800, {{49.0, 222.0}, {934.0, 25.0}}, Focused
+                                        StaticText, 0x10b715a40, {{49.0, 224.0}, {278.0, 22.0}}, label: 'Make a PDF searchable and copyable.', value: Make a PDF searcha..., Focused
+                                      Other, 0x10b716300, {{62.0, 283.0}, {908.0, 21.0}}, Focused
+                                        StaticText, 0x10b715680, {{62.0, 284.0}, {91.0, 20.0}}, label: 'How it works:', value: How it works:, Focused
+                                      Other, 0x10b7157c0, {{62.0, 307.0}, {908.0, 77.0}}, Focused
+                                        Other, 0x10b715cc0, {{62.0, 307.0}, {908.0, 17.0}}, label: 'Extract Text: Uses Tesseract OCR to recognize text from scanned images or PDFs.', Focused
+                                          StaticText, 0x10b715900, {{61.0, 307.0}, {470.0, 17.0}}, label: '• Extract Text: Uses Tesseract OCR to recognize text from scanned images or PDFs.', value: • Extract Text: Us..., Focused
+                                        Other, 0x10b714140, {{62.0, 327.0}, {908.0, 17.0}}, label: 'Searchable Output: Creates a new PDF with an invisible text layer, making your document fully searchable while preserving the original appearance.', Focused
+                                          StaticText, 0x10b715400, {{61.0, 327.0}, {835.0, 17.0}}, label: '• Searchable Output: Creates a new PDF with an invisible text layer, making your document fully searchable while preserving the original appearance.', value: • Searchable Outpu..., Focused
+                                        Other, 0x10b715e00, {{62.0, 347.0}, {908.0, 17.0}}, label: 'Character Filtering: Use whitelists to filter out unwanted characters and improve accuracy for specific document types (invoices, forms, etc.).', Focused
+                                          StaticText, 0x10b714280, {{61.0, 347.0}, {804.0, 17.0}}, label: '• Character Filtering: Use whitelists to filter out unwanted characters and improve accuracy for specific document types (invoices, forms, etc.).', value: • Character Filter..., Focused
+                                        Other, 0x10b714000, {{62.0, 367.0}, {908.0, 17.0}}, label: 'Multi-language Support: Select multiple languages for documents containing mixed language content.', Focused
+                                          StaticText, 0x10b7143c0, {{61.0, 367.0}, {587.0, 17.0}}, label: '• Multi-language Support: Select multiple languages for documents containing mixed language content.', value: • Multi-language S..., Focused
+                                      StaticText, 0x10b714780, {{497.0, 500.0}, {37.0, 38.0}}, label: '', Focused
+                                      Other, 0x10b714640, {{393.0, 548.0}, {245.0, 21.0}}, Focused
+                                        StaticText, 0x10b714500, {{393.0, 549.0}, {246.0, 20.0}}, label: 'Click to select a file or drag and drop', value: Click to select a ..., Focused
+                                      Other, 0x10b714b40, {{423.0, 576.0}, {187.0, 17.0}}, Focused
+                                        StaticText, 0x10b714dc0, {{423.0, 576.0}, {186.0, 17.0}}, label: 'Your files never leave your device.', value: Your files never l..., Focused
+                                      Button, 0x10b714a00, {{51.0, 422.0}, {930.0, 253.0}}, label: 'Choose File', value: Scanned notes.pdf, Focused
+                                      Other, 0x10b714c80, {{61.0, 704.0}, {124.0, 21.0}}, Focused
+                                        StaticText, 0x10b717e80, {{61.0, 705.0}, {124.0, 20.0}}, label: 'Scanned notes.pdf', value: Scanned notes.pdf, Focused
+                                      Other, 0x10b715b80, {{61.0, 728.0}, {124.0, 17.0}}, Focused
+                                        StaticText, 0x10b717ac0, {{61.0, 728.0}, {49.0, 17.0}}, label: '889.9 KB', value: 889.9 KB, Focused
+                                      Button, 0x10b717980, {{955.0, 716.0}, {16.0, 17.0}}, Focused
+                                      Other, 0x10b717700, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                      Other, 0x10b717340, {{0.0, 0.0}, {0.0, 0.0}}, Disabled
+                                      Other, 0x10a44f0c0, {{49.0, 780.0}, {934.0, 29.0}}, label: 'OCR Complete', value: 3, Focused
+                                        StaticText, 0x10b74a440, {{49.0, 781.0}, {145.0, 28.0}}, label: 'OCR Complete', value: OCR Complete, Focused
+                                      Other, 0x10b74a300, {{49.0, 816.0}, {934.0, 25.0}}, Focused
+                                        StaticText, 0x10b74b340, {{49.0, 818.0}, {639.0, 22.0}}, label: 'Your searchable PDF is ready. You can also copy or download the extracted text below.', value: Your searchable PD..., Focused
+                                      Other, 0x10b74a1c0, {{49.0, 856.0}, {934.0, 270.0}}, Focused
+                                        TextView, 0x10b74b5c0, {{49.0, 856.0}, {934.0, 263.0}}, value: Garden club
+
+Notes..., Focused
+                                          Other, 0x10b74b840, {{60.0, 867.0}, {912.0, 649.0}}, Focused
+                                            StaticText, 0x10b74b200, {{60.0, 869.0}, {276.0, 646.0}}, label: 'Garden club
+
+Notes from the spring meeting
+
+We swap seeds on the first Saturday.
+Water the shared beds twice a week.
+Bring gloves and a small trowel.
+Plant tomatoes after the last frost.
+Label every pot with name and date.
+
+Next meeting: 14 April, 10 am.
+
+Thanks for coming, and see you soon.
+
+
+Lemon cake
+
+Flour 200g
+Sugar 150g
+Butter 120 g
+Eggs 3
+Lemons 2
+Baking powder 1tsp
+
+Beat the butter and sugar until pale.
+Add the eggs, then the flour and zest.
+Bake at 180 °C for 40 minutes.', value: Garden club
+
+Notes..., Focused
+                                          StaticText, 0x10b74bc00, {{60.0, 869.0}, {276.0, 646.0}}, label: 'Garden club
+
+Notes from the spring meeting
+
+We swap seeds on the first Saturday.
+Water the shared beds twice a week.
+Bring gloves and a small trowel.
+Plant tomatoes after the last frost.
+Label every pot with name and date.
+
+Next meeting: 14 April, 10 am.
+
+Thanks for coming, and see you soon.
+
+
+Lemon cake
+
+Flour 200g
+Sugar 150g
+Butter 120 g
+Eggs 3
+Lemons 2
+Baking powder 1tsp
+
+Beat the butter and sugar until pale.
+Add the eggs, then the flour and zest.
+Bake at 180 °C for 40 minutes.', value: Garden club
+
+Notes..., Focused
+                                        Button, 0x10b74b980, {{943.0, 864.0}, {32.0, 33.0}}, label: 'Copy to Clipboard', Focused
+                                      Button, 0x10b74b700, {{49.0, 1141.0}, {459.0, 49.0}}, label: 'Download as .txt', Focused
+                                      Button, 0x10b748c80, {{524.0, 1141.0}, {459.0, 49.0}}, label: 'Download Searchable PDF', Focused
+                            Other, 0x10b74b480, {{999.0, 140.0}, {30.0, 1204.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10b74aa80, {{1026.0, 143.0}, {3.0, 1198.0}}
+                            Other, 0x10b74bd40, {{12.0, 1323.0}, {1008.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10b74a940, {{15.0, 1350.0}, {1002.0, 3.0}}
+                            Other, 0x10b74be80, {{999.0, 140.0}, {30.0, 1204.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10b74a080, {{1026.0, 143.0}, {3.0, 1198.0}}
+                            Other, 0x10b74a580, {{12.0, 1323.0}, {1008.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                              Other, 0x10b748dc0, {{15.0, 1350.0}, {1002.0, 3.0}}
+                  Toolbar, 0x10b74abc0, {{0.0, 0.0}, {1032.0, 1376.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10b749e00, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x10b749680, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x10b749f40, {{0.0, 32.0}, {1032.0, 44.0}}
+                Button, 0x10b749b80, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                  Button, 0x10b749900, {{391.5, 36.0}, {78.5, 36.0}}, label: 'Home', Selected
+                Button, 0x10b7497c0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                  Button, 0x10b74a6c0, {{470.0, 36.0}, {73.5, 36.0}}, label: 'Tools'
+                Button, 0x10b74a800, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+                  Button, 0x10b749cc0, {{543.5, 36.0}, {97.0, 36.0}}, label: 'Settings'
+    Window, 0x10b74ad00, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x10b74ae40, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x10b749a40, {{0.0, 0.0}, {1032.0, 1376.0}}
+Path to element:
+ →Application, 0x10b717d40, pid: 19391, label: 'Local PDF'
+Query chain:
+ →Find: Target Application 'com.megabyte0x.localpdf'
+  Output: {
+    Application, 0x10b749400, pid: 19391, label: 'Local PDF'
+  }

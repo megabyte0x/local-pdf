@@ -1,0 +1,493 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/LocalPDF.xcodeproj -scheme StoreMedia -configuration Debug -destination id=EE1C616A-A259-4D61-9125-5D6AE1C0DFE3 -derivedDataPath /tmp/dd -parallel-testing-enabled NO "-only-testing:StoreMedia/StoreMedia/testOCR" "-only-testing:StoreMedia/StoreMedia/testTabs" "-only-testing:StoreMedia/StoreMedia/testOpenedSign" "-only-testing:StoreMedia/StoreMedia/testOpenedMerge" -test-timeouts-enabled YES -default-test-execution-time-allowance 480 -maximum-test-execution-time-allowance 480
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  FlyingFox: https://github.com/swhitty/FlyingFox.git @ 0.23.0
+
+2026-12-31 11:13:09.844 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:13:27.769386+0000 StoreMedia-Runner[18617:58286] [Default] Running tests...
+2026-12-31 11:13:27.901726+0000 StoreMedia-Runner[18617:58286] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-31 11:13:41.020.
+Test Suite 'StoreMedia.xctest' started at 2026-12-31 11:13:41.051.
+Test Suite 'StoreMedia' started at 2026-12-31 11:13:41.051.
+Test Case '-[StoreMedia.StoreMedia testOCR]' started.
+    t =     0.04s Start Test at 2026-12-31 11:13:41.092
+objc[18617]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.AaiGrl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10626c310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.AaiGrl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1062a0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     0.99s Set Up
+    t =     1.00s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Scanned%20notes.pdf
+    t =     1.00s     Launch com.megabyte0x.localpdf
+2026-12-31 11:13:43.641 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:13:43.642 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 11:13:43.855 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     6.97s         Setting up automation session
+    t =    12.21s         Wait for com.megabyte0x.localpdf to idle
+    t =    21.61s Waiting 8.0s for Any (First Match) to exist
+    t =    22.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.65s         Checking existence of `Any (First Match)`
+    t =    22.81s Tap Any (First Match)
+    t =    22.81s     Wait for com.megabyte0x.localpdf to idle
+    t =    22.81s     Find the Any (First Match)
+    t =    22.92s     Check for interrupting elements affecting "Make text searchable" Button
+    t =    23.16s         Wait for com.apple.springboard to idle
+    t =    23.38s     Synthesize event
+    t =    23.87s     Wait for com.megabyte0x.localpdf to idle
+    t =    25.24s Waiting 45.0s for Any (First Match) to exist
+    t =    26.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.25s         Checking existence of `Any (First Match)`
+    t =    26.78s         Capturing element debug description
+    t =    27.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.29s         Checking existence of `Any (First Match)`
+    t =    27.37s         Capturing element debug description
+    t =    28.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    28.25s         Checking existence of `Any (First Match)`
+    t =    28.31s         Capturing element debug description
+    t =    29.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.28s         Checking existence of `Any (First Match)`
+    t =    29.38s         Capturing element debug description
+    t =    30.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.25s         Checking existence of `Any (First Match)`
+    t =    30.40s         Capturing element debug description
+    t =    31.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    31.37s         Checking existence of `Any (First Match)`
+    t =    31.83s         Capturing element debug description
+    t =    32.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.26s         Checking existence of `Any (First Match)`
+    t =    32.79s Find the Any (First Match)
+    t =    33.33s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    35.76s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    36.38s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    36.50s Waiting 45.0s for Any (First Match) to exist
+    t =    37.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.54s         Checking existence of `Any (First Match)`
+    t =    37.73s Find the Any (First Match)
+    t =    37.98s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    38.44s Tap "English" Switch[0.50, 0.50]
+    t =    38.44s     Wait for com.megabyte0x.localpdf to idle
+    t =    38.45s     Find the "English" Switch
+    t =    38.54s     Check for interrupting elements affecting "English" Switch
+    t =    38.61s         Wait for com.apple.springboard to idle
+    t =    38.65s     Synthesize event
+    t =    38.65s         Find the "English" Switch
+    t =    38.76s         Find the "English" Switch
+    t =    38.87s         Find the "English" Switch
+    t =    39.27s     Wait for com.megabyte0x.localpdf to idle
+    t =    40.94s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    41.54s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    41.66s Waiting 45.0s for Button (First Match) to exist
+    t =    42.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    42.71s         Checking existence of `Button (First Match)`
+    t =    43.02s Find the Button (First Match)
+    t =    44.34s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    44.83s Tap "Start OCR" Button[0.50, 0.50]
+    t =    44.83s     Wait for com.megabyte0x.localpdf to idle
+    t =    44.83s     Find the "Start OCR" Button
+    t =    45.27s     Check for interrupting elements affecting "Start OCR" Button
+    t =    45.49s         Wait for com.apple.springboard to idle
+    t =    45.52s     Synthesize event
+    t =    45.54s         Find the "Start OCR" Button
+    t =    45.81s         Find the "Start OCR" Button
+    t =    46.07s         Find the "Start OCR" Button
+    t =    46.61s     Wait for com.megabyte0x.localpdf to idle
+    t =    62.13s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    62.57s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    62.66s Checking existence of `Any (First Match)`
+    t =    62.74s Waiting 45.0s for Button (First Match) to exist
+    t =    63.74s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    63.74s         Checking existence of `Button (First Match)`
+    t =    63.84s Find the Button (First Match)
+    t =    64.00s Find the Target Application 'com.megabyte0x.localpdf'
+    t =    64.49s Tap "Download Searchable PDF" Button[0.50, 0.50]
+    t =    64.49s     Wait for com.megabyte0x.localpdf to idle
+    t =    64.51s     Find the "Download Searchable PDF" Button
+    t =    64.75s     Check for interrupting elements affecting "Download Searchable PDF" Button
+    t =    64.86s         Wait for com.apple.springboard to idle
+    t =    64.90s     Synthesize event
+    t =    64.93s         Find the "Download Searchable PDF" Button
+    t =    65.18s         Find the "Download Searchable PDF" Button
+    t =    65.30s         Find the "Download Searchable PDF" Button
+    t =    65.76s     Wait for com.megabyte0x.localpdf to idle
+    t =    65.80s Waiting 40.0s for "DOCPicker.actionButton" Button to exist
+    t =    66.83s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    66.83s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    67.41s         Capturing element debug description
+    t =    67.82s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    67.83s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    67.95s         Capturing element debug description
+    t =    68.87s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    68.87s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    69.32s         Capturing element debug description
+    t =    69.83s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    69.83s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    70.06s         Capturing element debug description
+    t =    70.87s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    70.87s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    71.05s         Capturing element debug description
+    t =    71.86s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    71.86s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    72.02s         Capturing element debug description
+    t =    72.88s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    72.88s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    73.48s         Capturing element debug description
+    t =    73.87s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    73.88s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    74.89s         Capturing element debug description
+    t =    75.81s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    75.81s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    77.45s         Capturing element debug description
+    t =    77.86s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    77.86s         Checking existence of `"DOCPicker.actionButton" Button`
+    t =    83.57s         Capturing element debug description
+    t =    83.87s     Checking `Expect predicate `existsNoRetry == 1` for object "DOCPicker.actionButton" Button`
+    t =    83.88s         Checking existence of `"DOCPicker.actionButton" Button`
+2026-12-31 11:15:06.880410+0000 StoreMedia-Runner[18617:58286] SAVE ocr sheet
+    t =    86.21s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    87.67s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    87.96s Tap "DOCPicker.actionButton" Button
+    t =    87.96s     Wait for com.megabyte0x.localpdf to idle
+    t =    87.97s     Find the "DOCPicker.actionButton" Button
+    t =    88.18s     Check for interrupting elements affecting "DOCPicker.actionButton" Button
+    t =    88.31s         Wait for com.apple.springboard to idle
+    t =    88.34s     Synthesize event
+    t =    88.72s     Wait for com.megabyte0x.localpdf to idle
+    t =    90.76s Checking existence of `"Replace" Button`
+    t =    91.07s Tap "Replace" Button
+    t =    91.07s     Wait for com.megabyte0x.localpdf to idle
+    t =    91.08s     Find the "Replace" Button
+    t =    91.23s     Check for interrupting elements affecting "Replace" Button
+    t =    91.39s         Wait for com.apple.springboard to idle
+    t =    91.44s     Synthesize event
+    t =    91.81s     Wait for com.megabyte0x.localpdf to idle
+    t =    99.12s Requesting snapshot of accessibility hierarchy for app with pid 19391
+    t =    99.49s Requesting snapshot of accessibility hierarchy for app with pid 19391
+2026-12-31 11:15:20.663481+0000 StoreMedia-Runner[18617:58286] SAVED ocr as Scanned notes.pdf
+    t =    99.62s Tear Down
+Test Case '-[StoreMedia.StoreMedia testOCR]' passed (100.013 seconds).
+Test Case '-[StoreMedia.StoreMedia testOpenedMerge]' started.
+    t =     0.00s Start Test at 2026-12-31 11:15:21.106
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =     0.04s     Launch com.megabyte0x.localpdf
+2026-12-31 11:15:21.269 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:15:21.270 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 11:15:21.361 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:15:21.676 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:15:21.676 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:15:22.436 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.48s         Setting up automation session
+    t =     6.03s         Wait for com.megabyte0x.localpdf to idle
+    t =    12.22s Waiting 8.0s for Any (First Match) to exist
+    t =    13.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.27s         Checking existence of `Any (First Match)`
+    t =    13.36s Tap Any (First Match)
+    t =    13.36s     Wait for com.megabyte0x.localpdf to idle
+    t =    13.36s     Find the Any (First Match)
+    t =    13.42s     Check for interrupting elements affecting "Merge with another PDF" Button
+    t =    13.52s         Wait for com.apple.springboard to idle
+    t =    13.58s     Synthesize event
+    t =    13.89s     Wait for com.megabyte0x.localpdf to idle
+    t =    15.06s Waiting 60.0s for Any (First Match) to exist
+    t =    16.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.09s         Checking existence of `Any (First Match)`
+    t =    16.35s         Capturing element debug description
+    t =    17.07s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    17.07s         Checking existence of `Any (First Match)`
+    t =    17.16s         Capturing element debug description
+    t =    18.06s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.06s         Checking existence of `Any (First Match)`
+    t =    18.13s         Capturing element debug description
+    t =    19.06s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.06s         Checking existence of `Any (First Match)`
+    t =    19.18s         Capturing element debug description
+    t =    20.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.09s         Checking existence of `Any (First Match)`
+    t =    20.40s Waiting 40.0s for StaticText (First Match) to exist
+    t =    21.45s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    21.45s         Checking existence of `StaticText (First Match)`
+2026-12-31 11:15:42.666972+0000 StoreMedia-Runner[18617:58286] OPENED Merge with another PDF 1 has the PDF
+    t =    21.56s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =    21.56s     Launch com.megabyte0x.localpdf
+2026-12-31 11:15:42.679 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:15:42.679 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 11:15:42.712 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:15:43.569 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:15:43.569 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:15:43.570 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    22.82s         Setting up automation session
+    t =    26.28s         Wait for com.megabyte0x.localpdf to idle
+    t =    32.52s Waiting 8.0s for Any (First Match) to exist
+    t =    33.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.56s         Checking existence of `Any (First Match)`
+    t =    33.66s Tap Any (First Match)
+    t =    33.66s     Wait for com.megabyte0x.localpdf to idle
+    t =    33.66s     Find the Any (First Match)
+    t =    33.74s     Check for interrupting elements affecting "Merge with another PDF" Button
+    t =    33.83s         Wait for com.apple.springboard to idle
+    t =    33.89s     Synthesize event
+    t =    34.21s     Wait for com.megabyte0x.localpdf to idle
+    t =    35.47s Waiting 60.0s for Any (First Match) to exist
+    t =    36.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.55s         Checking existence of `Any (First Match)`
+    t =    36.88s         Capturing element debug description
+    t =    37.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.50s         Checking existence of `Any (First Match)`
+    t =    37.58s         Capturing element debug description
+    t =    38.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.52s         Checking existence of `Any (First Match)`
+    t =    38.71s         Capturing element debug description
+    t =    39.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.49s         Checking existence of `Any (First Match)`
+    t =    39.70s         Capturing element debug description
+    t =    40.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.57s         Checking existence of `Any (First Match)`
+    t =    40.97s         Capturing element debug description
+    t =    41.49s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.49s         Checking existence of `Any (First Match)`
+    t =    41.88s Waiting 40.0s for StaticText (First Match) to exist
+    t =    42.93s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    42.93s         Checking existence of `StaticText (First Match)`
+2026-12-31 11:16:04.132145+0000 StoreMedia-Runner[18617:58286] OPENED Merge with another PDF 2 has the PDF
+    t =    43.03s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =    43.03s     Launch com.megabyte0x.localpdf
+2026-12-31 11:16:04.139 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:16:04.139 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 11:16:04.154 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:04.677 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:04.677 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:04.678 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    43.89s         Setting up automation session
+    t =    48.63s         Wait for com.megabyte0x.localpdf to idle
+    t =    55.27s Waiting 8.0s for Any (First Match) to exist
+    t =    56.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    56.35s         Checking existence of `Any (First Match)`
+    t =    56.46s Tap Any (First Match)
+    t =    56.46s     Wait for com.megabyte0x.localpdf to idle
+    t =    56.47s     Find the Any (First Match)
+    t =    56.56s     Check for interrupting elements affecting "Merge with another PDF" Button
+    t =    56.70s         Wait for com.apple.springboard to idle
+    t =    56.79s     Synthesize event
+    t =    57.16s     Wait for com.megabyte0x.localpdf to idle
+    t =    58.44s Waiting 60.0s for Any (First Match) to exist
+    t =    59.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    59.45s         Checking existence of `Any (First Match)`
+    t =    60.80s         Capturing element debug description
+    t =    61.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    61.45s         Checking existence of `Any (First Match)`
+    t =    61.57s         Capturing element debug description
+    t =    62.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    62.53s         Checking existence of `Any (First Match)`
+    t =    62.62s         Capturing element debug description
+    t =    63.46s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.46s         Checking existence of `Any (First Match)`
+    t =    63.61s         Capturing element debug description
+    t =    64.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.52s         Checking existence of `Any (First Match)`
+    t =    65.61s         Capturing element debug description
+    t =    66.45s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    66.45s         Checking existence of `Any (First Match)`
+    t =    67.15s Waiting 40.0s for StaticText (First Match) to exist
+    t =    68.20s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    68.20s         Checking existence of `StaticText (First Match)`
+2026-12-31 11:16:29.494781+0000 StoreMedia-Runner[18617:58286] OPENED Merge with another PDF 3 has the PDF
+    t =    68.39s Tear Down
+Test Case '-[StoreMedia.StoreMedia testOpenedMerge]' passed (68.720 seconds).
+Test Case '-[StoreMedia.StoreMedia testOpenedSign]' started.
+    t =     0.00s Start Test at 2026-12-31 11:16:29.827
+    t =     0.04s Set Up
+    t =     0.04s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =     0.05s     Launch com.megabyte0x.localpdf
+2026-12-31 11:16:29.878 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:16:29.878 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 11:16:29.908 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:30.144 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:31.137 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:31.138 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.77s         Setting up automation session
+    t =     7.64s         Wait for com.megabyte0x.localpdf to idle
+    t =    14.25s Waiting 8.0s for Any (First Match) to exist
+    t =    15.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    15.30s         Checking existence of `Any (First Match)`
+    t =    15.44s Tap Any (First Match)
+    t =    15.44s     Wait for com.megabyte0x.localpdf to idle
+    t =    15.45s     Find the Any (First Match)
+    t =    15.59s     Check for interrupting elements affecting "Sign" Button
+    t =    15.72s         Wait for com.apple.springboard to idle
+    t =    15.81s     Synthesize event
+    t =    16.12s     Wait for com.megabyte0x.localpdf to idle
+    t =    17.47s Waiting 60.0s for Any (First Match) to exist
+    t =    18.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    18.50s         Checking existence of `Any (First Match)`
+    t =    18.69s         Capturing element debug description
+    t =    19.50s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.50s         Checking existence of `Any (First Match)`
+    t =    19.61s         Capturing element debug description
+    t =    20.55s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.55s         Checking existence of `Any (First Match)`
+    t =    20.73s         Capturing element debug description
+    t =    21.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    21.54s         Checking existence of `Any (First Match)`
+    t =    21.64s         Capturing element debug description
+    t =    22.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.47s         Checking existence of `Any (First Match)`
+    t =    22.92s         Capturing element debug description
+    t =    23.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.48s         Checking existence of `Any (First Match)`
+    t =    24.73s Waiting 40.0s for StaticText (First Match) to exist
+    t =    25.79s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    25.79s         Checking existence of `StaticText (First Match)`
+2026-12-31 11:16:55.728550+0000 StoreMedia-Runner[18617:58286] OPENED Sign 1 has the PDF
+    t =    25.90s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =    25.90s     Launch com.megabyte0x.localpdf
+2026-12-31 11:16:55.746 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:16:55.747 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 11:16:55.763 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:56.556 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:56.635 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:16:56.636 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    26.85s         Setting up automation session
+    t =    32.10s         Wait for com.megabyte0x.localpdf to idle
+    t =    38.31s Waiting 8.0s for Any (First Match) to exist
+    t =    39.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.34s         Checking existence of `Any (First Match)`
+    t =    39.49s Tap Any (First Match)
+    t =    39.49s     Wait for com.megabyte0x.localpdf to idle
+    t =    39.49s     Find the Any (First Match)
+    t =    39.57s     Check for interrupting elements affecting "Sign" Button
+    t =    39.68s         Wait for com.apple.springboard to idle
+    t =    39.76s     Synthesize event
+    t =    40.08s     Wait for com.megabyte0x.localpdf to idle
+    t =    41.53s Waiting 60.0s for Any (First Match) to exist
+    t =    42.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.66s         Checking existence of `Any (First Match)`
+    t =    43.51s         Capturing element debug description
+    t =    43.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.61s         Checking existence of `Any (First Match)`
+    t =    43.79s         Capturing element debug description
+    t =    44.53s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.53s         Checking existence of `Any (First Match)`
+    t =    44.68s         Capturing element debug description
+    t =    45.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    45.60s         Checking existence of `Any (First Match)`
+    t =    45.75s         Capturing element debug description
+    t =    46.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.54s         Checking existence of `Any (First Match)`
+    t =    46.67s         Capturing element debug description
+    t =    47.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.60s         Checking existence of `Any (First Match)`
+    t =    49.04s         Capturing element debug description
+    t =    49.57s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    49.57s         Checking existence of `Any (First Match)`
+    t =    49.83s Waiting 40.0s for StaticText (First Match) to exist
+    t =    50.87s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    50.87s         Checking existence of `StaticText (First Match)`
+2026-12-31 11:17:20.789572+0000 StoreMedia-Runner[18617:58286] OPENED Sign 2 has the PDF
+    t =    50.96s Open com.megabyte0x.localpdf with URL file:///tmp/samples/Studio%20rental%20agreement.pdf
+    t =    50.97s     Launch com.megabyte0x.localpdf
+2026-12-31 11:17:20.809 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:17:20.810 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 11:17:20.831 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:17:21.676 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:17:21.688 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:17:21.692 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    52.15s         Setting up automation session
+    t =    56.57s         Wait for com.megabyte0x.localpdf to idle
+    t =    62.79s Waiting 8.0s for Any (First Match) to exist
+    t =    63.83s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.83s         Checking existence of `Any (First Match)`
+    t =    63.92s Tap Any (First Match)
+    t =    63.92s     Wait for com.megabyte0x.localpdf to idle
+    t =    63.92s     Find the Any (First Match)
+    t =    63.99s     Check for interrupting elements affecting "Sign" Button
+    t =    64.09s         Wait for com.apple.springboard to idle
+    t =    64.13s     Synthesize event
+    t =    64.44s     Wait for com.megabyte0x.localpdf to idle
+    t =    65.58s Waiting 60.0s for Any (First Match) to exist
+    t =    66.61s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    66.61s         Checking existence of `Any (First Match)`
+    t =    66.78s         Capturing element debug description
+    t =    67.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    67.63s         Checking existence of `Any (First Match)`
+    t =    67.74s         Capturing element debug description
+    t =    68.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    68.59s         Checking existence of `Any (First Match)`
+    t =    68.69s         Capturing element debug description
+    t =    69.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    69.59s         Checking existence of `Any (First Match)`
+    t =    69.68s         Capturing element debug description
+    t =    70.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    70.66s         Checking existence of `Any (First Match)`
+    t =    71.48s Waiting 40.0s for StaticText (First Match) to exist
+    t =    72.55s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    72.55s         Checking existence of `StaticText (First Match)`
+2026-12-31 11:17:42.630918+0000 StoreMedia-Runner[18617:58286] OPENED Sign 3 has the PDF
+    t =    72.81s Tear Down
+Test Case '-[StoreMedia.StoreMedia testOpenedSign]' passed (73.159 seconds).
+Test Case '-[StoreMedia.StoreMedia testTabs]' started.
+    t =     0.00s Start Test at 2026-12-31 11:17:42.986
+    t =     0.03s Set Up
+    t =     0.03s Open com.megabyte0x.localpdf
+    t =     0.03s     Launch com.megabyte0x.localpdf
+    t =     0.03s         Terminate com.megabyte0x.localpdf:29379
+2026-12-31 11:17:43.387 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:17:43.388 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:17:43.398 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:17:44.061 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-31 11:17:44.061 xcodebuild[17838:56104] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-31 11:17:44.079 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.29s         Setting up automation session
+    t =     5.97s         Wait for com.megabyte0x.localpdf to idle
+    t =    12.12s Requesting snapshot of accessibility hierarchy for app with pid 30372
+    t =    12.31s Requesting snapshot of accessibility hierarchy for app with pid 30372
+    t =    12.34s Waiting 8.0s for Any (First Match) to exist
+    t =    13.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.41s         Checking existence of `Any (First Match)`
+    t =    13.45s Tap Any (First Match)
+    t =    13.45s     Wait for com.megabyte0x.localpdf to idle
+    t =    13.46s     Find the Any (First Match)
+    t =    13.49s     Check for interrupting elements affecting "Tools" Button
+    t =    13.54s         Wait for com.apple.springboard to idle
+    t =    13.59s     Synthesize event
+    t =    13.93s     Wait for com.megabyte0x.localpdf to idle
+    t =    18.10s Requesting snapshot of accessibility hierarchy for app with pid 30372
+    t =    21.77s Requesting snapshot of accessibility hierarchy for app with pid 30372
+    t =    22.30s Waiting 8.0s for Any (First Match) to exist
+    t =    23.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.34s         Checking existence of `Any (First Match)`
+    t =    23.36s Tap Any (First Match)
+    t =    23.36s     Wait for com.megabyte0x.localpdf to idle
+    t =    23.37s     Find the Any (First Match)
+    t =    23.41s     Check for interrupting elements affecting "Settings" Button
+    t =    23.63s         Wait for com.apple.springboard to idle
+    t =    23.69s Ignoring failure to get hierarchy for remote element in process 31344 (Error getting main window kAXErrorServerNotFound)
+    t =    23.70s Ignoring failure to get hierarchy for remote element in process 31344 (Error getting main window kAXErrorServerNotFound)
+    t =    23.74s     Synthesize event
+    t =    24.10s     Wait for com.megabyte0x.localpdf to idle
+    t =    28.13s Requesting snapshot of accessibility hierarchy for app with pid 30372
+    t =    28.37s Requesting snapshot of accessibility hierarchy for app with pid 30372
+    t =    28.42s Tear Down
+Test Case '-[StoreMedia.StoreMedia testTabs]' passed (28.699 seconds).
+Test Suite 'StoreMedia' passed at 2026-12-31 11:18:11.686.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 270.591 (270.634) seconds
+Test Suite 'StoreMedia.xctest' passed at 2026-12-31 11:18:11.690.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 270.591 (270.639) seconds
+Test Suite 'Selected tests' passed at 2026-12-31 11:18:11.691.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 270.591 (270.671) seconds
+2026-12-31 11:18:11.778 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:18:11.779 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:18:11.780 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:18:12.072 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:18:12.072 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:18:12.076 xcodebuild[17838:56104] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 11:18:12.446 xcodebuild[17838:56104] [MT] IDETestOperationsObserverDebug: 304.081 elapsed -- Testing started completed.
+2026-12-31 11:18:12.446 xcodebuild[17838:56104] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 11:18:12.446 xcodebuild[17838:56104] [MT] IDETestOperationsObserverDebug: 304.081 sec, +304.081 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-StoreMedia-2026.12.31_11-13-08-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
